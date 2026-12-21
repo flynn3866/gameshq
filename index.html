@@ -114,7 +114,7 @@ img{display:block;}
   box-shadow:inset 0 1px 2px rgba(255,255,255,.6),0 1px 3px rgba(169,121,47,.4);}
 
 /* ---------- 页面容器 ---------- */
-.pages{padding:16px 16px calc(var(--tabbar-h) + 24px);}
+.pages{padding:16px 16px calc(var(--tabbar-h) + var(--bless-h) + 24px);}
 .page{display:none;animation:pageIn .25s ease;}
 .page.active{display:block;}
 @keyframes pageIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
@@ -194,6 +194,41 @@ img{display:block;}
   background:var(--gold-bright);box-shadow:0 0 4px rgba(202,161,84,.8);
 }
 
+/* ---------- 女神祝福横幅（固定于导航条上方） ---------- */
+:root{--bless-h:54px;}
+.bless-bar{
+  position:fixed;left:50%;transform:translateX(-50%);
+  bottom:var(--tabbar-h);z-index:39;
+  width:100%;max-width:var(--maxw);
+  height:var(--bless-h);padding:7px 14px;
+  background:rgba(243,244,246,.95);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid #e2e5e9;
+  display:flex;align-items:center;gap:0;
+}
+.bless-rail{position:relative;flex:1;min-width:0;height:12px;border-radius:999px;
+  background:linear-gradient(180deg,#e3e6ea,#d9dde1);border:1px solid #c9cdd3;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.16);overflow:hidden;}
+.bless-rail i{display:block;height:100%;border-radius:999px;transition:width .6s ease;}
+.bless-rail.exp i{background:linear-gradient(90deg,#8fdcb4,#37996f);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);}
+.bless-rail.god i{margin-left:auto;background:linear-gradient(90deg,#f2d488,#caa154);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);}
+.bless-pct{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
+  font-size:9px;font-weight:700;letter-spacing:.3px;color:var(--ink-2);text-shadow:0 1px 0 rgba(255,255,255,.5);}
+.bless-pct.god{color:var(--gold);}
+.bless-emblem{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;position:relative;z-index:1;
+  margin:0 -5px;
+  border:1.5px solid rgba(202,161,84,.8);
+  box-shadow:0 0 0 3px rgba(202,161,84,.16),0 3px 10px rgba(0,0,0,.25);
+  background:#241a3a;}
+.bless-emblem img{width:100%;height:100%;object-fit:cover;object-position:center 18%;}
+.bless-bar.burst .bless-emblem{border-color:#f2d488;animation:blessPulse 1.6s ease-in-out infinite;}
+.bless-bar.burst .bless-rail.god i{background:linear-gradient(90deg,#f6e2a8,#e8b84a);}
+@keyframes blessPulse{
+  0%,100%{box-shadow:0 0 0 3px rgba(242,212,136,.30),0 0 12px rgba(242,212,136,.45);}
+  50%{box-shadow:0 0 0 4px rgba(242,212,136,.45),0 0 22px rgba(242,212,136,.70);}
+}
+
 /* ============================================================
    行囊 · 穿戴区 / 背包
    ============================================================ */
@@ -203,21 +238,19 @@ img{display:block;}
   position:relative;display:flex;align-items:center;justify-content:center;
   touch-action:none;
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
-  background:#e7e9ed;
-  border:1px solid #d2d6dc;
+  background:linear-gradient(180deg,#e8eaec 0%,#e3e6e9 100%);
+  border:1px solid #d9dce0;
   border-radius:4px;
-  box-shadow:inset 0 2px 6px rgba(35,37,42,.18), inset 0 -1px 1px rgba(255,255,255,.8),
-    inset 1px 0 2px rgba(35,37,42,.09), inset -1px 0 1px rgba(255,255,255,.5),
-    0 1px 2px rgba(35,37,42,.05);
+  box-shadow:inset 0 1px 2px rgba(35,37,42,.10), inset 0 -1px 0 rgba(255,255,255,.6);
 }
 .slot.big{width:48px;height:48px;}
 .slot.small{width:28px;height:28px;border-radius:4px;}
 .slot .slot-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--ink-2);letter-spacing:.5px;}
-.slot .slot-icon{width:calc(100% - 2px);height:calc(100% - 2px);object-fit:contain;pointer-events:none;-webkit-user-drag:none;user-drag:none;}
+.slot .slot-icon{width:calc(100% - 2px);height:calc(100% - 2px);object-fit:contain;border-radius:2px;pointer-events:none;-webkit-user-drag:none;user-drag:none;}
 .slot.occupied{/* 占用后保留原槽底与边框，仅显示物品 */}
 .slot .slot-tag{position:absolute;right:-2px;bottom:-2px;font-size:8px;font-weight:700;}
-.slot.eq-glow-orange{box-shadow:inset 0 2px 6px rgba(35,37,42,.18), inset 1px 0 2px rgba(35,37,42,.09), 0 0 0 1px rgba(217,116,43,.55), 0 4px 14px rgba(217,116,43,.25);}
-.slot.eq-glow-purple{box-shadow:inset 0 2px 6px rgba(35,37,42,.18), inset 1px 0 2px rgba(35,37,42,.09), 0 0 0 1px rgba(122,92,214,.6), 0 4px 16px rgba(122,92,214,.3);}
+.slot.eq-glow-orange{box-shadow:inset 0 1px 2px rgba(35,37,42,.10), 0 0 0 1px rgba(217,116,43,.55), 0 4px 14px rgba(217,116,43,.25);}
+.slot.eq-glow-purple{box-shadow:inset 0 1px 2px rgba(35,37,42,.10), 0 0 0 1px rgba(122,92,214,.6), 0 4px 16px rgba(122,92,214,.3);}
 
 /* 背包：文件夹式 Tab + 凹槽面板 */
 .bag-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;}
@@ -241,11 +274,14 @@ img{display:block;}
 /* 仓库弹窗：背包 / 仓库 各一张独立卡片 */
 .modal-card{max-height:94vh;overflow-y:auto;padding:12px;}
 .modal-card .modal-actions{margin-top:10px;}
-.modal-sec{background:#f3f4f6;border:1px solid #e2e4e8;border-radius:var(--r-md);padding:5px 10px 10px;}
+.modal-sec{background:#f6f1f2;border:1px solid #eadfe1;border-radius:var(--r-md);padding:5px 10px 10px;}
 .modal-sec + .modal-sec{margin-top:10px;}
 .modal-sec-head{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 6px;gap:10px;}
-.modal-sec-head .ms-title{font-size:13px;font-weight:700;color:var(--ink-1);}
+.modal-sec-head .ms-title{font-size:13px;font-weight:700;color:var(--brand);display:inline-flex;align-items:center;gap:6px;}
+.modal-sec-head .ms-title::before{content:'';width:3px;height:12px;border-radius:1px;background:var(--brand);}
 .modal-sec-head .ms-hint{font-size:10px;color:var(--ink-3);}
+.modal-card.modal-storage{background:linear-gradient(180deg,#f5eef0 0%,#f1e9eb 100%);border:1px solid #3a3d42;box-shadow:var(--shadow-pop), inset 0 0 0 1px rgba(255,255,255,.55);}
+.modal-storage .modal-sec{background:#fff;border-color:#eee2e4;}
 .modal-sec .bag-tabs{margin-bottom:6px;gap:4px;}
 .modal-sec .bag-tab{height:28px;}
 .modal-sec .bag-tab.active{height:32px;}
@@ -311,6 +347,7 @@ img{display:block;}
 /* 物品 tooltip 配色（对照 shaiya.css 参考色值，深色 tooltip 面板） */
 /* 物品详情：统一深色浮层 */
 .modal-card.theme-item{
+  width:min(320px,86vw);
   background:rgba(0,0,0,.95);
   border:1px solid rgb(51,49,49);
   border-radius:8px;
@@ -339,6 +376,19 @@ img{display:block;}
 .theme-item .tt-body{background:transparent;border:none;border-radius:0;padding:2px 0 0;}
 .theme-item .btn-ghost{background:rgba(255,255,255,.07);color:#e8ddcb;border-color:rgba(196,162,108,.3);}
 .theme-item .btn-ghost:active{background:rgba(255,255,255,.12);}
+.theme-item .modal-actions{gap:8px;margin-top:12px;}
+.theme-item .modal-actions .btn{height:32px;padding:0 14px;font-size:12px;font-weight:600;letter-spacing:.5px;border-radius:8px;}
+.theme-item .modal-actions .btn-primary{box-shadow:0 3px 10px rgba(124,47,58,.35);}
+.tt-gem-slots{display:flex;gap:3px;width:75%;margin-top:11px;}
+.tt-gem-slot{
+  width:20px;height:20px;border-radius:1px;
+  background:linear-gradient(180deg,#3a3838 0%,#333131 100%);
+  border:1px solid #4a4646;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.55), inset 0 -1px 0 rgba(255,255,255,.05);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.tt-gem-slot img{width:16px;height:16px;object-fit:contain;}
+.tt-gem-slot.filled{background:#211f1f;border-color:rgba(196,162,108,.5);}
 .tt-body{display:flex;flex-direction:column;gap:5px;line-height:1.55;background:rgba(18,17,16,.96);border:1px solid #333131;border-radius:var(--r-md);padding:11px 12px;}
 .tt-name{font-size:1rem;font-weight:400;color:rgb(255,128,0);}
 .tt-orange{color:rgb(255,128,0);font-weight:400;}
@@ -364,8 +414,20 @@ img{display:block;}
 @keyframes floatUp{0%{opacity:0;transform:translateY(8px) scale(.8);}20%{opacity:1;}100%{opacity:0;transform:translateY(-46px) scale(1.05);}}
 
 /* Toast */
-#toast{position:fixed;left:50%;bottom:calc(var(--tabbar-h) + 30px);transform:translateX(-50%);z-index:80;background:rgba(23,24,28,.92);color:#fff;font-size:var(--fs-body);padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:80vw;text-align:center;}
-#toast.show{opacity:1;}
+#toast{
+  position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:90;
+  transform:translate(-50%,-16px);
+  display:flex;align-items:center;gap:8px;max-width:84vw;padding:10px 16px;
+  background:linear-gradient(180deg,rgba(40,38,46,.94),rgba(24,23,28,.94));
+  border:1px solid rgba(202,161,84,.28);
+  border-radius:12px;
+  box-shadow:0 10px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);
+  color:#fff;font-size:12px;font-weight:600;letter-spacing:.3px;line-height:1.4;
+  opacity:0;pointer-events:none;
+  transition:opacity .22s ease,transform .26s cubic-bezier(.2,.9,.3,1.1);
+}
+#toast.show{opacity:1;transform:translate(-50%,0);}
+.toast-dot{flex:none;width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,#f2d488,#caa154);box-shadow:0 0 6px rgba(242,212,136,.7);}
 
 /* ---------- 主页 ---------- */
 .hero{
@@ -396,7 +458,7 @@ img{display:block;}
   filter:drop-shadow(0 8px 12px rgba(0,0,0,.30));}
 .hero .h-left{position:relative;z-index:2;max-width:64%;display:flex;flex-direction:column;gap:10px;}
 .hero .h-top{display:flex;align-items:center;gap:11px;}
-.hero .avatar{width:36px;height:36px;border-radius:10px;flex:none;overflow:hidden;
+.hero .avatar{width:36px;height:36px;border-radius:4px;flex:none;overflow:hidden;
   border:1.5px solid rgba(242,212,136,.7);
   box-shadow:0 0 0 2px rgba(242,212,136,.14),0 4px 10px rgba(0,0,0,.28);}
 .hero .avatar img{width:100%;height:100%;object-fit:cover;}
@@ -492,6 +554,15 @@ img{display:block;}
 .drop-row .dr-src{font-size:var(--fs-sub);color:var(--ink-3);}
 
 /* ---------- 副本 / BOSS ---------- */
+.dg-banner{position:relative;overflow:hidden;border-radius:var(--r-md);height:144px;margin-bottom:8px;}
+.dg-banner-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 50%;}
+.dg-banner-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,22,20,.66) 0%,rgba(28,22,20,.22) 58%,rgba(28,22,20,.08) 100%),linear-gradient(180deg,rgba(0,0,0,.10) 0%,rgba(0,0,0,.34) 100%);}
+.dg-banner-top{position:absolute;left:14px;right:14px;top:12px;z-index:2;display:flex;justify-content:space-between;align-items:center;}
+.dg-banner-eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;color:rgba(242,212,136,.92);}
+.dg-banner-lv{font-size:10px;font-weight:600;color:rgba(255,255,255,.78);}
+.dg-banner-text{position:absolute;left:14px;bottom:13px;z-index:2;color:#fff;}
+.dg-banner-title{font-size:19px;font-weight:800;letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,.5);}
+.dg-banner-sub{font-size:11px;color:rgba(255,255,255,.84);margin-top:3px;}
 .dungeon-row{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);}
 .dungeon-row:last-child{border-bottom:none;}
 .dungeon-row .dg-ico{width:52px;height:52px;border-radius:var(--r-sm);background:var(--brand-soft);display:flex;align-items:center;justify-content:center;flex:none;}
@@ -502,21 +573,134 @@ img{display:block;}
 .dungeon-row .dg-side{display:flex;flex-direction:column;align-items:flex-end;gap:5px;justify-content:center;}
 .lock-tag{font-size:10px;color:var(--ink-3);}
 
-/* 战斗面板 */
-.battle-arena{display:flex;justify-content:space-around;align-items:center;margin:10px 0 16px;}
-.fighter{display:flex;flex-direction:column;align-items:center;gap:6px;width:42%;}
-.fighter .f-avatar{width:76px;height:76px;border-radius:24px;background:var(--card-2);display:flex;align-items:center;justify-content:center;border:1px solid var(--line);}
-.fighter .f-avatar img{width:82%;height:82%;object-fit:contain;}
-.fighter .f-name{font-size:var(--fs-body);font-weight:700;}
-.fighter .f-hp{width:100%;}
-.fighter .f-hp .hp-bar{margin-top:0;}
-.battle-log{background:var(--card-2);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;font-size:var(--fs-sub);color:var(--ink-2);max-height:120px;overflow-y:auto;line-height:1.7;}
+/* ===== 方案B · RPG 战斗舞台 ===== */
+.battle-card{
+  position:absolute;z-index:61;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(430px,96vw);height:min(760px,88vh);padding:0;overflow:hidden;
+  background:linear-gradient(180deg,#251f2e 0%,#161319 100%);
+  border:1px solid rgba(202,161,84,.26);border-radius:var(--r-lg);
+  box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
+  display:flex;flex-direction:column;animation:popIn .38s cubic-bezier(.2,.9,.3,1.15);
+}
+.battle-card.closing{animation:popOut .22s ease forwards;}
+.battle-card.settled{animation:none;}
+.battle-card.settled.shake{animation:bsShake .28s ease;}
+.bs-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;filter:blur(1.5px) saturate(.9);}
+.bs-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,20,32,.42) 0%,rgba(17,14,21,.8) 62%,rgba(15,13,18,.94) 100%);}
+
+/* 顶部双方信息条 */
+.bs-top{position:relative;z-index:3;padding:14px 16px 8px;}
+.bs-hud{display:flex;justify-content:space-between;gap:10px;}
+.bs-hud-side{flex:1;min-width:0;display:flex;align-items:center;gap:9px;}
+.bs-hud-side.enemy{flex-direction:row-reverse;}
+.bs-avatar{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:rgba(255,255,255,.07);}
+.bs-avatar img{object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));}
+.bs-av-boss{border:1.5px solid rgba(217,72,63,.65);box-shadow:0 0 16px rgba(217,72,63,.3);}
+.bs-av-elite{border:1.5px solid rgba(168,123,216,.6);box-shadow:0 0 12px rgba(168,123,216,.28);}
+.bs-av-normal{border:1.5px solid rgba(148,158,170,.4);}
+.bs-av-self{border:1.5px solid rgba(126,160,211,.5);}
+.bs-ev{flex:1;min-width:0;}
+.bs-ev-name{display:flex;align-items:center;gap:6px;color:#fff;font-weight:700;font-size:12px;letter-spacing:.3px;}
+.bs-ev-name .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.bs-hud-side.enemy .bs-ev-name{justify-content:flex-end;}
+.bs-hud-side.enemy .nm{text-align:right;}
+.bs-hud-side.enemy .bs-hp{flex-direction:row-reverse;}
+.kind-badge{flex:none;font-size:9.5px;font-weight:700;letter-spacing:.5px;border-radius:6px;padding:2px 7px;}
+.kind-badge.BOSS{color:#fff;background:linear-gradient(135deg,#b23a32,#7c201c);border:1px solid rgba(242,212,136,.5);}
+.kind-badge.ELITE{color:#f1e4ff;background:rgba(120,72,160,.4);border:1px solid rgba(168,123,216,.45);}
+.kind-badge.NORMAL{color:#c9d1da;background:rgba(255,255,255,.08);border:1px solid rgba(148,158,170,.3);}
+.bs-hp{margin-top:7px;display:flex;align-items:center;gap:8px;}
+.bs-hp .hp-bar{height:10px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;}
+.bs-hp .hp-bar i{transition:width .35s ease;}
+.bs-hp-num{flex:none;font-size:10px;font-weight:700;color:#e8ddcb;letter-spacing:.3px;font-variant-numeric:tabular-nums;}
+.bs-top-meta{display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-size:10px;color:#b7aec2;}
+.bs-wave-tag{color:#f2d488;font-weight:700;letter-spacing:.5px;}
+
+/* 战场 */
+.bs-arena{position:relative;flex:1;min-height:210px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:2;}
+.bs-side{position:relative;display:flex;flex-direction:column;align-items:center;gap:9px;width:44%;transform:translateY(-16px);}
+.bs-sprite{position:relative;display:flex;align-items:center;justify-content:center;}
+.bs-sprite .aura{position:absolute;border-radius:50%;filter:blur(2px);z-index:-1;}
+.bs-sprite img{object-fit:contain;filter:drop-shadow(0 12px 18px rgba(0,0,0,.55));}
+.bs-sprite.idle{animation:bsIdle 2.6s ease-in-out infinite;}
+.bs-sprite.lunge-p{animation:bsLungeP .4s ease;}
+.bs-sprite.lunge-m{animation:bsLungeM .4s ease;}
+.bs-sprite.hit{animation:bsHit .38s ease;}
+.bs-sprite.faint{opacity:0;transform:scale(.7);transition:opacity .5s,transform .5s;}
+@keyframes bsIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes bsLungeP{0%{transform:translateX(0)}40%{transform:translateX(26px)}100%{transform:translateX(0)}}
+@keyframes bsLungeM{0%{transform:translateX(0)}40%{transform:translateX(-26px)}100%{transform:translateX(0)}}
+@keyframes bsHit{0%,100%{filter:none;transform:translateX(0)}35%{filter:brightness(1.8) hue-rotate(-18deg);transform:translateX(5px)}70%{filter:brightness(1.35);transform:translateX(-5px)}}
+.battle-card.shake{animation:bsShake .28s ease;}
+@keyframes bsShake{0%,100%{transform:translate(-50%,-50%)}25%{transform:translate(calc(-50% -3px),-50%)}50%{transform:translate(calc(-50% +3px),-50%)}75%{transform:translate(calc(-50% -2px),-50%)}}
+.bs-side-name{color:#fff;font-size:12px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.bs-emblem{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:3;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;letter-spacing:.5px;color:#f2d488;background:linear-gradient(135deg,#7c2f3a,#4a1a22);border:1.5px solid rgba(242,212,136,.7);box-shadow:0 4px 14px rgba(0,0,0,.5),0 0 14px rgba(202,161,84,.25);}
+
+/* 左下角战斗日志：固定区间、可滚动、最新置底、上限 100 条 */
+.bs-logbox{position:absolute;left:12px;bottom:116px;z-index:4;width:48%;max-width:216px;max-height:128px;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(16,13,20,.62),rgba(12,10,16,.55));border:1px solid rgba(202,161,84,.18);border-radius:10px;padding:7px 10px;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.3);}
+.bs-log-list{overflow-y:auto;display:flex;flex-direction:column;gap:3px;scrollbar-width:thin;scrollbar-color:rgba(202,161,84,.3) transparent;}
+.bs-log-list::-webkit-scrollbar{width:3px;}
+.bs-log-list::-webkit-scrollbar-thumb{background:rgba(202,161,84,.3);border-radius:99px;}
+.bs-li{flex:none;font-size:10.5px;line-height:1.45;letter-spacing:.2px;color:#d8d2e0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bs-li.log-crit{color:#f6d98c;font-weight:700;}
+.bs-li.log-hurt{color:#f0908a;}
+.bs-li.log-miss{color:#9aa3b0;}
+.bs-li.log-heal{color:#7ed3a6;}
+.bs-li.log-gold{color:#f2d488;}
+.bs-li.log-exp{color:#8fc7ff;}
+.bs-li.log-drop{color:#c9a8ff;}
+.bs-li.log-sys{color:#b7aec2;}
+
+/* 飘字：独立于战斗卡片的覆盖层，避免卡片重建时动画被重置 */
+.bs-float-layer{position:fixed;overflow:hidden;pointer-events:none;z-index:62;}
+.float-num{position:absolute;font-weight:800;letter-spacing:.5px;animation:floatUp .9s ease forwards;white-space:nowrap;}
+.float-dmg{color:#fff;font-size:18px;text-shadow:0 2px 6px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.8);}
+.float-crit{color:#f6d98c;font-size:26px;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.7),0 0 16px rgba(242,180,80,.65);animation:critPop .9s ease forwards;}
+@keyframes critPop{0%{opacity:0;transform:translateY(10px) scale(.5)}25%{opacity:1;transform:translateY(0) scale(1.25)}45%{transform:translateY(-4px) scale(1)}100%{opacity:0;transform:translateY(-48px) scale(1)}}
+.float-miss{color:#b9c0cc;font-size:14px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6);}
+.float-heal{color:#7ed3a6;font-size:17px;text-shadow:0 2px 6px rgba(0,0,0,.7);}
+.float-gold{color:#f2d488;font-size:15px;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.7),0 0 10px rgba(242,180,80,.4);}
+.float-exp{color:#8fc7ff;font-size:14px;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.7);}
+@keyframes floatUp{0%{opacity:0;transform:translateY(8px) scale(.8)}18%{opacity:1;transform:translateY(0) scale(1.12)}100%{opacity:0;transform:translateY(-48px) scale(1)}}
+
+/* 底部指令区 */
+.bs-bottom{position:relative;z-index:3;padding:8px 14px 14px;display:flex;flex-direction:column;gap:10px;}
+.bs-buffs{display:flex;gap:5px;flex-wrap:wrap;}
+.buff-chip{font-size:9px;font-weight:700;color:#f2d488;background:rgba(202,161,84,.16);border:1px solid rgba(202,161,84,.4);border-radius:6px;padding:1px 7px;letter-spacing:.3px;}
+.bs-log{font-size:11px;color:#c9c2d0;text-align:center;min-height:16px;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.bs-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.bs-act{height:42px;border-radius:var(--r-md);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:700;letter-spacing:.5px;transition:transform .12s ease,opacity .12s ease;}
+.bs-act:active{transform:scale(.96);}
+.bs-act .act-sub{font-size:9px;font-weight:600;color:rgba(255,255,255,.72);letter-spacing:.3px;}
+.bs-act.off{opacity:.38;pointer-events:none;}
+.bs-act.primary{background:linear-gradient(135deg,#8a3542,#5e222c);color:#fff;border:1px solid rgba(242,212,136,.25);box-shadow:0 5px 14px rgba(124,47,58,.35);}
+.bs-act.skill{background:linear-gradient(135deg,#6d4a9e,#3f2a63);color:#fff;border:1px solid rgba(180,140,220,.3);box-shadow:0 5px 14px rgba(80,45,120,.32);}
+.bs-act.ghost{background:rgba(255,255,255,.08);color:#e8ddcb;border:1px solid rgba(196,162,108,.3);}
+.bs-row2{display:flex;gap:8px;}
+.bs-row2 .bs-act{flex:1;height:38px;}
+
+/* 结算面板 */
+.bs-result{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;background:rgba(15,12,18,.88);backdrop-filter:blur(5px);padding:22px;animation:resultIn .3s ease;}
+@keyframes resultIn{0%{opacity:0}100%{opacity:1}}
+.bs-result .rs-title{font-size:22px;font-weight:800;letter-spacing:3px;background:linear-gradient(180deg,#fff,#f2d488);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));}
+.bs-result .rs-sub{font-size:12px;color:#d9d2e0;letter-spacing:.5px;}
+.bs-result .rs-reward{display:flex;gap:16px;font-size:12px;color:#e8ddcb;}
+.bs-result .rs-revive{font-size:12px;font-weight:700;color:#f2d488;letter-spacing:.5px;font-variant-numeric:tabular-nums;}
+.bs-result .rs-reward b{color:#f2d488;font-variant-numeric:tabular-nums;}
+.bs-drop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:100%;max-width:320px;}
+.drop-card{background:rgba(255,255,255,.06);border:1px solid rgba(202,161,84,.25);border-radius:var(--r-md);padding:9px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.drop-card img{width:40px;height:40px;object-fit:contain;border-radius:4px;}
+.drop-card .dc-name{font-size:10px;color:#eee6f2;text-align:center;line-height:1.3;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+.bs-result .rs-btns{display:flex;gap:10px;margin-top:4px;}
+.bs-result .rs-btns .btn{height:40px;padding:0 18px;font-size:13px;}
 
 /* 首领英雄卡 */
 .boss-hero{position:relative;overflow:hidden;border-radius:var(--r-md);padding:18px 14px 14px;text-align:center;color:#fff;
-  background:radial-gradient(120% 120% at 50% 0%,#6d4a9e 0%,#3a2a5e 55%,#241a3a 100%);}
+  background:#241a3a;}
+.bh-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;}
 .boss-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 30%,rgba(202,161,84,.28),transparent 70%);}
-.boss-hero > *{position:relative;z-index:1;}
+.boss-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,20,42,.40) 0%,rgba(28,20,42,.74) 100%);}
+.boss-hero > :not(.bh-bg){position:relative;z-index:1;}
 .boss-hero .bh-avatar{width:104px;height:104px;margin:0 auto 10px;border-radius:28px;overflow:hidden;
   border:2px solid rgba(202,161,84,.7);box-shadow:0 10px 28px rgba(0,0,0,.35),0 0 24px rgba(122,92,214,.4);}
 .boss-hero .bh-avatar img{width:100%;height:100%;object-fit:cover;}
@@ -545,6 +729,13 @@ img{display:block;}
 .job-card .jc-desc{font-size:var(--fs-sub);color:var(--ink-2);margin-top:4px;}
 .name-input{width:100%;height:44px;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:0 14px;font-size:var(--fs-body);background:var(--card-2);outline:none;}
 .name-input:focus{border-color:var(--brand);background:#fff;}
+.intro-hero{position:relative;overflow:hidden;border-radius:var(--r-lg);margin-bottom:14px;aspect-ratio:927/800;box-shadow:var(--shadow-card), inset 0 0 0 1px rgba(255,255,255,.12);}
+.intro-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;}
+.intro-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,18,26,.10) 0%,rgba(30,18,26,.18) 42%,rgba(28,16,24,.78) 100%);}
+.intro-text{position:absolute;left:16px;right:16px;bottom:15px;z-index:2;color:#fff;}
+.intro-eyebrow{font-size:10px;letter-spacing:2px;color:rgba(242,212,136,.92);font-weight:700;}
+.intro-title{font-size:22px;font-weight:800;letter-spacing:1px;margin-top:5px;text-shadow:0 2px 8px rgba(0,0,0,.5);}
+.intro-sub{font-size:12px;color:rgba(255,255,255,.84);margin-top:5px;}
 
 /* 拖拽幽灵 */
 .drag-ghost{position:fixed;z-index:70;width:46px;height:46px;pointer-events:none;opacity:.92;transform:translate(-50%,-50%);}
@@ -583,6 +774,7 @@ img{display:block;}
     <section class="page" id="page-shop"></section>
   </main>
 
+  <div class="bless-bar" id="bless-bar"></div>
   <nav class="tabbar" id="tabbar"></nav>
 </div>
 
@@ -630,39 +822,39 @@ const L = 'logos/';
 const BLUEPRINTS = {
   /* ---- 史诗 奥格顿套装（橙色光影） ---- */
   epicHelmet: { name:'史诗 奥格顿头盔', type:'helmet', img:L+'史诗 奥格顿头盔.png', category:'头盔', equipLevel:55, price:18888888, glow:'epic',
-    stats:{str:5, agi:0, con:5, int:0, spi:0, luck:0}, bonus:{maxHp:500, pdef:25, mdef:12} },
+    stats:{str:5, agi:0, con:5, int:0, spi:0, luck:0}, bonus:{maxHp:500, pdef:25, mdef:12}, gemSlots:Array(6).fill(null) },
   epicChest: { name:'史诗 奥格顿胸甲', type:'chest', img:L+'史诗 奥格顿胸甲.png', category:'胸甲', equipLevel:59, price:18888888, glow:'epic',
-    stats:{str:5, agi:4, con:9, int:0, spi:0, luck:0}, bonus:{maxHp:750, pdef:38, mdef:18} },
+    stats:{str:5, agi:4, con:9, int:0, spi:0, luck:0}, bonus:{maxHp:750, pdef:38, mdef:18}, gemSlots:Array(6).fill(null) },
   epicGloves: { name:'史诗 奥格顿护手', type:'gloves', img:L+'史诗 奥格顿护手.png', category:'护手', equipLevel:57, price:18888888, glow:'epic',
-    stats:{str:9, agi:0, con:9, int:0, spi:0, luck:0}, bonus:{maxHp:300, pdef:18, mdef:8} },
+    stats:{str:9, agi:0, con:9, int:0, spi:0, luck:0}, bonus:{maxHp:300, pdef:18, mdef:8}, gemSlots:Array(6).fill(null) },
   epicLeggings: { name:'史诗 奥格顿护腿', type:'leggings', img:L+'史诗 奥格顿护腿.png', category:'护腿', equipLevel:56, price:18888888, glow:'epic',
-    stats:{str:9, agi:9, con:0, int:0, spi:0, luck:0}, bonus:{maxHp:600, pdef:28, mdef:14} },
+    stats:{str:9, agi:9, con:0, int:0, spi:0, luck:0}, bonus:{maxHp:600, pdef:28, mdef:14}, gemSlots:Array(6).fill(null) },
   epicBoots: { name:'史诗 奥格顿长鞋', type:'boots', img:L+'史诗 奥格顿长鞋.png', category:'护鞋', equipLevel:55, price:18888888, glow:'epic',
-    stats:{str:0, agi:9, con:9, int:0, spi:0, luck:0}, bonus:{maxHp:400, pdef:20, mdef:10} },
+    stats:{str:0, agi:9, con:9, int:0, spi:0, luck:0}, bonus:{maxHp:400, pdef:20, mdef:10}, gemSlots:Array(6).fill(null) },
   epicWings: { name:'魔翼', type:'weapon', img:L+'魔翼.png', category:'武器', equipLevel:59, price:18888888, glow:'epic', attackSpeed:'最快',
-    stats:{str:48, agi:0, con:0, int:0, spi:0, luck:0}, bonus:{patk:168} },
+    stats:{str:48, agi:0, con:0, int:0, spi:0, luck:0}, bonus:{patk:168}, gemSlots:Array(5).fill(null) },
 
   /* ---- 首饰 ---- */
   domNecklace: { name:'魔灵统御项链', type:'necklace', img:L+'项链.png', category:'项链', equipLevel:57, price:18888888,
-    stats:{str:9, agi:9, con:9, int:9, spi:9, luck:9}, bonus:{} },
+    stats:{str:9, agi:9, con:9, int:9, spi:9, luck:9}, bonus:{}, gemSlots:Array(6).fill(null) },
   domRing: { name:'魔灵统御戒指', type:'ring', img:L+'戒指.png', category:'戒指', equipLevel:58, price:16888888,
-    stats:{str:6, agi:6, con:6, int:6, spi:6, luck:6}, bonus:{} },
+    stats:{str:6, agi:6, con:6, int:6, spi:6, luck:6}, bonus:{}, gemSlots:Array(6).fill(null) },
   domBracelet: { name:'魔灵统御手镯', type:'bracelet', img:L+'手镯.png', category:'手镯', equipLevel:59, price:13888888,
-    stats:{str:5, agi:5, con:5, int:5, spi:5, luck:5}, bonus:{} },
+    stats:{str:5, agi:5, con:5, int:5, spi:5, luck:5}, bonus:{}, gemSlots:Array(6).fill(null) },
 
   /* ---- 神级 奥格顿套装（紫色光影，图标与史诗相同） ---- */
   godHelmet: { name:'神级 奥格顿头盔', type:'helmet', img:L+'史诗 奥格顿头盔.png', category:'头盔', equipLevel:80, price:88888888, glow:'god',
-    stats:{str:9, agi:2, con:9, int:0, spi:0, luck:2}, bonus:{maxHp:1200, pdef:42, mdef:22} },
+    stats:{str:9, agi:2, con:9, int:0, spi:0, luck:2}, bonus:{maxHp:1200, pdef:42, mdef:22}, gemSlots:Array(6).fill(null) },
   godChest: { name:'神级 奥格顿胸甲', type:'chest', img:L+'史诗 奥格顿胸甲.png', category:'胸甲', equipLevel:80, price:88888888, glow:'god',
-    stats:{str:9, agi:7, con:15, int:0, spi:0, luck:2}, bonus:{maxHp:1800, pdef:62, mdef:32} },
+    stats:{str:9, agi:7, con:15, int:0, spi:0, luck:2}, bonus:{maxHp:1800, pdef:62, mdef:32}, gemSlots:Array(6).fill(null) },
   godGloves: { name:'神级 奥格顿护手', type:'gloves', img:L+'史诗 奥格顿护手.png', category:'护手', equipLevel:80, price:88888888, glow:'god',
-    stats:{str:15, agi:2, con:15, int:0, spi:0, luck:2}, bonus:{maxHp:720, pdef:30, mdef:15} },
+    stats:{str:15, agi:2, con:15, int:0, spi:0, luck:2}, bonus:{maxHp:720, pdef:30, mdef:15}, gemSlots:Array(6).fill(null) },
   godLeggings: { name:'神级 奥格顿护腿', type:'leggings', img:L+'史诗 奥格顿护腿.png', category:'护腿', equipLevel:80, price:88888888, glow:'god',
-    stats:{str:15, agi:15, con:2, int:0, spi:0, luck:2}, bonus:{maxHp:1450, pdef:46, mdef:24} },
+    stats:{str:15, agi:15, con:2, int:0, spi:0, luck:2}, bonus:{maxHp:1450, pdef:46, mdef:24}, gemSlots:Array(6).fill(null) },
   godBoots: { name:'神级 奥格顿长鞋', type:'boots', img:L+'史诗 奥格顿长鞋.png', category:'护鞋', equipLevel:80, price:88888888, glow:'god',
-    stats:{str:2, agi:15, con:15, int:0, spi:0, luck:2}, bonus:{maxHp:950, pdef:34, mdef:18} },
+    stats:{str:2, agi:15, con:15, int:0, spi:0, luck:2}, bonus:{maxHp:950, pdef:34, mdef:18}, gemSlots:Array(6).fill(null) },
   godWings: { name:'神级 魔翼', type:'weapon', img:L+'魔翼.png', category:'武器', equipLevel:80, price:88888888, glow:'god', attackSpeed:'最快',
-    stats:{str:78, agi:0, con:0, int:0, spi:0, luck:0}, bonus:{patk:280} },
+    stats:{str:78, agi:0, con:0, int:0, spi:0, luck:0}, bonus:{patk:280}, gemSlots:Array(5).fill(null) },
 
   /* ---- 天神神印 / 神符（珍藏，入背包） ---- */
   sealFavor: { name:'神印-战神的青睐', type:'god_seal', img:L+'神印-战神的青睐.png', price:99999999, full:{str:130, con:149, int:124, spi:114, agi:126, luck:122, hp:14810, vit:1610, patk:644, pdef:6, mdef:2} },
@@ -760,6 +952,7 @@ function defaultState() {
     storage: emptyStorage(),
     dropLog: [],
     boss: { illusionDefeat: 0, pirateDefeat: 0, worldBossDefeat: 0 },
+    goddess: { phase:'charge', start: Date.now() },
     stats: { kills: 0, bossKills: 0, battles: 0 }
   };
 }
@@ -863,26 +1056,47 @@ function equipStats() {
   return e;
 }
 
+/* 女神祝福：充能 30 分钟 → 爆发 10 分钟 → 归零重蓄 */
+const GODDESS_CHARGE_MS = 60 * 60 * 1000;
+const GODDESS_BURST_MS = 10 * 60 * 1000;
+function goddessState() {
+  const g = state.goddess || (state.goddess = { phase:'charge', start: Date.now() });
+  const now = Date.now();
+  if (g.phase === 'burst') {
+    const remain = GODDESS_BURST_MS - (now - g.start);
+    if (remain <= 0) { g.phase = 'charge'; g.start = now; save(); return { phase:'charge', progress:0, remainMs:0, active:false }; }
+    return { phase:'burst', progress:1, remainMs:remain, active:true };
+  }
+  const progress = Math.min(1, (now - g.start) / GODDESS_CHARGE_MS);
+  if (progress >= 1) { g.phase = 'burst'; g.start = now; save(); return { phase:'burst', progress:1, remainMs:GODDESS_BURST_MS, active:true, justBurst:true }; }
+  return { phase:'charge', progress, remainMs:0, active:false };
+}
+function isBlessed() { return !!(state && state.goddess && goddessState().active); }
+
 /* 六维 → 战斗属性（规则见 六维属性转化战斗属性.txt） */
 function calcBattle() {
   const c = state.char, s = c.stats, base = baseBattle(c.level), bo = equipBonus(), es = equipStats();
   const S = { str:s.str+es.str, agi:s.agi+es.agi, con:s.con+es.con, int:s.int+es.int, spi:s.spi+es.spi, luck:s.luck+es.luck };
+  const blessed = isBlessed();
   const hp   = Math.round(base.hp   + S.agi * 0.3 + S.con * 5 + bo.maxHp);
-  const patk = Math.round(base.patk + S.str * 1.3 + S.agi * 0.2 + bo.patk);
-  const pdef = Math.round(base.pdef + S.con * 1 + bo.pdef);
+  let patk = Math.round(base.patk + S.str * 1.3 + S.agi * 0.2 + bo.patk);
+  let pdef = Math.round(base.pdef + S.con * 1 + bo.pdef);
   const mdef = Math.round(15 + S.spi * 1 + bo.mdef);
   const matk = Math.round(base.matk + S.int * 1.3 + bo.matk);
+  if (blessed) { patk = Math.round(patk * 1.2); pdef = Math.round(pdef * 1.2); }
+  let hit = Math.round(c.level * 12 + S.agi * 2.5) + bo.hit;
+  let dodge = c.level * 10 + Math.round(S.agi * 1.5) + bo.dodge;
+  if (blessed) { hit = Math.round(hit * 1.2); dodge = Math.round(dodge * 1.2); }
   return {
     hp, maxHp: hp,
     patk, matk,
     shootAtk: Math.round(patk * 0.6),
     pdef, shootDef: Math.round(pdef * 0.96), mdef,
-    hit: Math.round(c.level * 12 + S.agi * 2.5) + bo.hit,
-    dodge: c.level * 10 + Math.round(S.agi * 1.5) + bo.dodge,
+    hit, dodge,
     critVal: S.luck,
     absorb: bo.absorb, ignoreDef: bo.ignoreDef, trueDmg: bo.trueDmg,
     dmgBoost: bo.dmgBoost, dmgReduce: bo.dmgReduce,
-    moveSpeed: 100, attackSpeed: 100
+    moveSpeed: 100, attackSpeed: 100, blessed
   };
 }
 
@@ -893,6 +1107,7 @@ function expNext(L) { return Math.floor(expApprox(L) * 2); }
 function gainExp(amount) {
   const c = state.char;
   if (!c || c.level >= MAX_LEVEL) return;
+  if (isBlessed()) amount = Math.floor(amount * 1.2);
   c.exp += Math.floor(amount);
   while (c.level < MAX_LEVEL && c.exp >= expNext(c.level)) {
     c.exp -= expNext(c.level);
@@ -981,7 +1196,7 @@ function genMonster(dg, kind = 'NORMAL', fixedLevel) {
     dodge: Math.round(28 + lv * 4),
     hit: Math.round(45 + lv * 6),
     nativeElem: dg.nativeElem,
-    img: L + '太阳.png',
+    img: kind === 'BOSS' ? L + 'world-boss.png' : L + '太阳.png',
     exp: dg.richExp ? 2000000 + lv * 20000 : Math.round((30 + lv * 18) * (kind === 'BOSS' ? 12 : kind === 'ELITE' ? 3 : 1))
   };
 }
@@ -1035,7 +1250,8 @@ function calcHitRate(atk, def, kind, side) {
 /* 暴击判定（暴击判断规则.txt）：幸运/(幸运+对方攻击力) */
 function calcCrit(atk, def, defIsBoss) {
   const base = atk.critVal / (atk.critVal + def.atkPower);
-  const raw = base + (atk.critBuff || 0) - (def.critResistBuff || 0);
+  let raw = base + (atk.critBuff || 0) - (def.critResistBuff || 0);
+  if (atk.blessed && !defIsBoss) raw = Math.max(raw, 0.90);
   const cap = defIsBoss ? CRIT_CFG.bossMax : CRIT_CFG.max;
   const rate = clamp(raw, CRIT_CFG.min, cap);
   const isCrit = Math.random() <= rate;
@@ -1078,7 +1294,7 @@ function playerAttacker() {
   const b = calcBattle(), c = state.char;
   return { lv:c.level, hit:b.hit, dodge:b.dodge, critVal:b.critVal, atk:b.patk, def:b.pdef,
     absorb:b.absorb, ignoreDef:b.ignoreDef, trueDmg:b.trueDmg, dmgBoost:b.dmgBoost, dmgReduce:b.dmgReduce,
-    elem:null, hasElemGem:false };
+    elem:null, hasElemGem:false, blessed:b.blessed };
 }
 function playerDefender() {
   const b = calcBattle(), c = state.char;
@@ -1155,9 +1371,10 @@ function escapeHtml(s) {
 let toastTimer = null;
 function toast(msg) {
   const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
+  t.innerHTML = `<span class="toast-dot"></span><span>${escapeHtml(msg)}</span>`;
+  t.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
 }
 
 function iconSVG(kind) {
@@ -1188,11 +1405,47 @@ function renderTabbar() {
 }
 function switchTab(id) { currentTab = id; renderAll(); window.scrollTo(0, 0); }
 
+/* ---------- 女神祝福横幅 ---------- */
+let goddessPrevPhase = null;
+function renderBlessBar() {
+  const bar = document.getElementById('bless-bar');
+  if (!bar) return;
+  if (!state || !state.char) { bar.innerHTML = ''; bar.classList.remove('burst'); return; }
+  const g = goddessState();
+  const expNeed = expNext(state.char.level);
+  const expPct = Math.min(100, Math.round(state.char.exp / expNeed * 100));
+  let godText, godFill;
+  if (g.phase === 'burst') {
+    const m = Math.floor(g.remainMs / 60000), s = Math.floor((g.remainMs % 60000) / 1000);
+    godText = `${m}:${String(s).padStart(2, '0')}`;
+    godFill = 100;
+    bar.classList.add('burst');
+  } else {
+    const godPct = Math.round(g.progress * 100);
+    godText = godPct + '%';
+    godFill = godPct;
+    bar.classList.remove('burst');
+  }
+  bar.innerHTML = `
+    <div class="bless-rail exp"><i style="width:${expPct}%"></i><span class="bless-pct">${expPct}%</span></div>
+    <div class="bless-emblem"><img src="${L}shaiya_logo1.jpg" alt="女神"></div>
+    <div class="bless-rail god"><i style="width:${godFill}%"></i></div>`;
+}
+function goddessTick() {
+  if (!state || !state.char) return;
+  const g = goddessState();
+  if (g.justBurst) toast('女神祝福降临：全属性加持 10 分钟');
+  else if (goddessPrevPhase === 'burst' && g.phase === 'charge') toast('女神祝福已结束，力量回归常态');
+  goddessPrevPhase = g.phase;
+  renderBlessBar();
+}
+
 function renderAll() {
   const sy = window.scrollY;
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page-' + currentTab).classList.add('active');
   renderTabbar();
+  renderBlessBar();
   ({ home:renderHome, bag:renderBag, dungeon:renderDungeon, boss:renderBoss, shop:renderShop })[currentTab]();
   const g = document.getElementById('top-gold');
   if (g && state.char) {
@@ -1329,6 +1582,15 @@ function createView() {
       <div class="jc-desc">${j.desc}</div>
     </button>`).join('');
   return `
+    <div class="intro-hero">
+      <img class="intro-bg" src="${L}shaiya_logo2.png" alt="神魔对掌">
+      <div class="intro-scrim"></div>
+      <div class="intro-text">
+        <div class="intro-eyebrow">SHAIYA · 晓夜之歌</div>
+        <div class="intro-title">神魔对峙 · 晓夜之歌</div>
+        <div class="intro-sub">选择你的职业，开启属于你的史诗旅程</div>
+      </div>
+    </div>
     <div class="card">
       <div class="card-title"><h3>创建角色</h3></div>
       <div class="section-label">选择职业</div>
@@ -1597,7 +1859,7 @@ function openStorage() {
     <div class="modal-actions"><button class="btn btn-ghost" data-close>关闭</button></div>`;
   // 已打开则在原弹窗内局部刷新，避免整卡重建导致入场动画重播
   if (!modalCard) openModal(null, html);
-  modalCard.className = 'modal-card';
+  modalCard.className = 'modal-card modal-storage';
   modalCard.style.left = ''; modalCard.style.top = ''; modalCard.style.transform = '';
   modalCard.innerHTML = html;
   bindSlots(modalCard);
@@ -1656,20 +1918,7 @@ function openModal(anchorEl, html) {
   card.className = 'modal-card';
   card.innerHTML = html;
   document.body.appendChild(card);
-  if (anchorEl) {
-    const r = anchorEl.getBoundingClientRect();
-    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-    card.classList.add('anchored');
-    card.style.transform = 'none';
-    const w = card.offsetWidth, h = card.offsetHeight;
-    const left = clamp(cx - w / 2, 0, innerWidth - w);
-    const top = clamp(cy - h / 2, 60, innerHeight - h - 60);
-    card.style.left = left + 'px';
-    card.style.top = top + 'px';
-    // 缩放原点对齐到点击物品在卡片内的相对位置
-    const ox = clamp(cx - left, 0, w), oy = clamp(cy - top, 0, h);
-    card.style.transformOrigin = ox + 'px ' + oy + 'px';
-  }
+  // 所有弹窗统一在遮罩内水平垂直居中，不按点击槽位坐标定位，避免落点不一或被屏幕边缘裁切
   if (mask) { mask.style.display = 'flex'; mask.onclick = closeModal; }
   modalCard = card;
   card.querySelectorAll('[data-close]').forEach(b => b.onclick = closeModal);
@@ -1766,6 +2015,14 @@ function renderItemTooltip(item) {
       h += line('职业：', '斗士、护卫');
     }
     h += line('道具状态：', '允许交易');
+    if (Array.isArray(item.gemSlots) && item.gemSlots.length) {
+      h += '<div class="tt-gem-slots">';
+      item.gemSlots.forEach(gem => {
+        const filled = gem && gem.img;
+        h += `<div class="tt-gem-slot${filled ? ' filled' : ''}">${filled ? `<img src="${gem.img}" alt="">` : ''}</div>`;
+      });
+      h += '</div>';
+    }
   } else if (item.type === 'god_seal' || item.type === 'god_rune') {
     // 天神本体（名称已在头部按品质着色）
     const seal = item.type === 'god_seal';
@@ -1938,10 +2195,17 @@ function renderDungeon() {
   if (!state.char) { page.innerHTML = '<div class="empty-tip">请先创建角色</div>'; return; }
   page.innerHTML = `
     <div class="card">
-      <div class="card-title"><h3>秘境副本</h3><span class="more">最高 Lv.${MAX_LEVEL}</span></div>
+      <div class="dg-banner">
+        <img class="dg-banner-bg" src="${L}shaiya_logo3.jpg" alt="秘境">
+        <div class="dg-banner-scrim"></div>
+        <div class="dg-banner-top"><span class="dg-banner-eyebrow">SECRET REALM</span><span class="dg-banner-lv">最高 Lv.${MAX_LEVEL}</span></div>
+        <div class="dg-banner-text">
+          <div class="dg-banner-title">秘境副本</div>
+          <div class="dg-banner-sub">挑战秘境，赢取神装与丰厚经验</div>
+        </div>
+      </div>
       ${DUNGEONS.map(dg => dungeonRow(dg)).join('')}
-    </div>
-    <div id="battle-slot"></div>`;
+    </div>`;
   page.querySelectorAll('[data-dg]').forEach(b => b.onclick = () => enterDungeon(DUNGEONS.find(d => d.id === b.dataset.dg)));
   window.scrollTo(0, sy);
 }
@@ -1962,60 +2226,370 @@ function dungeonRow(dg) {
   </div>`;
 }
 
+const SKILL_CD_MS = 5000;
+const POTION_CD_MS = 10000;
+
+function playerAtkInterval(lv) { return lv < 30 ? 1800 : lv <= 60 ? 1200 : 800; }
+function mobAtkInterval(kind) { return kind === 'BOSS' ? 2200 : kind === 'ELITE' ? 1600 : 1800; }
+
+function initBattle(dg, mob, chain) {
+  const now = Date.now();
+  battle = {
+    dg, mob, over:false, result:null,
+    playerHp: calcBattle().maxHp,
+    timer:null,
+    wave:1, chain, auto:true,
+    nextPAtk: now + 500, nextMAtk: now + 1200,
+    skillCdUntil: 0, potionCdUntil: 0, sig: '',
+    respawnTimer: null,
+    reviveClock: null, reviveAt: 0, reviveLeft: 10,
+    logs: [{ text: '战斗开始', cls: 'log-sys' }],
+    anim:null, lastLog:'战斗开始，自动攻击进行中'
+  };
+}
+
 function enterDungeon(dg) {
   if (dg.weekendOnly && !pirateState().open) { toast('海盗岛仅周六、周日开放'); return; }
   let kind = Math.random() < 0.15 ? 'ELITE' : 'NORMAL';
   if (dg.id === 'pirate' && pirateState().alive) kind = 'BOSS';
   if (dg.id === 'illusion' && illusionState().alive) kind = 'BOSS';
   const mob = genMonster(dg, kind);
-  battle = { dg, mob, over:false, playerHp:calcBattle().maxHp, log:[], timer:null };
+  initBattle(dg, mob, kind === 'NORMAL');
   renderBattle();
-  battle.timer = setInterval(battleTick, 750);
+  setTimeout(ensureFloatLayer, 380);
+  battle.timer = setInterval(battleTick, 150);
 }
+
+function ensureFloatLayer() {
+  let layer = document.getElementById('bs-float-layer');
+  if (!layer) {
+    layer = document.createElement('div');
+    layer.id = 'bs-float-layer';
+    layer.className = 'bs-float-layer';
+    document.body.appendChild(layer);
+  }
+  if (modalCard) {
+    const r = modalCard.getBoundingClientRect();
+    layer.style.left = r.left + 'px';
+    layer.style.top = r.top + 'px';
+    layer.style.width = r.width + 'px';
+    layer.style.height = r.height + 'px';
+  }
+  return layer;
+}
+
+function spriteP(){ return modalCard ? modalCard.querySelector('#bs-sprite-p') : null; }
+function spriteM(){ return modalCard ? modalCard.querySelector('#bs-sprite-m') : null; }
+
+function syncEnemySprite() {
+  const m = battle.mob;
+  const wrap = spriteM();
+  if (!wrap) return;
+  const size = m.kind === 'BOSS' ? 92 : m.kind === 'ELITE' ? 76 : 66;
+  const auraColor = m.kind === 'BOSS' ? 'rgba(217,72,63,.35)' : m.kind === 'ELITE' ? 'rgba(168,123,216,.32)' : 'rgba(120,150,200,.26)';
+  const aura = wrap.querySelector('.aura');
+  const img = wrap.querySelector('img');
+  if (aura) { aura.style.width = (size + 18) + 'px'; aura.style.height = (size + 18) + 'px'; aura.style.background = auraColor; }
+  if (img) { img.src = m.img; img.style.width = size + 'px'; img.style.height = size + 'px'; }
+  wrap.classList.toggle('faint', m.hp <= 0);
+}
+
+function syncSpriteAnim() {
+  const p = spriteP(), mEl = spriteM();
+  if (!p || !mEl) return;
+  ['lunge-p', 'lunge-m', 'hit'].forEach(c => { p.classList.remove(c); mEl.classList.remove(c); });
+  if (battle.anim === 'p') { p.classList.add('lunge-p'); mEl.classList.add('hit'); }
+  else if (battle.anim === 'm') { mEl.classList.add('lunge-m'); p.classList.add('hit'); }
+  syncEnemySprite();
+}
+
+function shakeScreen() {
+  const card = modalCard;
+  if (!card) return;
+  card.classList.remove('shake');
+  void card.offsetWidth;
+  card.classList.add('shake');
+  card.onanimationend = (e) => { if (e.animationName === 'bsShake') card.classList.remove('shake'); };
+}
+
+function addFloater(side, text, cls, dy = 0) {
+  const box = document.getElementById('bs-float-layer');
+  if (!box) return;
+  if (box.children.length >= 12) box.firstChild.remove();
+  const spr = side === 'p' ? spriteP() : spriteM();
+  const layerRect = box.getBoundingClientRect();
+  let left, top;
+  if (spr && layerRect.width > 0) {
+    const r = spr.getBoundingClientRect();
+    left = ((r.left + r.width / 2 - layerRect.left) / layerRect.width * 100) + randInt(-5, 5) - 6;
+    top = ((r.top - layerRect.top) / layerRect.height * 100) + randInt(-2, 2) + dy;
+  } else {
+    left = (side === 'p' ? 20 : 72) + randInt(-7, 7);
+    top = 36 + randInt(0, 16) + dy;
+  }
+  const el = document.createElement('span');
+  el.className = `float-num ${cls}`;
+  el.style.left = left + '%';
+  el.style.top = top + '%';
+  el.textContent = text;
+  el.addEventListener('animationend', () => el.remove());
+  box.appendChild(el);
+}
+
+const BATTLE_LOG_CAP = 100;
+function pushLog(text, cls = 'log-sys') {
+  if (!battle) return;
+  battle.logs.push({ text, cls });
+  if (battle.logs.length > BATTLE_LOG_CAP) battle.logs.shift();
+  const list = document.getElementById('bs-log-list');
+  if (list) {
+    const li = document.createElement('li');
+    li.className = `bs-li ${cls}`;
+    li.textContent = text;
+    list.appendChild(li);
+    while (list.children.length > BATTLE_LOG_CAP) list.firstChild.remove();
+    list.scrollTop = list.scrollHeight;
+  }
+}
+function hydrateLogList() {
+  const list = document.getElementById('bs-log-list');
+  if (!list) return;
+  if (list.children.length === battle.logs.length) return;
+  list.innerHTML = '';
+  battle.logs.forEach(e => {
+    const li = document.createElement('li');
+    li.className = `bs-li ${e.cls}`;
+    li.textContent = e.text;
+    list.appendChild(li);
+  });
+  list.scrollTop = list.scrollHeight;
+}
+
+function findConsumable() {
+  for (let t = 0; t < BAG_TABS; t++) {
+    const it = state.bag[t].find(x => x && x.type === 'consumable' && x.heal > 0);
+    if (it) return it;
+  }
+  return null;
+}
+
+/* 即时计时心跳：双方按各自攻速独立出手 */
+function battleTick() {
+  if (!battle || battle.over || battle.result) return;
+  const now = Date.now();
+  if (battle.auto && now >= battle.nextPAtk) {
+    playerStrike(false);
+    if (battle) battle.nextPAtk = Date.now() + playerAtkInterval(state.char.level);
+  }
+  if (now >= battle.nextMAtk) {
+    mobStrike();
+    if (battle) battle.nextMAtk = Date.now() + mobAtkInterval(battle.mob.kind);
+  }
+  const b = calcBattle();
+  const sig = [battle.playerHp, battle.mob.hp, battle.lastLog, battle.auto, battle.wave,
+    Math.ceil((battle.skillCdUntil - now) / 1000), Math.ceil((battle.potionCdUntil - now) / 1000),
+    b.blessed, battle.result ? 1 : 0].join('|');
+  if (sig !== battle.sig) { battle.sig = sig; renderBattle(); }
+}
+
+function playerStrike(skill) {
+  if (!battle || battle.over || battle.result) return;
+  const pa = playerAttacker(), md = mobDefender(battle.mob);
+  let atk = pa;
+  if (skill) atk = { ...pa, atk: Math.round(pa.atk * 1.6) };
+  const r = attackRoll(atk, md, battle.mob.kind, 'player');
+  battle.anim = 'p';
+  syncSpriteAnim();
+  if (r.miss) {
+    addFloater('m', 'MISS', 'float-miss');
+    battle.lastLog = skill ? '战魂打击落空…' : '你攻击落空…';
+    pushLog(battle.lastLog, 'log-miss');
+  } else {
+    battle.mob.hp = Math.max(0, battle.mob.hp - r.dmg);
+    addFloater('m', `${r.crit.isCrit ? '暴击 ' : ''}${r.dmg}`, r.crit.isCrit ? 'float-crit' : 'float-dmg');
+    battle.lastLog = `${skill ? '战魂打击' : '你'}${r.crit.isCrit ? ' 暴击' : ''}造成 ${r.dmg} 伤害`;
+    pushLog(battle.lastLog, r.crit.isCrit ? 'log-crit' : '');
+    shakeScreen();
+  }
+  if (battle.mob.hp <= 0) { battle.anim = null; syncSpriteAnim(); winBattle(); return; }
+  setTimeout(() => { if (battle) { battle.anim = null; syncSpriteAnim(); } }, 380);
+}
+
+function mobStrike() {
+  if (!battle || battle.over || battle.result) return;
+  const pd = playerDefender(), ma = mobAttacker(battle.mob);
+  const r = attackRoll(ma, pd, battle.mob.kind, 'monster');
+  battle.anim = 'm';
+  syncSpriteAnim();
+  if (r.miss) {
+    addFloater('p', 'MISS', 'float-miss');
+    battle.lastLog = `${battle.mob.name} 攻击落空`;
+    pushLog(battle.lastLog, 'log-miss');
+  } else {
+    battle.playerHp = Math.max(0, battle.playerHp - r.dmg);
+    addFloater('p', `${r.dmg}`, 'float-dmg');
+    battle.lastLog = `${battle.mob.name} 造成 ${r.dmg} 伤害`;
+    pushLog(battle.lastLog, 'log-hurt');
+    shakeScreen();
+  }
+  if (battle.playerHp <= 0) { battle.anim = null; syncSpriteAnim(); loseBattle(); return; }
+  setTimeout(() => { if (battle) { battle.anim = null; syncSpriteAnim(); } }, 380);
+}
+
+/* 手动指令：冷却时间控制，不打断敌人计时 */
+function cmdAttack() {
+  if (!battle || battle.over || battle.result) return;
+  const now = Date.now();
+  if (now < battle.nextPAtk) { toast('攻击冷却中'); return; }
+  battle.nextPAtk = now + playerAtkInterval(state.char.level);
+  playerStrike(false);
+}
+function cmdSkill() {
+  if (!battle || battle.over || battle.result) return;
+  const now = Date.now();
+  if (now < battle.skillCdUntil) { toast('技能冷却中'); return; }
+  battle.skillCdUntil = now + SKILL_CD_MS;
+  playerStrike(true);
+}
+function cmdPotion() {
+  if (!battle || battle.over || battle.result) return;
+  const now = Date.now();
+  if (now < battle.potionCdUntil) { toast('药水冷却中'); return; }
+  const con = findConsumable();
+  if (!con) { toast('背包没有可用药水'); return; }
+  const b = calcBattle();
+  if (battle.playerHp >= b.maxHp) { toast('生命已满，无需用药'); return; }
+  const heal = Math.round(con.heal);
+  battle.playerHp = Math.min(b.maxHp, battle.playerHp + heal);
+  deductBagItem(con.uid); save();
+  battle.potionCdUntil = now + POTION_CD_MS;
+  addFloater('p', `+${fmtNum(heal)}`, 'float-heal');
+  battle.lastLog = `使用 ${con.name}，恢复 ${fmtNum(heal)} 生命`;
+  pushLog(battle.lastLog, 'log-heal');
+  renderBattle();
+}
+function toggleAuto() {
+  if (!battle || battle.over) return;
+  battle.auto = !battle.auto;
+  renderBattle();
+}
+
+const KIND_LABEL = { BOSS: '首领', ELITE: '精英', NORMAL: '普通' };
 
 function renderBattle() {
-  const slot = document.getElementById('battle-slot'); if (!slot || !battle) return;
+  if (!battle) return;
   const b = calcBattle();
-  slot.innerHTML = `
-    <div class="card">
-      <div class="card-title"><h3>${battle.dg.name}</h3><span class="more">${battle.mob.name} Lv.${battle.mob.level}</span></div>
-      <div class="battle-arena">
-        <div class="fighter">
-          <div class="f-avatar"><img src="${L}头像.png"></div>
-          <div class="f-name">${escapeHtml(state.char.name)}</div>
-          <div class="f-hp"><div class="hp-bar"><i style="width:${Math.round(battle.playerHp / b.maxHp * 100)}%"></i></div></div>
+  const m = battle.mob;
+  const pPct = Math.round(battle.playerHp / b.maxHp * 100);
+  const mPct = Math.round(m.hp / m.maxHp * 100);
+  const kindLc = m.kind.toLowerCase();
+  const spriteSize = m.kind === 'BOSS' ? 92 : m.kind === 'ELITE' ? 76 : 66;
+  const auraColor = m.kind === 'BOSS' ? 'rgba(217,72,63,.35)' : m.kind === 'ELITE' ? 'rgba(168,123,216,.32)' : 'rgba(120,150,200,.26)';
+
+  const con = findConsumable();
+  const mobClean = m.name.replace(/·(首领|精英)$/, '');
+  const now = Date.now();
+  const skillRem = Math.max(0, Math.ceil((battle.skillCdUntil - now) / 1000));
+  const potionRem = Math.max(0, Math.ceil((battle.potionCdUntil - now) / 1000));
+  const buffs = [];
+  if (b.blessed) buffs.push('<span class="buff-chip">女神祝福</span>');
+
+  const frameHtml = `
+    <img class="bs-bg" src="${L}shaiya_logo1.jpg" alt="">
+    <div class="bs-scrim"></div>`;
+
+  const topHtml = `
+    <div class="bs-top">
+      <div class="bs-hud">
+        <div class="bs-hud-side self">
+          <div class="bs-avatar bs-av-self"><img src="${L}hero-warrior.png" style="width:36px;height:36px"></div>
+          <div class="bs-ev">
+            <div class="bs-ev-name"><span class="nm">${escapeHtml(state.char.name)}</span><div class="bs-buffs">${buffs.join('')}</div></div>
+            <div class="bs-hp"><div class="hp-bar"><i style="width:${pPct}%"></i></div><span class="bs-hp-num">${fmtNum(battle.playerHp)}/${fmtNum(b.maxHp)}</span></div>
+          </div>
         </div>
-        <div class="fighter">
-          <div class="f-avatar"><img src="${battle.mob.img}"></div>
-          <div class="f-name">${escapeHtml(battle.mob.name)}</div>
-          <div class="f-hp"><div class="hp-bar"><i style="width:${Math.round(battle.mob.hp / battle.mob.maxHp * 100)}%"></i></div></div>
+        <div class="bs-hud-side enemy">
+          <div class="bs-ev">
+            <div class="bs-ev-name"><span class="nm">${escapeHtml(mobClean)}</span><span class="kind-badge ${m.kind}">${KIND_LABEL[m.kind]}</span></div>
+            <div class="bs-hp"><div class="hp-bar"><i style="width:${mPct}%"></i></div><span class="bs-hp-num">${fmtNum(m.hp)}/${fmtNum(m.maxHp)}</span></div>
+          </div>
+          <div class="bs-avatar bs-av-${kindLc}"><img src="${m.img}" style="width:36px;height:36px"></div>
         </div>
       </div>
-      <div class="battle-log" id="battle-log">${battle.log.join('')}</div>
-      <div class="modal-actions">
-        <button class="btn btn-ghost" id="btn-flee">撤退</button>
-        <button class="btn btn-primary" id="btn-fight">进攻</button>
+      <div class="bs-top-meta"><span>${escapeHtml(battle.dg.name)}</span><span class="${battle.chain ? 'bs-wave-tag' : ''}">Lv.${m.level} · ${battle.chain ? `第 ${battle.wave} 只` : `${KIND_LABEL[m.kind]}讨伐`}</span></div>
+    </div>`;
+
+  const arenaHtml = `
+    <div class="bs-arena">
+      <div class="bs-side">
+        <div id="bs-sprite-p" class="bs-sprite idle"><div class="aura" style="width:88px;height:88px;background:${auraColor}"></div><img src="${L}hero-warrior.png" style="width:84px;height:84px"></div>
+      </div>
+      <div class="bs-emblem">VS</div>
+      <div class="bs-side">
+        <div id="bs-sprite-m" class="bs-sprite idle"><div class="aura" style="width:${spriteSize + 18}px;height:${spriteSize + 18}px;background:${auraColor}"></div><img src="${m.img}" style="width:${spriteSize}px;height:${spriteSize}px"></div>
+      </div>
+      <div class="bs-logbox"><ul id="bs-log-list" class="bs-log-list"></ul></div>
+    </div>`;
+
+  const bottomHtml = `
+    <div class="bs-bottom">
+      <div class="bs-log">${escapeHtml(battle.lastLog)}</div>
+      <div class="bs-actions">
+        <button class="bs-act primary" data-act="attack">攻击<span class="act-sub">普通攻击</span></button>
+        <button class="bs-act skill ${skillRem > 0 ? 'off' : ''}" data-act="skill">战魂打击<span class="act-sub">${skillRem > 0 ? `冷却 ${skillRem}s` : '160% 伤害'}</span></button>
+        <button class="bs-act ghost ${potionRem > 0 ? 'off' : ''}" data-act="potion">药水<span class="act-sub">${potionRem > 0 ? `冷却 ${potionRem}s` : con ? escapeHtml(con.name.slice(0, 4)) : '无可用'}</span></button>
+      </div>
+      <div class="bs-row2">
+        <button class="bs-act ghost" data-act="auto">${battle.auto ? '■ 停止自动' : '▶ 自动攻击'}</button>
+        <button class="bs-act ghost" data-act="flee">撤退<span class="act-sub">离开副本</span></button>
       </div>
     </div>`;
-  document.getElementById('btn-flee').onclick = fleeBattle;
-  document.getElementById('btn-fight').onclick = battleTick;
-  const logEl = document.getElementById('battle-log');
-  if (logEl) logEl.scrollTop = logEl.scrollHeight;
-}
 
-function battleTick() {
-  if (!battle || battle.over) return;
-  const pa = playerAttacker(), pd = playerDefender(), ma = mobAttacker(battle.mob), md = mobDefender(battle.mob);
-  const r1 = attackRoll(pa, md, battle.mob.kind, 'player');
-  if (r1.miss) battle.log.push(`<div>你攻击 ${battle.mob.name} — MISS</div>`);
-  else { battle.mob.hp = Math.max(0, battle.mob.hp - r1.dmg); battle.log.push(`<div>你${r1.crit.isCrit ? ' 暴击' : ''}造成 ${r1.dmg} 伤害</div>`); }
-  if (battle.mob.hp <= 0) { winBattle(); return; }
+  let resultHtml = '';
+  if (battle.result) {
+    const r = battle.result;
+    const dropsHtml = r.drops.length
+      ? `<div class="bs-drop-grid">${r.drops.map(d => `<div class="drop-card"><img src="${d.img}" alt=""><div class="dc-name">${escapeHtml(d.name)}</div></div>`).join('')}</div>` : '';
+    resultHtml = `
+      <div class="bs-result">
+        <div class="rs-title">${r.title}</div>
+        <div class="rs-sub">${escapeHtml(battle.dg.name)}</div>
+        <div class="rs-reward">经验 <b>${fmtNum(r.exp)}</b> · 金币 <b>${fmtNum(r.gold)}</b></div>
+        ${r.revive ? `<div class="rs-revive">${battle.reviveLeft} 秒后自动复活</div>` : ''}
+        ${dropsHtml}
+        <div class="rs-btns">
+          <button class="btn btn-ghost" data-act="leave">离开</button>
+        </div>
+      </div>`;
+  }
 
-  const r2 = attackRoll(ma, pd, battle.mob.kind, 'monster');
-  if (r2.miss) battle.log.push(`<div>${battle.mob.name} 攻击你 — MISS</div>`);
-  else { battle.playerHp = Math.max(0, battle.playerHp - r2.dmg); battle.log.push(`<div>${battle.mob.name} 造成 ${r2.dmg} 伤害</div>`); }
-  if (battle.playerHp <= 0) { loseBattle(); return; }
-  renderBattle();
+  if (!modalCard) {
+    openModal(null, frameHtml + topHtml + arenaHtml + bottomHtml + resultHtml);
+    const mask = document.getElementById('modal-mask');
+    if (mask) mask.onclick = null;
+    setTimeout(() => { if (modalCard) modalCard.classList.add('settled'); }, 400);
+  } else {
+    const top = modalCard.querySelector('.bs-top');
+    const bottom = modalCard.querySelector('.bs-bottom');
+    if (top) top.outerHTML = topHtml;
+    if (bottom) bottom.outerHTML = bottomHtml;
+    const oldRes = modalCard.querySelector('.bs-result');
+    if (oldRes) oldRes.remove();
+    if (resultHtml) modalCard.insertAdjacentHTML('beforeend', resultHtml);
+  }
+  ensureFloatLayer();
+  hydrateLogList();
+  syncSpriteAnim();
+  modalCard.classList.add('battle-card');
+  modalCard.querySelectorAll('[data-act]').forEach(btn => btn.onclick = () => {
+    const a = btn.dataset.act;
+    if (a === 'attack') cmdAttack();
+    else if (a === 'skill') cmdSkill();
+    else if (a === 'potion') cmdPotion();
+    else if (a === 'auto') toggleAuto();
+    else if (a === 'flee') fleeBattle();
+    else if (a === 'leave') endBattle();
+  });
 }
 
 function stackCap(item) { return item.maxStack || (item.stack ? 99 : 1); }
@@ -2050,6 +2624,7 @@ function addToBag(item) {
 }
 
 function winBattle() {
+  if (!battle) return;
   battle.over = true; clearInterval(battle.timer);
   const diff = Math.abs(state.char.level - battle.mob.level);
   const exp = diff > 10 ? 0 : battle.mob.exp;
@@ -2069,20 +2644,103 @@ function winBattle() {
   state.stats.kills++;
   if (battle.mob.kind === 'BOSS') state.stats.bossKills++;
 
-  if (exp > 0) gainExp(exp); else toast('等级差超过 10 级，无法获得经验');
+  const goldMul = battle.mob.kind === 'BOSS' ? 6 : battle.mob.kind === 'ELITE' ? 2 : 1;
+  const goldGain = Math.round((15 + battle.mob.level * 5) * goldMul * (isBlessed() ? 1.2 : 1));
+  state.char.gold += goldGain;
+
+  if (exp > 0) gainExp(exp);
   state.char.hp = calcBattle().maxHp; save();
-  battle.log.push(`<div style="color:var(--green)">战斗胜利！获得经验 ${fmtNum(exp)}</div>`);
+
+  const canChain = battle.chain && battle.mob.kind === 'NORMAL';
+  if (canChain) {
+    /* 即时掉落：飘字反馈，不弹整框；1s 后自动刷新下一只 */
+    addFloater('p', `+${fmtNum(goldGain)} 金币`, 'float-gold', 0);
+    if (exp > 0) addFloater('p', `+${fmtNum(exp)} 经验`, 'float-exp', 9);
+    if (drops.length) addFloater('p', `获得 ${drops[0].name}`, 'float-exp', 18);
+    const mobShort = battle.mob.name.replace(/·(首领|精英)$/, '');
+    battle.lastLog = `击杀 ${mobShort}，+${fmtNum(goldGain)} 金币${exp > 0 ? ` · +${fmtNum(exp)} 经验` : ''}${drops.length ? ` · 掉落 ${drops.map(d => d.name).join('、')}` : ''}`;
+    pushLog(`击杀 ${mobShort} +${fmtNum(goldGain)}金${exp > 0 ? ` +${fmtNum(exp)}经验` : ''}`, exp > 0 ? 'log-exp' : 'log-gold');
+    drops.forEach(d => pushLog(`掉落 ${d.name}`, 'log-drop'));
+    battle.result = null;
+    renderBattle();
+    battle.respawnTimer = setTimeout(respawnNext, 1000);
+  } else {
+    pushLog(`讨伐成功 ${battle.mob.name.replace(/·(首领|精英)$/, '')}`, 'log-sys');
+    battle.result = { title: '战斗胜利', exp, gold: goldGain, drops, chainNext: false };
+    renderBattle();
+  }
+}
+function clearRespawn() {
+  if (battle && battle.respawnTimer) { clearTimeout(battle.respawnTimer); battle.respawnTimer = null; }
+}
+function respawnNext() {
+  if (!battle || battle.result) return;
+  clearRespawn();
+  const now = Date.now();
+  battle.mob = genMonster(battle.dg, 'NORMAL');
+  battle.wave += 1;
+  const b = calcBattle();
+  const heal = Math.round(b.maxHp * 0.10);
+  battle.playerHp = Math.min(b.maxHp, battle.playerHp + heal);
+  const _fb = document.getElementById('bs-float-layer'); if (_fb) _fb.innerHTML = '';
+  battle.lastLog = `第 ${battle.wave} 只敌人出现，自动攻击进行中`;
+  battle.over = false; battle.result = null;
+  battle.nextPAtk = now + 500; battle.nextMAtk = now + 1200;
+  battle.skillCdUntil = 0; battle.potionCdUntil = 0;
   renderBattle();
-  setTimeout(() => { battle = null; renderDungeon(); }, 1200);
+  battle.timer = setInterval(battleTick, 150);
+}
+function clearFloatLayer() { const l = document.getElementById('bs-float-layer'); if (l) l.remove(); }
+
+function endBattle() {
+  if (!battle) return;
+  clearRespawn(); clearRevive();
+  battle = null;
+  closeModal();
+  clearFloatLayer();
+  renderDungeon();
+}
+function clearRevive() {
+  if (battle && battle.reviveClock) { clearInterval(battle.reviveClock); battle.reviveClock = null; }
 }
 function loseBattle() {
-  battle.over = true; clearInterval(battle.timer);
-  battle.log.push(`<div style="color:var(--red)">你被击败了…</div>`);
+  if (!battle) return;
+  battle.over = true; clearInterval(battle.timer); clearRespawn();
   state.char.hp = calcBattle().maxHp; save();
+  battle.result = { title: '战败', exp: 0, gold: 0, drops: [], chainNext: false, revive: true };
+  battle.reviveAt = Date.now() + 10000;
+  battle.reviveLeft = 10;
   renderBattle();
-  setTimeout(() => { battle = null; renderDungeon(); }, 1200);
+  battle.reviveClock = setInterval(() => {
+    if (!battle) return;
+    battle.reviveLeft = Math.max(0, Math.ceil((battle.reviveAt - Date.now()) / 1000));
+    const el = document.querySelector('.rs-revive');
+    if (el) el.textContent = `${battle.reviveLeft} 秒后自动复活`;
+    if (battle.reviveLeft <= 0) autoRevive();
+  }, 1000);
 }
-function fleeBattle() { clearInterval(battle.timer); battle = null; renderDungeon(); toast('已撤退'); }
+function autoRevive() {
+  if (!battle) return;
+  clearRevive();
+  const dg = battle.dg;
+  state.char.hp = calcBattle().maxHp; save();
+  /* 保留当前副本：复活后重新开战，不退回列表 */
+  const mob = dg.id === 'world' ? genMonster(dg, 'BOSS') : genMonster(dg, 'NORMAL');
+  initBattle(dg, mob, dg.id !== 'world');
+  renderBattle();
+  setTimeout(ensureFloatLayer, 380);
+  battle.timer = setInterval(battleTick, 150);
+  toast('已复活，继续战斗');
+}
+function fleeBattle() {
+  if (!battle) return;
+  clearInterval(battle.timer); clearRespawn(); clearRevive();
+  battle = null;
+  closeModal();
+  clearFloatLayer();
+  renderDungeon();
+  toast('已撤退');
+}
 
 /* ============================================================
  * 14. 论道 · 世界首领
@@ -2097,6 +2755,7 @@ function renderBoss() {
     <div class="card">
       <div class="card-title"><h3>论道 · 世界首领</h3><span class="badge badge-purple">神级奥格顿</span></div>
       <div class="boss-hero">
+        <img class="bh-bg" src="${L}shaiya_logo4.jpg" alt="首领领域">
         <div class="bh-avatar"><img src="${L}world-boss.png" alt="世界首领"></div>
         <div class="bh-name">塔里奥希斯·迪奥斯</div>
         <div class="bh-meta">Lv.85 · 世界首领</div>
@@ -2120,9 +2779,10 @@ function renderBoss() {
 function fightWorldBoss() {
   const dg = { id:'world', name:'论道世界首领', lvMin:80, lvMax:85, nativeElem:null, hp:1.8, pool:['塔里奥希斯·迪奥斯'] };
   const mob = genMonster(dg, 'BOSS');
-  battle = { dg, mob, over:false, playerHp:calcBattle().maxHp, log:[], timer:null };
+  initBattle(dg, mob, false);
   renderBattle();
-  battle.timer = setInterval(battleTick, 750);
+  setTimeout(ensureFloatLayer, 380);
+  battle.timer = setInterval(battleTick, 150);
 }
 
 /* ============================================================
@@ -2244,6 +2904,8 @@ function init() {
   }
   renderAll();
   window.scrollTo(0, 0);
+  goddessState();
+  setInterval(goddessTick, 1000);
   setInterval(save, 5000);
 }
 init();
