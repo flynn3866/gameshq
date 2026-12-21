@@ -637,8 +637,8 @@ img{display:block;}
 .bs-emblem{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:3;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;letter-spacing:.5px;color:#f2d488;background:linear-gradient(135deg,#7c2f3a,#4a1a22);border:1.5px solid rgba(242,212,136,.7);box-shadow:0 4px 14px rgba(0,0,0,.5),0 0 14px rgba(202,161,84,.25);}
 
 /* 左下角战斗日志：固定区间、可滚动、最新置底、上限 100 条 */
-.bs-logbox{position:absolute;left:12px;bottom:116px;z-index:4;width:48%;max-width:216px;max-height:128px;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(16,13,20,.62),rgba(12,10,16,.55));border:1px solid rgba(202,161,84,.18);border-radius:10px;padding:7px 10px;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.3);}
-.bs-log-list{overflow-y:auto;display:flex;flex-direction:column;gap:3px;scrollbar-width:thin;scrollbar-color:rgba(202,161,84,.3) transparent;}
+.bs-logbox{align-self:flex-start;width:62%;max-width:230px;min-height:84px;max-height:128px;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(16,13,20,.62),rgba(12,10,16,.55));border:1px solid rgba(202,161,84,.18);border-radius:10px;padding:7px 10px;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.3);}
+.bs-log-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:3px;scrollbar-width:thin;scrollbar-color:rgba(202,161,84,.3) transparent;}
 .bs-log-list::-webkit-scrollbar{width:3px;}
 .bs-log-list::-webkit-scrollbar-thumb{background:rgba(202,161,84,.3);border-radius:99px;}
 .bs-li{flex:none;font-size:10.5px;line-height:1.45;letter-spacing:.2px;color:#d8d2e0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -667,7 +667,6 @@ img{display:block;}
 .bs-bottom{position:relative;z-index:3;padding:8px 14px 14px;display:flex;flex-direction:column;gap:10px;}
 .bs-buffs{display:flex;gap:5px;flex-wrap:wrap;}
 .buff-chip{font-size:9px;font-weight:700;color:#f2d488;background:rgba(202,161,84,.16);border:1px solid rgba(202,161,84,.4);border-radius:6px;padding:1px 7px;letter-spacing:.3px;}
-.bs-log{font-size:11px;color:#c9c2d0;text-align:center;min-height:16px;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .bs-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
 .bs-act{height:42px;border-radius:var(--r-md);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:700;letter-spacing:.5px;transition:transform .12s ease,opacity .12s ease;}
 .bs-act:active{transform:scale(.96);}
@@ -2528,12 +2527,11 @@ function renderBattle() {
       <div class="bs-side">
         <div id="bs-sprite-m" class="bs-sprite idle"><div class="aura" style="width:${spriteSize + 18}px;height:${spriteSize + 18}px;background:${auraColor}"></div><img src="${m.img}" style="width:${spriteSize}px;height:${spriteSize}px"></div>
       </div>
-      <div class="bs-logbox"><ul id="bs-log-list" class="bs-log-list"></ul></div>
     </div>`;
 
   const bottomHtml = `
     <div class="bs-bottom">
-      <div class="bs-log">${escapeHtml(battle.lastLog)}</div>
+      <div class="bs-logbox"><ul id="bs-log-list" class="bs-log-list"></ul></div>
       <div class="bs-actions">
         <button class="bs-act primary" data-act="attack">攻击<span class="act-sub">普通攻击</span></button>
         <button class="bs-act skill ${skillRem > 0 ? 'off' : ''}" data-act="skill">战魂打击<span class="act-sub">${skillRem > 0 ? `冷却 ${skillRem}s` : '160% 伤害'}</span></button>
