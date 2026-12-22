@@ -628,6 +628,10 @@ img{display:block;}
 .battle-card.closing{animation:bsPopOut .22s ease forwards;}
 .battle-card.settled{animation:none;}
 .battle-card.settled.shake{animation:bsShake .28s ease;}
+/* 战斗开打后隐藏主页导航条，只保留女神祝福横条，把导航条高度让给战斗舞台 */
+body.battle-open .tabbar{display:none;}
+body.battle-open .bless-bar{bottom:calc(var(--safe-bottom, 0px));}
+body.battle-open .battle-card{bottom:calc(var(--bless-h) + var(--safe-bottom, 0px) + 10px);}
 .bs-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72;filter:blur(.4px) saturate(1);}
 .bs-scrim{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 30%,rgba(0,0,0,0) 40%,rgba(10,8,14,.55) 100%),linear-gradient(180deg,rgba(26,20,32,.22) 0%,rgba(17,14,21,.55) 62%,rgba(15,13,18,.8) 100%);}
 
@@ -666,7 +670,7 @@ img{display:block;}
 .bs-wave-tag{color:#f2d488;font-weight:700;letter-spacing:.5px;}
 
 /* 战场 */
-.bs-arena{position:relative;flex:1 1 auto;min-height:130px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 20px 34px;z-index:2;}
+.bs-arena{position:relative;flex:1 1 0;min-height:130px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 20px 34px;z-index:2;}
 .bs-side{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;width:44%;}
 .bs-stage{width:100%;height:128px;display:flex;align-items:center;justify-content:center;}
 .bs-sprite{position:relative;display:flex;align-items:center;justify-content:center;padding:7px;border-radius:14px;background:linear-gradient(165deg,#4a3a41 0%,#2a2026 48%,#171116 100%);border:1px solid rgba(214,178,102,.55);box-shadow:0 10px 20px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,238,205,.22),inset 0 -3px 6px rgba(0,0,0,.5);}
@@ -694,7 +698,7 @@ img{display:block;}
 .bs-emblem::after{content:'';position:absolute;top:2px;left:18%;width:64%;height:38%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0));pointer-events:none;}
 
 /* 左下角战斗日志：固定区间、可滚动、最新置底、上限 100 条 */
-.bs-logbox{align-self:flex-start;width:62%;max-width:230px;flex:1 1 auto;height:auto;min-height:130px;max-height:210px;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(16,13,20,.62),rgba(12,10,16,.55));border:1px solid rgba(202,161,84,.18);border-radius:10px;padding:7px 10px;backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 18px rgba(0,0,0,.3);}
+.bs-logbox{align-self:flex-start;width:62%;max-width:230px;flex:none;height:158px;min-height:158px;max-height:158px;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(16,13,20,.62),rgba(12,10,16,.55));border:1px solid rgba(202,161,84,.18);border-radius:10px;padding:7px 10px;backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 18px rgba(0,0,0,.3);}
 .bs-log-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:3px;scrollbar-width:thin;scrollbar-color:rgba(202,161,84,.3) transparent;}
 .bs-log-list::-webkit-scrollbar{width:3px;}
 .bs-log-list::-webkit-scrollbar-thumb{background:rgba(202,161,84,.3);border-radius:99px;}
@@ -746,7 +750,7 @@ img{display:block;}
 @keyframes floatUp{0%{opacity:0;transform:translateY(10px) scale(.8)}18%{opacity:1;transform:translateY(0) scale(1.1)}32%{transform:translateY(-6px) scale(1)}75%{opacity:1}100%{opacity:0;transform:translateY(-70px) scale(1)}}
 
 /* 底部指令区 */
-.bs-bottom{position:relative;z-index:3;flex:1 1 auto;min-height:0;padding:0 14px 12px;display:flex;flex-direction:column;gap:8px;}
+.bs-bottom{position:relative;z-index:3;flex:0 0 auto;min-height:0;padding:0 14px 12px;display:flex;flex-direction:column;gap:8px;}
 .bs-buffs{display:flex;gap:5px;flex-wrap:wrap;}
 .buff-chip{font-size:9px;font-weight:700;color:#f2d488;background:rgba(202,161,84,.16);border:1px solid rgba(202,161,84,.4);border-radius:6px;padding:1px 7px;letter-spacing:.3px;}
 /* 底部快捷凹槽栏：装备组 4 列×2 行，快捷组 2 列×2 行 */
@@ -2897,6 +2901,7 @@ function renderBattle() {
 
   if (!modalCard) {
     openModal(null, frameHtml + topHtml + arenaHtml + bottomHtml + resultHtml);
+    document.body.classList.add('battle-open');
     const mask = document.getElementById('modal-mask');
     if (mask) mask.onclick = null;
     setTimeout(() => { if (modalCard) modalCard.classList.add('settled'); }, 400);
@@ -3043,6 +3048,7 @@ function endBattle() {
   clearRespawn(); clearRevive();
   battle = null;
   closeModal();
+  document.body.classList.remove('battle-open');
   clearFloatLayer();
   renderDungeon();
 }
@@ -3088,6 +3094,7 @@ function fleeBattle() {
   clearInterval(battle.timer); clearRespawn(); clearRevive();
   battle = null;
   closeModal();
+  document.body.classList.remove('battle-open');
   clearFloatLayer();
   renderDungeon();
   toast('已撤退');
@@ -3237,12 +3244,17 @@ function init() {
     top = Math.max(top, parseFloat(cs.top) || 0);
     bottom = Math.max(bottom, parseFloat(cs.bottom) || 0);
     probe.remove();
-    root.style.setProperty('--safe-top', top + 'px');
-    root.style.setProperty('--safe-bottom', bottom + 'px');
+    // 仅在实测到非零安全区时写内联值；为 0 时移除内联交还 CSS env()，避免首帧读到 0 把 env 永久锁死
+    if (top > 0) root.style.setProperty('--safe-top', top + 'px'); else root.style.removeProperty('--safe-top');
+    if (bottom > 0) root.style.setProperty('--safe-bottom', bottom + 'px'); else root.style.removeProperty('--safe-bottom');
   }
   applySafeArea();
+  // standalone 冷启动首帧 env 可能尚未就绪：load / 视口稳定 / 延迟多轮复测补采，重开前自动修正
+  window.addEventListener('load', applySafeArea);
   window.addEventListener('resize', applySafeArea);
   window.addEventListener('orientationchange', applySafeArea);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', applySafeArea);
+  [0, 120, 400, 900].forEach(d => setTimeout(applySafeArea, d));
   load();
   // 背包：兼容旧扁平存档，按原顺序回填，不重排、不丢失
   const oldBag = Array.isArray(state.bag) ? state.bag : [];
