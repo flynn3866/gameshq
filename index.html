@@ -221,8 +221,8 @@ img{display:block;}
   display:flex;align-items:center;gap:0;
 }
 .bless-rail{position:relative;flex:1;min-width:0;height:12px;border-radius:999px;
-  background:linear-gradient(180deg,#fdfaf3,#f8f2e6);border:1px solid rgba(202,161,84,.20);
-  box-shadow:inset 0 1px 2px rgba(120,90,40,.10);overflow:hidden;}
+  background:linear-gradient(180deg,#eceef1,#e3e6ea);border:1px solid rgba(120,124,134,.18);
+  box-shadow:inset 0 1px 2px rgba(80,84,96,.12);overflow:hidden;}
 .bless-rail i{display:block;height:100%;border-radius:999px;transition:width .6s ease;}
 .bless-rail.exp i{
   background:linear-gradient(180deg,#a8e8c0 0%,#5cc489 38%,#2e8a54 100%);
@@ -261,8 +261,8 @@ img{display:block;}
     box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 2px rgba(90,55,10,.35), 0 0 6px rgba(233,185,75,.35);
   }
   48%,92%{
-    background:linear-gradient(180deg,#FFFEF8 0%,#F9F5EF 45%,#FFFEF8 100%);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.8), inset 0 -1px 1px rgba(214,196,160,.25), 0 0 10px rgba(255,250,232,.5);
+    background:linear-gradient(180deg,#ffffff 0%,#fbf1d8 22%,#f3d99a 55%,#dcae55 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.92), inset 0 -1px 2px rgba(120,75,10,.35), inset 0 0 0 1px rgba(176,128,46,.42), 0 0 12px rgba(214,160,60,.5);
   }
   100%{
     background:linear-gradient(180deg,#f4d47c 0%,#e9b94b 38%,#a8741f 100%);
@@ -679,6 +679,44 @@ img{display:block;}
 .wing-cell.worn .wing-name{color:#6b4d16;}
 .wing-cell.worn .wing-bonus{background:rgba(201,160,74,.18);color:#6b4d16;}
 
+/* ---------- 翅膀系统独立页面 ---------- */
+.wing-rail{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin-bottom:10px;scrollbar-width:none;}
+.wing-rail::-webkit-scrollbar{display:none;}
+.wing-chip{flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;
+  background:var(--card-2);border:1px solid var(--line);font-size:11px;font-weight:700;color:var(--ink-2);white-space:nowrap;}
+.wing-chip img{width:18px;height:18px;object-fit:contain;border-radius:2px;}
+.wing-chip .wc-dot{font-size:11px;color:var(--gold);}
+.wing-chip.active{background:var(--brand-soft);border-color:rgba(124,47,58,.28);color:var(--brand);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 4px rgba(124,47,58,.12);}
+.wing-cell{cursor:pointer;}
+.wing-cell:active{transform:scale(.985);}
+/* 单翼展示舞台 */
+.wing-stage{position:relative;overflow:hidden;text-align:center;padding:16px 14px 14px;
+  background:linear-gradient(180deg,#fcfcfd 0%,#f4f1ee 100%);border:1px solid var(--line);}
+.ws-stage{position:relative;height:168px;display:flex;align-items:center;justify-content:center;}
+.ws-aura{position:absolute;left:50%;top:46%;width:210px;height:150px;transform:translate(-50%,-50%);
+  background:radial-gradient(50% 50% at 50% 50%,var(--wa,rgba(201,160,74,.25)) 0%,rgba(0,0,0,0) 72%);pointer-events:none;}
+.ws-img{position:relative;z-index:1;height:128px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(35,37,42,.22));}
+.ws-pedestal{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);width:150px;height:18px;border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 40%,rgba(255,255,255,.9) 0%,rgba(210,205,196,.55) 70%,rgba(0,0,0,0) 100%);}
+.ws-nav{position:absolute;top:44%;transform:translateY(-50%);z-index:2;width:30px;height:30px;border-radius:50%;
+  background:rgba(255,255,255,.92);border:1px solid var(--line-strong);color:var(--ink-2);font-size:17px;font-weight:800;line-height:1;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(30,35,45,.12);}
+.ws-nav[data-wprev]{left:6px;}
+.ws-nav[data-wnext]{right:6px;}
+.ws-name{position:relative;z-index:1;font-size:15px;font-weight:800;color:var(--ink);letter-spacing:.5px;margin-top:2px;}
+.ws-pills{display:flex;justify-content:center;gap:6px;margin-top:9px;flex-wrap:wrap;}
+.ws-pill{font-size:10px;font-weight:700;letter-spacing:.3px;padding:2px 9px;border-radius:6px;background:var(--card-2);
+  border:1px solid var(--line);color:var(--ink-2);}
+.ws-pill.gold{background:#f6ecd4;border-color:rgba(169,121,47,.4);color:var(--gold);}
+.ws-feature{font-size:12px;color:var(--ink-2);line-height:1.75;}
+.wing-subtabs{margin-bottom:12px;}
+.w-cost{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;color:var(--ink-2);padding:7px 2px;}
+.w-cost .ok{color:var(--green);}
+.w-cost .bad{color:var(--red);}
+.gu-exp-fill.rank{background:linear-gradient(180deg,#a98fe8 0%,#7a5cd6 38%,#553aa0 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 2px rgba(50,30,100,.35), 0 0 6px rgba(122,92,214,.35);}
+
 /* 天神系统（首页纯展示，上阵位最多 4 个，数据由后续独立功能维护） */
 .god-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
 .god-cell{position:relative;display:flex;align-items:center;gap:10px;padding:11px 10px;min-width:0;border-radius:var(--r-md);
@@ -836,30 +874,93 @@ img{display:block;}
 .gsr-val.v-green{color:var(--green);}
 .gsr-val.v-red{color:var(--red);}
 .gsr-val.v-blue{color:var(--blue);}
-.god-select{display:flex;align-items:center;gap:12px;padding:6px 2px;}
+/* 槽位卡 */
+.god-select{display:flex;align-items:center;gap:14px;padding:4px 2px;}
+.god-select .gs-ico.big{width:70px;height:70px;border-radius:10px;}
+.god-select .gs-ico.big img{width:62px;height:62px;}
+.god-select .gr-info{flex:1;min-width:0;}
+.god-select .gs-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.god-select .gr-name{font-size:13px;font-weight:800;}
+.god-select.seal .gr-name{color:#7a3fd9;}
+.god-select.rune .gr-name{color:#a9792f;}
+.god-select .gr-meta{margin-top:3px;font-size:10px;font-weight:700;}
+.god-select.seal .gr-meta{color:rgba(122,63,217,.78);}
+.god-select.rune .gr-meta{color:rgba(169,121,47,.85);}
 .gu-exp{display:flex;align-items:center;gap:8px;margin-top:12px;}
-.gu-exp-track{flex:1;height:8px;border-radius:4px;background:#e8eaec;overflow:hidden;}
-.gu-exp-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,#a9792f,#c9a04a);}
-.gu-exp-txt{font-size:10px;font-weight:700;color:var(--ink-2);}
-.gu-stats{display:grid;gap:6px;}
-.gu-row{display:flex;align-items:center;gap:8px;font-size:11px;}
+.gu-stage{flex:none;font-size:9px;font-weight:800;letter-spacing:.3px;padding:3px 9px;border-radius:6px;background:var(--brand-soft);color:var(--brand);}
+.gu-exp-track{flex:1;height:12px;border-radius:999px;
+  background:linear-gradient(180deg,#fdfaf3,#f8f2e6);
+  border:1px solid rgba(202,161,84,.20);
+  box-shadow:inset 0 1px 2px rgba(120,90,40,.10);overflow:hidden;}
+.gu-exp-fill{height:100%;border-radius:999px;
+  background:linear-gradient(180deg,#f4d47c 0%,#e9b94b 38%,#a8741f 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 2px rgba(90,55,10,.35), 0 0 6px rgba(233,185,75,.35);}
+.gu-exp-fill.god{
+  background:linear-gradient(180deg,#628928 0%,#3D5E07 38%,#2A3E04 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30), inset 0 -1px 2px rgba(30,45,3,.35), 0 0 6px rgba(98,137,40,.30);}
+.gu-exp-txt{font-size:10px;font-weight:700;color:var(--ink-2);flex:none;}
+.gu-slot{display:flex;align-items:center;gap:14px;padding:10px 4px;}
+.gu-slot.empty{justify-content:flex-start;gap:14px;text-align:left;}
+.gu-slot.empty .gs-ico.big{background:linear-gradient(180deg,#eef0f2,#e6e9ec);border:1px solid #d9dce0;
+  box-shadow:inset 0 1px 2px rgba(35,37,42,.10),inset 0 -1px 0 rgba(255,255,255,.6);}
+.gu-slot-txt{display:flex;flex-direction:column;gap:4px;}
+.gu-slot-title{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:.3px;}
+.gu-slot-sub{font-size:10px;color:var(--ink-3);}
+/* 成功率 / 金币 胶囊 */
+.gu-meta{display:flex;gap:10px;padding:2px 0 12px;}
+.gu-chip{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:8px;background:#f8f9fb;border:1px solid #eceef1;}
+.gc-label{font-size:10px;color:var(--ink-3);font-weight:700;}
+.gc-val{font-size:12px;font-weight:800;}
+.gc-val.ok{color:#2e8b57;}
+.gc-val.warn{color:#c0392b;}
+.gu-gold .gc-val{color:var(--gold);}
+.gu-gold.bad .gc-val{color:#c0392b;}
+.no-god .gc-val{color:var(--ink-3);}
+.no-god .gu-gold.bad .gc-val{color:var(--ink-3);}
+.no-god .gu-cur,.no-god .gu-next{color:var(--ink-3);}
+/* 说明要点底板 */
+.gu-pity{display:flex;flex-wrap:wrap;gap:6px 14px;background:#f8f9fb;border:1px solid #eceef1;border-radius:8px;padding:9px 12px;margin-bottom:12px;}
+.gu-pity span{font-size:10px;color:var(--ink-2);line-height:1.5;display:flex;align-items:center;gap:5px;}
+.gu-pity span::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--gold);}
+/* 自动升级定制开关 */
+.gu-act-row{display:flex;align-items:center;gap:12px;}
+.gu-toggle{display:flex;align-items:center;gap:8px;flex:none;cursor:pointer;}
+.gu-toggle input{position:absolute;opacity:0;}
+.gt-track{width:38px;height:22px;border-radius:999px;background:#d9dde2;position:relative;transition:background .2s ease;flex:none;}
+.gt-knob{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s ease;}
+.gu-toggle.on .gt-track{background:linear-gradient(135deg,var(--brand),#9c3a47);}
+.gu-toggle.on .gt-knob{transform:translateX(16px);}
+.gu-toggle.off{opacity:.55;}
+.gt-text{font-size:11px;color:var(--ink-2);font-weight:700;}
+.gu-act-row .btn{flex:1;}
+/* 属性成长 */
+.gu-stats{display:grid;gap:8px;}
+.gu-row{display:flex;align-items:center;gap:8px;font-size:11px;padding:2px 0;}
+.gu-divider{height:1px;background:linear-gradient(90deg,transparent,#e6e9ec,transparent);margin:6px 0;}
+.gu-row.sec{margin-top:2px;}
 .gu-label{flex:1;color:var(--ink-2);}
 .gu-cur{font-weight:700;color:var(--ink-2);width:34px;text-align:right;}
 .gu-arrow{color:#c2c6cd;}
 .gu-next{font-weight:800;color:var(--brand);width:34px;text-align:right;}
-.gu-mats{display:grid;gap:8px;margin-bottom:12px;}
-.gmat{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:#f7f8f9;border:1px solid var(--line);}
-.gmat.no{background:#fbf3f3;border-color:rgba(124,47,58,.18);}
-.gm-ico{width:32px;height:32px;border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff;}
-.gm-ico img{width:28px;height:28px;object-fit:contain;border-radius:2px;}
-.gm-name{flex:1;font-size:11px;font-weight:700;}
-.gm-count{font-size:11px;font-weight:800;color:var(--ink-2);}
-.gm-count.bad{color:#c0392b;}
-.gu-meta{display:flex;justify-content:space-between;padding:10px 2px;font-size:11px;}
-.gu-prob .ok{color:#2e8b57;font-weight:800;}
-.gu-prob .warn{color:#c0392b;font-weight:800;}
-.gu-gold.bad span{color:#c0392b;}
-.gu-auto{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-2);margin:4px 0 10px;}
+/* 名册横滑条 */
+.god-strip{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;}
+.god-strip::-webkit-scrollbar{display:none;}
+.god-strip-item{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;width:56px;cursor:pointer;}
+.god-strip-item .gs-ico{width:50px;height:50px;}
+.god-strip-item .gs-ico img{width:44px;height:44px;}
+.god-strip-item:not(.sel){opacity:.82;}
+.god-strip-item.sel .gs-ico{border-color:var(--brand);box-shadow:0 0 0 2px rgba(124,47,58,.22),0 4px 10px rgba(124,47,58,.18),inset 0 1px 2px rgba(35,37,42,.08);}
+.gs-lv{font-size:9px;font-weight:700;color:var(--ink-2);}
+.god-strip-item.sel .gs-lv{color:var(--brand);}
+.gs-dot-eq{position:absolute;top:2px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--gold);border:1.5px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,.25);}
+/* 固定 5 格材料凹槽 */
+.gu-slots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px;}
+.gslot{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;}
+.gslot .slot{width:100%;aspect-ratio:1;max-width:52px;}
+.gslot .slot.empty{background:#f2f4f6;border-color:#e6e9ec;}
+.gslot-name{font-size:9px;color:var(--ink-3);text-align:center;white-space:nowrap;max-width:100%;}
+.slot.no{border-color:rgba(124,47,58,.30);background:linear-gradient(180deg,#fbf3f3,#f7ecec);}
+.slot .count.bad{color:#c0392b;text-shadow:0 1px 1px rgba(255,255,255,.7);}
 .god-placeholder{text-align:center;padding:40px 20px;}
 .gp-ico{font-size:26px;color:var(--gold);}
 .gp-title{font-size:14px;font-weight:800;margin-top:8px;}
@@ -1246,6 +1347,8 @@ body.battle-open .bless-emblem{
     <section class="page" id="page-shop"></section>
     <!-- 天神系统 -->
     <section class="page" id="page-god"></section>
+    <!-- 翅膀系统 -->
+    <section class="page" id="page-wing"></section>
   </main>
 
   <div class="bless-bar" id="bless-bar"></div>
@@ -1302,12 +1405,12 @@ const WING_MAX_LEVEL = 200;
 const WING_RANK_STEP = 30;   // 每升一阶，阶基础附加 +30
 const WING_LEVEL_STAT = 2;   // 每升一级，六维各 +2
 const WINGS = [
-  { key:'angel',  name:'天使之翼', img:L+'天使之翼.png', aura:'rgba(150,200,255,.30)', base:20 },
-  { key:'flower', name:'花神之翼', img:L+'花神之翼.png', aura:'rgba(190,130,235,.30)', base:30 },
-  { key:'naraku', name:'奈落之翼', img:L+'奈落之翼.png', aura:'rgba(120,200,140,.30)', base:30 },
-  { key:'night',  name:'暗夜溯影', img:L+'暗夜溯影.png', aura:'rgba(150,110,200,.30)', base:30 },
-  { key:'fire',   name:'火龙之翼', img:L+'火龙之翼.png', aura:'rgba(220,110,70,.30)', base:50 },
-  { key:'moon',   name:'曦月神翼', img:L+'曦月神翼.png', aura:'rgba(240,180,200,.30)', base:80 }
+  { key:'angel',  name:'天使之翼', img:L+'天使之翼.png', aura:'rgba(150,200,255,.30)', base:20, feature:'「圣光护佑」纯白羽翼，均衡守护，光明之力抚平伤痛。' },
+  { key:'flower', name:'花神之翼', img:L+'花神之翼.png', aura:'rgba(190,130,235,.30)', base:30, feature:'「花语律动」繁花簇拥，生机盎然，象征自然与柔美。' },
+  { key:'naraku', name:'奈落之翼', img:L+'奈落之翼.png', aura:'rgba(120,200,140,.30)', base:30, feature:'「幽界回响」自深渊归来的幽绿羽翼，沉静而坚韧。' },
+  { key:'night',  name:'暗夜溯影', img:L+'暗夜溯影.png', aura:'rgba(150,110,200,.30)', base:30, feature:'「溯影潜行」紫影相随，迅捷诡秘，如夜色般难以捉摸。' },
+  { key:'fire',   name:'火龙之翼', img:L+'火龙之翼.png', aura:'rgba(220,110,70,.30)', base:50, feature:'「烈焰焚天」龙焰锻翼，炽热霸道，攻伐之气灼然夺目。' },
+  { key:'moon',   name:'曦月神翼', img:L+'曦月神翼.png', aura:'rgba(240,180,200,.30)', base:80, feature:'「曦月神辉」月华眷顾，六翼之巅，初始附加最为丰厚。' }
 ];
 const BLUEPRINTS = {
   /* ---- 史诗 奥格顿套装（橙色光影） ---- */
@@ -1495,6 +1598,158 @@ function wingStats() {
     }
   });
   return e;
+}
+/* ---------- 翅膀系统页面：总览 + 单翼详情 ---------- */
+function wingDef(key) { return WINGS.find(w => w.key === key) || WINGS[0]; }
+function wingRankLevelReq(rank) { return (rank + 1) * 40; } // 进阶到下一阶所需翅膀等级
+function wingLevelCost(wd) { return { gold: 1000 + (wd.level || 0) * 300, next: (wd.level || 0) + 1 }; }
+function wingRankCost(wd) { return { gold: 20000 + (wd.rank || 0) * 15000, req: wingRankLevelReq(wd.rank || 0), next: (wd.rank || 0) + 1 }; }
+
+function renderWing() {
+  const sy = window.scrollY;
+  const page = document.getElementById('page-wing');
+  if (!state.char) { page.innerHTML = '<div class="empty-tip">请先创建角色</div>'; return; }
+  ensureWings();
+  if (!WINGS.some(w => w.key === wingSel)) wingSel = WINGS[0].key;
+  const chips = [['overview', '总览'], ...WINGS.map(w => [w.key, w.name])];
+  page.innerHTML = `
+    <div class="wing-rail">
+      ${chips.map(([k, n]) => `<button class="wing-chip ${wingTab === k ? 'active' : ''}" data-wtab="${k}">${k === 'overview' ? '<span class="wc-dot">✦</span>' : `<img src="${wingDef(k).img}" alt="">`}<span>${n}</span></button>`).join('')}
+    </div>
+    ${wingTab === 'overview' ? wingOverviewHtml() : wingDetailHtml()}`;
+  page.querySelectorAll('[data-wtab]').forEach(b => b.onclick = () => {
+    if (b.dataset.wtab === 'overview') { wingTab = 'overview'; }
+    else { wingSel = b.dataset.wtab; wingTab = b.dataset.wtab; }
+    renderWing();
+  });
+  const prev = page.querySelector('[data-wprev]'); if (prev) prev.onclick = () => cycleWing(-1);
+  const next = page.querySelector('[data-wnext]'); if (next) next.onclick = () => cycleWing(1);
+  page.querySelectorAll('[data-wsub]').forEach(b => b.onclick = () => { wingSub = b.dataset.wsub; renderWing(); });
+  const up = page.querySelector('[data-wlevel]'); if (up) up.onclick = wingLevelUp;
+  const rk = page.querySelector('[data-wrank]'); if (rk) rk.onclick = wingRankUp;
+  const eq = page.querySelector('[data-wequip]'); if (eq) eq.onclick = () => wingToggleEquip(wingSel);
+  window.scrollTo(0, sy);
+}
+
+function wingOverviewHtml() {
+  const equipped = WINGS.find(w => state.char.wings[w.key].equipped);
+  const eqStats = wingStats();
+  const sixRows = STAT_META.map(([k, label]) => {
+    const v = eqStats[k] || 0;
+    return `<div class="gs-row">
+      <span class="gs-left"><span class="gs-sock"><img src="${L}${STONE_IMG[k]}.png" alt=""></span><span class="gsr-label">${label}</span></span>
+      <span class="gsr-val${v === 0 ? ' zero' : ''}">+${v}</span>
+    </div>`;
+  }).join('');
+  const rows = WINGS.map(w => {
+    const wd = state.char.wings[w.key]; const wb = wingBonus(w, wd); const worn = !!wd.equipped;
+    return `<div class="wing-cell ${worn ? 'worn' : ''}" data-wtab="${w.key}" style="--wa:${w.aura}">
+      ${worn ? '<span class="wing-tag">已穿戴</span>' : ''}
+      <div class="wing-ico"><img src="${w.img}" alt="${w.name}"></div>
+      <div class="wing-info">
+        <div class="wing-name">${w.name}</div>
+        <div class="wing-meta">${wb.rank}阶 · ${wb.level}级</div>
+        <div class="wing-bonus">六维 +${wb.total}</div>
+      </div>
+    </div>`;
+  }).join('');
+  return `<div class="card">
+    <div class="gstat-head"><div class="gstat-title">翅膀总览</div><div class="gstat-sub">${equipped ? `当前穿戴 · ${equipped.name}` : '尚未穿戴翅膀，穿戴后附加计入角色六维'}</div></div>
+    <div class="gs-sec">已穿戴附加六维</div>
+    <div class="gstat-grid">${sixRows}</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><h3>六翼图鉴</h3><span class="more">点击查看详情</span></div>
+    <div class="wing-grid">${rows}</div>
+  </div>`;
+}
+
+function wingDetailHtml() {
+  const def = wingDef(wingSel); const wd = state.char.wings[def.key]; const wb = wingBonus(def, wd);
+  const worn = !!wd.equipped;
+  const lc = wingLevelCost(wd); const rc = wingRankCost(wd);
+  const lvMax = wd.level >= WING_MAX_LEVEL;
+  const rkMax = wd.rank >= WING_MAX_RANK;
+  const lvGoldOk = state.char.gold >= lc.gold;
+  const rkGoldOk = state.char.gold >= rc.gold;
+  const rkReqOk = wd.level >= rc.req;
+  const sixRows = STAT_META.map(([k, label]) => `
+    <div class="gu-row">
+      <span class="gu-label"><span class="gs-sock"><img src="${L}${STONE_IMG[k]}.png" alt=""></span>${label}</span>
+      <span class="gu-cur">+${wb.total}</span><span class="gu-arrow">↑</span><span class="gu-next">+${WING_LEVEL_STAT}/级</span>
+    </div>`).join('');
+  const lvFrac = Math.round(wd.level / WING_MAX_LEVEL * 100);
+  const rkFrac = Math.round(wd.rank / WING_MAX_RANK * 100);
+  const levelPanel = `
+    <div class="gu-exp"><div class="gu-exp-track"><div class="gu-exp-fill" style="width:${lvFrac}%"></div></div><span class="gu-exp-txt">${wd.level}/${WING_MAX_LEVEL}</span></div>
+    <div class="w-cost"><span>升级金币</span><span class="${lvGoldOk ? 'ok' : 'bad'}">${fmtNum(lc.gold)}</span></div>
+    <button class="btn btn-primary btn-block" data-wlevel ${lvMax || !lvGoldOk ? 'disabled' : ''}>${lvMax ? '已满级' : (lvGoldOk ? '升级（+1 级）' : '金币不足')}</button>`;
+  const rankPanel = `
+    <div class="gu-exp"><div class="gu-exp-track"><div class="gu-exp-fill rank" style="width:${rkFrac}%"></div></div><span class="gu-exp-txt">${wd.rank}/${WING_MAX_RANK} 阶</span></div>
+    <div class="w-cost"><span>进阶条件</span><span class="${rkReqOk ? 'ok' : 'bad'}">翅膀 Lv.${rc.req}</span></div>
+    <div class="w-cost"><span>进阶金币</span><span class="${rkGoldOk ? 'ok' : 'bad'}">${fmtNum(rc.gold)}</span></div>
+    <button class="btn btn-primary btn-block" data-wrank ${rkMax || !rkReqOk || !rkGoldOk ? 'disabled' : ''}>${rkMax ? '已满阶' : (!rkReqOk ? `需翅膀 Lv.${rc.req}` : (rkGoldOk ? '进阶（+1 阶）' : '金币不足'))}</button>`;
+  return `<div class="card wing-stage" style="--wa:${def.aura}">
+    <button class="ws-nav" data-wprev aria-label="上一翼">‹</button>
+    <div class="ws-stage">
+      <div class="ws-aura"></div>
+      <img class="ws-img" src="${def.img}" alt="${def.name}">
+      <div class="ws-pedestal"></div>
+    </div>
+    <button class="ws-nav" data-wnext aria-label="下一翼">›</button>
+    <div class="ws-name">${def.name}</div>
+    <div class="ws-pills">
+      <span class="ws-pill">${wb.rank} 阶</span>
+      <span class="ws-pill">Lv.${wb.level}</span>
+      <span class="ws-pill gold">六维 +${wb.total}</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="gstat-head"><div class="gstat-title">翅膀特性</div></div>
+    <div class="ws-feature">${def.feature}</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><h3>附加属性</h3><span class="more">每级六维各 +${WING_LEVEL_STAT}</span></div>
+    <div class="gu-stats">${sixRows}</div>
+  </div>
+  <div class="card">
+    <div class="god-tabs wing-subtabs">
+      <button class="god-tab ${wingSub === 'level' ? 'active' : ''}" data-wsub="level">升级</button>
+      <button class="god-tab ${wingSub === 'rank' ? 'active' : ''}" data-wsub="rank">进阶</button>
+    </div>
+    ${wingSub === 'level' ? levelPanel : rankPanel}
+    <button class="btn ${worn ? 'btn-ghost' : 'btn-primary'} btn-block" data-wequip style="margin-top:10px">${worn ? '卸下翅膀' : '穿戴翅膀'}</button>
+  </div>`;
+}
+
+function cycleWing(dir) {
+  let idx = WINGS.findIndex(w => w.key === wingSel);
+  idx = (idx + dir + WINGS.length) % WINGS.length;
+  wingSel = WINGS[idx].key; wingTab = wingSel; renderWing();
+}
+function wingLevelUp() {
+  const def = wingDef(wingSel); const wd = state.char.wings[def.key];
+  if (wd.level >= WING_MAX_LEVEL) { toast('已满级'); return; }
+  const c = wingLevelCost(wd);
+  if (state.char.gold < c.gold) { toast('金币不足'); return; }
+  state.char.gold -= c.gold; wd.level++;
+  save(); refreshHp(); renderAll(); toast(`${def.name} 升至 ${wd.level} 级`);
+}
+function wingRankUp() {
+  const def = wingDef(wingSel); const wd = state.char.wings[def.key];
+  if (wd.rank >= WING_MAX_RANK) { toast('已满阶'); return; }
+  const c = wingRankCost(wd);
+  if (wd.level < c.req) { toast(`需翅膀等级达到 Lv.${c.req}`); return; }
+  if (state.char.gold < c.gold) { toast('金币不足'); return; }
+  state.char.gold -= c.gold; wd.rank++;
+  save(); refreshHp(); renderAll(); toast(`${def.name} 进阶至 ${wd.rank} 阶`);
+}
+function wingToggleEquip(key) {
+  const def = wingDef(key); const already = !!state.char.wings[key].equipped;
+  WINGS.forEach(w => state.char.wings[w.key].equipped = false);
+  if (!already) state.char.wings[key].equipped = true;
+  save(); refreshHp(); renderAll();
+  toast(already ? '已卸下翅膀' : `已穿戴 ${def.name}`);
 }
 
 /* ============================================================
@@ -2134,7 +2389,8 @@ function renderBlessBar() {
   const expPct = Math.min(100, Math.round(state.char.exp / expNeed * 100));
   let godFill;
   if (g.phase === 'burst') {
-    godFill = 100;
+    /* 爆发 10 分钟内，充能轨按剩余时长从 100% 线性回退到 0% */
+    godFill = Math.round(g.remainMs / GODDESS_BURST_MS * 100);
     bar.classList.add('burst');
   } else {
     godFill = Math.round(g.progress * 100);
@@ -2172,7 +2428,7 @@ function renderAll() {
   document.getElementById('page-' + currentTab).classList.add('active');
   renderTabbar();
   renderBlessBar();
-  ({ home:renderHome, bag:renderBag, dungeon:renderDungeon, boss:renderBoss, shop:renderShop, god:renderGod })[currentTab]();
+  ({ home:renderHome, bag:renderBag, dungeon:renderDungeon, boss:renderBoss, shop:renderShop, god:renderGod, wing:renderWing })[currentTab]();
   const g = document.getElementById('top-gold');
   if (g && state.char) {
     const n = state.char.gold, c = goldTierColor(n);
@@ -2278,7 +2534,7 @@ function renderHome() {
       <div class="god-grid">${godHtml}</div>
     </div>
     <div class="card">
-      <div class="card-title"><h3>翅膀系统</h3><span class="more">${wornWing ? '已穿戴 · ' + wornWing.name : '未穿戴翅膀'}</span></div>
+      <div class="card-title"><h3>翅膀系统</h3><button class="god-enter" id="btn-wing-enter">进入翅膀</button></div>
       <div class="wing-grid">${wingHtml}</div>
     </div>
     <div class="card">
@@ -2300,6 +2556,8 @@ function renderHome() {
   page.querySelectorAll('[data-goto]').forEach(b => b.onclick = () => switchTab(b.dataset.goto));
   const godEnter = document.getElementById('btn-god-enter');
   if (godEnter) godEnter.onclick = () => switchTab('god');
+  const wingEnter = document.getElementById('btn-wing-enter');
+  if (wingEnter) wingEnter.onclick = () => switchTab('wing');
   document.getElementById('btn-reset-char').onclick = openResetConfirm;
   window.scrollTo(0, sy);
 }
@@ -3808,7 +4066,8 @@ function renderShop() {
 }
 
 /* ==================== 天神系统页面 ==================== */
-let godTab = 'formation', godSelUid = null, godAuto = false, godRosterPage = 0, godBagOpen = false;
+let godTab = 'formation', godSelUid = null, godUpUid = null, godAuto = false, godRosterPage = 0, godBagOpen = false;
+let wingTab = 'overview', wingSel = 'angel', wingSub = 'level';
 const GOD_ROSTER_PAGE_SIZE = 6;
 const GOD_STAT_LABEL = { str:'力量', agi:'敏捷', con:'体质', int:'智力', spi:'精神', luck:'幸运', hp:'生命', patk:'物攻', pdef:'物防', mdef:'魔防' };
 const GOD_STAT_SHOW = ['str','agi','con','int','spi','luck','hp','patk','pdef','mdef'];
@@ -3825,9 +4084,22 @@ function godRawAt(key, level) {
   const out = {}; GOD_STAT_KEYS.forEach(k => out[k] = Math.round((f[k] || 0) * frac));
   return out;
 }
+/* 每星经验需求：随等级指数递增，高等级最难；全图鉴升满需成功培养两千次以上 */
+function godExpNeed(g) { return Math.round(60 * Math.pow(1.125, godLevel(g))); }
+/* 每次培养金币成本：随等级单调递增；5重（L25）起单次不低于10万 */
+function godGoldCost(g) { const L = godLevel(g); const v = Math.round(1500 * Math.pow(1.26, L) + L * 4000); return L >= 25 ? Math.max(v, 100000) : v; }
+/* 破重（5星→下一重）额外品质碎片：神符/神印两套，按当前重数 0→1…4→5 */
+const GOD_RANK_FRAG = { rune: [3, 5, 9, 18, 30], seal: [3, 7, 12, 20, 35] };
+/* 培养神力碎片：随等级递增，5重（L25）起不少于 50 */
+function godFragCost(g) { const L = godLevel(g); return Math.max(4 + L * 2, L >= 25 ? 50 : 0); }
 function godCost(g) {
-  const lv = godLevel(g), next = lv + 1, br = g.star === 5;
-  return { frag: 4 + next, crystal: br ? 1 : 0, qfrag: br ? 2 : 0, gold: 8000 + next * 2500, br, next, prob: GOD_PROB[godKind(g)][next - 1] };
+  const L = godLevel(g), next = L + 1, br = g.star === 5;
+  const full = g.exp >= godExpNeed(g);
+  const stage = godMaxed(g) ? 'max' : full ? (br ? 'brank' : 'brk') : 'cult';
+  const qfrag = stage === 'brank' ? GOD_RANK_FRAG[godKind(g)][g.rank] : 0;
+  const crystal = (stage === 'brk' || stage === 'brank') ? 100 : 0;
+  const prob = stage === 'cult' ? GOD_PROB[godKind(g)][L] : 100;
+  return { stage, br, next, frag: godFragCost(g), crystal, qfrag, gold: godGoldCost(g), prob };
 }
 function bagGodItems() {
   const out = []; state.bag.forEach(t => t.forEach(x => { if (x && (x.type === 'god_seal' || x.type === 'god_rune')) out.push(x); })); return out;
@@ -3844,15 +4116,16 @@ function renderGod() {
       </div>
     </div>
     ${godTabBody()}`;
-  page.querySelectorAll('[data-gtab]').forEach(b => b.onclick = () => { godTab = b.dataset.gtab; renderGod(); });
+  page.querySelectorAll('[data-gtab]').forEach(b => b.onclick = () => { godTab = b.dataset.gtab; if (godTab !== 'upgrade') godUpUid = null; renderGod(); });
   page.querySelectorAll('[data-uid]').forEach(el => el.onclick = () => { godSelUid = godSelUid === el.dataset.uid ? null : el.dataset.uid; renderGod(); });
+  page.querySelectorAll('[data-upuid]').forEach(el => el.onclick = () => { godUpUid = el.dataset.upuid; renderGod(); window.scrollTo(0, 0); });
   page.querySelectorAll('[data-slot]').forEach(el => el.onclick = () => godSlotTap(+el.dataset.slot));
   page.querySelectorAll('[data-gpage]').forEach(b => b.onclick = () => { godRosterPage += +b.dataset.gpage; renderGod(); });
   page.querySelectorAll('[data-baggod]').forEach(b => b.onclick = () => { godBagOpen = !godBagOpen; renderGod(); });
   page.querySelectorAll('[data-loadgod]').forEach(b => b.onclick = () => { loadGodFromBag(b.dataset.loadgod); renderGod(); });
   page.querySelectorAll('[data-revert]').forEach(b => b.onclick = (e) => { e.stopPropagation(); revertGodToBag(b.dataset.revert); });
   const up = page.querySelector('[data-upgrade]'); if (up) up.onclick = () => godUpgrade(godAuto);
-  const au = page.querySelector('[data-auto]'); if (au) au.onchange = () => godAuto = au.checked;
+  const au = page.querySelector('[data-auto]'); if (au) au.onchange = () => { godAuto = au.checked; renderGod(); };
   window.scrollTo(0, sy);
 }
 function godTabBody() {
@@ -3980,55 +4253,121 @@ function godSlotTap(i) {
 }
 function godUpgradeHtml() {
   const list = sortedRoster();
-  const g = godByUid(godSelUid) || list[0];
-  const bagGods = bagGodItems();
-  if (!g) return `<div class="card"><div class="empty-tip">尚无已载入天神，可从下方行囊载入</div>
-    ${bagGods.map(x => `<div class="god-row bag"><div class="gr-ico"><img src="${x.img}"></div><div class="gr-info"><div class="gr-name">${escapeHtml(x.name)}</div></div><button class="btn btn-sm btn-gold" data-loadgod="${x.uid}">载入</button></div>`).join('')}</div>`;
-  const d = godDef(g), q = godKind(g), c = godCost(g), maxed = godMaxed(g);
-  const cur = godRawStats(g), nxt = godRawAt(g.key, c.next);
-  const qk = q === 'seal' ? 'sealFragment' : 'runeFragment';
-  const fragHave = bagMatCount('godPowerFragment'), crystalHave = bagMatCount('godCrystal'), qHave = bagMatCount(qk);
-  const goldOk = state.char.gold >= c.gold;
-  const afford = !maxed && goldOk && fragHave >= c.frag && crystalHave >= c.crystal && qHave >= c.qfrag;
-  const statRows = GOD_STAT_SHOW.map(k => `<div class="gu-row"><span class="gu-label">${GOD_STAT_LABEL[k]}</span><span class="gu-cur">${cur[k] || 0}</span><span class="gu-arrow">→</span><span class="gu-next">${nxt[k] || 0}</span></div>`).join('');
-  const mats = [
-    matRow(fragHave, c.frag, BLUEPRINTS.godPowerFragment.img, '神力碎片'),
-    ...(c.crystal ? [matRow(crystalHave, c.crystal, BLUEPRINTS.godCrystal.img, '神力结晶')] : []),
-    ...(c.qfrag ? [matRow(qHave, c.qfrag, BLUEPRINTS[qk].img, BLUEPRINTS[qk].name)] : [])
-  ].join('');
-  return `<div class="card">
-    <div class="god-select ${q}">
-      <div class="gs-ico big"><img src="${d.img}" alt=""></div>
-      <div class="gr-info"><div class="gr-name">${escapeHtml(d.name)}</div><div class="gr-meta">${g.rank}重${g.star}星 · Lv.${godLevel(g)}/30</div></div>
-      <span class="gr-badge ${q}">${q === 'seal' ? '神印·紫' : '神符·金'}</span>
-    </div>
-    <div class="gu-exp"><div class="gu-exp-track"><div class="gu-exp-fill" style="width:${g.exp}%"></div></div><span class="gu-exp-txt">${g.exp}%</span></div>
-  </div>
-  <div class="card">
-    <div class="card-title"><h3>属性成长</h3></div>
-    <div class="gu-stats">${statRows}</div>
-  </div>
-  <div class="card">
-    <div class="card-title"><h3>升级材料</h3><span class="more">${c.br ? '破重晋级' : '星阶提升'}</span></div>
-    <div class="gu-mats">${mats}</div>
-    <div class="gu-meta">
-      <div class="gu-prob">成功率 <span class="${c.prob >= 50 ? 'ok' : 'warn'}">${c.prob}%</span></div>
-      <div class="gu-gold ${goldOk ? 'ok' : 'bad'}">金币 <span>${fmtNum(c.gold)}</span></div>
-    </div>
-    <label class="gu-auto"><input type="checkbox" data-auto ${godAuto ? 'checked' : ''}> 自动升级</label>
-    <button class="btn btn-primary btn-block" data-upgrade ${afford ? '' : 'disabled'}>${maxed ? '已达最高等级' : (afford ? '开始升级' : '材料或金币不足')}</button>
+  const g = godByUid(godUpUid);
+  const fm = godFormation();
+  const strip = list.map(gg => {
+    const d = godDef(gg), q = godKind(gg);
+    const eq = fm.includes(gg.uid);
+    return `<div class="god-strip-item ${q} ${gg.uid === godUpUid ? 'sel' : ''}" data-upuid="${gg.uid}">
+      <div class="gs-ico ${q}"><img src="${d.img}" alt=""></div>
+      <span class="gs-lv">Lv.${godLevel(gg)}</span>
+      ${eq ? '<span class="gs-dot-eq"></span>' : ''}
+    </div>`;
+  }).join('');
+  const stripCard = `<div class="card">
+    <div class="card-title"><h3>天神名册</h3><span class="more">点选培养对象 · ${list.length} 位</span></div>
+    <div class="god-strip">${strip || '<div class="empty-tip">尚无已载入天神，可从行囊载入</div>'}</div>
   </div>`;
-}
-function matRow(have, need, img, name) {
-  const ok = have >= need;
-  return `<div class="gmat ${ok ? 'ok' : 'no'}">
-    <span class="gm-ico"><img src="${img}" alt=""></span>
-    <span class="gm-name">${name}</span>
-    <span class="gm-count ${ok ? '' : 'bad'}">${have}/${need}</span>
+
+  let d = null, q = null, c = null, maxed = false, cur = null, nxt = null, qk = null;
+  let fragHave = 0, crystalHave = 0, qHave = 0, goldOk = false, afford = false;
+  if (g) {
+    d = godDef(g); q = godKind(g); c = godCost(g); maxed = godMaxed(g);
+    cur = godRawStats(g); nxt = godRawAt(g.key, c.next);
+    qk = q === 'seal' ? 'sealFragment' : 'runeFragment';
+    fragHave = bagMatCount('godPowerFragment'); crystalHave = bagMatCount('godCrystal'); qHave = bagMatCount(qk);
+    goldOk = state.char.gold >= c.gold;
+    afford = !maxed && goldOk && fragHave >= c.frag && crystalHave >= c.crystal && qHave >= c.qfrag;
+  }
+  const stageLabel = !g ? '星阶培养' : c.stage === 'brank' ? '破重晋级' : c.stage === 'brk' ? '破星晋级' : '星阶培养';
+
+  // 固定 5 格材料槽：1 神力碎片 / 2 神力结晶 / 3 品质碎片 / 4-5 预留
+  const matSlot = (active, have, need, img, name) => {
+    if (!active) return `<div class="gslot"><div class="slot empty"></div><span class="gslot-name"></span></div>`;
+    const ok = have >= need;
+    return `<div class="gslot">
+      <div class="slot occupied ${ok ? '' : 'no'}">
+        <img class="slot-icon" src="${img}" alt="">
+        <span class="count ${ok ? '' : 'bad'}">${have}/${need}</span>
+      </div>
+      <span class="gslot-name">${name}</span>
+    </div>`;
+  };
+  const qName = q === 'seal' ? '神印碎片' : '神符碎片';
+  const slots = [
+    matSlot(!!g, fragHave, c ? c.frag : 0, BLUEPRINTS.godPowerFragment.img, '神力碎片'),
+    matSlot(!!g && !!c.crystal, crystalHave, c ? c.crystal : 0, BLUEPRINTS.godCrystal.img, '神力结晶'),
+    matSlot(!!g && !!c.qfrag, qHave, c ? c.qfrag : 0, BLUEPRINTS[qk]?.img, qName),
+    matSlot(false, 0, 0, '', ''),
+    matSlot(false, 0, 0, '', '')
+  ].join('');
+
+  const DIM_KEYS = ['str','agi','con','int','spi','luck'];
+  const statRows = GOD_STAT_SHOW.map(k => {
+    const sec = !DIM_KEYS.includes(k);
+    const row = !g
+      ? `<div class="gu-row${sec ? ' sec' : ''}"><span class="gu-label">${GOD_STAT_LABEL[k]}</span><span class="gu-cur">—</span><span class="gu-arrow">→</span><span class="gu-next">—</span></div>`
+      : `<div class="gu-row${sec ? ' sec' : ''}"><span class="gu-label">${GOD_STAT_LABEL[k]}</span><span class="gu-cur">${cur[k] || 0}</span><span class="gu-arrow">→</span><span class="gu-next">${nxt[k] || 0}</span></div>`;
+    return sec && DIM_KEYS.length ? `<div class="gu-divider"></div>` + row : row;
+  });
+
+  const slotCard = g ? `<div class="card">
+    <div class="god-select ${q}">
+      <div class="gs-ico big ${q}"><img src="${d.img}" alt=""></div>
+      <div class="gr-info">
+        <div class="gs-head"><span class="gr-name">${escapeHtml(d.name)}</span><span class="gr-badge ${q}">${q === 'seal' ? '神印·紫' : '神符·金'}</span></div>
+        <div class="gr-meta">${g.rank}重${g.star}星 · Lv.${godLevel(g)}/30</div>
+      </div>
+    </div>
+    <div class="gu-exp">
+      <span class="gu-stage">${stageLabel}</span>
+      <div class="gu-exp-track"><div class="gu-exp-fill god" style="width:${Math.round(g.exp / godExpNeed(g) * 100)}%"></div></div>
+      <span class="gu-exp-txt">${g.exp}/${godExpNeed(g)}</span>
+    </div>
+  </div>` : `<div class="card">
+    <div class="gu-slot empty">
+      <div class="gs-ico big"></div>
+      <div class="gu-slot-txt">
+        <div class="gu-slot-title">未选择培养天神</div>
+        <div class="gu-slot-sub">从上方名册点选一位天神，放入此处培养</div>
+      </div>
+    </div>
+  </div>`;
+
+  const probTxt = !g ? '--' : `${c.prob}%`;
+  const probCls = !g ? '' : c.prob >= 50 ? 'ok' : 'warn';
+  const goldTxt = !g ? '--' : fmtNum(c.gold);
+  const btnText = !g ? '先选择天神' : maxed ? '已达最高等级' : c.stage === 'brank' ? '破重晋级' : c.stage === 'brk' ? '破星晋级' : '开始培养';
+  return `${stripCard}
+  ${slotCard}
+  <div class="card ${!g ? 'no-god' : ''}">
+    <div class="card-title"><h3>${!g ? '培养材料' : (c.stage === 'brank' ? '破重材料' : c.stage === 'brk' ? '破星材料' : '培养材料')}</h3></div>
+    <div class="gu-slots">${slots}</div>
+    <div class="gu-meta">
+      <div class="gu-chip"><span class="gc-label">${!g ? '成功率' : (c.stage === 'cult' ? '成功率' : '突破成功率')}</span><span class="gc-val ${probCls}">${probTxt}</span></div>
+      <div class="gu-chip gu-gold ${goldOk ? 'ok' : 'bad'}"><span class="gc-label">金币</span><span class="gc-val">${goldTxt}</span></div>
+    </div>
+    <div class="gu-pity">
+      <span>成功获得 5~10 点经验</span>
+      <span>失败经验不变，材料金币照扣</span>
+      <span>破星 / 破重 100% 成功</span>
+    </div>
+    <div class="gu-act-row">
+      <label class="gu-toggle ${godAuto ? 'on' : ''} ${g ? '' : 'off'}">
+        <input type="checkbox" data-auto ${godAuto ? 'checked' : ''} ${g ? '' : 'disabled'}>
+        <span class="gt-track"><span class="gt-knob"></span></span>
+        <span class="gt-text">自动升级</span>
+      </label>
+      <button class="btn btn-primary" data-upgrade ${afford ? '' : 'disabled'}>${btnText}</button>
+    </div>
+  </div>
+  <div class="card ${!g ? 'no-god' : ''}">
+    <div class="card-title"><h3>属性成长</h3></div>
+    <div class="gu-stats">${statRows.join('')}</div>
   </div>`;
 }
 function godUpgradeOnce() {
-  const g = godByUid(godSelUid) || sortedRoster()[0]; if (!g) return { ok: false, reason: 'no-god' };
+  const g = godByUid(godUpUid); if (!g) return { ok: false, reason: 'no-god' };
   if (godMaxed(g)) return { ok: false, reason: 'maxed' };
   const c = godCost(g); const qk = godKind(g) === 'seal' ? 'sealFragment' : 'runeFragment';
   if (state.char.gold < c.gold) return { ok: false, reason: '金币不足' };
@@ -4038,17 +4377,26 @@ function godUpgradeOnce() {
   state.char.gold -= c.gold;
   deductMat('godPowerFragment', c.frag); deductMat('godCrystal', c.crystal);
   if (c.qfrag) deductMat(qk, c.qfrag);
-  const success = Math.random() * 100 < c.prob;
-  if (success) { if (g.star < 5) g.star++; else { g.rank++; g.star = 0; } g.exp = 0; }
-  else g.exp = Math.min(100, g.exp + 20);
+  const lvlBefore = godLevel(g);
+  if (c.stage === 'cult') {
+    // 概率培养：成功获得 5~10 经验；失败经验不变，无保底
+    const success = Math.random() * 100 < c.prob;
+    if (success) { const gain = 5 + Math.floor(Math.random() * 6); g.exp = Math.min(godExpNeed(g), g.exp + gain); }
+  } else {
+    // 破星 / 破重：100% 成功
+    if (g.star < 5) g.star++; else { g.rank++; g.star = 0; }
+    g.exp = 0;
+  }
   save();
-  return { ok: true, success };
+  return { ok: true, stage: c.stage, broke: c.stage !== 'cult', leveled: godLevel(g) > lvlBefore };
 }
 function godUpgrade(auto) {
   let guard = 30, last;
   do { last = godUpgradeOnce(); if (!last.ok) break; if (!auto) break; } while (auto && guard-- > 0);
   if (!last.ok) { toast(last.reason); renderGod(); return; }
-  toast(last.success ? '升级成功' : '升级失败，经验已积累');
+  if (last.broke) toast(last.stage === 'brank' ? '破重成功' : '破星成功');
+  else if (last.leveled) toast('培养成功，经验增加');
+  else toast('培养失败，经验未增加');
   refreshHp(); renderGod();
 }
 
