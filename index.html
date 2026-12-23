@@ -108,6 +108,10 @@ img{display:block;}
   background:linear-gradient(90deg,rgba(18,15,30,.80) 0%,rgba(18,15,30,.52) 40%,rgba(18,15,30,0) 66%),
              linear-gradient(180deg,rgba(18,15,30,.62) 0%,rgba(24,20,38,.12) 38%,rgba(24,20,38,.22) 100%);
 }
+/* 火焰白发女图：底色本身偏深，去掉厚重暗色遮罩保持清晰，仅留极轻的上下压底保证文字可读 */
+.topbar.bg-on::before{
+  background:linear-gradient(180deg,rgba(18,15,30,.18) 0%,rgba(18,15,30,0) 42%,rgba(18,15,30,.16) 100%);
+}
 .topbar .tb-id{position:relative;z-index:2;display:flex;flex-direction:column;gap:4px;min-width:0;}
 .topbar .tb-eyebrow{font-size:9.5px;font-weight:700;letter-spacing:2.2px;color:#f2d488;text-transform:uppercase;}
 .topbar .tb-title{align-self:flex-start;font-size:30px;font-weight:800;letter-spacing:4px;line-height:1;
@@ -220,8 +224,16 @@ img{display:block;}
   background:linear-gradient(180deg,#fdfaf3,#f8f2e6);border:1px solid rgba(202,161,84,.20);
   box-shadow:inset 0 1px 2px rgba(120,90,40,.10);overflow:hidden;}
 .bless-rail i{display:block;height:100%;border-radius:999px;transition:width .6s ease;}
-.bless-rail.exp i{background:linear-gradient(90deg,#8fdcb4,#37996f);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);}
-.bless-rail.god i{margin-left:auto;background:linear-gradient(90deg,#e6b65a,#b98a35);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);}
+.bless-rail.exp i{
+  background:linear-gradient(180deg,#a8e8c0 0%,#5cc489 38%,#2e8a54 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4), inset 0 -1px 2px rgba(20,80,45,.35), 0 0 6px rgba(92,196,137,.35);
+}
+/* 女神充能轨：未填充部分沿用淡色内凹槽，仅填充为金色 */
+.bless-rail.god i{
+  margin-left:auto;
+  background:linear-gradient(180deg,#f4d47c 0%,#e9b94b 38%,#a8741f 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 2px rgba(90,55,10,.35), 0 0 6px rgba(233,185,75,.35);
+}
 .bless-pct{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
   font-size:9px;font-weight:700;letter-spacing:.3px;color:#6b5326;text-shadow:0 1px 0 rgba(255,255,255,.55);}
 .bless-pct.god{color:var(--gold);}
@@ -233,10 +245,7 @@ img{display:block;}
 .bless-emblem img{width:100%;height:100%;object-fit:cover;object-position:center 18%;}
 .bless-bar.burst{animation:burstBar 3.4s ease-in-out infinite;}
 .bless-bar.burst .bless-emblem{border-color:#f2d488;animation:blessPulse 3.2s ease-in-out infinite;}
-.bless-bar.burst .bless-rail.god i{animation:burstGod 3.2s ease-in-out infinite;}
-.bless-bar.burst .bless-rail.god::after{content:'';position:absolute;inset:0;border-radius:inherit;
-  background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.4) 50%,transparent 80%);
-  transform:translateX(-100%);animation:burstSheen 4.2s ease-in-out infinite;}
+.bless-bar.burst .bless-rail.god i{animation:burstGod 3s ease-in-out infinite;}
 @keyframes blessPulse{
   0%,100%{box-shadow:0 0 0 3px rgba(242,212,136,.30),0 0 12px rgba(242,212,136,.45);}
   50%{box-shadow:0 0 0 4px rgba(242,212,136,.45),0 0 22px rgba(242,212,136,.70);}
@@ -246,12 +255,19 @@ img{display:block;}
   50%{box-shadow:0 6px 24px rgba(190,120,70,.30), inset 0 1px 0 rgba(255,255,255,.92);}
 }
 @keyframes burstGod{
-  0%,100%{background:linear-gradient(90deg,#b5822f,#83591f);}
-  50%{background:linear-gradient(90deg,#dcb46a,#a87c30);}
-}
-@keyframes burstSheen{
-  0%{transform:translateX(-100%);}
-  55%,100%{transform:translateX(100%);}
+  /* 古金态（约 40%）→ 象牙白璀璨态（约 60%）轮换 */
+  0%,38%{
+    background:linear-gradient(180deg,#f4d47c 0%,#e9b94b 38%,#a8741f 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 2px rgba(90,55,10,.35), 0 0 6px rgba(233,185,75,.35);
+  }
+  48%,92%{
+    background:linear-gradient(180deg,#FFFEF8 0%,#F9F5EF 45%,#FFFEF8 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8), inset 0 -1px 1px rgba(214,196,160,.25), 0 0 10px rgba(255,250,232,.5);
+  }
+  100%{
+    background:linear-gradient(180deg,#f4d47c 0%,#e9b94b 38%,#a8741f 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 2px rgba(90,55,10,.35), 0 0 6px rgba(233,185,75,.35);
+  }
 }
 
 /* ============================================================
@@ -344,7 +360,7 @@ img{display:block;}
    ============================================================ */
 .modal-mask{position:fixed;inset:0;z-index:60;background:rgba(20,22,30,.38);display:flex;align-items:center;justify-content:center;}
 .modal-card{
-  position:absolute;z-index:61;left:50%;top:50%;
+  position:fixed;z-index:61;left:50%;top:50%;
   background:#fff;border-radius:var(--r-lg);
   box-shadow:var(--shadow-pop);
   width:min(356px,92vw);
@@ -445,6 +461,30 @@ img{display:block;}
 .tt-line .tt-val{color:#ffffff;}
 .modal-actions{display:flex;gap:10px;margin-top:14px;}
 .modal-actions .btn{flex:1;}
+/* 确认警告框：居中警示徽章 + 紧凑双按钮 */
+.modal-card.modal-confirm{
+  width:min(320px,90vw);
+  background:linear-gradient(180deg,#ffffff 0%,#faf3f4 100%);
+  border:1px solid #ecd9dc;
+  box-shadow:var(--shadow-pop), inset 0 1px 0 rgba(255,255,255,.85);
+  padding:20px 18px 16px;
+  text-align:center;
+}
+.mc-badge{
+  width:52px;height:52px;margin:0 auto 13px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 32% 26%,#f6d9dd 0%,#ecc0c6 58%,#d99aa3 100%);
+  border:1px solid rgba(201,160,74,.72);
+  box-shadow:0 6px 14px rgba(124,47,58,.22), inset 0 1px 3px rgba(255,255,255,.75);
+}
+.mc-badge .mc-ico{font-size:25px;font-weight:900;color:var(--brand-deep);line-height:1;text-shadow:0 1px 0 rgba(255,255,255,.6);}
+.modal-confirm .mh-name{font-size:15px;font-weight:800;letter-spacing:.5px;color:var(--ink);}
+.modal-confirm .mh-sub{margin-top:7px;font-size:11px;line-height:1.7;color:var(--ink-2);}
+.modal-confirm .mh-sub .hl{color:var(--brand);font-weight:700;}
+.modal-confirm .modal-actions{justify-content:center;gap:10px;margin-top:17px;}
+.modal-confirm .modal-actions .btn{flex:0 1 auto;min-width:98px;height:36px;padding:0 16px;font-size:12px;font-weight:700;letter-spacing:.5px;border-radius:8px;}
+.modal-confirm .btn-ghost{background:#fff;color:var(--ink-2);border-color:var(--line-strong);}
+.modal-confirm .btn-primary{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-deep) 100%);box-shadow:0 4px 12px rgba(124,47,58,.28);}
 
 /* 飘字 */
 .float-layer{position:fixed;inset:0;pointer-events:none;z-index:55;overflow:hidden;}
@@ -520,11 +560,14 @@ img{display:block;}
   background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.12);border-radius:10px;}
 .bar-row{display:flex;align-items:center;gap:8px;}
 .bar-row .bar-label{font-size:10px;font-weight:600;color:rgba(255,255,255,.78);width:30px;flex:none;}
-.bar-row .bar-val{font-size:10px;font-weight:600;color:rgba(242,212,136,.95);flex:none;min-width:46px;text-align:right;}
-.hp-bar{flex:1;height:8px;border-radius:999px;background:rgba(255,255,255,.22);overflow:hidden;}
-.hp-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#7ed3a6,#37996f);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);}
-.exp-bar{flex:1;height:6px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden;}
-.exp-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#e8c987,#caa154);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);}
+.hp-bar,.exp-bar{position:relative;flex:1;height:10px;border-radius:999px;background:rgba(255,255,255,.22);overflow:hidden;}
+.hp-bar i{display:block;height:100%;border-radius:999px;
+  background:linear-gradient(180deg,#8fdcb4 0%,#57c083 38%,#2f8f57 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4), inset 0 -1px 2px rgba(20,80,45,.35), 0 0 6px rgba(87,192,131,.35);}
+.exp-bar i{display:block;height:100%;border-radius:999px;
+  background:linear-gradient(180deg,#f4d47c 0%,#e9b94b 38%,#a8741f 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 2px rgba(90,55,10,.35), 0 0 6px rgba(233,185,75,.35);}
+.bar-num{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;letter-spacing:.2px;text-shadow:0 1px 2px rgba(0,0,0,.6);font-variant-numeric:tabular-nums;}
 .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
 .stat-cell{background:#f8f9fb;border:1px solid #eceef1;border-radius:var(--r-md);padding:10px 12px;
   box-shadow:inset 0 1px 1px rgba(30,35,45,.04);}
@@ -534,12 +577,31 @@ img{display:block;}
 .stat-cell.sc-red .sc-k{color:var(--red);}
 .stat-cell.sc-blue .sc-k{color:var(--blue);}
 .stat-cell.sc-purple .sc-k{color:var(--purple);}
+/* 战斗属性 · 参考图双列行布局 */
+/* 战斗属性 · 分组规格面板 */
+.bt-groups{display:flex;flex-direction:column;gap:11px;}
+.bt-group{display:flex;flex-direction:column;gap:9px;}
+.bt-group + .bt-group{border-top:1px solid #eef0f3;padding-top:11px;}
+.bt-gtitle{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;
+  letter-spacing:.8px;color:var(--gold);}
+.bt-gtitle::before{content:'';width:3px;height:9px;border-radius:2px;background:var(--gold-bright);}
+.bt-cols{display:grid;grid-template-columns:1fr 1fr;gap:9px 16px;}
+.bt-col{display:flex;flex-direction:column;gap:10px;}
+.bt-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;min-width:0;}
+.bt-k{color:var(--ink-2);white-space:nowrap;line-height:1.2;}
+.bt-v{font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2;}
+.bt-v.v-green{color:var(--green);}
+.bt-v.v-red{color:var(--red);}
+.bt-v.v-blue{color:var(--blue);}
+.bt-v.v-ink{color:var(--ink);}
+.bt-v.v-gold{color:var(--gold);}
+.bt-v.v-gray{color:var(--ink-3);font-weight:600;}
 
 /* ---------- 六维属性 · 宝石卡 ---------- */
 .attr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
 .attr-cell{position:relative;display:flex;flex-direction:column;gap:3px;overflow:hidden;
-  padding:10px 11px 10px;border-radius:var(--r-md);border:1px solid var(--line);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.78), 0 3px 9px rgba(30,35,45,.07);
+  padding:10px 11px 10px;border-radius:var(--r-md);border:1px solid #eceef1;background:#f8f9fb;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85), 0 3px 9px rgba(30,35,45,.06);
   transition:transform .12s ease, box-shadow .12s ease;}
 .attr-cell:active{transform:scale(.955);}
 .ac-top{display:flex;align-items:center;justify-content:space-between;gap:6px;}
@@ -548,10 +610,9 @@ img{display:block;}
   border:1px solid rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;
   box-shadow:inset 0 1px 2px rgba(255,255,255,.14),0 2px 5px rgba(0,0,0,.18);}
 .ac-sock img{width:100%;height:100%;object-fit:contain;}
-.ac-v{font-size:20px;font-weight:800;letter-spacing:.3px;line-height:1.12;margin-top:8px;
-  background:linear-gradient(180deg,#4a5058 0%,#1f2329 55%,#3c424a 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;}
-.ac-k{font-size:11px;font-weight:600;letter-spacing:.2px;white-space:nowrap;}
+.ac-v{font-size:20px;font-weight:800;letter-spacing:.3px;line-height:1.12;margin-top:9px;
+  color:var(--ink);font-variant-numeric:tabular-nums;}
+.ac-k{font-size:11px;font-weight:600;letter-spacing:.2px;white-space:nowrap;line-height:1;color:var(--ink-2);}
 .ac-plus{width:20px;height:20px;border-radius:999px;display:flex;align-items:center;justify-content:center;
   font-size:15px;font-weight:700;line-height:1;padding:0;cursor:pointer;
   background:rgba(255,255,255,.72);border:1px solid var(--line-strong);color:var(--gold);
@@ -562,18 +623,25 @@ img{display:block;}
 .ac-plus:not(:disabled):active{transform:scale(.9);}
 .ac-plus:disabled{color:var(--ink-3);border-color:var(--line);background:rgba(255,255,255,.4);cursor:default;}
 
-.attr-str{background:linear-gradient(160deg,#fcefee 0%,#f8f1ef 100%);border-color:rgba(217,72,63,.18);}
-.attr-str .ac-k{color:var(--red);}
-.attr-agi{background:linear-gradient(160deg,#faf3e1 0%,#f7f0e2 100%);border-color:rgba(169,121,47,.22);}
-.attr-agi .ac-k{color:var(--gold);}
-.attr-con{background:linear-gradient(160deg,#f1edfb 0%,#f4f2f8 100%);border-color:rgba(122,92,214,.18);}
-.attr-con .ac-k{color:var(--purple);}
-.attr-int{background:linear-gradient(160deg,#eef3fb 0%,#f2f3f7 100%);border-color:rgba(61,111,191,.18);}
-.attr-int .ac-k{color:var(--blue);}
-.attr-spi{background:linear-gradient(160deg,#ecf6f1 0%,#f1f5f0 100%);border-color:rgba(55,153,111,.18);}
-.attr-spi .ac-k{color:var(--green);}
-.attr-luck{background:linear-gradient(160deg,#eaf5f7 0%,#f0f5f6 100%);border-color:rgba(47,157,184,.20);}
-.attr-luck .ac-k{color:#2f9db8;}
+/* 淡彩回温：6–8% 低透同色底 + 浅描边，标签压 muted 主色，不回退浓彩渐变 */
+.attr-str{background:rgba(217,72,63,.06);border-color:rgba(217,72,63,.15);}
+.attr-str .ac-k{color:#c04a42;}
+.attr-str .ac-sock{border-color:rgba(217,72,63,.4);}
+.attr-agi{background:rgba(169,121,47,.08);border-color:rgba(169,121,47,.2);}
+.attr-agi .ac-k{color:#9a7434;}
+.attr-agi .ac-sock{border-color:rgba(169,121,47,.45);}
+.attr-con{background:rgba(122,92,214,.06);border-color:rgba(122,92,214,.15);}
+.attr-con .ac-k{color:#7a5cd6;}
+.attr-con .ac-sock{border-color:rgba(122,92,214,.4);}
+.attr-int{background:rgba(61,111,191,.09);border-color:rgba(61,111,191,.2);}
+.attr-int .ac-k{color:#3d6fbf;}
+.attr-int .ac-sock{border-color:rgba(61,111,191,.4);}
+.attr-spi{background:rgba(55,153,111,.06);border-color:rgba(55,153,111,.15);}
+.attr-spi .ac-k{color:#37996f;}
+.attr-spi .ac-sock{border-color:rgba(55,153,111,.4);}
+.attr-luck{background:rgba(47,157,184,.09);border-color:rgba(47,157,184,.2);}
+.attr-luck .ac-k{color:#2f8fa6;}
+.attr-luck .ac-sock{border-color:rgba(47,157,184,.42);}
 
 .pt-pill{font-size:11px;font-weight:700;letter-spacing:.3px;padding:4px 11px;border-radius:999px;
   color:var(--ink-3);background:var(--card-2);border:1px solid var(--line);}
@@ -630,6 +698,20 @@ img{display:block;}
 .god-cell.empty .god-plus{font-size:18px;font-weight:700;color:#c9cdd4;position:relative;z-index:1;line-height:1;}
 .god-cell.empty .god-name{color:var(--ink-3);font-weight:600;}
 .god-cell.empty .god-meta{color:#c2c6cd;font-weight:600;}
+/* 主天神槽：细金描边 + 淡金光晕，与副槽拉开主次 */
+.god-cell.main{
+  border-color:rgba(201,160,74,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8), inset 0 0 0 1px rgba(201,160,74,.16), 0 2px 8px rgba(169,121,47,.18);
+}
+/* 主天神骑缝牌：压在上边框正中，不占用名称行宽度 */
+.god-main-badge{
+  position:absolute;top:-8px;left:50%;transform:translateX(-50%);z-index:2;
+  font-size:9px;font-weight:800;letter-spacing:.3px;line-height:1.3;
+  padding:2px 9px;border-radius:6px;color:#fff;white-space:nowrap;
+  background:linear-gradient(135deg,#8a5f22,#c9a04a);
+  border:1px solid rgba(242,212,136,.72);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 1px 3px rgba(120,80,20,.30);
+}
 .god-enter{font-size:11px;font-weight:700;color:var(--brand);background:var(--brand-soft);border:1px solid rgba(124,47,58,.18);border-radius:6px;padding:4px 10px;}
 
 /* ---------- 天神系统独立页面 ---------- */
@@ -727,15 +809,33 @@ img{display:block;}
 .gr-badge.rune{background:#f6ecd4;color:var(--gold);}
 .btn:disabled{background:#e3e6ea!important;color:var(--ink-3)!important;box-shadow:none!important;cursor:default;}
 .gr-arr{color:#c2c6cd;font-size:18px;}
+.god-revert{flex:none;height:26px;padding:0 10px;font-size:10px;font-weight:700;letter-spacing:.3px;border-radius:6px;border:1px solid var(--line-strong);background:#fff;color:var(--brand);}
+.god-revert:active{background:var(--brand-soft);}
 .gr-divider{font-size:10px;font-weight:700;color:var(--ink-3);letter-spacing:1px;margin:10px 0 4px;}
 .god-stat-panels{display:grid;gap:10px;}
 .gstat-head{margin-bottom:8px;}
-.gstat-title{font-size:12px;font-weight:800;color:var(--ink);}
-.gstat-sub{font-size:10px;color:var(--ink-3);margin-top:2px;}
-.gstat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 12px;}
-.gs-row{display:flex;justify-content:space-between;font-size:11px;}
-.gsr-label{color:var(--ink-2);}
-.gsr-val{font-weight:800;color:var(--ink);}
+.gstat-title{font-size:12px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;}
+.gstat-title::before{content:'';width:4px;height:13px;border-radius:2px;background:linear-gradient(180deg,var(--brand),#a84a55);}
+.gstat-sub{font-size:10px;color:var(--ink-3);margin-top:3px;margin-left:12px;}
+.gstat.primary{background:#fdf6f7;border-color:#ecd3d7;}
+.gstat.primary .gstat-title::before{background:linear-gradient(180deg,var(--gold),var(--gold-bright));}
+.gs-sec{font-size:10px;font-weight:700;color:var(--ink-3);letter-spacing:1px;margin:9px 0 6px;display:flex;align-items:center;gap:6px;}
+.gs-sec::after{content:'';flex:1;height:1px;background:var(--line);}
+.gstat-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;}
+.gs-row{display:flex;align-items:center;justify-content:space-between;font-size:11px;min-width:0;}
+.gs-left{display:flex;align-items:center;gap:7px;min-width:0;}
+.gs-sock{width:22px;height:22px;border-radius:4px;flex:none;overflow:hidden;background:radial-gradient(120% 120% at 30% 22%,#ffffff 0%,#eceef1 60%,#e2e5e9 100%);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;}
+.gs-sock img{width:17px;height:17px;object-fit:contain;border-radius:2px;}
+.gs-dot{width:7px;height:7px;border-radius:50%;flex:none;}
+.gs-dot.v-green{background:var(--green);}
+.gs-dot.v-red{background:var(--red);}
+.gs-dot.v-blue{background:var(--blue);}
+.gsr-label{color:var(--ink-2);white-space:nowrap;}
+.gsr-val{font-weight:800;font-variant-numeric:tabular-nums;}
+.gsr-val.zero{color:#c2c6cd;font-weight:600;}
+.gsr-val.v-green{color:var(--green);}
+.gsr-val.v-red{color:var(--red);}
+.gsr-val.v-blue{color:var(--blue);}
 .god-select{display:flex;align-items:center;gap:12px;padding:6px 2px;}
 .gu-exp{display:flex;align-items:center;gap:8px;margin-top:12px;}
 .gu-exp-track{flex:1;height:8px;border-radius:4px;background:#e8eaec;overflow:hidden;}
@@ -813,9 +913,32 @@ body.battle-open .stat-fab{display:none;}
 .pk-section-title{font-size:11px;font-weight:800;color:var(--ink-2);letter-spacing:.5px;margin:0 0 8px;}
 .pk-section-title::before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold-bright);margin-right:6px;vertical-align:1px;}
 
+/* 属性浮层弹窗（独立作用域，不影响物品/仓库/天神等其他弹窗） */
+.modal-peek{background:linear-gradient(180deg,#fff 0%,#fdfbfb 100%);border:1px solid #e8e4e6;}
+.peek-topbar{height:3px;margin:-14px -14px 12px;border-radius:var(--r-lg) var(--r-lg) 0 0;
+  background:linear-gradient(90deg,var(--brand) 0%,var(--gold-bright) 100%);}
+.peek-head{display:flex;align-items:center;gap:10px;padding-bottom:11px;margin-bottom:12px;border-bottom:1px solid #eee7ea;}
+.peek-badge{width:38px;height:38px;border-radius:6px;flex:none;background:#2a2420;border:1px solid rgba(169,121,47,.4);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.14),0 2px 5px rgba(0,0,0,.18);}
+.peek-badge img{width:calc(100% - 2px);height:calc(100% - 2px);object-fit:contain;}
+.peek-head-text{flex:1;min-width:0;}
+.ph-name{font-size:var(--fs-card);font-weight:800;color:var(--ink);}
+.ph-sub{font-size:var(--fs-sub);color:var(--ink-3);margin-top:1px;}
+.peek-close{width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:15px;font-weight:700;color:var(--gold);background:rgba(255,255,255,.7);
+  border:1px solid var(--line-strong);box-shadow:inset 0 1px 2px rgba(30,35,45,.10);}
+.peek-close:active{transform:scale(.9);}
+.modal-peek .pk-section-title{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.8px;color:var(--gold);}
+.modal-peek .pk-section-title::before{content:'';width:3px;height:9px;border-radius:2px;background:var(--gold-bright);margin:0;}
+.modal-peek .pk-section + .pk-section{border-top:1px solid #f0f1f4;padding-top:12px;}
+.modal-peek .attr-cell .ac-v{font-size:18px;margin-top:8px;}
+@keyframes peekIn{0%{opacity:0;transform:translate(-50%,-46%) scale(.94);}100%{opacity:1;transform:translate(-50%,-50%) scale(1);}}
+.modal-peek{animation:peekIn .34s cubic-bezier(.2,.9,.3,1.15);}
+
 /* ===== 方案B · RPG 战斗舞台 ===== */
 .battle-card{
-  position:absolute;z-index:61;left:50%;
+  position:fixed;z-index:61;left:50%;
   top:calc(var(--safe-top, 0px) + 10px);
   bottom:calc(var(--tabbar-h) + var(--bless-h) + var(--safe-bottom, 0px) + 10px);
   transform:translateX(-50%);
@@ -834,6 +957,13 @@ body.battle-open .bless-bar{bottom:calc(var(--safe-bottom, 0px));z-index:62;}
 body.battle-open .battle-card{bottom:calc(var(--bless-h) + var(--safe-bottom, 0px) + 10px);}
 /* 战斗沉浸底色：卡片四周与底部安全区不再透出浅色主页，避免底部空荡荡的浅色缺口 */
 body.battle-open, body.battle-open #app{background:#161319;}
+/* 熄屏主页主体与顶部横幅（仅隐藏绘制，不卸载数据），杜绝浅色秘境卡片从舞台四周/女神条下方漏底 */
+body.battle-open .pages,
+body.battle-open .topbar{visibility:hidden;}
+/* 战斗专用不透明深色底板：在主页之上、遮罩与战斗卡之间，带极淡径向暗角衬托舞台圆角 */
+body.battle-open #modal-mask{
+  background:radial-gradient(130% 100% at 50% 22%, #1c1620 0%, #141016 55%, #0d0b10 100%);
+}
 /* 战斗中祝福横条：深色磨砂（方案B质感），与战斗卡同色系，抬到遮罩之上不再被压灰 */
 body.battle-open .bless-bar{
   background:linear-gradient(180deg,rgba(50,33,39,.94),rgba(30,22,28,.94));
@@ -881,8 +1011,19 @@ body.battle-open .bless-emblem{
 .bs-hp .hp-bar{position:relative;height:14px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.28);}
 .bs-hp .hp-bar::before{content:'';position:absolute;left:1px;right:1px;top:1px;height:42%;border-radius:999px 999px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0));pointer-events:none;}
 .bs-hp .hp-bar i{transition:width .35s ease;}
-.bs-hud-side.enemy .hp-bar i{background:linear-gradient(90deg,#e06a5e,#a82f2a);}
+.bs-hud-side.enemy .hp-bar i{
+  background:linear-gradient(180deg,#f08a7e 0%,#d05046 38%,#8f2722 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 2px rgba(80,15,12,.35), 0 0 6px rgba(208,80,70,.3);
+}
 .hp-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;letter-spacing:.2px;text-shadow:0 1px 2px rgba(0,0,0,.65);font-variant-numeric:tabular-nums;}
+.bs-vit{margin-top:4px;}
+.bs-vit .vit-bar{position:relative;height:10px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.28);}
+.bs-vit .vit-bar::before{content:'';position:absolute;left:1px;right:1px;top:1px;height:42%;border-radius:999px 999px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0));pointer-events:none;}
+.bs-vit .vit-bar i{display:block;height:100%;border-radius:999px;
+  background:linear-gradient(180deg,#f4d47c 0%,#e9b94b 38%,#a8741f 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 2px rgba(90,55,10,.35), 0 0 6px rgba(233,185,75,.35);
+  transition:width .35s ease;}
+.vit-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;letter-spacing:.2px;text-shadow:0 1px 2px rgba(0,0,0,.65);font-variant-numeric:tabular-nums;}
 .bs-top-meta{display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-size:10px;color:#b7aec2;}
 .meta-right{display:inline-flex;align-items:center;gap:5px;}
 .bs-wave-tag{color:#f2d488;font-weight:700;letter-spacing:.5px;}
@@ -920,7 +1061,7 @@ body.battle-open .bless-emblem{
 .bs-emblem::after{content:'';position:absolute;top:2px;left:18%;width:64%;height:38%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0));pointer-events:none;}
 
 /* 左下角战斗日志：固定区间、可滚动、最新置底、上限 100 条 */
-.bs-logbox{align-self:flex-start;width:62%;max-width:230px;flex:none;height:158px;min-height:158px;max-height:158px;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(16,13,20,.62),rgba(12,10,16,.55));border:1px solid rgba(202,161,84,.18);border-radius:10px;padding:7px 10px;backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 18px rgba(0,0,0,.3);}
+.bs-logbox{align-self:flex-start;width:68%;max-width:250px;flex:none;height:158px;min-height:158px;max-height:158px;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(16,13,20,.62),rgba(12,10,16,.55));border:1px solid rgba(202,161,84,.18);border-radius:10px;padding:7px 10px;backdrop-filter:blur(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 18px rgba(0,0,0,.3);}
 .bs-log-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:3px;scrollbar-width:thin;scrollbar-color:rgba(202,161,84,.3) transparent;}
 .bs-log-list::-webkit-scrollbar{width:3px;}
 .bs-log-list::-webkit-scrollbar-thumb{background:rgba(202,161,84,.3);border-radius:99px;}
@@ -941,10 +1082,10 @@ body.battle-open .bless-emblem{
 
 /* 飘字：独立于战斗卡片的覆盖层，避免卡片重建时动画被重置 */
 .bs-float-layer{position:fixed;overflow:hidden;pointer-events:none;z-index:62;}
-.float-num{position:absolute;font-weight:800;letter-spacing:.5px;animation:floatUp 1.8s ease forwards;white-space:nowrap;}
+.float-num{position:absolute;font-weight:800;letter-spacing:.5px;animation:floatUp 1.8s ease forwards;white-space:nowrap;transform:translateX(-50%);}
 .float-dmg{color:#fff;font-size:18px;text-shadow:0 2px 6px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.8);}
 .float-crit{color:#f6d98c;font-size:26px;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.7),0 0 16px rgba(242,180,80,.65);animation:critPop 1.8s ease forwards;}
-@keyframes critPop{0%{opacity:0;transform:translateY(10px) scale(.5)}25%{opacity:1;transform:translateY(0) scale(1.25)}45%{transform:translateY(-6px) scale(1)}100%{opacity:0;transform:translateY(-70px) scale(1)}}
+@keyframes critPop{0%{opacity:0;transform:translateX(-50%) translateY(10px) scale(.5)}25%{opacity:1;transform:translateX(-50%) translateY(0) scale(1.25)}45%{transform:translateX(-50%) translateY(-6px) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-70px) scale(1)}}
 .float-miss{color:#b9c0cc;font-size:14px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6);}
 .float-heal{color:#7ed3a6;font-size:17px;text-shadow:0 2px 6px rgba(0,0,0,.7);}
 .float-gold{color:#f2d488;font-size:15px;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.7),0 0 10px rgba(242,180,80,.4);}
@@ -969,7 +1110,7 @@ body.battle-open .bless-emblem{
 @keyframes lvupPulse{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
 .float-exp{color:#8fc7ff;font-size:14px;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.7);}
 .float-drop{color:#c9a8ff;font-size:13px;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.7);}
-@keyframes floatUp{0%{opacity:0;transform:translateY(10px) scale(.8)}18%{opacity:1;transform:translateY(0) scale(1.1)}32%{transform:translateY(-6px) scale(1)}75%{opacity:1}100%{opacity:0;transform:translateY(-70px) scale(1)}}
+@keyframes floatUp{0%{opacity:0;transform:translateX(-50%) translateY(10px) scale(.8)}18%{opacity:1;transform:translateX(-50%) translateY(0) scale(1.1)}32%{transform:translateX(-50%) translateY(-6px) scale(1)}75%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-70px) scale(1)}}
 
 /* 底部指令区 */
 .bs-bottom{position:relative;z-index:3;flex:0 0 auto;min-height:0;padding:0 14px 12px;display:flex;flex-direction:column;gap:8px;}
@@ -994,7 +1135,7 @@ body.battle-open .bless-emblem{
 .bs-slot.cd::after{content:attr(data-cd);position:absolute;inset:0;border-radius:inherit;background:rgba(9,7,9,.72);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;letter-spacing:.5px;}
 .bs-slot.skill-usable{border-color:rgba(180,140,220,.55);}
 .bs-slot.potion-usable{border-color:rgba(126,211,166,.5);}
-.bs-exit{width:100%;height:36px;border-radius:10px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:1px;color:#eeb9bf;background:linear-gradient(160deg,rgba(124,47,58,.22),rgba(70,26,32,.22));border:1px solid rgba(168,70,83,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 3px 10px rgba(0,0,0,.28);cursor:pointer;transition:transform .12s ease,filter .12s ease;}
+.bs-exit{width:100%;height:36px;border-radius:10px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:1px;color:#f6f1f2;background:linear-gradient(160deg,rgba(124,47,58,.22),rgba(70,26,32,.22));border:1px solid rgba(168,70,83,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 3px 10px rgba(0,0,0,.28);cursor:pointer;transition:transform .12s ease,filter .12s ease;}
 .bs-exit:active{transform:translateY(1px) scale(.97);filter:brightness(1.08);}
 
 /* 结算面板 */
@@ -1436,6 +1577,29 @@ function loadGodFromBag(uid){
     state.bag[t][i]=null; save(); toast('已载入天神'); return;
   }}
 }
+/* 名册天神还原回行囊：仅未上阵可操作；退回顺序空凹槽，重置 0重0星，不返还升级材料 */
+function revertGodToBag(uid){
+  const g = godByUid(uid); if (!g) return;
+  if (godFormation().includes(uid)) { toast('已上阵，请先卸下'); return; }
+  const pos = firstEmptyBag();
+  if (!pos) { toast('背包已满，无法还原'); return; }
+  const d = godDef(g);
+  openModal(null, `
+    <div class="mc-badge"><span class="mc-ico">!</span></div>
+    <div class="mh-name">还原天神</div>
+    <div class="mh-sub">${escapeHtml(d.name)} 将退回行囊并重置为 <span class="hl">0重0星</span>，当前重星与等级进度清空，已投入的材料与金币<span class="hl">不予返还</span>，且不可恢复。</div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close>取消</button>
+      <button class="btn btn-primary" id="btn-confirm-revert">确认还原</button>
+    </div>`);
+  modalCard.classList.add('modal-confirm');
+  modalCard.querySelector('#btn-confirm-revert').onclick = () => {
+    state.bag[pos.tab][pos.idx] = makeItem(g.key);
+    state.char.gods = state.char.gods.filter(x => x.uid !== uid);
+    if (godSelUid === uid) godSelUid = null;
+    save(); closeModal(); refreshHp(); renderGod(); toast('已还原至行囊');
+  };
+}
 function newChar(name, job) {
   return {
     name, job, level: 1, exp: 0, points: 0,
@@ -1568,8 +1732,9 @@ function calcBattle() {
   let hit = Math.round(c.level * 12 + S.agi * 2.5) + bo.hit;
   let dodge = c.level * 10 + Math.round(S.agi * 1.5) + bo.dodge;
   if (blessed) { hit = Math.round(hit * 1.2); dodge = Math.round(dodge * 1.2); }
+  const maxVit = 100 + (gs.vit || 0);
   return {
-    hp, maxHp: hp,
+    hp, maxHp: hp, maxVit,
     patk, matk,
     shootAtk: Math.round(patk * 0.6),
     pdef, shootDef: Math.round(pdef * 0.96), mdef,
@@ -1872,6 +2037,8 @@ let currentTab = 'home';
 let bagTab = 0;
 let selectedJob = 'fighter';
 let modalCard = null;
+let modalScrollY = 0;
+let modalRemoveTimer = null;
 
 const STAT_META = [['str','力量'],['agi','敏捷'],['con','体质'],['int','智力'],['spi','精神'],['luck','幸运']];
 const STONE_IMG = { str:'力量之石', agi:'敏捷之石', con:'体质之石', int:'智力之石', spi:'精神之石', luck:'幸运之石' };
@@ -1973,7 +2140,7 @@ function renderBlessBar() {
     godFill = Math.round(g.progress * 100);
     bar.classList.remove('burst');
   }
-  /* 轨道元素只在首次缺失时重建，后续每秒只更新填充宽度，避免流光 ::after 动画被反复重启 */
+  /* 轨道元素只在首次缺失时重建，后续每秒只更新填充宽度，避免呼吸动画被反复重启 */
   let expRail = bar.querySelector('.bless-rail.exp');
   let godRail = bar.querySelector('.bless-rail.god');
   let emblem = bar.querySelector('.bless-emblem');
@@ -2029,7 +2196,6 @@ function renderHome() {
   ensureGods();
 
   const c = state.char, b = calcBattle(), job = JOBS[c.job];
-  const expNeed = expNext(c.level);
   const wornWing = WINGS.find(w => state.char.wings[w.key].equipped);
   const fm = godFormation();
   const godHtml = Array.from({ length: GOD_SLOTS }, (_, i) => {
@@ -2045,7 +2211,9 @@ function renderHome() {
     }
     const def = godDef(g);
     const q = godKind(g);
-    return `<div class="god-cell ${q}">
+    const isMain = i === 0;
+    return `<div class="god-cell ${q}${isMain ? ' main' : ''}">
+      ${isMain ? '<span class="god-main-badge">主天神</span>' : ''}
       <div class="god-ico"><img src="${def.img}" alt="${def.name}"></div>
       <div class="god-info">
         <div class="god-name">${escapeHtml(def.name)}</div>
@@ -2088,13 +2256,11 @@ function renderHome() {
         <div class="h-bars">
           <div class="bar-row">
             <span class="bar-label">生命</span>
-            <div class="hp-bar"><i style="width:${Math.round(c.hp / b.maxHp * 100)}%"></i></div>
-            <span class="bar-val">${c.hp}/${b.maxHp}</span>
+            <div class="hp-bar"><i style="width:${Math.round(c.hp / b.maxHp * 100)}%"></i><span class="bar-num">${c.hp}/${b.maxHp}</span></div>
           </div>
           <div class="bar-row">
-            <span class="bar-label">经验</span>
-            <div class="exp-bar"><i style="width:${Math.min(100, Math.round(c.exp / expNeed * 100))}%"></i></div>
-            <span class="bar-val">${c.exp}/${expNeed}</span>
+            <span class="bar-label">活力</span>
+            <div class="exp-bar"><i style="width:100%"></i><span class="bar-num">${fmtNum(b.maxVit)}/${fmtNum(b.maxVit)}</span></div>
           </div>
         </div>
       </div>
@@ -2105,7 +2271,7 @@ function renderHome() {
     </div>
     <div class="card">
       <div class="card-title"><h3>战斗属性</h3></div>
-      <div class="stat-grid">${battleCells(b)}</div>
+      ${battlePanelHtml(b)}
     </div>
     <div class="card">
       <div class="card-title"><h3>天神系统</h3><button class="god-enter" id="btn-god-enter">进入天神</button></div>
@@ -2140,12 +2306,15 @@ function renderHome() {
 
 function openResetConfirm() {
   const html = `
-    <div class="modal-head"><div><div class="mh-name">重新创建角色</div><div class="mh-sub">当前角色等级、装备、背包与进度将被清空，且不可恢复。</div></div></div>
+    <div class="mc-badge"><span class="mc-ico">!</span></div>
+    <div class="mh-name">重新创建角色</div>
+    <div class="mh-sub">当前角色等级、装备、背包与进度将被<span class="hl">清空</span>，且<span class="hl">不可恢复</span>。</div>
     <div class="modal-actions">
       <button class="btn btn-ghost" data-close>取消</button>
       <button class="btn btn-primary" id="btn-confirm-reset">确认重建</button>
     </div>`;
   openModal(document.getElementById('btn-reset-char'), html);
+  modalCard.classList.add('modal-confirm');
   modalCard.querySelector('#btn-confirm-reset').onclick = () => {
     localStorage.removeItem(SAVE_KEY);
     state = defaultState();
@@ -2167,10 +2336,58 @@ function statCells() {
       <div class="ac-v">${eff[k]}</div>
     </div>`).join('');
 }
-function battleCells(b) {
-  const rows = [['生命', b.maxHp, 'green'], ['物理攻击', b.patk, 'red'], ['射击攻击', b.shootAtk, 'red'], ['魔法攻击', b.matk, 'red'],
-    ['物理防御', b.pdef, 'blue'], ['魔法防御', b.mdef, 'blue'], ['命中', b.hit, 'purple'], ['闪避', b.dodge, 'purple'], ['幸运', b.critVal, 'purple']];
-  return rows.map(([k, v, c]) => `<div class="stat-cell sc-${c}"><div class="sc-k">${k}</div><div class="sc-v">${fmtNum(v)}</div></div>`).join('');
+/* 装备元素属性：优先装备自带 attribute，其次读取已镶嵌宝石的元素 */
+function equipElement(item) {
+  if (!item) return null;
+  if (item.attribute) return `${item.attribute} I`;
+  if (Array.isArray(item.gemSlots)) {
+    const g = item.gemSlots.find(x => x && x.attribute);
+    if (g) return `${g.attribute} I`;
+  }
+  return null;
+}
+/* 攻击速度：武器 attackSpeed 优先，否则按等级档位 */
+function attackSpeedLabel() {
+  const w = state.char.equip && state.char.equip.weapon;
+  if (w && w.attackSpeed) return w.attackSpeed;
+  const lv = state.char.level || 1;
+  return lv < 30 ? '普通' : lv <= 60 ? '较快' : '最快';
+}
+function battlePanelHtml(b) {
+  const eq = state.char.equip || {};
+  const atkAttr = equipElement(eq.weapon) || '无属性';
+  const defAttr = equipElement(eq.chest) || '无属性';
+  const groups = [
+    { title: '生存', rows: [
+      ['生命值', fmtNum(b.maxHp), 'green'],
+      ['魔法值', '0', 'gray'],
+      ['活力值', fmtNum(b.maxVit), 'ink']
+    ] },
+    { title: '攻击', rows: [
+      ['物理攻击', fmtNum(b.patk), 'red'],
+      ['射击攻击', fmtNum(b.shootAtk), 'red'],
+      ['魔法攻击', fmtNum(b.matk), 'red'],
+      ['攻击速度', attackSpeedLabel(), 'ink']
+    ] },
+    { title: '防御', rows: [
+      ['物理防御', fmtNum(b.pdef), 'blue'],
+      ['射击防御', fmtNum(b.shootDef), 'blue'],
+      ['魔法防御', fmtNum(b.mdef), 'blue']
+    ] },
+    { title: '元素', rows: [
+      ['攻击属性', atkAttr, 'gold'],
+      ['防御属性', defAttr, 'gold']
+    ] }
+  ];
+  const row = ([k, v, c]) =>
+    `<div class="bt-row"><span class="bt-k">${k}</span><span class="bt-v v-${c}">${v}</span></div>`;
+  const cols = rows => {
+    const L = rows.filter((_, i) => i % 2 === 0);
+    const R = rows.filter((_, i) => i % 2 === 1);
+    return `<div class="bt-cols"><div class="bt-col">${L.map(row).join('')}</div><div class="bt-col">${R.map(row).join('')}</div></div>`;
+  };
+  return `<div class="bt-groups">${groups.map(g =>
+    `<div class="bt-group"><div class="bt-gtitle">${g.title}</div>${cols(g.rows)}</div>`).join('')}</div>`;
 }
 function dropLogHtml() {
   if (!state.dropLog || !state.dropLog.length) return '<div class="empty-tip">暂无掉落记录</div>';
@@ -2520,7 +2737,9 @@ function swapStorage(src, tgt) {
  * 12. 弹窗系统（从点击点放大 / 缩回原地）
  * ============================================================ */
 function openModal(anchorEl, html) {
-  if (modalCard) modalCard.remove();
+  // 取消上一轮弹窗的延迟收尾删除，并清掉动画收尾中残留的孤儿节点，避免旧定时器误删新弹窗
+  if (modalRemoveTimer) { clearTimeout(modalRemoveTimer); modalRemoveTimer = null; }
+  document.querySelectorAll('.modal-card').forEach(n => n.remove());
   const mask = document.getElementById('modal-mask');
   const card = document.createElement('div');
   card.className = 'modal-card';
@@ -2529,23 +2748,26 @@ function openModal(anchorEl, html) {
   // 所有弹窗统一在遮罩内水平垂直居中，不按点击槽位坐标定位，避免落点不一或被屏幕边缘裁切
   if (mask) { mask.style.display = 'flex'; mask.onclick = closeModal; }
   modalCard = card;
+  // 记录并保留背景滚动位置：只锁 body 滚动，不再同时锁 html（两者叠加会触发 height:100% 布局重算，把回弹压到顶部）
+  modalScrollY = window.scrollY;
   document.body.style.overflow = 'hidden';
-  document.documentElement.style.overflow = 'hidden';
   card.querySelectorAll('[data-close]').forEach(b => b.onclick = closeModal);
 }
 function closeModal() {
   if (!modalCard) return;
   const c = modalCard; modalCard = null;
   c.classList.add('closing');
-  setTimeout(() => c.remove(), 230);
+  if (modalRemoveTimer) clearTimeout(modalRemoveTimer);
+  modalRemoveTimer = setTimeout(() => { c.remove(); modalRemoveTimer = null; }, 230);
   document.getElementById('modal-mask').style.display = 'none';
   document.body.style.overflow = '';
-  document.documentElement.style.overflow = '';
+  window.scrollTo(0, modalScrollY);
 }
 /* 全局悬浮属性浮层：有效六维 + 战斗属性，与首页同一套计算 */
 function openStatPeek() {
   if (!state.char) return;
   openModal(null, statPeekHtml());
+  if (modalCard) modalCard.classList.add('modal-peek');
 }
 function statPeekHtml() {
   const b = calcBattle(), eff = effectiveSix();
@@ -2554,12 +2776,15 @@ function statPeekHtml() {
       <div class="ac-top"><div class="ac-id"><span class="ac-sock"><img src="${L}${STONE_IMG[k]}.png" alt="${label}"></span><span class="ac-k">${label}</span></div></div>
       <div class="ac-v">${eff[k]}</div>
     </div>`).join('');
-  const rows = [['生命', b.maxHp, 'green'], ['物理攻击', b.patk, 'red'], ['射击攻击', b.shootAtk, 'red'], ['魔法攻击', b.matk, 'red'],
-    ['物理防御', b.pdef, 'blue'], ['魔法防御', b.mdef, 'blue'], ['命中', b.hit, 'purple'], ['闪避', b.dodge, 'purple'], ['幸运', b.critVal, 'purple']];
-  const bat = rows.map(([k, v, c]) => `<div class="stat-cell sc-${c}"><div class="sc-k">${k}</div><div class="sc-v">${fmtNum(v)}</div></div>`).join('');
-  return `<div class="modal-head"><div><div class="mh-name">角色属性</div><div class="mh-sub">基础 + 装备 + 翅膀 + 天神</div></div></div>
+  const bat = battlePanelHtml(b);
+  return `<div class="peek-topbar"></div>
+  <div class="peek-head">
+    <span class="peek-badge"><img src="${L}职业徽章.png" alt="职业徽章"></span>
+    <div class="peek-head-text"><div class="ph-name">角色属性</div><div class="ph-sub">基础 + 装备 + 翅膀 + 天神</div></div>
+    <button class="peek-close" data-close aria-label="关闭">×</button>
+  </div>
   <div class="pk-section"><div class="pk-section-title">六维属性</div><div class="attr-grid">${six}</div></div>
-  <div class="pk-section"><div class="pk-section-title">战斗属性</div><div class="stat-grid">${bat}</div></div>`;
+  <div class="pk-section"><div class="pk-section-title">战斗属性</div>${bat}</div>`;
 }
 
 /* ---------- 物品详情弹窗 ---------- */
@@ -2860,9 +3085,11 @@ function dungeonRow(dg) {
 }
 
 const SKILLS = {
-  strike: { name:'刺击',     img:L+'刺击.png',     cd:10000, cdField:'strikeCdUntil' },
-  storm:  { name:'肆虐风暴', img:L+'肆虐风暴.png', cd:15000, cdField:'stormCdUntil' }
+  strike: { name:'刺击',     img:L+'刺击.png',     cd:10000, cdField:'strikeCdUntil', cost:15 },
+  storm:  { name:'肆虐风暴', img:L+'肆虐风暴.png', cd:15000, cdField:'stormCdUntil', cost:30 }
 };
+const VIT_REGEN_MS = 5000;
+const VIT_REGEN_RATE = 0.10;
 const POTION_CD_MS = 10000;
 
 function playerAtkInterval(lv) { return lv < 30 ? 1800 : lv <= 60 ? 1200 : 800; }
@@ -2870,13 +3097,15 @@ function mobAtkInterval(kind) { return kind === 'BOSS' ? 2200 : kind === 'ELITE'
 
 function initBattle(dg, mob, chain) {
   const now = Date.now();
+  const cb = calcBattle();
   battle = {
     dg, mob, over:false, result:null,
-    playerHp: calcBattle().maxHp,
+    playerHp: cb.maxHp, playerVit: cb.maxVit,
     timer:null,
     wave:1, chain, auto:true,
     filter:{combat:true, loot:true},
     nextPAtk: now + 500, nextMAtk: now + 1200,
+    vitRegenAt: now + VIT_REGEN_MS,
     strikeCdUntil: 0, stormCdUntil: 0, potionCdUntil: 0, sig: '',
     respawnTimer: null,
     reviveClock: null, reviveAt: 0, reviveLeft: 10,
@@ -2958,11 +3187,13 @@ function addFloater(side, text, cls, dy = 0) {
   let left, top;
   if (spr && layerRect.width > 0) {
     const r = spr.getBoundingClientRect();
-    left = ((r.left + r.width / 2 - layerRect.left) / layerRect.width * 100) + randInt(-5, 5) - 6;
+    let leftPct = ((r.left + r.width / 2 - layerRect.left) / layerRect.width * 100) + randInt(-4, 4);
+    leftPct = Math.max(15, Math.min(85, leftPct));
+    left = leftPct;
     const topPx = r.top - layerRect.top - 4;
     top = (topPx / layerRect.height * 100) + randInt(-2, 2) + dy;
   } else {
-    left = (side === 'p' ? 20 : 72) + randInt(-7, 7);
+    left = (side === 'p' ? 25 : 75) + randInt(-4, 4);
     top = 36 + randInt(0, 16) + dy;
   }
   const el = document.createElement('span');
@@ -3046,7 +3277,12 @@ function battleTick() {
     if (battle) battle.nextMAtk = Date.now() + mobAtkInterval(battle.mob.kind);
   }
   const b = calcBattle();
-  const sig = [battle.playerHp, battle.mob.hp, battle.lastLog, battle.auto, battle.wave,
+  if (now >= battle.vitRegenAt) {
+    battle.vitRegenAt = now + VIT_REGEN_MS;
+    const regen = Math.max(1, Math.ceil(b.maxVit * VIT_REGEN_RATE));
+    battle.playerVit = Math.min(b.maxVit, battle.playerVit + regen);
+  }
+  const sig = [battle.playerHp, battle.playerVit, battle.mob.hp, battle.lastLog, battle.auto, battle.wave,
     state.char.level,
     Math.ceil((battle.strikeCdUntil - now) / 1000), Math.ceil((battle.stormCdUntil - now) / 1000), Math.ceil((battle.potionCdUntil - now) / 1000),
     b.blessed, battle.result ? 1 : 0].join('|');
@@ -3119,6 +3355,8 @@ function cmdSkill(key) {
   if (!sk) return;
   const now = Date.now();
   if (now < battle[sk.cdField]) { toast(`${sk.name}冷却中`); return; }
+  if (battle.playerVit < sk.cost) { toast('活力不足'); return; }
+  battle.playerVit -= sk.cost;
   battle[sk.cdField] = now + sk.cd;
   let i = 0;
   const step = () => {
@@ -3136,13 +3374,16 @@ function cmdPotion() {
   const con = findPotionAll();
   if (!con) { toast('背包没有全能药水'); return; }
   const b = calcBattle();
-  if (battle.playerHp >= b.maxHp) { toast('生命已满，无需用药'); return; }
+  const vitFull = battle.playerVit >= b.maxVit;
+  if (battle.playerHp >= b.maxHp && vitFull) { toast('生命与活力已满，无需用药'); return; }
   const heal = b.maxHp - battle.playerHp;
+  const vitHeal = b.maxVit - battle.playerVit;
   battle.playerHp = b.maxHp;
+  battle.playerVit = b.maxVit;
   deductBagItem(con.uid); save();
   battle.potionCdUntil = now + POTION_CD_MS;
   addFloater('p', `+${fmtNum(heal)}`, 'float-heal');
-  battle.lastLog = `使用 全能药水，恢复 ${fmtNum(heal)} 生命.`;
+  battle.lastLog = `使用 全能药水，恢复 ${fmtNum(heal)} 生命与 ${fmtNum(vitHeal)} 活力.`;
   pushLog(battle.lastLog, 'log-heal');
   renderBattle();
 }
@@ -3159,6 +3400,7 @@ function renderBattle() {
   const b = calcBattle();
   const m = battle.mob;
   const pPct = Math.round(battle.playerHp / b.maxHp * 100);
+  const vPct = Math.round(battle.playerVit / b.maxVit * 100);
   const mPct = Math.round(m.hp / m.maxHp * 100);
   const kindLc = m.kind.toLowerCase();
   const spriteSize = m.kind === 'BOSS' ? 92 : m.kind === 'ELITE' ? 76 : 66;
@@ -3192,6 +3434,7 @@ function renderBattle() {
           <div class="bs-ev">
             <div class="bs-ev-name"><span class="nm">${escapeHtml(state.char.name)}</span><span class="lv-badge">Lv.${state.char.level}</span><div class="bs-buffs">${buffs.join('')}</div></div>
             <div class="bs-hp"><div class="hp-bar"><i style="width:${pPct}%"></i><span class="hp-num">${fmtNum(battle.playerHp)}/${fmtNum(b.maxHp)}</span></div></div>
+            <div class="bs-vit"><div class="vit-bar"><i style="width:${vPct}%"></i><span class="vit-num">${fmtNum(battle.playerVit)}/${fmtNum(b.maxVit)}</span></div></div>
           </div>
         </div>
         <div class="bs-hud-side enemy">
@@ -3408,6 +3651,18 @@ function winBattle() {
 function clearRespawn() {
   if (battle && battle.respawnTimer) { clearTimeout(battle.respawnTimer); battle.respawnTimer = null; }
 }
+/* 一次性清掉战斗运行期所有定时器（攻击轮询 / 连刷倒计时 / 复活倒计时），避免撤退后旧回调又把战斗弹窗拉起来 */
+function clearBattleRuntime() {
+  if (!battle) return;
+  if (battle.timer) clearInterval(battle.timer);
+  if (battle.respawnTimer) clearTimeout(battle.respawnTimer);
+  if (battle.reviveClock) clearInterval(battle.reviveClock);
+  battle.timer = null; battle.respawnTimer = null; battle.reviveClock = null;
+}
+/* 清掉 DOM 上残留的战斗弹窗节点（含动画收尾中未移除的孤儿），防止第二层闪现 */
+function purgeBattleCards() {
+  document.querySelectorAll('.battle-card').forEach(n => n.remove());
+}
 function respawnNext() {
   if (!battle || battle.result) return;
   clearRespawn();
@@ -3429,9 +3684,10 @@ function clearFloatLayer() { const l = document.getElementById('bs-float-layer')
 
 function endBattle() {
   if (!battle) return;
-  clearRespawn(); clearRevive();
+  clearBattleRuntime();
   battle = null;
   closeModal();
+  purgeBattleCards();
   document.body.classList.remove('battle-open');
   clearFloatLayer();
   renderDungeon();
@@ -3475,9 +3731,10 @@ function autoRevive() {
 }
 function fleeBattle() {
   if (!battle) return;
-  clearInterval(battle.timer); clearRespawn(); clearRevive();
+  clearBattleRuntime();
   battle = null;
   closeModal();
+  purgeBattleCards();
   document.body.classList.remove('battle-open');
   clearFloatLayer();
   renderDungeon();
@@ -3593,6 +3850,7 @@ function renderGod() {
   page.querySelectorAll('[data-gpage]').forEach(b => b.onclick = () => { godRosterPage += +b.dataset.gpage; renderGod(); });
   page.querySelectorAll('[data-baggod]').forEach(b => b.onclick = () => { godBagOpen = !godBagOpen; renderGod(); });
   page.querySelectorAll('[data-loadgod]').forEach(b => b.onclick = () => { loadGodFromBag(b.dataset.loadgod); renderGod(); });
+  page.querySelectorAll('[data-revert]').forEach(b => b.onclick = (e) => { e.stopPropagation(); revertGodToBag(b.dataset.revert); });
   const up = page.querySelector('[data-upgrade]'); if (up) up.onclick = () => godUpgrade(godAuto);
   const au = page.querySelector('[data-auto]'); if (au) au.onchange = () => godAuto = au.checked;
   window.scrollTo(0, sy);
@@ -3651,7 +3909,7 @@ function godFormationHtml() {
     return `<div class="god-row ${q} ${g.uid === godSelUid ? 'sel' : ''} ${eq >= 0 ? 'eq' : ''}" data-uid="${g.uid}">
       <div class="gr-ico"><img src="${d.img}" alt=""></div>
       <div class="gr-info"><div class="gr-name">${escapeHtml(d.name)}</div><div class="gr-meta">${g.rank}重${g.star}星 · Lv.${godLevel(g)}</div></div>
-      ${eq >= 0 ? `<span class="gr-badge ${eq === 0 ? 'main' : ''}">${eq === 0 ? '主天神' : '上阵'}</span>` : '<span class="gr-arr">›</span>'}
+      ${eq >= 0 ? `<span class="gr-badge ${eq === 0 ? 'main' : ''}">${eq === 0 ? '主天神' : '上阵'}</span>` : `<button class="god-revert" data-revert="${g.uid}">还原</button>`}
     </div>`;
   }).join('');
   const bagList = bagGodItems();
@@ -3682,15 +3940,34 @@ function godFormationHtml() {
     ${bagFold}
   </div>
   <div class="god-stat-panels">
-    ${statPanelHtml('天神总属性', '所有上阵天神 100% 释放', total)}
-    ${statPanelHtml('可转化属性', '附加到角色（主 100% / 副 50%）', conv)}
+    ${statPanelHtml('天神总属性', '所有上阵天神 100% 释放', total, false)}
+    ${statPanelHtml('可转化属性', '附加到角色（主 100% / 副 50%）', conv, true)}
   </div>`;
 }
-function statPanelHtml(title, sub, st) {
-  const rows = GOD_STAT_SHOW.map(k => `<div class="gs-row"><span class="gsr-label">${GOD_STAT_LABEL[k]}</span><span class="gsr-val">+${st[k] || 0}</span></div>`).join('');
-  return `<div class="card gstat">
+const GOD_SIX = ['str','agi','con','int','spi','luck'];
+const GOD_BAT = ['hp','patk','pdef','mdef'];
+const GOD_BAT_COLOR = { hp:'v-green', patk:'v-red', pdef:'v-blue', mdef:'v-blue' };
+function statPanelHtml(title, sub, st, primary) {
+  const sixRow = k => {
+    const v = st[k] || 0;
+    return `<div class="gs-row">
+      <span class="gs-left"><span class="gs-sock"><img src="${L}${STONE_IMG[k]}.png" alt=""></span><span class="gsr-label">${GOD_STAT_LABEL[k]}</span></span>
+      <span class="gsr-val${v === 0 ? ' zero' : ''}">+${v}</span>
+    </div>`;
+  };
+  const batRow = k => {
+    const v = st[k] || 0; const c = GOD_BAT_COLOR[k];
+    return `<div class="gs-row">
+      <span class="gs-left"><span class="gs-dot ${c}"></span><span class="gsr-label">${GOD_STAT_LABEL[k]}</span></span>
+      <span class="gsr-val ${c}${v === 0 ? ' zero' : ''}">+${v}</span>
+    </div>`;
+  };
+  return `<div class="card gstat${primary ? ' primary' : ''}">
     <div class="gstat-head"><div class="gstat-title">${title}</div><div class="gstat-sub">${sub}</div></div>
-    <div class="gstat-grid">${rows}</div>
+    <div class="gs-sec">六维属性</div>
+    <div class="gstat-grid">${GOD_SIX.map(sixRow).join('')}</div>
+    <div class="gs-sec">战斗属性</div>
+    <div class="gstat-grid">${GOD_BAT.map(batRow).join('')}</div>
   </div>`;
 }
 function godSlotTap(i) {
@@ -3901,7 +4178,12 @@ function init() {
   setInterval(save, 5000);
   /* 顶部横幅背景轮换：5 秒一切，1.2s 交叉淡入；原图由 CSS 背景保留原始渲染 */
   const tbBg = document.querySelector('.tb-bg');
-  setInterval(() => { if (tbBg) tbBg.classList.toggle('on'); }, 5000);
+  const topbar = document.querySelector('.topbar');
+  setInterval(() => {
+    if (!tbBg) return;
+    tbBg.classList.toggle('on');
+    if (topbar) topbar.classList.toggle('bg-on', tbBg.classList.contains('on'));
+  }, 5000);
 }
 init();
 </script>
