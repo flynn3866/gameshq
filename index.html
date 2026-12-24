@@ -275,10 +275,10 @@ img{display:block;}
    ============================================================ */
 .equip-wrap{display:flex;justify-content:center;padding:6px 0 2px;}
 .equip-grid{display:grid;grid-template-columns:repeat(4,auto);gap:12px 18px;justify-content:center;}
-.equip-card{position:relative;overflow:hidden;background:linear-gradient(160deg,#35283d 0%,#241f2b 100%);}
+.equip-card{position:relative;overflow:hidden;background:radial-gradient(ellipse 88% 100% at 50% 38%,rgba(214,178,102,.22),rgba(214,178,102,0) 62%),linear-gradient(160deg,#35283d 0%,#241f2b 100%);}
 .equip-card::before{
   content:'';position:absolute;inset:0;pointer-events:none;
-  background:url("logos/renwu_bg.jpg") center top/cover no-repeat;
+  background:url("logos/renwu_bg.png") center/auto 105% no-repeat;
   opacity:.6;
 }
 .equip-card>*{position:relative;z-index:1;}
@@ -506,6 +506,28 @@ img{display:block;}
 }
 #toast.show{opacity:1;transform:translate(-50%,0);}
 .toast-dot{flex:none;width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,#f2d488,#caa154);box-shadow:0 0 6px rgba(242,212,136,.7);}
+#toast.ok{border-color:rgba(55,153,111,.42);background:linear-gradient(180deg,rgba(30,48,40,.95),rgba(20,34,28,.95));}
+#toast.ok .toast-dot{background:linear-gradient(135deg,#86dcae,#37996f);box-shadow:0 0 7px rgba(55,153,111,.85);}
+#toast.ok .toast-msg{color:#c4ecd8;}
+#toast.bad{border-color:rgba(217,72,63,.42);background:linear-gradient(180deg,rgba(52,30,30,.95),rgba(36,22,22,.95));}
+#toast.bad .toast-dot{background:linear-gradient(135deg,#ef8a82,#d9483f);box-shadow:0 0 7px rgba(217,72,63,.85);}
+#toast.bad .toast-msg{color:#f7c6c2;}
+
+/* 天神突破中央弹层 */
+#god-break{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;}
+#god-break.show{animation:gbShow 1.45s ease forwards;}
+#god-break .gb-mask{position:absolute;inset:0;background:rgba(18,16,20,.5);}
+#god-break .gb-core{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;animation:gbCore .5s cubic-bezier(.2,.9,.3,1.15);}
+#god-break .gb-glow{position:absolute;left:50%;top:50%;width:260px;height:260px;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(23,168,118,.62) 0%,rgba(15,122,77,.32) 40%,rgba(15,122,77,.08) 58%,transparent 70%);
+  filter:blur(6px);}
+#god-break .gb-title{position:relative;font-size:32px;font-weight:900;letter-spacing:6px;white-space:nowrap;
+  background:linear-gradient(180deg,#fff8e8 0%,#f2d488 48%,#caa154 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.45)) drop-shadow(0 0 10px rgba(23,168,118,.85)) drop-shadow(0 0 22px rgba(15,122,77,.5));}
+#god-break .gb-sub{position:relative;color:#c9ecd9;font-size:12px;letter-spacing:2px;text-shadow:0 1px 4px rgba(0,0,0,.55),0 0 10px rgba(23,168,118,.4);}
+@keyframes gbShow{0%{opacity:0;}14%{opacity:1;}80%{opacity:1;}100%{opacity:0;}}
+@keyframes gbCore{0%{transform:scale(.4);}100%{transform:scale(1);}}
 
 /* ---------- 主页 ---------- */
 .hero{
@@ -876,8 +898,18 @@ img{display:block;}
 .gsr-val.v-blue{color:var(--blue);}
 /* 槽位卡 */
 .god-select{display:flex;align-items:center;gap:14px;padding:4px 2px;}
-.god-select .gs-ico.big{width:70px;height:70px;border-radius:10px;}
-.god-select .gs-ico.big img{width:62px;height:62px;}
+.god-select .gs-ico.big{width:60px;height:60px;flex:none;border-radius:8px;padding:2px;
+  background:linear-gradient(145deg,#d4ac5e 0%,#a9792f 100%);
+  border:1px solid rgba(169,121,47,.45);
+  box-shadow:0 0 0 2px #eccf82,0 0 0 3px #8a6226,0 0 0 5px rgba(124,47,58,.16),
+    inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 1px rgba(90,60,20,.4),
+    inset 1px 0 1px rgba(255,255,255,.25),inset -1px 0 1px rgba(90,60,20,.22),
+    0 3px 8px rgba(124,47,58,.22);}
+.god-select .gs-ico.big .gs-base{width:100%;height:100%;display:flex;align-items:center;justify-content:center;border-radius:5px;overflow:hidden;
+  box-shadow:inset 0 2px 5px rgba(35,37,42,.26),inset 0 -1px 0 rgba(255,255,255,.55);}
+.god-select .gs-ico.big .gs-base.seal{background:radial-gradient(120% 120% at 32% 26%,#f3eeff 0%,#e6ddf7 58%,#d9cdf0 100%);}
+.god-select .gs-ico.big .gs-base.rune{background:radial-gradient(120% 120% at 32% 26%,#fdf6e6 0%,#f2e5c6 58%,#e8d7ae 100%);}
+.god-select .gs-ico.big .gs-base img{width:48px;height:48px;filter:drop-shadow(0 1px 1px rgba(35,37,42,.22));}
 .god-select .gr-info{flex:1;min-width:0;}
 .god-select .gs-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
 .god-select .gr-name{font-size:13px;font-weight:800;}
@@ -889,9 +921,9 @@ img{display:block;}
 .gu-exp{display:flex;align-items:center;gap:8px;margin-top:12px;}
 .gu-stage{flex:none;font-size:9px;font-weight:800;letter-spacing:.3px;padding:3px 9px;border-radius:6px;background:var(--brand-soft);color:var(--brand);}
 .gu-exp-track{flex:1;height:12px;border-radius:999px;
-  background:linear-gradient(180deg,#fdfaf3,#f8f2e6);
-  border:1px solid rgba(202,161,84,.20);
-  box-shadow:inset 0 1px 2px rgba(120,90,40,.10);overflow:hidden;}
+  background:linear-gradient(180deg,#eceef1,#e3e6ea);
+  border:1px solid rgba(120,124,134,.18);
+  box-shadow:inset 0 1px 2px rgba(80,84,96,.12);overflow:hidden;}
 .gu-exp-fill{height:100%;border-radius:999px;
   background:linear-gradient(180deg,#f4d47c 0%,#e9b94b 38%,#a8741f 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 2px rgba(90,55,10,.35), 0 0 6px rgba(233,185,75,.35);}
@@ -901,8 +933,8 @@ img{display:block;}
 .gu-exp-txt{font-size:10px;font-weight:700;color:var(--ink-2);flex:none;}
 .gu-slot{display:flex;align-items:center;gap:14px;padding:10px 4px;}
 .gu-slot.empty{justify-content:flex-start;gap:14px;text-align:left;}
-.gu-slot.empty .gs-ico.big{background:linear-gradient(180deg,#eef0f2,#e6e9ec);border:1px solid #d9dce0;
-  box-shadow:inset 0 1px 2px rgba(35,37,42,.10),inset 0 -1px 0 rgba(255,255,255,.6);}
+.gu-slot.empty .gs-ico.big{background:linear-gradient(180deg,#f2ead9,#ece2cb);border-color:rgba(201,160,74,.55);
+  box-shadow:inset 0 1px 2px rgba(90,60,20,.12),inset 0 -1px 0 rgba(255,255,255,.6),0 0 0 1px rgba(201,160,74,.18);}
 .gu-slot-txt{display:flex;flex-direction:column;gap:4px;}
 .gu-slot-title{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:.3px;}
 .gu-slot-sub{font-size:10px;color:var(--ink-3);}
@@ -946,18 +978,26 @@ img{display:block;}
 .god-strip{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none;}
 .god-strip::-webkit-scrollbar{display:none;}
 .god-strip-item{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative;width:56px;cursor:pointer;}
-.god-strip-item .gs-ico{width:50px;height:50px;}
-.god-strip-item .gs-ico img{width:44px;height:44px;}
+.god-strip-item .gs-ico{width:46px;height:46px;}
+.god-strip-item .gs-ico img{width:40px;height:40px;}
 .god-strip-item:not(.sel){opacity:.82;}
+.god-strip-item.main{opacity:1;}
 .god-strip-item.sel .gs-ico{border-color:var(--brand);box-shadow:0 0 0 2px rgba(124,47,58,.22),0 4px 10px rgba(124,47,58,.18),inset 0 1px 2px rgba(35,37,42,.08);}
+/* 主天神：暗金双层边框 + 金色等级 + 六芒星徽 */
+.god-strip-item.main .gs-ico{border:1px solid rgba(169,121,47,.5);
+  box-shadow:0 0 0 1.5px #eccf82,0 0 0 2.5px #8a6226,0 2px 6px rgba(124,47,58,.18);}
+.god-strip-item.main .gs-ico img{width:38px;height:38px;}
+.god-strip-item.main .gs-lv{color:var(--gold);font-weight:800;}
+.gs-main-star{position:absolute;top:1px;right:2px;z-index:2;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3));}
 .gs-lv{font-size:9px;font-weight:700;color:var(--ink-2);}
 .god-strip-item.sel .gs-lv{color:var(--brand);}
 .gs-dot-eq{position:absolute;top:2px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--gold);border:1.5px solid #fff;box-shadow:0 1px 2px rgba(0,0,0,.25);}
 /* 固定 5 格材料凹槽 */
 .gu-slots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px;}
 .gslot{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;}
-.gslot .slot{width:100%;aspect-ratio:1;max-width:52px;}
+.gslot .slot{width:40px;height:40px;max-width:40px;}
 .gslot .slot.empty{background:#f2f4f6;border-color:#e6e9ec;}
+.gslot .slot .count.bad{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.5);}
 .gslot-name{font-size:9px;color:var(--ink-3);text-align:center;white-space:nowrap;max-width:100%;}
 .slot.no{border-color:rgba(124,47,58,.30);background:linear-gradient(180deg,#fbf3f3,#f7ecec);}
 .slot .count.bad{color:#c0392b;text-shadow:0 1px 1px rgba(255,255,255,.7);}
@@ -1015,10 +1055,11 @@ body.battle-open .stat-fab{display:none;}
 .pk-section-title::before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold-bright);margin-right:6px;vertical-align:1px;}
 
 /* 属性浮层弹窗（独立作用域，不影响物品/仓库/天神等其他弹窗） */
-.modal-peek{background:linear-gradient(180deg,#fff 0%,#fdfbfb 100%);border:1px solid #e8e4e6;}
-.peek-topbar{height:3px;margin:-14px -14px 12px;border-radius:var(--r-lg) var(--r-lg) 0 0;
+.modal-peek{background:linear-gradient(180deg,#fff 0%,#fdfbfb 100%);border:1px solid #e8e4e6;
+  width:min(336px,92vw);padding:16px;}
+.peek-topbar{height:3px;margin:-16px -16px 12px;border-radius:var(--r-lg) var(--r-lg) 0 0;
   background:linear-gradient(90deg,var(--brand) 0%,var(--gold-bright) 100%);}
-.peek-head{display:flex;align-items:center;gap:10px;padding-bottom:11px;margin-bottom:12px;border-bottom:1px solid #eee7ea;}
+.peek-head{display:flex;align-items:center;gap:10px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #eee7ea;}
 .peek-badge{width:38px;height:38px;border-radius:6px;flex:none;background:#2a2420;border:1px solid rgba(169,121,47,.4);
   display:flex;align-items:center;justify-content:center;
   box-shadow:inset 0 1px 2px rgba(255,255,255,.14),0 2px 5px rgba(0,0,0,.18);}
@@ -1034,8 +1075,43 @@ body.battle-open .stat-fab{display:none;}
 .modal-peek .pk-section-title::before{content:'';width:3px;height:9px;border-radius:2px;background:var(--gold-bright);margin:0;}
 .modal-peek .pk-section + .pk-section{border-top:1px solid #f0f1f4;padding-top:12px;}
 .modal-peek .attr-cell .ac-v{font-size:18px;margin-top:8px;}
+.modal-peek .attr-grid{gap:9px;}
+.modal-peek .attr-cell{gap:5px;padding:11px 10px;}
+.modal-peek .ac-top{align-items:center;}
+.modal-peek .ac-v{margin-top:1px;line-height:1.08;}
+.modal-peek .pk-section{margin-bottom:10px;}
+.modal-peek .pk-section + .pk-section{padding-top:10px;}
+.modal-peek .bt-groups{gap:10px;}
+.modal-peek .bt-group{gap:8px;}
+.modal-peek .bt-group + .bt-group{border-top:1px solid #eceef1;padding-top:9px;}
+.modal-peek .bt-gtitle{gap:7px;}
+.modal-peek .bt-gtitle::before{height:10px;}
+.modal-peek .bt-cols{gap:8px 16px;}
+.modal-peek .peek-badge{background:linear-gradient(160deg,#3c312a 0%,#282019 100%);
+  border:1px solid rgba(202,161,84,.45);
+  box-shadow:inset 0 1px 2px rgba(255,238,205,.16), inset 0 -1px 2px rgba(0,0,0,.3), 0 2px 6px rgba(60,40,20,.25);}
+.modal-peek .peek-close{background:linear-gradient(160deg,#fff,#f4efe6);border-color:rgba(169,121,47,.3);}
 @keyframes peekIn{0%{opacity:0;transform:translate(-50%,-46%) scale(.94);}100%{opacity:1;transform:translate(-50%,-50%) scale(1);}}
 .modal-peek{animation:peekIn .34s cubic-bezier(.2,.9,.3,1.15);}
+
+/* 战斗内深色磨砂变体：与深紫黑战斗板同色系，浅字+淡彩芯片保可读 */
+.modal-peek.dark{background:linear-gradient(180deg,#2b2433 0%,#1a1620 100%);border:1px solid rgba(202,161,84,.28);
+  box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);}
+.modal-peek.dark .peek-head{border-bottom:1px solid rgba(255,255,255,.08);}
+.modal-peek.dark .ph-name{color:#f3ece2;}
+.modal-peek.dark .ph-sub{color:rgba(230,222,210,.55);}
+.modal-peek.dark .peek-close{color:#caa154;background:rgba(255,255,255,.08);border:1px solid rgba(202,161,84,.35);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.3);}
+.modal-peek.dark .pk-section + .pk-section{border-top:1px solid rgba(255,255,255,.08);}
+.modal-peek.dark .attr-cell{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 3px 9px rgba(0,0,0,.18);}
+.modal-peek.dark .attr-cell .ac-v{color:#f0ebe3;}
+.modal-peek.dark .bt-group + .bt-group{border-top:1px solid rgba(255,255,255,.12);}
+.modal-peek.dark .bt-k{color:rgba(230,224,214,.7);}
+.modal-peek.dark .bt-v.v-ink{color:#f0ebe3;}
+.modal-peek.dark .bt-v.v-gray{color:rgba(230,224,214,.55);}
+.modal-peek.dark .bt-v.v-blue{color:#7ea8e8;}
+.modal-peek.dark .bt-v.v-green{color:#5fc79a;}
 
 /* ===== 方案B · RPG 战斗舞台 ===== */
 .battle-card{
@@ -1093,7 +1169,14 @@ body.battle-open .bless-emblem{
 .bs-av-boss{border:1.5px solid rgba(217,72,63,.65);box-shadow:0 0 16px rgba(217,72,63,.3);}
 .bs-av-elite{border:1.5px solid rgba(168,123,216,.6);box-shadow:0 0 12px rgba(168,123,216,.28);}
 .bs-av-normal{border:1.5px solid rgba(148,158,170,.4);}
-.bs-av-self{border:1.5px solid rgba(126,160,211,.5);}
+.bs-av-self{position:relative;border:1.5px solid rgba(202,161,84,.55);cursor:pointer;
+  box-shadow:0 0 12px rgba(202,161,84,.22), inset 0 1px 0 rgba(255,255,255,.18);
+  transition:transform .12s ease, box-shadow .12s ease;}
+.bs-av-self:active{transform:scale(.92);}
+.av-peek-hint{position:absolute;top:-5px;right:-5px;width:14px;height:14px;border-radius:50%;
+  background:linear-gradient(135deg,#caa154,#a9792f);color:#fff;font-size:9px;font-weight:800;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 5px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.35);}
 .bs-ev{flex:1;min-width:0;}
 .bs-ev-name{display:flex;align-items:center;gap:4px;color:#fff;font-weight:700;font-size:13px;letter-spacing:.3px;}
 .bs-ev-name .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
@@ -1109,8 +1192,11 @@ body.battle-open .bless-emblem{
 .bs-hud-side.self .lv-badge{color:#f3f8ff;background:linear-gradient(180deg,#6397dc 0%,#3a68ad 55%,#2c5290 100%);border:1px solid rgba(176,208,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(20,40,80,.25),0 1px 4px rgba(40,80,140,.45);}
 .bs-hud-side.enemy .lv-badge{color:#fff0ee;background:linear-gradient(180deg,#e26a5e 0%,#b84238 55%,#932c27 100%);border:1px solid rgba(244,158,148,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(80,15,12,.25),0 1px 4px rgba(150,45,40,.42);}
 .bs-hp{margin-top:7px;}
-.bs-hp .hp-bar{position:relative;height:14px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.28);}
-.bs-hp .hp-bar::before{content:'';position:absolute;left:1px;right:1px;top:1px;height:42%;border-radius:999px 999px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0));pointer-events:none;}
+.bs-hp .hp-bar{position:relative;height:14px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(10,8,14,.5),rgba(20,16,26,.28));
+  border:1px solid rgba(0,0,0,.30);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.45), inset 0 -1px 1px rgba(255,255,255,.06);overflow:hidden;}
+.bs-hp .hp-bar::before{content:'';position:absolute;left:1px;right:1px;top:1px;height:42%;border-radius:999px 999px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0));pointer-events:none;}
 .bs-hp .hp-bar i{transition:width .35s ease;}
 .bs-hud-side.enemy .hp-bar i{
   background:linear-gradient(180deg,#f08a7e 0%,#d05046 38%,#8f2722 100%);
@@ -1118,8 +1204,11 @@ body.battle-open .bless-emblem{
 }
 .hp-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;letter-spacing:.2px;text-shadow:0 1px 2px rgba(0,0,0,.65);font-variant-numeric:tabular-nums;}
 .bs-vit{margin-top:4px;}
-.bs-vit .vit-bar{position:relative;height:10px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.28);}
-.bs-vit .vit-bar::before{content:'';position:absolute;left:1px;right:1px;top:1px;height:42%;border-radius:999px 999px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0));pointer-events:none;}
+.bs-vit .vit-bar{position:relative;height:10px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(10,8,14,.5),rgba(20,16,26,.28));
+  border:1px solid rgba(0,0,0,.30);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.45), inset 0 -1px 1px rgba(255,255,255,.06);overflow:hidden;}
+.bs-vit .vit-bar::before{content:'';position:absolute;left:1px;right:1px;top:1px;height:42%;border-radius:999px 999px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0));pointer-events:none;}
 .bs-vit .vit-bar i{display:block;height:100%;border-radius:999px;
   background:linear-gradient(180deg,#f4d47c 0%,#e9b94b 38%,#a8741f 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 2px rgba(90,55,10,.35), 0 0 6px rgba(233,185,75,.35);
@@ -1193,16 +1282,38 @@ body.battle-open .bless-emblem{
 
 /* ===== 升级特效：金光冲天 ===== */
 #lvup-fx{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden;}
-.lvup-flash{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 62%,rgba(246,226,168,.5),rgba(246,226,168,0) 70%);animation:lvupFlash 1.6s ease forwards;}
-.lvup-beam-halo{position:absolute;width:130px;margin-left:-65px;filter:blur(10px);border-radius:50% 50% 0 0;background:linear-gradient(180deg,rgba(246,212,136,.5),rgba(242,180,80,.18) 55%,rgba(242,180,80,0) 90%);animation:lvupBeam 1.6s ease forwards;}
-.lvup-beam{position:absolute;width:60px;margin-left:-30px;filter:blur(4px);border-radius:50% 50% 0 0;background:linear-gradient(180deg,rgba(255,250,228,.98),rgba(246,212,136,.7) 45%,rgba(242,180,80,0) 90%);animation:lvupBeam 1.6s ease forwards;}
+.lvup-flash{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 62%,rgba(246,226,168,.5),rgba(246,226,168,0) 70%);animation:lvupFlash 2.8s ease forwards;}
+.lvup-beam-halo{position:absolute;width:130px;margin-left:-65px;filter:blur(10px);border-radius:50% 50% 0 0;background:linear-gradient(180deg,rgba(246,212,136,.5),rgba(242,180,80,.18) 55%,rgba(242,180,80,0) 90%);animation:lvupBeam 2.8s ease forwards;}
+.lvup-beam{position:absolute;width:60px;margin-left:-30px;filter:blur(4px);border-radius:50% 50% 0 0;background:linear-gradient(180deg,rgba(255,250,228,.98),rgba(246,212,136,.7) 45%,rgba(242,180,80,0) 90%);animation:lvupBeam 2.8s ease forwards;}
 .lvup-beam::before{content:'';position:absolute;left:50%;top:0;width:15px;height:100%;transform:translateX(-50%);background:linear-gradient(180deg,#fffdf2,rgba(255,246,214,0));filter:blur(1.5px);}
-.lvup-ring{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid rgba(246,226,168,.75);box-shadow:0 0 22px rgba(242,212,136,.45),inset 0 0 18px rgba(242,212,136,.35);animation:lvupRing 1.4s ease-out forwards;}
-.lvup-p{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff6d8,#e8b84a);box-shadow:0 0 6px rgba(242,212,136,.8);animation:lvupParticle 1.5s ease-out forwards;}
-.lvup-banner{position:absolute;left:50%;top:13%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;animation:lvupBanner 1.7s cubic-bezier(.2,.9,.3,1.2) forwards;}
+.lvup-ring{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid rgba(246,226,168,.75);box-shadow:0 0 22px rgba(242,212,136,.45),inset 0 0 18px rgba(242,212,136,.35);animation:lvupRing 2.2s ease-out forwards;}
+.lvup-p{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff6d8,#e8b84a);box-shadow:0 0 6px rgba(242,212,136,.8);animation:lvupParticle 2.1s ease-out forwards;}
+.lvup-banner{position:absolute;left:50%;top:13%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;animation:lvupBanner 2.4s cubic-bezier(.2,.9,.3,1.2) forwards;}
 .lvup-banner .lv-title{font-size:22px;font-weight:800;letter-spacing:3px;background:linear-gradient(180deg,#fff8e6,#e8b84a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(242,180,80,.55));}
 .lvup-banner .lv-sub{font-size:11px;font-weight:700;color:#f2d488;letter-spacing:.5px;background:rgba(30,24,18,.62);border:1px solid rgba(242,212,136,.35);border-radius:8px;padding:3px 10px;}
 .bs-sprite.lvup-pulse{animation:lvupPulse .7s ease 2;}
+
+/* ===== 女神祝福降临：圣光宽束变体（与升级金光同源不同形） ===== */
+#bless-fx{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden;}
+.bless-flash{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 18%,rgba(248,236,206,.45),rgba(248,236,206,0) 70%);animation:blessFlash 6.6s ease forwards;}
+.bless-beam{position:absolute;left:50%;top:0;width:170px;height:100%;margin-left:-85px;filter:blur(8px);border-radius:0 0 50% 50%;
+  background:linear-gradient(180deg,rgba(255,250,230,.55),rgba(246,214,140,.22) 55%,rgba(246,214,140,0) 90%);animation:blessBeam 6.6s ease forwards;}
+.bless-beam::before{content:'';position:absolute;left:50%;top:0;width:26%;height:100%;transform:translateX(-50%);
+  background:linear-gradient(180deg,rgba(255,253,244,.7),rgba(255,253,244,0));filter:blur(3px);}
+.bless-halo{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;
+  border:2px solid rgba(248,232,190,.6);box-shadow:0 0 26px rgba(242,212,136,.35),inset 0 0 20px rgba(242,212,136,.25);
+  animation:blessHalo 3.6s ease-out forwards;}
+.bless-p{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff8e6,#eec978);
+  box-shadow:0 0 6px rgba(242,212,136,.7);animation:blessParticle 4.6s ease-out forwards;}
+@keyframes blessFlash{0%{opacity:0}18%{opacity:1}70%{opacity:.9}100%{opacity:0}}
+@keyframes blessBeam{0%{opacity:0;transform:scaleY(.4)}15%{opacity:1;transform:scaleY(1)}70%{opacity:.85}100%{opacity:0;transform:scaleY(1.04)}}
+@keyframes blessHalo{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@keyframes blessParticle{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-120px) scale(1)}}
+.bless-goddess{position:absolute;left:50%;top:30%;transform:translate(-50%,0);display:flex;flex-direction:column;align-items:center;gap:9px;width:200px;max-width:62vw;z-index:2;animation:blessGoddess 6.6s ease forwards;}
+.bless-goddess::before{content:'';position:absolute;left:50%;top:42%;width:150%;padding-bottom:150%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(246,214,140,.34),rgba(246,214,140,0) 68%);filter:blur(6px);z-index:-1;}
+.bless-goddess .bg{width:100%;height:auto;border-radius:16px;display:block;mask-image:radial-gradient(ellipse 64% 62% at 50% 44%,#000 52%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 64% 62% at 50% 44%,#000 52%,transparent 80%);}
+.bless-goddess .bg-cap{font-size:11px;font-weight:700;letter-spacing:1px;color:#ffe9b8;background:rgba(58,40,14,.42);border:1px solid rgba(242,212,136,.35);border-radius:8px;padding:3px 10px;text-shadow:0 1px 4px rgba(60,40,10,.6);}
+@keyframes blessGoddess{0%{opacity:0;transform:translate(-50%,10px) scale(.86);}12%{opacity:1;transform:translate(-50%,0) scale(1);}82%{opacity:1;transform:translate(-50%,0) scale(1);}100%{opacity:0;transform:translate(-50%,-6px) scale(.95);}}
 @keyframes lvupFlash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
 @keyframes lvupBeam{0%{opacity:0;transform:scaleY(.4)}20%{opacity:1;transform:scaleY(1)}75%{opacity:.9}100%{opacity:0;transform:scaleY(1.05)}}
 @keyframes lvupRing{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.7);opacity:0}}
@@ -1359,6 +1470,7 @@ body.battle-open .bless-emblem{
 <div class="modal-mask" id="modal-mask" style="display:none"></div>
 <div class="float-layer" id="float-layer"></div>
 <div id="toast"></div>
+<div id="god-break"></div>
 
 <script>
 'use strict';
@@ -1953,6 +2065,15 @@ function refreshHp() {
   const b = calcBattle();
   state.char.hp = Math.min(state.char.hp || b.maxHp, b.maxHp);
 }
+function refreshTopGold() {
+  const tg = document.getElementById('top-gold');
+  if (tg && state.char) {
+    const n = state.char.gold, c = goldTierColor(n);
+    tg.textContent = fmtGold(n);
+    tg.style.color = c;
+    tg.style.textShadow = 'none';
+  }
+}
 
 /* 女神祝福：充能 30 分钟 → 爆发 10 分钟 → 归零重蓄 */
 const GODDESS_CHARGE_MS = 60 * 60 * 1000;
@@ -2092,13 +2213,13 @@ const MOB_KIND_MUL = {
 };
 /* 怪物头像：默认小怪 + 各副本 BOSS / 指定小怪专属图 */
 const MOB_IMG = {
-  normalDefault: L + '怪物.png',
-  normal: { desert: L + '沙漠之渊小怪.jpg' },
+  normalDefault: L + 'nvsh_mubiao.png',
+  normal: {},
   boss: {
-    water:    L + '龙-弗利泽迈格.png',
-    zodiac:   L + '星座-迪奥斯 艾希尔.png',
-    pirate:   L + '海盗船长.png',
-    abyss:    L + '异界魔王克里普特.png',
+    water:    L + 'nvsh_mubiao.png',
+    zodiac:   L + 'nvsh_mubiao.png',
+    pirate:   L + 'nvsh_mubiao.png',
+    abyss:    L + 'nvsh_mubiao.png',
     illusion: L + '目标头像.png'
   }
 };
@@ -2292,6 +2413,7 @@ let currentTab = 'home';
 let bagTab = 0;
 let selectedJob = 'fighter';
 let modalCard = null;
+let battleShell = null;
 let modalScrollY = 0;
 let modalRemoveTimer = null;
 
@@ -2310,12 +2432,25 @@ function escapeHtml(s) {
 }
 
 let toastTimer = null;
-function toast(msg) {
+function toast(msg, type) {
   const t = document.getElementById('toast');
-  t.innerHTML = `<span class="toast-dot"></span><span>${escapeHtml(msg)}</span>`;
+  t.classList.remove('ok', 'bad');
+  if (type === 'ok') t.classList.add('ok'); else if (type === 'bad') t.classList.add('bad');
+  t.innerHTML = `<span class="toast-dot"></span><span class="toast-msg">${escapeHtml(msg)}</span>`;
   t.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+}
+let godBreakTimer = null;
+function showGodBreak(title, sub) {
+  const el = document.getElementById('god-break');
+  if (!el) return;
+  el.innerHTML = `<div class="gb-mask"></div><div class="gb-core"><div class="gb-glow"></div><div class="gb-title">${escapeHtml(title)}</div>${sub ? `<div class="gb-sub">${escapeHtml(sub)}</div>` : ''}</div>`;
+  el.classList.remove('show');
+  void el.offsetWidth;
+  el.classList.add('show');
+  clearTimeout(godBreakTimer);
+  godBreakTimer = setTimeout(() => { el.classList.remove('show'); el.innerHTML = ''; }, 1450);
 }
 
 /* 升级特效：金柱冲天 + 扩散金环 + 上浮金屑 + 顶部金匾 */
@@ -2343,11 +2478,11 @@ function levelUpFx(level, mainStatName) {
     p.className = 'lvup-p';
     const size = 3 + Math.random() * 5;
     const dx = Math.random() * 70 - 35;
-    p.style.cssText = `left:${ax + (Math.random() * 50 - 25)}px;top:${ay}px;width:${size}px;height:${size}px;--dx:${dx}px;animation-delay:${Math.random() * .35}s;animation-duration:${1.1 + Math.random() * .6}s;`;
+    p.style.cssText = `left:${ax + (Math.random() * 50 - 25)}px;top:${ay}px;width:${size}px;height:${size}px;--dx:${dx}px;animation-delay:${Math.random() * .35}s;animation-duration:${1.8 + Math.random() * .6}s;`;
     fx.appendChild(p);
   }
   if (sp) sp.classList.add('lvup-pulse');
-  setTimeout(() => { fx.remove(); if (sp) sp.classList.remove('lvup-pulse'); }, 1900);
+  setTimeout(() => { fx.remove(); if (sp) sp.classList.remove('lvup-pulse'); }, 3000);
 }
 
 function iconSVG(kind) {
@@ -2416,10 +2551,41 @@ function renderBlessBar() {
 function goddessTick() {
   if (!state || !state.char) return;
   const g = goddessState();
-  if (g.justBurst) toast('女神祝福降临：全属性加持 10 分钟');
+  if (g.justBurst) { toast('女神祝福降临：全属性加持 10 分钟'); blessBurstFx(); }
   else if (goddessPrevPhase === 'burst' && g.phase === 'charge') toast('女神祝福已结束，力量回归常态');
   goddessPrevPhase = g.phase;
   renderBlessBar();
+}
+const BLESS_GODDESSES = ['logos/女神祝福.png', 'logos/nszf_1.png'];
+let blessGoddessIdx = 0;
+function blessBurstFx() {
+  const old = document.getElementById('bless-fx');
+  if (old) old.remove();
+  const fx = document.createElement('div');
+  fx.id = 'bless-fx';
+  const cx = window.innerWidth / 2, cy = window.innerHeight * 0.36;
+  const goddessSrc = BLESS_GODDESSES[blessGoddessIdx];
+  blessGoddessIdx = (blessGoddessIdx + 1) % BLESS_GODDESSES.length;
+  fx.innerHTML = `
+    <div class="bless-flash"></div>
+    <div class="bless-beam"></div>
+    <div class="bless-halo" style="left:${cx}px;top:${cy}px;"></div>
+    <div class="bless-goddess" id="bless-goddess">
+      <img class="bg" src="${goddessSrc}" alt="女神祝福">
+      <div class="bg-cap">女神祝福 · 全属性加持</div>
+    </div>`;
+  document.body.appendChild(fx);
+  const goddessImg = fx.querySelector('.bless-goddess .bg');
+  goddessImg.onerror = () => { const g = document.getElementById('bless-goddess'); if (g) g.remove(); };
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('i');
+    p.className = 'bless-p';
+    const size = 3 + Math.random() * 4;
+    const dx = Math.random() * 80 - 40;
+    p.style.cssText = `left:${cx + (Math.random() * 70 - 35)}px;top:${cy}px;width:${size}px;height:${size}px;--dx:${dx}px;animation-delay:${Math.random() * 1.8}s;animation-duration:${3.6 + Math.random() * 1.6}s;`;
+    fx.appendChild(p);
+  }
+  setTimeout(() => fx.remove(), 6600);
 }
 
 function renderAll() {
@@ -2429,13 +2595,7 @@ function renderAll() {
   renderTabbar();
   renderBlessBar();
   ({ home:renderHome, bag:renderBag, dungeon:renderDungeon, boss:renderBoss, shop:renderShop, god:renderGod, wing:renderWing })[currentTab]();
-  const g = document.getElementById('top-gold');
-  if (g && state.char) {
-    const n = state.char.gold, c = goldTierColor(n);
-    g.textContent = fmtGold(n);
-    g.style.color = c;
-    g.style.textShadow = 'none';
-  }
+  refreshTopGold();
   // 重渲染后保持原滚动位置，并移除可能抢占焦点、引发滚动的元素
   window.scrollTo(0, sy);
   if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
@@ -2997,7 +3157,7 @@ function swapStorage(src, tgt) {
 function openModal(anchorEl, html) {
   // 取消上一轮弹窗的延迟收尾删除，并清掉动画收尾中残留的孤儿节点，避免旧定时器误删新弹窗
   if (modalRemoveTimer) { clearTimeout(modalRemoveTimer); modalRemoveTimer = null; }
-  document.querySelectorAll('.modal-card').forEach(n => n.remove());
+  document.querySelectorAll('.modal-card:not(.battle-card)').forEach(n => n.remove());
   const mask = document.getElementById('modal-mask');
   const card = document.createElement('div');
   card.className = 'modal-card';
@@ -3022,10 +3182,10 @@ function closeModal() {
   window.scrollTo(0, modalScrollY);
 }
 /* 全局悬浮属性浮层：有效六维 + 战斗属性，与首页同一套计算 */
-function openStatPeek() {
+function openStatPeek(dark) {
   if (!state.char) return;
   openModal(null, statPeekHtml());
-  if (modalCard) modalCard.classList.add('modal-peek');
+  if (modalCard) { modalCard.classList.add('modal-peek'); if (dark) modalCard.classList.add('dark'); }
 }
 function statPeekHtml() {
   const b = calcBattle(), eff = effectiveSix();
@@ -3392,8 +3552,8 @@ function ensureFloatLayer() {
     layer.className = 'bs-float-layer';
     document.body.appendChild(layer);
   }
-  if (modalCard) {
-    const r = modalCard.getBoundingClientRect();
+  if (battleShell) {
+    const r = battleShell.getBoundingClientRect();
     layer.style.left = r.left + 'px';
     layer.style.top = r.top + 'px';
     layer.style.width = r.width + 'px';
@@ -3402,8 +3562,8 @@ function ensureFloatLayer() {
   return layer;
 }
 
-function spriteP(){ return modalCard ? modalCard.querySelector('#bs-sprite-p') : null; }
-function spriteM(){ return modalCard ? modalCard.querySelector('#bs-sprite-m') : null; }
+function spriteP(){ return battleShell ? battleShell.querySelector('#bs-sprite-p') : null; }
+function spriteM(){ return battleShell ? battleShell.querySelector('#bs-sprite-m') : null; }
 
 function syncEnemySprite() {
   const m = battle.mob;
@@ -3428,7 +3588,7 @@ function syncSpriteAnim() {
 }
 
 function shakeScreen() {
-  const card = modalCard;
+  const card = battleShell;
   if (!card) return;
   card.classList.remove('shake');
   void card.offsetWidth;
@@ -3688,7 +3848,7 @@ function renderBattle() {
     <div class="bs-top">
       <div class="bs-hud">
         <div class="bs-hud-side self">
-          <div class="bs-avatar bs-av-self"><img src="${L}hero-warrior.png"></div>
+          <div class="bs-avatar bs-av-self" data-peek="self" role="button" aria-label="查看角色属性"><img src="${L}hero-warrior.png"><span class="av-peek-hint">✦</span></div>
           <div class="bs-ev">
             <div class="bs-ev-name"><span class="nm">${escapeHtml(state.char.name)}</span><span class="lv-badge">Lv.${state.char.level}</span><div class="bs-buffs">${buffs.join('')}</div></div>
             <div class="bs-hp"><div class="hp-bar"><i style="width:${pPct}%"></i><span class="hp-num">${fmtNum(battle.playerHp)}/${fmtNum(b.maxHp)}</span></div></div>
@@ -3784,38 +3944,40 @@ function renderBattle() {
       </div>`;
   }
 
-  if (!modalCard) {
+  if (!battleShell) {
     openModal(null, frameHtml + topHtml + arenaHtml + bottomHtml + resultHtml);
+    battleShell = modalCard;
     document.body.classList.add('battle-open');
     const mask = document.getElementById('modal-mask');
     if (mask) mask.onclick = null;
-    setTimeout(() => { if (modalCard) modalCard.classList.add('settled'); }, 400);
+    setTimeout(() => { if (battleShell) battleShell.classList.add('settled'); }, 400);
   } else {
-    const top = modalCard.querySelector('.bs-top');
-    const bottom = modalCard.querySelector('.bs-bottom');
+    const top = battleShell.querySelector('.bs-top');
+    const bottom = battleShell.querySelector('.bs-bottom');
     if (top) top.outerHTML = topHtml;
     if (bottom) bottom.outerHTML = bottomHtml;
-    const oldRes = modalCard.querySelector('.bs-result');
+    const oldRes = battleShell.querySelector('.bs-result');
     if (oldRes) oldRes.remove();
-    if (resultHtml) modalCard.insertAdjacentHTML('beforeend', resultHtml);
+    if (resultHtml) battleShell.insertAdjacentHTML('beforeend', resultHtml);
   }
   ensureFloatLayer();
   hydrateLogList();
   syncSpriteAnim();
-  modalCard.classList.add('battle-card');
-  modalCard.querySelectorAll('[data-act]').forEach(btn => btn.onclick = () => {
+  battleShell.classList.add('battle-card');
+  battleShell.querySelectorAll('[data-act]').forEach(btn => btn.onclick = () => {
     const a = btn.dataset.act;
     if (a === 'potion') cmdPotion();
     else if (a === 'flee') fleeBattle();
     else if (a === 'leave') endBattle();
   });
-  modalCard.querySelectorAll('[data-skill]').forEach(slot => slot.onclick = () => cmdSkill(slot.dataset.skill));
-  modalCard.querySelectorAll('[data-slot="equip"]').forEach(slot => slot.onclick = () => toast('装备切换将在后续版本开放'));
-  modalCard.querySelectorAll('.lf-chip').forEach(chip => chip.onclick = () => {
+  battleShell.querySelectorAll('[data-skill]').forEach(slot => slot.onclick = () => cmdSkill(slot.dataset.skill));
+  battleShell.querySelectorAll('[data-peek]').forEach(a => a.onclick = () => openStatPeek(true));
+  battleShell.querySelectorAll('[data-slot="equip"]').forEach(slot => slot.onclick = () => toast('装备切换将在后续版本开放'));
+  battleShell.querySelectorAll('.lf-chip').forEach(chip => chip.onclick = () => {
     const cat = chip.dataset.cat;
     battle.filter[cat] = !battle.filter[cat];
     chip.classList.toggle('on', battle.filter[cat]);
-    modalCard.querySelectorAll('#bs-log-list .bs-li').forEach(li => {
+    battleShell.querySelectorAll('#bs-log-list .bs-li').forEach(li => {
       li.classList.toggle('hide', !battle.filter[li.dataset.cat]);
     });
   });
@@ -3934,7 +4096,7 @@ function respawnNext() {
   battle.lastLog = `第 ${battle.wave} 只敌人出现，自动攻击进行中`;
   battle.over = false; battle.result = null;
   battle.nextPAtk = now + 500; battle.nextMAtk = now + 1200;
-  battle.strikeCdUntil = 0; battle.stormCdUntil = 0; battle.potionCdUntil = 0;
+  // 技能 / 药水冷却属于角色状态，换怪不重置，随角色持续倒计时
   renderBattle();
   battle.timer = setInterval(battleTick, 150);
 }
@@ -3944,6 +4106,7 @@ function endBattle() {
   if (!battle) return;
   clearBattleRuntime();
   battle = null;
+  battleShell = null;
   closeModal();
   purgeBattleCards();
   document.body.classList.remove('battle-open');
@@ -3991,6 +4154,7 @@ function fleeBattle() {
   if (!battle) return;
   clearBattleRuntime();
   battle = null;
+  battleShell = null;
   closeModal();
   purgeBattleCards();
   document.body.classList.remove('battle-open');
@@ -4255,13 +4419,18 @@ function godUpgradeHtml() {
   const list = sortedRoster();
   const g = godByUid(godUpUid);
   const fm = godFormation();
+  const mainUid = fm[0] || null;
   const strip = list.map(gg => {
     const d = godDef(gg), q = godKind(gg);
     const eq = fm.includes(gg.uid);
-    return `<div class="god-strip-item ${q} ${gg.uid === godUpUid ? 'sel' : ''}" data-upuid="${gg.uid}">
+    const isMain = gg.uid === mainUid;
+    const star = `<svg class="gs-main-star" viewBox="0 0 30 27" width="13" height="12" aria-hidden="true">
+      <polygon points="15,1.5 17.6,9.2 25.9,9.2 19.2,14 21.7,21.8 15,17 8.3,21.8 10.8,14 4.1,9.2 12.4,9.2" fill="#F1D35F" stroke="#C9A04A" stroke-width="1.2" stroke-linejoin="round"/>
+    </svg>`;
+    return `<div class="god-strip-item ${q} ${isMain ? 'main' : ''} ${gg.uid === godUpUid ? 'sel' : ''}" data-upuid="${gg.uid}">
       <div class="gs-ico ${q}"><img src="${d.img}" alt=""></div>
-      <span class="gs-lv">Lv.${godLevel(gg)}</span>
-      ${eq ? '<span class="gs-dot-eq"></span>' : ''}
+      <span class="gs-lv ${isMain ? 'main' : ''}">Lv.${godLevel(gg)}</span>
+      ${isMain ? star : (eq ? '<span class="gs-dot-eq"></span>' : '')}
     </div>`;
   }).join('');
   const stripCard = `<div class="card">
@@ -4313,7 +4482,7 @@ function godUpgradeHtml() {
 
   const slotCard = g ? `<div class="card">
     <div class="god-select ${q}">
-      <div class="gs-ico big ${q}"><img src="${d.img}" alt=""></div>
+      <div class="gs-ico big ${q}"><div class="gs-base ${q}"><img src="${d.img}" alt=""></div></div>
       <div class="gr-info">
         <div class="gs-head"><span class="gr-name">${escapeHtml(d.name)}</span><span class="gr-badge ${q}">${q === 'seal' ? '神印·紫' : '神符·金'}</span></div>
         <div class="gr-meta">${g.rank}重${g.star}星 · Lv.${godLevel(g)}/30</div>
@@ -4378,26 +4547,36 @@ function godUpgradeOnce() {
   deductMat('godPowerFragment', c.frag); deductMat('godCrystal', c.crystal);
   if (c.qfrag) deductMat(qk, c.qfrag);
   const lvlBefore = godLevel(g);
+  let succeeded = false, gain = 0;
   if (c.stage === 'cult') {
     // 概率培养：成功获得 5~10 经验；失败经验不变，无保底
-    const success = Math.random() * 100 < c.prob;
-    if (success) { const gain = 5 + Math.floor(Math.random() * 6); g.exp = Math.min(godExpNeed(g), g.exp + gain); }
+    succeeded = Math.random() * 100 < c.prob;
+    if (succeeded) { gain = 5 + Math.floor(Math.random() * 6); g.exp = Math.min(godExpNeed(g), g.exp + gain); }
   } else {
     // 破星 / 破重：100% 成功
     if (g.star < 5) g.star++; else { g.rank++; g.star = 0; }
     g.exp = 0;
   }
   save();
-  return { ok: true, stage: c.stage, broke: c.stage !== 'cult', leveled: godLevel(g) > lvlBefore };
+  return { ok: true, stage: c.stage, broke: c.stage !== 'cult', leveled: godLevel(g) > lvlBefore, succeeded, gain, rank: g.rank };
 }
 function godUpgrade(auto) {
   let guard = 30, last;
   do { last = godUpgradeOnce(); if (!last.ok) break; if (!auto) break; } while (auto && guard-- > 0);
-  if (!last.ok) { toast(last.reason); renderGod(); return; }
-  if (last.broke) toast(last.stage === 'brank' ? '破重成功' : '破星成功');
-  else if (last.leveled) toast('培养成功，经验增加');
-  else toast('培养失败，经验未增加');
-  refreshHp(); renderGod();
+  if (!last.ok) { toast(last.reason, 'bad'); renderGod(); return; }
+  if (last.broke) {
+    const label = last.stage === 'brank' ? '破重晋级' : '破星成功';
+    const g = godByUid(godUpUid);
+    const sub = g ? `${g.rank}重 ${g.star}星` : '';
+    if (auto) toast(label, 'ok');          // 自动模式免中央弹窗，仅轻提示
+    else showGodBreak(label, sub);
+  } else if (last.succeeded) {
+    // 4重及以上培养成功概率极低，中央光效弹窗提神；其余成功走轻量 toast
+    if (!auto && last.rank >= 4) showGodBreak('培养成功', `经验 +${last.gain}`);
+    else toast('培养成功，经验增加', 'ok');
+  }
+  else toast('培养失败，经验未增加', 'bad');
+  refreshHp(); renderGod(); refreshTopGold();
 }
 
 function shopBuyList() {
@@ -4519,7 +4698,7 @@ function init() {
     state.storage = stor;
   }
   renderAll();
-  document.getElementById('stat-fab').onclick = openStatPeek;
+  document.getElementById('stat-fab').onclick = () => openStatPeek();
   window.scrollTo(0, 0);
   goddessState();
   setInterval(goddessTick, 1000);
