@@ -740,7 +740,7 @@ img{display:block;}
 .wing-chip.worn .wc-tag{color:var(--gold);}
 .w-state-hint{margin-top:10px;text-align:center;font-size:11px;font-weight:700;color:var(--ink-3);background:var(--card-2);border:1px dashed var(--line);border-radius:8px;padding:9px 10px;}
 /* 单翼展示舞台 · 深色展示卡 */
-.wing-stage{position:relative;overflow:hidden;text-align:center;padding:16px 14px 14px;height:266px;display:flex;flex-direction:column;
+.wing-stage{position:relative;overflow:hidden;text-align:center;padding:16px 14px 14px;height:288px;display:flex;flex-direction:column;
   background:linear-gradient(180deg,#231d27 0%,#18141d 52%,#14111a 100%);
   border:1px solid rgba(202,161,84,.28);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 0 0 1px rgba(255,255,255,.04),0 8px 22px rgba(20,16,24,.22);}
@@ -773,8 +773,14 @@ img{display:block;}
 .ws-pedestal{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);width:130px;height:16px;border-radius:50%;
   background:radial-gradient(50% 50% at 50% 40%,rgba(255,255,255,.16) 0%,rgba(0,0,0,0) 70%);}
 /* 深色舞台上的弱化角标按钮 */
-.wing-stage .btn-ghost{background:rgba(255,255,255,.05);color:rgba(240,233,216,.62);border:1px solid rgba(202,161,84,.18);}
-.wing-stage .btn-ghost:active{background:rgba(255,255,255,.12);}
+.wing-stage .btn-ghost{
+  background:rgba(24,18,28,.58);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  color:rgba(246,238,224,.92);
+  border:1px solid rgba(202,161,84,.36);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 4px 12px rgba(15,10,18,.30);
+}
+.wing-stage .btn-ghost:active{background:rgba(40,30,44,.66);border-color:rgba(202,161,84,.5);}
 .wing-stage .btn:disabled{background:rgba(255,255,255,.10)!important;color:#8b919c!important;}
 .ws-action{position:relative;z-index:1;margin-top:0;padding:0;display:flex;justify-content:flex-end;align-items:center;min-height:24px;}
 .ws-action .btn{width:auto;min-width:0;height:auto;padding:4px 10px;font-size:12px;line-height:1.2;letter-spacing:0;font-weight:400;border-radius:7px;}
@@ -1191,7 +1197,7 @@ body.battle-open .stat-fab{display:none;}
   top:calc(var(--safe-top, 0px) + 10px);
   bottom:calc(var(--tabbar-h) + var(--bless-h) + var(--safe-bottom, 0px) + 10px);
   transform:translateX(-50%);
-  width:min(430px,96vw);padding:0;overflow:hidden;
+  width:min(430px,96vw);padding:0;overflow:hidden;max-height:none;height:auto;
   background:linear-gradient(180deg,#251f2e 0%,#161319 100%);
   border:1px solid rgba(202,161,84,.26);border-radius:var(--r-lg);
   box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
@@ -1206,6 +1212,9 @@ body.battle-open .bless-bar{bottom:calc(var(--safe-bottom, 0px));z-index:62;}
 body.battle-open .battle-card{bottom:calc(var(--bless-h) + var(--safe-bottom, 0px) + 10px);}
 /* 战斗沉浸底色：卡片四周与底部安全区不再透出浅色主页，避免底部空荡荡的浅色缺口 */
 body.battle-open, body.battle-open #app{background:#161319;}
+/* 战斗全程锁定背景滚动：隐藏的主页仍撑高文档，若解锁会冒出外层滚动条并连带弹层尺寸抖动 */
+body.battle-open{overflow:hidden;}
+body.battle-open #app{overflow:hidden;}
 /* 熄屏主页主体与顶部横幅（仅隐藏绘制，不卸载数据），杜绝浅色秘境卡片从舞台四周/女神条下方漏底 */
 body.battle-open .pages,
 body.battle-open .topbar{visibility:hidden;}
@@ -1301,8 +1310,20 @@ body.battle-open .bless-emblem{
     radial-gradient(circle, var(--aura,rgba(236,198,120,.34)) 0%, rgba(255,255,255,.08) 22%, transparent 55%),
     radial-gradient(circle, var(--aura,rgba(236,198,120,.26)) 0%, transparent 72%);
   filter:blur(6px);opacity:.92;}
+/* ===== 主天神脚下光环：神符=金，神印=紫 ===== */
+.ga-rune{--ga-deep:rgba(120,88,40,.5);--ga-mid:#E8C56A;--ga-hi:#FEFD80;--ga-pale:rgba(254,253,128,.55);--ga-glow:rgba(252,232,142,.5);}
+.ga-seal{--ga-deep:rgba(70,38,96,.5);--ga-mid:#C97BE6;--ga-hi:#FEB3FE;--ga-pale:rgba(254,179,254,.55);--ga-glow:rgba(190,120,220,.5);}
+.god-aura{position:absolute;left:50%;bottom:-23px;transform:translateX(calc(-50% + 6%));width:212%;height:86%;z-index:1;pointer-events:none;animation:gaPulse 3.2s ease-in-out infinite;}
+.god-aura .ga-glow{position:absolute;inset:-14%;border-radius:50%;background:radial-gradient(ellipse at 50% 62%,var(--ga-glow) 0%,var(--ga-deep) 44%,transparent 80%);filter:blur(11px);}
+.god-aura .ga-img{position:absolute;left:50%;bottom:0;width:100%;height:100%;transform:translateX(-50%);object-fit:contain;object-position:bottom center;}
+.god-aura .ga-sheen{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%) scaleY(.56);filter:blur(7px);mix-blend-mode:screen;}
+.god-aura .ga-sheen-a{width:100%;height:92%;background:conic-gradient(from 20deg,transparent 0deg,rgba(255,255,255,.28) 55deg,transparent 135deg,transparent 360deg);
+  -webkit-mask:radial-gradient(ellipse at center,transparent 62%,#000 69%,#000 83%,transparent 93%);mask:radial-gradient(ellipse at center,transparent 62%,#000 69%,#000 83%,transparent 93%);
+  animation:gaSpin 9s linear infinite;opacity:.7;}
+@keyframes gaSpin{to{transform:translate(-50%,-50%) scaleY(.6) rotate(360deg);}}
+@keyframes gaPulse{0%,100%{opacity:.88}50%{opacity:1}}
 .bs-sprite::after{content:'';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);width:80%;height:14px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 70%);filter:blur(3px);z-index:-1;}
-.bs-sprite img{object-fit:contain;border-radius:6px;}
+.bs-sprite img{position:relative;z-index:2;object-fit:contain;border-radius:6px;}
 #bs-sprite-m img{border-radius:6px;}
 .bs-sprite.idle{animation:bsIdle 2.6s ease-in-out infinite;}
 .bs-sprite.lunge-p{animation:bsLungeP .4s ease;}
@@ -1345,8 +1366,11 @@ body.battle-open .bless-emblem{
 /* 飘字：独立于战斗卡片的覆盖层，避免卡片重建时动画被重置 */
 .bs-float-layer{position:fixed;overflow:hidden;pointer-events:none;z-index:62;}
 .float-num{position:absolute;font-weight:800;letter-spacing:.5px;animation:floatUp 1.8s ease forwards;white-space:nowrap;transform:translateX(-50%);}
-.float-dmg{color:#fff;font-size:18px;text-shadow:0 2px 6px rgba(0,0,0,.7),0 0 2px rgba(0,0,0,.8);}
-.float-crit{color:#f6d98c;font-size:26px;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.7),0 0 16px rgba(242,180,80,.65);animation:critPop 1.8s ease forwards;}
+.float-dmg, .crit-num{font-family:"Arial Rounded MT Bold","PingFang SC","Microsoft YaHei",sans-serif;font-weight:900;font-style:normal;letter-spacing:.5px;}
+.float-dmg{color:#fff;font-size:18px;-webkit-text-stroke:1.2px #3B3834;text-shadow:0 0 5px rgba(255,255,255,.18),0 1px 2px rgba(0,0,0,.75),0 2px 4px rgba(0,0,0,.45);}
+.float-crit{display:flex;flex-direction:column;align-items:center;line-height:1.12;animation:critPop 1.8s ease forwards;}
+.crit-label{display:block;color:#f3f339;font-size:26px;font-weight:800;font-style:italic;letter-spacing:.5px;-webkit-text-stroke:1px #BE8A28;text-shadow:0 2px 3px rgba(120,70,10,.4);transform:scaleX(.86);}
+.crit-num{display:block;color:#ffffff;font-size:28px;margin-top:2px;-webkit-text-stroke:1.75px #3B3834;text-shadow:0 0 6px rgba(255,255,255,.22),0 1px 3px rgba(0,0,0,.7),0 2px 4px rgba(0,0,0,.4);}
 @keyframes critPop{0%{opacity:0;transform:translateX(-50%) translateY(10px) scale(.5)}25%{opacity:1;transform:translateX(-50%) translateY(0) scale(1.25)}45%{transform:translateX(-50%) translateY(-6px) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-70px) scale(1)}}
 .float-miss{color:#b9c0cc;font-size:14px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6);}
 .float-heal{color:#7ed3a6;font-size:17px;text-shadow:0 2px 6px rgba(0,0,0,.7);}
@@ -1354,15 +1378,15 @@ body.battle-open .bless-emblem{
 
 /* ===== 升级特效：金光冲天 ===== */
 #lvup-fx{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden;}
-.lvup-flash{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 62%,rgba(246,226,168,.5),rgba(246,226,168,0) 70%);animation:lvupFlash 2.8s ease forwards;}
-.lvup-beam-halo{position:absolute;width:130px;margin-left:-65px;filter:blur(10px);border-radius:50% 50% 0 0;background:linear-gradient(180deg,rgba(246,212,136,.5),rgba(242,180,80,.18) 55%,rgba(242,180,80,0) 90%);animation:lvupBeam 2.8s ease forwards;}
-.lvup-beam{position:absolute;width:60px;margin-left:-30px;filter:blur(4px);border-radius:50% 50% 0 0;background:linear-gradient(180deg,rgba(255,250,228,.98),rgba(246,212,136,.7) 45%,rgba(242,180,80,0) 90%);animation:lvupBeam 2.8s ease forwards;}
-.lvup-beam::before{content:'';position:absolute;left:50%;top:0;width:15px;height:100%;transform:translateX(-50%);background:linear-gradient(180deg,#fffdf2,rgba(255,246,214,0));filter:blur(1.5px);}
+.lvup-flash{position:absolute;inset:0;background:radial-gradient(55% 60% at 50% 78%,rgba(246,226,168,.5),rgba(246,226,168,0) 70%);animation:lvupFlash 2.8s ease forwards;}
+.lvup-beam-halo{position:absolute;width:136px;margin-left:-68px;filter:blur(10px);border-radius:50% 50% 0 0;transform-origin:bottom center;background:linear-gradient(0deg,rgba(246,212,136,.6),rgba(242,180,80,.16) 55%,rgba(242,180,80,0) 92%);animation:lvupBeam 2.8s ease forwards;}
+.lvup-beam{position:absolute;width:62px;margin-left:-31px;filter:blur(4px);border-radius:50% 50% 0 0;transform-origin:bottom center;background:linear-gradient(0deg,rgba(255,250,228,.98),rgba(246,212,136,.7) 45%,rgba(242,180,80,0) 92%);animation:lvupBeam 2.8s ease forwards;}
+.lvup-beam::before{content:'';position:absolute;left:50%;bottom:0;width:15px;height:100%;transform:translateX(-50%);background:linear-gradient(0deg,#fffdf2,rgba(255,246,214,0));filter:blur(1.5px);}
 .lvup-ring{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid rgba(246,226,168,.75);box-shadow:0 0 22px rgba(242,212,136,.45),inset 0 0 18px rgba(242,212,136,.35);animation:lvupRing 2.2s ease-out forwards;}
 .lvup-p{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff6d8,#e8b84a);box-shadow:0 0 6px rgba(242,212,136,.8);animation:lvupParticle 2.1s ease-out forwards;}
-.lvup-banner{position:absolute;left:50%;top:13%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;animation:lvupBanner 2.4s cubic-bezier(.2,.9,.3,1.2) forwards;}
-.lvup-banner .lv-title{font-size:22px;font-weight:800;letter-spacing:3px;background:linear-gradient(180deg,#fff8e6,#e8b84a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(242,180,80,.55));}
-.lvup-banner .lv-sub{font-size:11px;font-weight:700;color:#f2d488;letter-spacing:.5px;background:rgba(30,24,18,.62);border:1px solid rgba(242,212,136,.35);border-radius:8px;padding:3px 10px;}
+.lvup-caption{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;transform:translate(-50%,-100%);animation:lvupCaption 2.4s cubic-bezier(.2,.9,.3,1.2) forwards;}
+.lvup-caption .lv-tag{font-size:11px;font-weight:700;letter-spacing:3px;color:#ffe9b8;background:rgba(40,28,14,.5);border:1px solid rgba(242,212,136,.35);border-radius:999px;padding:2px 12px;text-shadow:0 1px 3px rgba(60,40,10,.7);white-space:nowrap;}
+.lvup-caption .lv-num{font-size:26px;font-weight:900;letter-spacing:1px;background:linear-gradient(180deg,#fffdf6 0%,#f7d878 55%,#e8a93f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 1px rgba(70,42,8,.85)) drop-shadow(0 3px 10px rgba(232,169,63,.55));white-space:nowrap;}
 .bs-sprite.lvup-pulse{animation:lvupPulse .7s ease 2;}
 
 /* ===== 女神祝福降临：圣光宽束变体（与升级金光同源不同形） ===== */
@@ -1403,10 +1427,10 @@ body.battle-open .bless-emblem{
   100%{opacity:0;transform:scale(.94);}
 }
 @keyframes lvupFlash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
-@keyframes lvupBeam{0%{opacity:0;transform:scaleY(.4)}20%{opacity:1;transform:scaleY(1)}75%{opacity:.9}100%{opacity:0;transform:scaleY(1.05)}}
+@keyframes lvupBeam{0%{opacity:0;transform:scaleY(.35)}20%{opacity:1;transform:scaleY(1)}75%{opacity:.9}100%{opacity:0;transform:scaleY(1.05)}}
 @keyframes lvupRing{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.7);opacity:0}}
 @keyframes lvupParticle{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-150px) scale(1)}}
-@keyframes lvupBanner{0%{opacity:0;transform:translate(-50%,-14px) scale(.8)}18%{opacity:1;transform:translate(-50%,0) scale(1.05)}30%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-8px) scale(1)}}
+@keyframes lvupCaption{0%{opacity:0;transform:translate(-50%,calc(-100% + 12px)) scale(.7);filter:blur(4px);}18%{opacity:1;filter:blur(0);transform:translate(-50%,-100%) scale(1.08);}30%{transform:translate(-50%,-100%) scale(1);}80%{opacity:1;}100%{opacity:0;transform:translate(-50%,calc(-100% - 8px)) scale(.98);}}
 @keyframes lvupPulse{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
 .float-exp{color:#8fc7ff;font-size:14px;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.7);}
 .float-drop{color:#c9a8ff;font-size:13px;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.7);}
@@ -1554,8 +1578,8 @@ body.battle-open .bless-emblem{
 <body>
 <div id="app">
   <header class="topbar">
-    <img class="tb-photo is-base" src="logos/header-banner.png" alt="">
-    <img class="tb-photo tb-bg" src="logos/bannder_1.png" alt="">
+    <img class="tb-photo is-base" src="logos/header-banner.jpg" alt="">
+    <img class="tb-photo tb-bg" src="logos/bannder_1.jpg" alt="">
     <div class="tb-id">
       <div class="tb-eyebrow">SHAIYA · 晓夜之歌</div>
       <div class="tb-title">神泣</div>
@@ -2081,6 +2105,8 @@ function unequipWing(key) {
  * 天神系统：花名册（已载入天神）+ 编队（上阵槽位，最多 4，首位为主天神）
  * ============================================================ */
 const GOD_SLOTS = 4, GOD_MAX_RANK = 5, GOD_MAX_STAR = 5;
+/* 脚下天神光环门槛：主天神达到 5 重（含）以上才显示金/紫光环 */
+const GOD_AURA_RANK = 5;
 const GOD_STAT_KEYS = ['str','agi','con','int','spi','luck','hp','vit','patk','pdef','mdef'];
 /* 等级 1~30 升级成功率（%）：神符=金，神印=紫；0重0星=等级0，5重5星=等级30 */
 const GOD_PROB = {
@@ -2665,32 +2691,32 @@ function showGodBreak(title, sub) {
   godBreakTimer = setTimeout(() => { el.classList.remove('show'); el.innerHTML = ''; }, 1450);
 }
 
-/* 升级特效：金柱冲天 + 扩散金环 + 上浮金屑 + 顶部金匾 */
+/* 升级特效：光束从人物脚底向上冲起 + 头顶等级字 + 扩散金环 + 上浮金屑 */
 function levelUpFx(level, mainStatName) {
   const old = document.getElementById('lvup-fx');
   if (old) old.remove();
   const sp = document.getElementById('bs-sprite-p');
-  let ax = window.innerWidth / 2, ay = window.innerHeight * 0.62;
-  if (sp) { const r = sp.getBoundingClientRect(); ax = r.left + r.width / 2; ay = r.top + r.height / 2; }
+  let ax = window.innerWidth / 2, feetY = window.innerHeight * 0.72, headY = window.innerHeight * 0.42;
+  if (sp) { const r = sp.getBoundingClientRect(); ax = r.left + r.width / 2; feetY = r.bottom; headY = r.top; }
   const fx = document.createElement('div');
   fx.id = 'lvup-fx';
-  const sub = `Lv.${level} · 9 自由属性点${mainStatName ? ` · ${mainStatName} +1` : ''}`;
-  const bh = Math.max(150, ay - 30);
-  const bTop = Math.max(0, ay - bh);
-  const beamStyle = `left:${ax}px;top:${bTop}px;height:${bh}px;bottom:auto;`;
+  const beamTop = 12;
+  const beamH = Math.max(60, feetY - beamTop);
+  const beamStyle = `left:${ax}px;top:${beamTop}px;height:${beamH}px;`;
+  const capStyle = `left:${ax}px;top:${Math.max(8, headY - 6)}px;`;
   fx.innerHTML = `
     <div class="lvup-flash"></div>
     <div class="lvup-beam-halo" style="${beamStyle}"></div>
     <div class="lvup-beam" style="${beamStyle}"></div>
-    <div class="lvup-ring" style="left:${ax}px;top:${ay}px;"></div>
-    <div class="lvup-banner"><div class="lv-title">LEVEL UP</div><div class="lv-sub">${escapeHtml(sub)}</div></div>`;
+    <div class="lvup-ring" style="left:${ax}px;top:${feetY}px;"></div>
+    <div class="lvup-caption" style="${capStyle}"><div class="lv-tag">等级升至</div><div class="lv-num">Lv.${level}</div></div>`;
   document.body.appendChild(fx);
   for (let i = 0; i < 22; i++) {
     const p = document.createElement('i');
     p.className = 'lvup-p';
     const size = 3 + Math.random() * 5;
     const dx = Math.random() * 70 - 35;
-    p.style.cssText = `left:${ax + (Math.random() * 50 - 25)}px;top:${ay}px;width:${size}px;height:${size}px;--dx:${dx}px;animation-delay:${Math.random() * .35}s;animation-duration:${1.8 + Math.random() * .6}s;`;
+    p.style.cssText = `left:${ax + (Math.random() * 50 - 25)}px;top:${feetY}px;width:${size}px;height:${size}px;--dx:${dx}px;animation-delay:${Math.random() * .35}s;animation-duration:${1.8 + Math.random() * .6}s;`;
     fx.appendChild(p);
   }
   if (sp) sp.classList.add('lvup-pulse');
@@ -3054,7 +3080,7 @@ function createView() {
     </button>`).join('');
   return `
     <div class="intro-hero">
-      <img class="intro-bg" src="${L}shaiya_logo2.png" alt="神魔对掌">
+      <img class="intro-bg" src="${L}shaiya_logo2.jpg" alt="神魔对掌">
       <div class="intro-scrim"></div>
       <div class="intro-text">
         <div class="intro-eyebrow">SHAIYA · 晓夜之歌</div>
@@ -3408,16 +3434,30 @@ function openModal(anchorEl, html) {
   document.documentElement.style.overflow = 'hidden';
   card.querySelectorAll('[data-close]').forEach(b => b.onclick = closeModal);
 }
+function releaseBackground() {
+  document.body.style.overflow = '';
+  document.documentElement.style.overflow = '';
+  const mask = document.getElementById('modal-mask');
+  if (mask) mask.style.display = 'none';
+}
 function closeModal() {
-  if (!modalCard) return;
+  if (!modalCard) { if (!battleShell) releaseBackground(); return; }
   const c = modalCard; modalCard = null;
   c.classList.add('closing');
   if (modalRemoveTimer) clearTimeout(modalRemoveTimer);
   modalRemoveTimer = setTimeout(() => { c.remove(); modalRemoveTimer = null; }, 230);
-  document.getElementById('modal-mask').style.display = 'none';
-  document.body.style.overflow = '';
-  document.documentElement.style.overflow = '';
-  window.scrollTo(0, modalScrollY);
+  // 战斗卡仍在屏幕上（属性浮层盖在战斗弹层之上）时，背景保持锁定、遮罩保留；
+  // 只有真正离开战斗（battleShell 已置空）才恢复背景滚动并收起遮罩，避免解锁后外层滚动条与弹层尺寸抖动
+  const inBattle = !!battleShell;
+  const mask = document.getElementById('modal-mask');
+  if (inBattle) {
+    if (mask) mask.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+  } else {
+    releaseBackground();
+    window.scrollTo(0, modalScrollY);
+  }
 }
 /* 全局悬浮属性浮层：有效六维 + 战斗属性，与首页同一套计算 */
 function openStatPeek(dark) {
@@ -3879,25 +3919,33 @@ function addFloater(side, text, cls, dy = 0) {
   if (box.children.length >= 12) box.firstChild.remove();
   const spr = side === 'p' ? spriteP() : spriteM();
   const layerRect = box.getBoundingClientRect();
+  const el = document.createElement('span');
+  el.className = `float-num ${cls}`;
+  if (cls === 'float-crit') {
+    el.innerHTML = `<span class="crit-label">CRITICAL HIT!!</span><span class="crit-num">${escapeHtml(String(text))}</span>`;
+  } else {
+    el.textContent = text;
+  }
+ el.addEventListener('animationend', () => el.remove());
+  box.appendChild(el);
   let left, top;
   if (spr && layerRect.width > 0) {
     const r = spr.getBoundingClientRect();
-    let leftPct = ((r.left + r.width / 2 - layerRect.left) / layerRect.width * 100) + randInt(-4, 4);
-    leftPct = Math.max(15, Math.min(85, leftPct));
-    left = leftPct;
-    const topPx = r.top - layerRect.top - 4;
+    const w = el.offsetWidth, h = el.offsetHeight;
+    const centerPx = (r.left + r.width / 2 - layerRect.left) + randInt(-4, 4);
+    const minX = w / 2 + 6, maxX = layerRect.width - w / 2 - 6;
+    const clampedX = Math.max(minX, Math.min(maxX, centerPx));
+    left = clampedX / layerRect.width * 100;
+    const lift = cls === 'float-crit' ? h + 16 : 4;
+    let topPx = r.top - layerRect.top - lift;
+    topPx = Math.max(4, topPx);
     top = (topPx / layerRect.height * 100) + randInt(-2, 2) + dy;
   } else {
     left = (side === 'p' ? 25 : 75) + randInt(-4, 4);
     top = 36 + randInt(0, 16) + dy;
   }
-  const el = document.createElement('span');
-  el.className = `float-num ${cls}`;
   el.style.left = left + '%';
   el.style.top = top + '%';
-  el.textContent = text;
-  el.addEventListener('animationend', () => el.remove());
-  box.appendChild(el);
 }
 
 const BATTLE_LOG_CAP = 100;
@@ -4005,7 +4053,7 @@ function playerStrike(skillName) {
     pushLog(battle.lastLog, 'log-atk');
   } else {
     battle.mob.hp = Math.max(0, battle.mob.hp - r.dmg);
-    addFloater('m', `${r.crit.isCrit ? '暴击 ' : ''}${r.dmg}`, r.crit.isCrit ? 'float-crit' : 'float-dmg');
+    addFloater('m', `${r.dmg}`, r.crit.isCrit ? 'float-crit' : 'float-dmg');
     if (skillName) {
       battle.lastLog = r.crit.isCrit
         ? `使用${skillName}对${mobName}造成${r.dmg}的生命值致命伤害.`
@@ -4035,7 +4083,7 @@ function mobStrike() {
     pushLog(battle.lastLog, 'log-atk');
   } else {
     battle.playerHp = Math.max(0, battle.playerHp - r.dmg);
-    addFloater('p', `${r.dmg}`, 'float-dmg');
+    addFloater('p', `${r.dmg}`, r.crit.isCrit ? 'float-crit' : 'float-dmg');
     battle.lastLog = r.crit.isCrit ? `受到${mobName}的${r.dmg}致命伤害.` : `受到${mobName}的${r.dmg}伤害.`;
     pushLog(battle.lastLog, 'log-hurt');
     shakeScreen();
@@ -4115,6 +4163,11 @@ function renderBattle() {
   const spriteSize = m.kind === 'BOSS' ? 92 : m.kind === 'ELITE' ? 76 : 66;
   const auraColor = m.kind === 'BOSS' ? 'rgba(217,72,63,.35)' : m.kind === 'ELITE' ? 'rgba(168,123,216,.32)' : 'rgba(120,150,200,.26)';
   const playerAura = 'rgba(236,198,120,.26)';
+  // 主天神（上阵第1位）达到5重（含）以上才显示脚下光环：神符=金，神印=紫；未满5重不显示
+  const mainUid = godFormation()[0];
+  const mainGod = mainUid ? godByUid(mainUid) : null;
+  const mainGodKind = (mainGod && mainGod.rank >= GOD_AURA_RANK) ? godKind(mainGod) : null;
+  const godAuraHtml = mainGodKind ? `<div class="god-aura"><div class="ga-glow"></div><img class="ga-img" src="${L}aura-${mainGodKind}.png" alt=""><div class="ga-sheen ga-sheen-a"></div></div>` : '';
 
   const potAll = findPotionAll();
   const potCount = countPotionAll();
@@ -4161,7 +4214,7 @@ function renderBattle() {
   const arenaHtml = `
     <div class="bs-arena">
       <div class="bs-side">
-        <div class="bs-stage"><div id="bs-sprite-p" class="bs-sprite idle"><div class="aura" style="--aura:${playerAura}"></div><img src="${L}hero-warrior.png" style="width:106px;height:106px;margin-left:-23px"></div></div>
+        <div class="bs-stage"><div id="bs-sprite-p" class="bs-sprite idle${mainGodKind ? ' ga-' + mainGodKind : ''}"><div class="aura" style="--aura:${playerAura}"></div>${godAuraHtml}<img src="${L}hero-warrior.png" style="width:106px;height:106px;margin-left:-28px"></div></div>
       </div>
       <div class="bs-emblem">VS</div>
       <div class="bs-side">
