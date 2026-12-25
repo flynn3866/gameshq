@@ -794,11 +794,11 @@ img{display:block;}
 .wo-title-name{font-size:15px;font-weight:800;color:#f4eeda;letter-spacing:.5px;}
 .wo-pill{flex:none;font-size:10px;font-weight:700;letter-spacing:.3px;padding:3px 10px;border-radius:6px;
   background:rgba(202,161,84,.18);border:1px solid rgba(202,161,84,.45);color:#e8c98a;white-space:nowrap;}
-.wo-stage{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 12px;min-height:78px;align-items:center;}
-.wo-wing{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;}
+.wo-stage{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 12px;min-height:78px;}
+.wo-wing{width:100px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;}
 .wo-img{height:56px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));}
 .wo-wing-name{font-size:10px;color:#e8ddc4;letter-spacing:.3px;white-space:nowrap;}
-.wo-empty{font-size:12px;color:#9aa1ac;text-align:center;padding:28px 10px;line-height:1.6;}
+.wo-empty{width:100%;font-size:12px;color:#9aa1ac;text-align:center;padding:28px 10px;line-height:1.6;}
 .wo-stats{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;
   background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;}
 .wo-stats .gs-sock{background:radial-gradient(120% 120% at 30% 22%,#3a323c 0%,#241f28 100%);border-color:rgba(255,255,255,.12);}
@@ -3998,7 +3998,6 @@ const BATTLE_LOG_CAP = 100;
 function pushLog(text, cls = 'log-sys', cat) {
   if (!battle) return;
   cat = cat || (['log-gold', 'log-exp', 'log-drop'].includes(cls) ? 'loot' : 'combat');
-  battle.logs.push({ tex : 'combat');
   battle.logs.push({ text, cls, cat });
   if (battle.logs.length > BATTLE_LOG_CAP) battle.logs.shift();
   const list = document.getElementById('bs-log-list');
@@ -5179,4 +5178,9 @@ function init() {
     if (!tbBg) return;
     tbBg.classList.toggle('on');
     if (topbar) topbar.classList.toggle('bg-on', tbBg.classList.contains('on'));
-  }, 5000)
+  }, 5000);
+}
+init();
+</script>
+</body>
+</html>
