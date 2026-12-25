@@ -307,6 +307,10 @@ img{display:block;}
 .slot .slot-tag{position:absolute;right:-2px;bottom:-2px;font-size:8px;font-weight:700;}
 .slot.eq-glow-orange{box-shadow:inset 0 1px 2px rgba(35,37,42,.10), 0 0 0 1px rgba(217,116,43,.55), 0 4px 14px rgba(217,116,43,.25);}
 .slot.eq-glow-purple{box-shadow:inset 0 1px 2px rgba(35,37,42,.10), 0 0 0 1px rgba(122,92,214,.6), 0 4px 16px rgba(122,92,214,.3);}
+/* 宠物槽：透明立绘放在淡炭黑凹槽上，图标略放大 */
+.slot.slot-pet{background:linear-gradient(180deg,#322d33 0%,#231f24 100%);border-color:rgba(214,178,102,.32);}
+.slot.slot-pet .slot-label{color:#c6becd;}
+.slot.slot-pet .slot-icon{width:145%;height:145%;}
 
 /* 背包：文件夹式 Tab + 凹槽面板 */
 .bag-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;}
@@ -791,7 +795,8 @@ img{display:block;}
 .wing-over-stage .ws-amb{position:absolute;left:50%;top:42%;width:280px;height:170px;transform:translate(-50%,-50%);pointer-events:none;
   background:radial-gradient(50% 50% at 50% 50%,var(--wa,rgba(201,160,74,.18)) 0%,rgba(0,0,0,0) 72%);}
 .wo-topbar{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;}
-.wo-title-name{font-size:15px;font-weight:800;color:#f4eeda;letter-spacing:.5px;}
+.wo-title-name{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:#f4eeda;letter-spacing:.5px;}
+.wo-title-name::before{content:'';width:4px;height:15px;border-radius:999px;background:linear-gradient(180deg,#e8c98a,#a9792f);}
 .wo-pill{flex:none;font-size:10px;font-weight:700;letter-spacing:.3px;padding:3px 10px;border-radius:6px;
   background:rgba(202,161,84,.18);border:1px solid rgba(202,161,84,.45);color:#e8c98a;white-space:nowrap;}
 .wo-stage{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 12px;min-height:78px;}
@@ -823,11 +828,34 @@ img{display:block;}
 .wo-grid .wing-cell.locked{opacity:.5;filter:grayscale(.5);}
 .ws-action{position:relative;z-index:1;margin-top:0;padding:0;display:flex;justify-content:flex-end;align-items:center;min-height:24px;}
 .ws-action .btn{width:auto;min-width:0;height:auto;padding:4px 10px;font-size:12px;line-height:1.2;letter-spacing:0;font-weight:400;border-radius:7px;}
-.ws-feature{font-size:12px;color:var(--ink-2);line-height:1.75;}
-.wing-subtabs{margin-bottom:12px;}
-.w-cost{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;color:var(--ink-2);padding:7px 2px;}
+.ws-feature{font-size:11.5px;color:var(--ink-2);line-height:1.7;margin-bottom:10px;}
+.rk-summary{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.rk-chip{font-size:10px;font-weight:700;padding:4px 9px;border-radius:7px;background:#f8f9fb;border:1px solid #eceef1;color:var(--ink-2);}
+.wing-subtabs{margin-bottom:14px;padding:4px;}
+.w-cost{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;color:var(--ink-2);
+  padding:8px 11px;margin-bottom:8px;border-radius:9px;background:#f8f9fb;border:1px solid #eceef1;}
+.w-cost-left{display:flex;align-items:center;gap:6px;}
+.w-cost .coin{width:13px;height:13px;border-radius:50%;flex:none;
+  background:linear-gradient(135deg,#f2d488,#a9792f);box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 1px 2px rgba(90,60,20,.3);}
 .w-cost .ok{color:var(--green);}
 .w-cost .bad{color:var(--red);}
+/* 进阶里程碑节点轨 */
+.rk-track{position:relative;display:flex;justify-content:space-between;align-items:flex-start;margin:6px 2px 14px;}
+.rk-track::before{content:'';position:absolute;left:10px;right:10px;top:9px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,#e6e9ec,#dcdfe4);}
+.rk-node{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px;width:48px;}
+.rk-dot{width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid #d3d7dd;display:flex;align-items:center;justify-content:center;}
+.rk-dot::after{content:'';width:6px;height:6px;border-radius:50%;background:#c2c6cd;}
+.rk-node.done .rk-dot{border-color:var(--gold);background:linear-gradient(135deg,#f2d488,#a9792f);box-shadow:0 1px 3px rgba(90,60,20,.25);}
+.rk-node.done .rk-dot::after{background:#fff;}
+.rk-node.cur .rk-dot{width:22px;height:22px;border-color:var(--brand);background:linear-gradient(135deg,#fff4dd,#f3e2c0);
+  box-shadow:0 0 0 4px rgba(202,161,84,.18),0 2px 6px rgba(90,60,20,.3);}
+.rk-node.cur .rk-dot::after{width:8px;height:8px;background:var(--brand);}
+.rk-node.lock .rk-dot{background:#eceef1;border-color:#d3d7dd;}
+.rk-step{font-size:10px;font-weight:700;color:var(--ink-2);}
+.rk-node.cur .rk-step{color:var(--brand);}
+.rk-val{font-size:9px;font-weight:800;color:var(--ink-3);font-variant-numeric:tabular-nums;}
+.rk-node.cur .rk-val{color:var(--gold);}
 .gu-exp-fill.rank{background:linear-gradient(180deg,#a98fe8 0%,#7a5cd6 38%,#553aa0 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 2px rgba(50,30,100,.35), 0 0 6px rgba(122,92,214,.35);}
 
@@ -1066,9 +1094,15 @@ img{display:block;}
 .gt-text{font-size:11px;color:var(--ink-2);font-weight:700;}
 .gu-act-row .btn{flex:1;}
 /* 属性成长 */
-.gu-stats{display:grid;gap:8px;}
-.gu-row{display:flex;align-items:center;gap:8px;font-size:11px;padding:2px 0;}
+.gu-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.gu-tile{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;min-width:0;
+  background:linear-gradient(180deg,#fcfcfd 0%,#f1f3f6 100%);border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 1px 3px rgba(30,35,45,.05);}
+.gu-tile-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+.gu-tile-sub{font-size:9px;font-weight:700;color:var(--brand);letter-spacing:.2px;}
+.gu-tile .gu-cur{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;flex:none;}
 .gu-divider{height:1px;background:linear-gradient(90deg,transparent,#e6e9ec,transparent);margin:6px 0;}
+.gu-row{display:flex;align-items:center;gap:8px;font-size:11px;padding:2px 0;}
 .gu-row.sec{margin-top:2px;}
 .gu-label{flex:1;color:var(--ink-2);}
 .gu-cur{font-weight:700;color:var(--ink-2);width:34px;text-align:right;}
@@ -1248,7 +1282,10 @@ body.battle-open .stat-fab{display:none;}
 /* 战斗开打后隐藏主页导航条，只保留女神祝福横条，把导航条高度让给战斗舞台 */
 body.battle-open .tabbar{display:none;}
 body.battle-open .bless-bar{bottom:calc(var(--safe-bottom, 0px));z-index:62;}
-body.battle-open .battle-card{bottom:calc(var(--bless-h) + var(--safe-bottom, 0px) + 10px);}
+/* 战斗卡背景一直铺到屏幕底部（横幅浮在其上层），不再在横幅上方留黑色空档；
+   底部操作区通过内边距避让横幅高度+安全区，战场净高度与原先一致，不压缩舞台 */
+body.battle-open .battle-card{bottom:var(--safe-bottom, 0px);}
+body.battle-open .battle-card .bs-bottom{padding-bottom:calc(var(--bless-h) + var(--safe-bottom, 0px) + 10px);}
 /* 战斗沉浸底色：卡片四周与底部安全区不再透出浅色主页，避免底部空荡荡的浅色缺口 */
 body.battle-open, body.battle-open #app{background:#161319;}
 /* 战斗全程锁定背景滚动：隐藏的主页仍撑高文档，若解锁会冒出外层滚动条并连带弹层尺寸抖动 */
@@ -1341,7 +1378,10 @@ body.battle-open .bless-emblem{
 /* 战场 */
 .bs-arena{position:relative;flex:1 1 0;min-height:130px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 14px 34px;z-index:2;}
 .bs-side{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;width:42%;}
-.bs-stage{width:100%;height:128px;display:flex;align-items:center;justify-content:center;}
+.bs-stage{position:relative;width:100%;height:128px;display:flex;align-items:center;justify-content:center;}
+.bs-pet{position:absolute;left:50%;bottom:20px;width:104px;margin-left:-52px;z-index:3;display:flex;align-items:flex-end;justify-content:center;animation:petBob 2.4s ease-in-out infinite;pointer-events:none;}
+.bs-pet img{width:100%;height:auto;object-fit:contain;object-position:bottom center;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));}
+@keyframes petBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .bs-sprite{position:relative;display:flex;align-items:center;justify-content:center;padding:10px;border-radius:14px;background:linear-gradient(165deg,#4a3a41 0%,#2a2026 48%,#171116 100%);border:1px solid rgba(214,178,102,.55);box-shadow:0 10px 20px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,238,205,.22),inset 0 -3px 6px rgba(0,0,0,.5);}
 .bs-sprite::before{content:'';position:absolute;inset:3px;border-radius:10px;border:1px solid rgba(214,178,102,.18);pointer-events:none;}
 .bs-sprite .aura{position:absolute;inset:-38px;border-radius:50%;z-index:-1;
@@ -1405,11 +1445,10 @@ body.battle-open .bless-emblem{
 /* 飘字：独立于战斗卡片的覆盖层，避免卡片重建时动画被重置 */
 .bs-float-layer{position:fixed;overflow:hidden;pointer-events:none;z-index:62;}
 .float-num{position:absolute;font-weight:800;letter-spacing:.5px;animation:floatUp 1.8s ease forwards;white-space:nowrap;transform:translateX(-50%);}
-.float-dmg, .crit-num{font-family:"Arial Rounded MT Bold","PingFang SC","Microsoft YaHei",sans-serif;font-weight:900;font-style:normal;letter-spacing:.5px;}
-.float-dmg{color:#fff;font-size:18px;-webkit-text-stroke:1.2px #3B3834;text-shadow:0 0 5px rgba(255,255,255,.18),0 1px 2px rgba(0,0,0,.75),0 2px 4px rgba(0,0,0,.45);}
+.float-dmg, .crit-num{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;font-weight:800;font-style:normal;letter-spacing:0;font-variant-numeric:tabular-nums;line-height:1;color:#fff;font-size:26px;-webkit-text-stroke:1px #3B3834;text-shadow:0 1px 2px rgba(0,0,0,.7);}
 .float-crit{display:flex;flex-direction:column;align-items:center;line-height:1.12;animation:critPop 1.8s ease forwards;}
 .crit-label{display:block;color:#f3f339;font-size:26px;font-weight:800;font-style:italic;letter-spacing:.5px;-webkit-text-stroke:1px #BE8A28;text-shadow:0 2px 3px rgba(120,70,10,.4);transform:scaleX(.86);}
-.crit-num{display:block;color:#ffffff;font-size:28px;margin-top:2px;-webkit-text-stroke:1.75px #3B3834;text-shadow:0 0 6px rgba(255,255,255,.22),0 1px 3px rgba(0,0,0,.7),0 2px 4px rgba(0,0,0,.4);}
+.crit-num{display:block;margin-top:2px;}
 @keyframes critPop{0%{opacity:0;transform:translateX(-50%) translateY(10px) scale(.5)}25%{opacity:1;transform:translateX(-50%) translateY(0) scale(1.25)}45%{transform:translateX(-50%) translateY(-6px) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-70px) scale(1)}}
 .float-miss{color:#b9c0cc;font-size:14px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6);}
 .float-heal{color:#7ed3a6;font-size:17px;text-shadow:0 2px 6px rgba(0,0,0,.7);}
@@ -1728,6 +1767,10 @@ const BLUEPRINTS = {
   domBracelet: { name:'魔灵统御手镯', type:'bracelet', img:L+'手镯.png', category:'手镯', equipLevel:59, price:13888888,
     stats:{str:5, agi:5, con:5, int:5, spi:5, luck:5}, bonus:{}, gemSlots:Array(6).fill(null) },
 
+  /* ---- 宠物（不可堆叠，穿戴至宠物凹槽） ---- */
+  petLinyin: { name:'宠物：凛音乐手', type:'pet', img:L+'pet_linyin.png', category:'宠物', equipLevel:1,
+    stats:{str:20, agi:20, con:20, int:20, spi:20, luck:20}, bonus:{critDmg:0.20} },
+
   /* ---- 神级 奥格顿套装（紫色光影，图标与史诗相同） ---- */
   godHelmet: { name:'神级 奥格顿头盔', type:'helmet', img:L+'史诗 奥格顿头盔.png', category:'头盔', equipLevel:80, price:88888888, glow:'god',
     stats:{str:9, agi:2, con:9, int:0, spi:0, luck:2}, bonus:{maxHp:1200, pdef:42, mdef:22}, gemSlots:Array(6).fill(null) },
@@ -1855,7 +1898,7 @@ function load() {
       state = Object.assign(defaultState(), parsed);
       if (state.char && state.char.wings) {
         WINGS.forEach(def => { const old = state.char.wings[def.key]; if (old && old.owned === undefined) old.owned = true; });
-        ensureWings(); migrateWingsToBag();
+        ensureWings(); migrateWingsToBag(); grantPetIfMissing();
       }
       return true;
     }
@@ -1912,6 +1955,20 @@ function migrateWingsToBag() {
     const wd = state.char.wings[def.key]; if (!wd) return;
     if (wd.owned && !wd.equipped && !findWingItem(def.key)) addToBag(makeWingItem(def.key));
   });
+}
+/* 旧档迁移：补发宠物「凛音乐手」一次；已穿戴/在背包/仓库或已发放过则不重复补发；并校正旧存档里宠物的爆伤数值 */
+function grantPetIfMissing() {
+  if (!state.char) return;
+  const fixPet = it => { if (it && it.type === 'pet') it.bonus = Object.assign({}, it.bonus, { critDmg: BLUEPRINTS.petLinyin.bonus.critDmg }); };
+  fixPet(state.char.equip.pet);
+  state.bag.forEach(t => t.forEach(fixPet));
+  state.storage.forEach(t => t.forEach(fixPet));
+  if (state.char.petGranted) return;
+  const hasPet = state.char.equip.pet ||
+    state.bag.some(t => t.some(x => x && x.type === 'pet')) ||
+    state.storage.some(t => t.some(x => x && x.type === 'pet'));
+  if (!hasPet) addToBag(makeItem('petLinyin'));
+  state.char.petGranted = true;
 }
 /* 单翼总附加：阶基础值 + 阶×30 + 等级×2（穿戴后才计入角色六维） */
 function wingBonus(def, wd) {
@@ -2061,20 +2118,25 @@ function wingDetailHtml() {
   const rkGoldOk = state.char.gold >= rc.gold;
   const rkReqOk = wd.level >= rc.req;
   const sixRows = STAT_META.map(([k, label]) => `
-    <div class="gu-row">
-      <span class="gu-label"><span class="gs-sock"><img src="${L}${STONE_IMG[k]}.png" alt=""></span>${label}</span>
-      <span class="gu-cur">+${wb.total}</span><span class="gu-arrow">↑</span><span class="gu-next">+${WING_LEVEL_STAT}/级</span>
+    <div class="gu-tile">
+      <span class="gs-sock"><img src="${L}${STONE_IMG[k]}.png" alt=""></span>
+      <span class="gu-tile-mid"><span class="gsr-label">${label}</span><span class="gu-tile-sub">每级 +${WING_LEVEL_STAT}</span></span>
+      <span class="gu-cur">+${wb.total}</span>
     </div>`).join('');
   const lvFrac = Math.round(wd.level / WING_MAX_LEVEL * 100);
-  const rkFrac = Math.round(wd.rank / WING_MAX_RANK * 100);
+  const rkNodes = Array.from({length: WING_MAX_RANK + 1}, (_, r) => {
+    const cls = r < wd.rank ? 'done' : (r === wd.rank ? 'cur' : 'lock');
+    const nodeVal = def.base + r * WING_RANK_STEP;
+    return `<div class="rk-node ${cls}"><span class="rk-dot"></span><span class="rk-step">${r}阶</span><span class="rk-val">+${nodeVal}/维</span></div>`;
+  }).join('');
   const levelPanel = `
     <div class="gu-exp"><div class="gu-exp-track"><div class="gu-exp-fill" style="width:${lvFrac}%"></div></div><span class="gu-exp-txt">${wd.level}/${WING_MAX_LEVEL}</span></div>
-    <div class="w-cost"><span>升级金币</span><span class="${lvGoldOk ? 'ok' : 'bad'}">${fmtNum(lc.gold)}</span></div>
+    <div class="w-cost"><span class="w-cost-left"><span class="coin"></span>升级金币</span><span class="${lvGoldOk ? 'ok' : 'bad'}">${fmtNum(lc.gold)}</span></div>
     <button class="btn btn-primary btn-block" data-wlevel ${!owned || lvMax || !lvGoldOk ? 'disabled' : ''}>${!owned ? '未获得该翅膀' : (lvMax ? '已满级' : (lvGoldOk ? '升级（+1 级）' : '金币不足'))}</button>`;
   const rankPanel = `
-    <div class="gu-exp"><div class="gu-exp-track"><div class="gu-exp-fill rank" style="width:${rkFrac}%"></div></div><span class="gu-exp-txt">${wd.rank}/${WING_MAX_RANK} 阶</span></div>
-    <div class="w-cost"><span>进阶条件</span><span class="${rkReqOk ? 'ok' : 'bad'}">翅膀 Lv.${rc.req}</span></div>
-    <div class="w-cost"><span>进阶金币</span><span class="${rkGoldOk ? 'ok' : 'bad'}">${fmtNum(rc.gold)}</span></div>
+    <div class="rk-track">${rkNodes}</div>
+    <div class="w-cost"><span class="w-cost-left">进阶条件</span><span class="${rkReqOk ? 'ok' : 'bad'}">翅膀 Lv.${rc.req}</span></div>
+    <div class="w-cost"><span class="w-cost-left"><span class="coin"></span>进阶金币</span><span class="${rkGoldOk ? 'ok' : 'bad'}">${fmtNum(rc.gold)}</span></div>
     <button class="btn btn-primary btn-block" data-wrank ${!owned || rkMax || !rkReqOk || !rkGoldOk ? 'disabled' : ''}>${!owned ? '未获得该翅膀' : (rkMax ? '已满阶' : (!rkReqOk ? `需翅膀 Lv.${rc.req}` : (rkGoldOk ? '进阶（+1 阶）' : '金币不足')))}</button>`;
   const tImg = def.img.replace('.png', '_t.png');
   const detailImg = def.openImg || tImg;
@@ -2102,11 +2164,13 @@ function wingDetailHtml() {
     <div class="ws-action">${action}</div>
   </div>
   <div class="card">
-    <div class="gstat-head"><div class="gstat-title">翅膀特性</div></div>
-    <div class="ws-feature">${def.feature}</div>
-  </div>
-  <div class="card">
     <div class="card-title"><h3>附加属性</h3><span class="more">每级六维各 +${WING_LEVEL_STAT}</span></div>
+    <div class="ws-feature">${def.feature}</div>
+    <div class="rk-summary">
+      <span class="rk-chip">初始六维 +${def.base}</span>
+      <span class="rk-chip">每级 +${WING_LEVEL_STAT}/维</span>
+      <span class="rk-chip">每阶 +${WING_RANK_STEP}/维</span>
+    </div>
     <div class="gu-stats">${sixRows}</div>
   </div>
   <div class="card">
@@ -2314,6 +2378,7 @@ function buildInitialBag() {
   HAMMERS.forEach(h => insert(makeHammer(h, false)));
   EXTRACT_HAMMERS.forEach(h => insert(makeHammer(h, true)));
   insert(makeItem('godPowerFragment', { count: 8 })); insert(makeItem('godCrystal'));
+  insert(makeItem('petLinyin'));
   return bag;
 }
 
@@ -2333,11 +2398,11 @@ function baseBattle(lv) {
 function equippedList() { return Object.values(state.char.equip).filter(Boolean); }
 
 function equipBonus() {
-  const b = { maxHp:0, patk:0, pdef:0, mdef:0, matk:0, absorb:0, hit:0, dodge:0, ignoreDef:0, trueDmg:0, dmgBoost:0, dmgReduce:0 };
+  const b = { maxHp:0, patk:0, pdef:0, mdef:0, matk:0, absorb:0, hit:0, dodge:0, ignoreDef:0, trueDmg:0, dmgBoost:0, dmgReduce:0, critDmg:0 };
   equippedList().forEach(it => {
     const bo = it.bonus || {};
     b.maxHp += bo.maxHp || 0; b.patk += bo.patk || 0; b.pdef += bo.pdef || 0; b.mdef += bo.mdef || 0; b.matk += bo.matk || 0;
-    b.absorb += bo.absorb || 0; b.hit += bo.hit || 0; b.dodge += bo.dodge || 0;
+    b.absorb += bo.absorb || 0; b.hit += bo.hit || 0; b.dodge += bo.dodge || 0; b.critDmg += bo.critDmg || 0;
   });
   return b;
 }
@@ -2411,6 +2476,7 @@ function calcBattle() {
     critVal: S.luck,
     absorb: bo.absorb, ignoreDef: bo.ignoreDef, trueDmg: bo.trueDmg,
     dmgBoost: bo.dmgBoost, dmgReduce: bo.dmgReduce,
+    critDmgBuff: bo.critDmg,
     moveSpeed: 100, attackSpeed: 100, blessed
   };
 }
@@ -2637,7 +2703,7 @@ function attackRoll(atk, def, kind, side) {
 function playerAttacker() {
   const b = calcBattle(), c = state.char;
   return { lv:c.level, hit:b.hit, dodge:b.dodge, critVal:b.critVal, atk:b.patk, def:b.pdef,
-    absorb:b.absorb, ignoreDef:b.ignoreDef, trueDmg:b.trueDmg, dmgBoost:b.dmgBoost, dmgReduce:b.dmgReduce,
+    absorb:b.absorb, ignoreDef:b.ignoreDef, trueDmg:b.trueDmg, dmgBoost:b.dmgBoost, dmgReduce:b.dmgReduce, critDmgBuff:b.critDmgBuff,
     elem:null, hasElemGem:false, blessed:b.blessed };
 }
 function playerDefender() {
@@ -3200,14 +3266,14 @@ function equipSlotsHtml() {
   return EQUIP_LAYOUT.flat().map(slot => {
     if (!slot) return '<div></div>';
     const item = state.char.equip[slot.key];
-    return `<div class="slot ${slot.size} ${item ? 'occupied ' + glowClass(item) : ''}" data-area="equip" data-key="${slot.key}">
+    return `<div class="slot ${slot.size} ${slot.key==='pet' ? 'slot-pet ' : ''}${item ? 'occupied ' + glowClass(item) : ''}" data-area="equip" data-key="${slot.key}">
       ${item ? `<img class="slot-icon" src="${item.img}">` : `<span class="slot-label">${slot.label}</span>`}
     </div>`;
   }).join('');
 }
 function bagSlotsHtml() {
   return state.bag[bagTab].map((item, idx) => `
-    <div class="slot ${item ? 'occupied ' + glowClass(item) : ''}" data-area="bag" data-tab="${bagTab}" data-idx="${idx}">
+    <div class="slot ${item ? (item.type==='pet' ? 'slot-pet occupied ' : 'occupied ') + glowClass(item) : ''}" data-area="bag" data-tab="${bagTab}" data-idx="${idx}">
       ${item ? `<img class="slot-icon" src="${item.img}"><span class="count">${item.count > 1 ? item.count : ''}</span>` : ''}
     </div>`).join('');
 }
@@ -3580,6 +3646,7 @@ function gemNameClass(item) {
   const n = item.name || '';
   if (item.type === 'god_seal') return 'god-seal-name-color';
   if (item.type === 'god_rune') return 'god-rune-name-color';
+  if (item.type === 'pet') return 'tt-purple';
   if (item.type === 'helen_gem' || n.includes('海伦')) return 'tt-light-purple';
   if (item.type === 'stat_gem') {
     if (n.includes('专注')) return item.level === 5 ? 'tt-yellow' : 'tt-name';
@@ -3602,7 +3669,7 @@ function renderItemTooltip(item) {
   const armor = ['helmet','chest','gloves','leggings','boots'].includes(item.type);
   const jewelry = ['necklace','ring','bracelet'].includes(item.type);
   const weapon = item.type === 'weapon';
-  const equipable = ['weapon','helmet','chest','gloves','leggings','boots','necklace','ring','bracelet','cloak'].includes(item.type);
+  const equipable = ['weapon','helmet','chest','gloves','leggings','boots','necklace','ring','bracelet','cloak','pet'].includes(item.type);
   let h = '<div class="tt-body">';
 
   const sixStats = STAT_META.map(([k, label]) => ({ label, v: st[k] })).filter(x => x.v && x.v > 0);
@@ -3627,11 +3694,12 @@ function renderItemTooltip(item) {
     if (bo.maxHp) h += `<div class="tt-yellow">最大生命值 + ${bo.maxHp}</div>`;
     if (bo.maxVitality) h += `<div class="tt-yellow">最大活力值 + ${bo.maxVitality}</div>`;
     sixStats.forEach(x => { h += `<div class="tt-yellow">${x.label} + ${x.v}</div>`; });
+    if (bo.critDmg) h += `<div class="tt-yellow">暴击伤害 + ${Math.round(bo.critDmg * 100)}%</div>`;
     if (armor && bo.gemAbsorb && bo.gemAbsorb > 0) h += `<div class="tt-yellow">伤害吸收 + ${bo.gemAbsorb}</div>`;
     if (item.equipLevel) h += `<div class="tt-white">等级：${item.equipLevel}</div>`;
 
     h += '<div class="tt-gap"></div>';
-    if (item.price != null) h += `<div class="tt-white">购买价格：${item.price.toLocaleString()}</div>`;
+    if (item.price != null && item.price > 0) h += `<div class="tt-white">购买价格：${item.price.toLocaleString()}</div>`;
     if (item.durability) h += `<div class="tt-white">持久度：${item.durability}</div>`;
     h += '<div class="tt-gap"></div>';
 
@@ -3640,6 +3708,8 @@ function renderItemTooltip(item) {
     }
     if (jewelry) {
       h += `<div class="tt-white">进阶合成的特殊${escapeHtml(item.category)}，只有被承认的王者才有资格穿戴。</div>`;
+    } else if (item.type === 'pet') {
+      h += `<div class="tt-white">跟随主人出战的宠物，穿戴后将在战斗场景中随行护佑。</div>`;
     } else {
       h += line('职业：', '斗士、护卫');
     }
@@ -4219,6 +4289,7 @@ function renderBattle() {
   const potCount = countPotionAll();
   const wepEquip = state.char.equip.weapon || null;
   const chestEquip = state.char.equip.chest || null;
+  const petEquip = state.char.equip.pet || null;
   const mobClean = m.name.replace(/·(首领|精英)$/, '');
   const kindTag = m.kind === 'NORMAL' ? '' : `<span class="kind-badge ${m.kind}">${KIND_LABEL[m.kind]}</span>`;
   const now = Date.now();
@@ -4266,6 +4337,7 @@ function renderBattle() {
       <div class="bs-side">
         <div class="bs-stage"><div id="bs-sprite-m" class="bs-sprite idle"><div class="aura" style="--aura:${auraColor}"></div><img src="${m.img}" style="width:${spriteSize}px;height:${Math.round(spriteSize * 1.38)}px"></div></div>
       </div>
+      ${petEquip ? `<div class="bs-pet"><img src="${petEquip.img}" alt="宠物"></div>` : ''}
     </div>`;
 
   const bottomHtml = `
