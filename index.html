@@ -1303,15 +1303,14 @@ body.battle-open .stat-fab{display:none;}
 .battle-card.settled.shake{animation:bsShake .28s ease;}
 /* 战斗开打后隐藏主页导航条，只保留女神祝福横条，把导航条高度让给战斗舞台 */
 body.battle-open .tabbar{display:none;}
-/* 横幅贴住屏幕最底部：自撑安全区高度，深色背景把 home 指示条下方的空档一并填满，不再露出黑色条 */
+/* 横幅贴住屏幕最底部（与导航条同一起始位置），保持正常高度，不被安全区拉长 */
 body.battle-open .bless-bar{
   bottom:0;z-index:62;
-  height:calc(var(--bless-h) + var(--safe-bottom, 0px));
-  padding-bottom:var(--safe-bottom, 0px);
+  height:var(--bless-h);
 }
-/* 战斗卡背景一直铺到物理屏幕底部（横幅浮在其上层），底部操作区内边距避让横幅总高+安全区，按钮贴到横幅上沿 */
+/* 战斗卡背景一直铺到物理屏幕底部（横幅浮在其上层），底部操作区内边距避让横幅高度+安全区，按钮贴到横幅上沿 */
 body.battle-open .battle-card{bottom:0;}
-body.battle-open .battle-card .bs-bottom{padding-bottom:calc(var(--bless-h) + var(--safe-bottom, 0px) + 10px);}
+body.battle-open .battle-card .bs-bottom{padding-bottom:calc(var(--bless-h) + 10px);}
 /* 战斗沉浸底色：卡片四周与底部安全区不再透出浅色主页，避免底部空荡荡的浅色缺口 */
 body.battle-open, body.battle-open #app{background:#161319;}
 /* 战斗全程锁定背景滚动：隐藏的主页仍撑高文档，若解锁会冒出外层滚动条并连带弹层尺寸抖动 */
