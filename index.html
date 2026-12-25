@@ -1676,6 +1676,112 @@ body.battle-open .bless-emblem{
   .god-cell .god-ico{width:42px;height:42px;}
   .god-cell .god-ico img{width:36px;height:36px;}
 }
+
+/* ---------- GM 管理后台 ---------- */
+.gm-page{padding:14px 14px 96px;color:var(--ink);}
+.gm-head{margin-bottom:12px;}
+.gm-head-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.gm-title{font-size:var(--fs-display);font-weight:800;letter-spacing:1px;color:var(--brand);}
+.gm-note-toggle{flex:none;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--card-2);color:var(--brand);border:1px solid rgba(124,47,58,.25);transition:all .15s ease;}
+.gm-note-toggle:hover{background:var(--brand-soft);}
+.gm-note-toggle.open{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-deep) 100%);color:#fff;border-color:var(--brand);box-shadow:0 3px 10px rgba(124,47,58,.26);}
+.gm-note{font-size:var(--fs-sub);color:var(--ink-3);line-height:1.6;margin-top:6px;}
+/* 一级：主页签（浅灰轨道分段控件，超出横滑+两端渐隐提示） */
+.gm-tabs-wrap{position:relative;margin-bottom:16px;}
+.gm-tabs-wrap::before,.gm-tabs-wrap::after{content:'';position:absolute;top:5px;bottom:5px;width:16px;z-index:1;pointer-events:none;opacity:0;transition:opacity .15s ease;}
+.gm-tabs-wrap::before{left:5px;background:linear-gradient(90deg,var(--card-2),transparent);}
+.gm-tabs-wrap::after{right:5px;background:linear-gradient(270deg,var(--card-2),transparent);}
+.gm-tabs-wrap.at-left::before{opacity:1;}
+.gm-tabs-wrap.at-right::after{opacity:1;}
+.gm-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:5px;background:var(--card-2);border:1px solid var(--line);border-radius:var(--r-md);}
+.gm-tabs::-webkit-scrollbar{display:none;}
+.gm-tab{position:relative;flex:none;white-space:nowrap;height:34px;padding:0 10px;border-radius:var(--r-sm);background:transparent;color:var(--ink-2);font-size:12px;font-weight:700;border:1px solid transparent;transition:all .15s ease;}
+.gm-tab:hover:not(.active){color:var(--brand);}
+.gm-tab.active{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-deep) 100%);color:#fff;border-color:var(--brand);box-shadow:0 3px 10px rgba(124,47,58,.26);}
+.gm-tab:active{transform:scale(.96);}
+.gm-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.gm-count{font-size:var(--fs-sub);color:var(--ink-3);}
+.gm-list{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+/* 二级：分类筛选（轻量小标签，与主页签拉开层级） */
+.gm-filter{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.gm-filter-label{font-size:11px;font-weight:600;color:var(--ink-3);margin-right:2px;letter-spacing:.3px;}
+.gm-filter-chip{flex:none;white-space:nowrap;height:28px;padding:0 11px;border-radius:8px;background:transparent;color:var(--ink-3);border:1px solid transparent;font-size:11px;font-weight:600;letter-spacing:.3px;transition:all .15s ease;}
+.gm-filter-chip:hover:not(.active){color:var(--brand);background:var(--brand-soft);}
+.gm-filter-chip.active{background:var(--brand-soft);color:var(--brand);border-color:rgba(124,47,58,.25);}
+.gm-filter-chip .n{opacity:.65;margin-left:4px;font-weight:500;}
+.gm-pager{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-top:14px;}
+.gm-pager-info{font-size:var(--fs-sub);color:var(--ink-3);}
+.gm-pager-nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;}
+.gm-page-btn{min-width:30px;height:30px;padding:0 9px;border-radius:var(--r-sm);background:var(--card-2);color:var(--ink-2);border:1px solid var(--line-strong);font-size:var(--fs-sub);font-weight:600;transition:all .15s ease;}
+.gm-page-btn:hover:not(:disabled):not(.active){color:var(--brand);border-color:rgba(124,47,58,.28);}
+.gm-page-btn.active{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-deep) 100%);color:#fff;border-color:var(--brand);}
+.gm-page-btn:disabled{opacity:.38;pointer-events:none;}
+.gm-page-ellipsis{min-width:24px;height:30px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:var(--fs-sub);font-weight:600;}
+.gm-card{background:linear-gradient(180deg,#ffffff 0%,#f7f8fa 100%);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;box-shadow:var(--shadow-card), inset 0 1px 0 rgba(255,255,255,.85);}
+.gm-sec{font-size:var(--fs-card);font-weight:700;color:var(--brand);letter-spacing:.5px;margin:4px 0 10px;display:flex;align-items:center;gap:7px;}
+.gm-sec::before{content:'';width:3px;height:12px;border-radius:1px;background:linear-gradient(180deg,var(--brand),var(--gold-bright));}
+.gm-dg-head{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.gm-dg-head::before{content:'';width:3px;height:14px;border-radius:1px;background:linear-gradient(180deg,var(--brand),var(--gold-bright));}
+.gm-dg-head .gm-row-name{margin:0;}
+.gm-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(180deg,#ffffff 0%,#f7f8fa 100%);border:1px solid var(--line);border-radius:var(--r-md);padding:11px 13px;box-shadow:0 1px 2px rgba(34,38,44,.06),0 2px 8px rgba(34,38,44,.05),inset 0 1px 0 rgba(255,255,255,.9);transition:border-color .15s ease,box-shadow .15s ease;}
+.gm-row::before{content:'';position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:0 2px 2px 0;background:linear-gradient(180deg,var(--brand),var(--gold-bright));opacity:.5;}
+.gm-row:hover{border-color:rgba(124,47,58,.26);box-shadow:0 2px 4px rgba(34,38,44,.08),0 6px 16px rgba(34,38,44,.10),inset 0 1px 0 rgba(255,255,255,.9);}
+.gm-row-main{display:flex;align-items:center;gap:10px;min-width:0;padding-left:4px;}
+.gm-row-icon{width:42px;height:42px;border-radius:var(--r-md);object-fit:cover;background:radial-gradient(120% 120% at 30% 22%,#f4f5f7 0%,#e6e8ec 62%,#dce0e4 100%);border:1px solid var(--line);flex:none;box-shadow:inset 0 1px 3px rgba(34,38,44,.10);}
+.gm-row-info{min-width:0;}
+.gm-row-name{font-size:var(--fs-body);font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.gm-row-sub{font-size:var(--fs-sub);color:var(--ink-3);margin-top:2px;}
+.gm-row-act{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end;}
+.gm-danger{color:var(--red)!important;border-color:rgba(217,72,63,.3)!important;}
+.gm-empty{padding:30px;text-align:center;color:var(--ink-3);font-size:var(--fs-sub);}
+.gm-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.gm-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.gm-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;}
+.gm-field{display:flex;flex-direction:column;gap:5px;font-size:var(--fs-sub);color:var(--ink-2);}
+.gm-field span{letter-spacing:.3px;}
+.gm-field input,.gm-field select{width:100%;height:38px;border-radius:var(--r-md);border:1px solid var(--line-strong);background:#fcfcfd;color:var(--ink);padding:0 10px;font-size:var(--fs-body);outline:none;transition:border-color .15s, box-shadow .15s;}
+.gm-field select{appearance:none;padding-right:28px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%239aa1ac' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:right 11px center;background-size:10px 6px;}
+.gm-field input:focus,.gm-field select:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(124,47,58,.12);}
+.gm-check{flex-direction:row;align-items:center;justify-content:space-between;}
+.gm-check input[type="checkbox"]{width:18px;height:18px;accent-color:var(--brand);}
+.gm-form{display:flex;flex-direction:column;gap:12px;}
+.gm-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:6px;}
+.gm-confirm{display:flex;flex-direction:column;gap:12px;}
+.gm-title-sm{font-size:var(--fs-title);font-weight:800;color:var(--ink);}
+.gm-formula{font-size:var(--fs-body);font-weight:600;color:var(--brand);margin:6px 0;line-height:1.5;}
+.gm-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:2px;}
+/* 特性说明：只读规则卡，深色磨砂舞台（对齐翅膀/图鉴暗色系） */
+.gm-feat-card{background:linear-gradient(180deg,#1e1920 0%,#121014 100%);border:1px solid rgba(202,161,84,.18);border-radius:var(--r-lg);padding:14px;box-shadow:0 2px 8px rgba(20,16,22,.22), inset 0 1px 0 rgba(255,255,255,.06);}
+.gm-feat-card .gm-row-name{color:#f1eef2;font-size:var(--fs-card);letter-spacing:.3px;}
+.gm-feat-card .gm-dot{margin-right:6px;box-shadow:0 0 7px currentColor;}
+.gm-feat-card .gm-formula{color:#c45f6c;margin:8px 0 6px;}
+.gm-feat-card .gm-note{color:#9aa1ac;}
+.gm-modal{background:linear-gradient(180deg,#ffffff 0%,#f7f8fa 100%)!important;color:var(--ink);}
+.gm-modal .gm-note{color:var(--ink-2);}
+.gm-modal .gm-field{color:var(--ink-2);}
+.gm-card .btn-ghost,.gm-modal .btn-ghost{background:var(--card-2);color:var(--ink-2);border:1px solid var(--line-strong);}
+.gm-card .btn-ghost:active,.gm-modal .btn-ghost:active{background:var(--brand-soft);}
+@media (max-width:400px){
+  .gm-grid-3{grid-template-columns:1fr 1fr;}
+  .gm-grid-4{grid-template-columns:1fr 1fr;}
+  .gm-row{flex-direction:column;align-items:stretch;}
+  .gm-row-act{justify-content:flex-start;}
+}
+/* GM 顶部醒目生效说明（酒红） */
+.gm-alert{display:flex;gap:9px;align-items:flex-start;background:linear-gradient(180deg,rgba(124,47,58,.09) 0%,rgba(124,47,58,.05) 100%);border:1px solid rgba(124,47,58,.28);border-left:3px solid var(--brand);border-radius:var(--r-md);padding:11px 13px;margin-top:10px;}
+.gm-alert .gm-alert-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 7px var(--brand);margin-top:6px;}
+.gm-alert .gm-alert-txt{font-size:var(--fs-sub);font-weight:700;color:var(--brand);line-height:1.65;letter-spacing:.2px;}
+.gm-alert .gm-alert-txt b{color:var(--brand-deep);}
+/* 角色数据：金币行 / 实例清单 */
+.gm-coin-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.gm-coin-row .gm-coin-now{font-size:var(--fs-num);font-weight:800;color:var(--gold);}
+.gm-coin-row .gm-field{flex:1;min-width:130px;}
+.gm-src-tag{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:var(--card-2);border:1px solid var(--line);color:var(--ink-3);font-size:11px;font-weight:600;}
+.gm-inst-act{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.gm-inst-act .gm-count-input{width:64px;height:32px;border-radius:var(--r-sm);border:1px solid var(--line-strong);background:#fcfcfd;color:var(--ink);padding:0 8px;font-size:var(--fs-sub);font-weight:700;text-align:center;outline:none;}
+.gm-inst-act .gm-count-input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(124,47,58,.12);}
+.gm-inst-act .gm-count-input:disabled{opacity:.45;}
+.gm-inst-empty{padding:26px;text-align:center;color:var(--ink-3);font-size:var(--fs-sub);}
 </style>
 </head>
 <body>
@@ -1705,6 +1811,8 @@ body.battle-open .bless-emblem{
     <section class="page" id="page-god"></section>
     <!-- 翅膀系统 -->
     <section class="page" id="page-wing"></section>
+    <!-- GM 管理后台 -->
+    <section class="page" id="page-gm"></section>
   </main>
 
   <div class="bless-bar" id="bless-bar"></div>
@@ -1875,7 +1983,7 @@ const EXTRACT_HAMMERS = [
 let uidSeq = 1;
 function makeItem(bpKey, overrides = {}) {
   const bp = BLUEPRINTS[bpKey];
-  if (!bp) throw new Error('蓝图不存在: ' + bpKey);
+  if (!bp || bp.deleted) throw new Error('蓝图不存在: ' + bpKey);
   const item = JSON.parse(JSON.stringify(bp));
   item.uid = 'i' + (uidSeq++) + '_' + Date.now().toString(36);
   item.maxStack = bp.maxStack || (bp.stack ? 99 : 1);
@@ -1907,13 +2015,43 @@ function defaultState() {
     dropLog: [],
     boss: { illusionDefeat: 0, pirateDefeat: 0, worldBossDefeat: 0 },
     goddess: { phase:'charge', start: Date.now() },
-    stats: { kills: 0, bossKills: 0, battles: 0 }
+    stats: { kills: 0, bossKills: 0, battles: 0 },
+    db: null
   };
 }
 
 function save() {
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) { /* 存储不可用时静默 */ }
+  try { persistDB(); localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) { /* 存储不可用时静默 */ }
 }
+/* ============================================================
+ * 4. 统一数据源（单一全局源：物品蓝图 / 副本 / 怪物倍率 / 配置）
+ *    游戏内所有生成、掉落、穿戴、战斗计算都读取下面这一份；
+ *    GM 面板的新增 / 修改 / 删除直接改写这些运行期对象，再 persistDB 落盘。
+ * ============================================================ */
+function dbClone(o){ return JSON.parse(JSON.stringify(o)); }
+/* 快照当前数据源到存档（掉落在外的背包物品是历史快照，不受蓝图删除影响） */
+function persistDB() {
+  const items = {};
+  for (const k in BLUEPRINTS) items[k] = dbClone(BLUEPRINTS[k]);
+  state.db = {
+    version: 1,
+    items,
+    dungeons: dbClone(DUNGEONS),
+    mobKind: dbClone(MOB_KIND_MUL),
+    cfg: dbClone(CFG)
+  };
+}
+/* 冷启动：把存档里的定制合并回运行期默认源；后续版本新增的默认项自动保留 */
+function restoreDB() {
+  const d = state.db; if (!d || typeof d !== 'object') return;
+  if (d.items) for (const k in d.items) BLUEPRINTS[k] = dbClone(d.items[k]);
+  if (Array.isArray(d.dungeons)) d.dungeons.forEach((sd, i) => { if (DUNGEONS[i] && sd) Object.assign(DUNGEONS[i], sd); });
+  if (d.mobKind) for (const k in d.mobKind) if (MOB_KIND_MUL[k]) Object.assign(MOB_KIND_MUL[k], d.mobKind[k]);
+  if (d.cfg) Object.assign(CFG, d.cfg);
+}
+/* 物品蓝图是否已被 GM 删除（删除后不再掉落 / 不再生成，已拥有的历史快照保留可用） */
+function bpDeleted(key){ const bp = BLUEPRINTS[key]; return !!(bp && bp.deleted); }
+function liveBlueprints(){ return Object.entries(BLUEPRINTS).filter(([, bp]) => !bp.deleted); }
 function load() {
   try {
     const raw = localStorage.getItem(SAVE_KEY);
@@ -1925,6 +2063,7 @@ function load() {
         WINGS.forEach(def => { const old = state.char.wings[def.key]; if (old && old.owned === undefined) old.owned = true; });
         ensureWings(); migrateWingsToBag(); grantPetIfMissing();
       }
+      restoreDB();
       return true;
     }
     }
@@ -1984,7 +2123,8 @@ function migrateWingsToBag() {
 /* 旧档迁移：补发宠物「凛音乐手」一次；已穿戴/在背包/仓库或已发放过则不重复补发；并校正旧存档里宠物的爆伤数值 */
 function grantPetIfMissing() {
   if (!state.char) return;
-  const fixPet = it => { if (it && it.type === 'pet') it.bonus = Object.assign({}, it.bonus, { critDmg: BLUEPRINTS.petLinyin.bonus.critDmg }); };
+  const petBp = BLUEPRINTS.petLinyin;
+  const fixPet = it => { if (it && it.type === 'pet' && petBp) it.bonus = Object.assign({}, it.bonus, { critDmg: petBp.bonus.critDmg }); };
   fixPet(state.char.equip.pet);
   state.bag.forEach(t => t.forEach(fixPet));
   state.storage.forEach(t => t.forEach(fixPet));
@@ -1992,7 +2132,7 @@ function grantPetIfMissing() {
   const hasPet = state.char.equip.pet ||
     state.bag.some(t => t.some(x => x && x.type === 'pet')) ||
     state.storage.some(t => t.some(x => x && x.type === 'pet'));
-  if (!hasPet) addToBag(makeItem('petLinyin'));
+  if (!hasPet && petBp && !petBp.deleted) addToBag(makeItem('petLinyin'));
   state.char.petGranted = true;
 }
 /* 单翼总附加：阶基础值 + 阶×30 + 等级×2（穿戴后才计入角色六维） */
@@ -2375,50 +2515,6 @@ function newChar(name, job) {
   };
 }
 
-/* 初始背包：按 物品生成-初始化.txt 配置生成 */
-function buildInitialBag() {
-  const bag = emptyBag();
-  const firstNull = () => {
-    for (let t = 0; t < BAG_TABS; t++) { const i = bag[t].indexOf(null); if (i >= 0) return { tab: t, idx: i }; }
-    return null;
-  };
-  const insert = (item) => {
-    const cap = stackCap(item);
-    let rest = item.count || 1;
-    if (item.stack) {
-      for (let t = 0; t < BAG_TABS && rest > 0; t++) {
-        for (let i = 0; i < bag[t].length && rest > 0; i++) {
-          const ex = bag[t][i];
-          if (ex && ex.name === item.name && ex.count < cap) {
-            const put = Math.min(cap - ex.count, rest); ex.count += put; rest -= put;
-          }
-        }
-      }
-    }
-    while (rest > 0) {
-      const pos = firstNull(); if (!pos) return;
-      const put = Math.min(cap, rest);
-      bag[pos.tab][pos.idx] = cloneStack(item, put); rest -= put;
-    }
-  };
-  insert(makeItem('epicHelmet')); insert(makeItem('epicChest')); insert(makeItem('epicGloves'));
-  insert(makeItem('epicLeggings')); insert(makeItem('epicBoots')); insert(makeItem('epicWings'));
-  insert(makeItem('domNecklace')); insert(makeItem('domRing')); insert(makeItem('domRing'));
-  insert(makeItem('domBracelet')); insert(makeItem('domBracelet'));
-  insert(makeItem('sealFavor')); insert(makeItem('sealFavor')); insert(makeItem('sealAdam'));
-  insert(makeItem('sealRam')); insert(makeItem('runePower')); insert(makeItem('sealOracle'));
-  insert(makeItem('sealPraise')); insert(makeItem('runeTrust'));
-  insert(makeItem('runeFragment', { count: 5 })); insert(makeItem('sealFragment', { count: 5 }));
-  insert(makeItem('earthGem', { count: 3 })); insert(makeItem('fireGem', { count: 3 }));
-  insert(makeItem('waterGem', { count: 3 })); insert(makeItem('windGem', { count: 3 }));
-  STAT_GEMS.forEach(g => insert(makeStatGem(g)));
-  HAMMERS.forEach(h => insert(makeHammer(h, false)));
-  EXTRACT_HAMMERS.forEach(h => insert(makeHammer(h, true)));
-  insert(makeItem('godPowerFragment', { count: 8 })); insert(makeItem('godCrystal'));
-  insert(makeItem('petLinyin'));
-  return bag;
-}
-
 /* ============================================================
  * 4. 属性计算（唯一权威计算入口：基础 + 六维转化 + 装备附加）
  * ============================================================ */
@@ -2435,11 +2531,14 @@ function baseBattle(lv) {
 function equippedList() { return Object.values(state.char.equip).filter(Boolean); }
 
 function equipBonus() {
-  const b = { maxHp:0, patk:0, pdef:0, mdef:0, matk:0, absorb:0, hit:0, dodge:0, ignoreDef:0, trueDmg:0, dmgBoost:0, dmgReduce:0, critDmg:0 };
+  const b = { maxHp:0, patk:0, pdef:0, mdef:0, matk:0, absorb:0, hit:0, dodge:0, ignoreDef:0, trueDmg:0, dmgBoost:0, dmgReduce:0, critDmg:0, critResist:0 };
   equippedList().forEach(it => {
     const bo = it.bonus || {};
     b.maxHp += bo.maxHp || 0; b.patk += bo.patk || 0; b.pdef += bo.pdef || 0; b.mdef += bo.mdef || 0; b.matk += bo.matk || 0;
-    b.absorb += bo.absorb || 0; b.hit += bo.hit || 0; b.dodge += bo.dodge || 0; b.critDmg += bo.critDmg || 0;
+    b.absorb += bo.absorb || 0; b.hit += bo.hit || 0; b.dodge += bo.dodge || 0;
+    b.critDmg += bo.critDmg || 0; b.critResist += bo.critResist || 0;
+    b.ignoreDef += bo.ignoreDef || 0; b.trueDmg += bo.trueDmg || 0;
+    b.dmgBoost += bo.dmgBoost || 0; b.dmgReduce += bo.dmgReduce || 0;
   });
   return b;
 }
@@ -2470,19 +2569,26 @@ function refreshTopGold() {
   }
 }
 
-/* 女神祝福：充能 30 分钟 → 爆发 10 分钟 → 归零重蓄 */
-const GODDESS_CHARGE_MS = 60 * 60 * 1000;
-const GODDESS_BURST_MS = 10 * 60 * 1000;
+/* 女神祝福：充能 / 爆发时长与战斗奖励倍率集中在可编辑配置（GM 可改，实时生效） */
+const DEFAULT_CFG = {
+  goddessChargeMs: 60 * 60 * 1000,   // 充能时长
+  goddessBurstMs: 10 * 60 * 1000,    // 爆发降临持续时长
+  goddessFxMs: 7200,                  // 降临特效展示时长（毫秒）
+  mobExpMul: 1,                      // 怪物经验全局倍率
+  mobGoldMul: 1,                     // 怪物金币全局倍率
+  fragmentDropRate: 0.35             // 碎片基础掉落概率
+};
+let CFG = JSON.parse(JSON.stringify(DEFAULT_CFG));
 function goddessState() {
   const g = state.goddess || (state.goddess = { phase:'charge', start: Date.now() });
   const now = Date.now();
   if (g.phase === 'burst') {
-    const remain = GODDESS_BURST_MS - (now - g.start);
+    const remain = CFG.goddessBurstMs - (now - g.start);
     if (remain <= 0) { g.phase = 'charge'; g.start = now; g.justBurst = false; save(); return { phase:'charge', progress:0, remainMs:0, active:false }; }
     return { phase:'burst', progress:1, remainMs:remain, active:true, justBurst:!!g.justBurst };
   }
-  const progress = Math.min(1, (now - g.start) / GODDESS_CHARGE_MS);
-  if (progress >= 1) { g.phase = 'burst'; g.start = now; g.justBurst = true; save(); return { phase:'burst', progress:1, remainMs:GODDESS_BURST_MS, active:true, justBurst:true }; }
+  const progress = Math.min(1, (now - g.start) / CFG.goddessChargeMs);
+  if (progress >= 1) { g.phase = 'burst'; g.start = now; g.justBurst = true; save(); return { phase:'burst', progress:1, remainMs:CFG.goddessBurstMs, active:true, justBurst:true }; }
   return { phase:'charge', progress, remainMs:0, active:false };
 }
 function isBlessed() { return !!(state && state.goddess && goddessState().active); }
@@ -2513,7 +2619,7 @@ function calcBattle() {
     critVal: S.luck,
     absorb: bo.absorb, ignoreDef: bo.ignoreDef, trueDmg: bo.trueDmg,
     dmgBoost: bo.dmgBoost, dmgReduce: bo.dmgReduce,
-    critDmgBuff: bo.critDmg,
+    critDmgBuff: bo.critDmg, critResist: bo.critResist,
     moveSpeed: 100, attackSpeed: 100, blessed
   };
 }
@@ -2641,21 +2747,25 @@ function genMonster(dg, kind = 'NORMAL', fixedLevel) {
     hit: Math.round((40 + lv * 6.5) * km.hit),
     nativeElem: dg.nativeElem,
     img: L + '目标头像.png',
-    exp: dg.richExp ? 2000000 + lv * 20000 : Math.round((30 + lv * 18) * (kind === 'BOSS' ? 12 : kind === 'ELITE' ? 3 : 1))
+    exp: Math.round((dg.richExp ? 2000000 + lv * 20000 : Math.round((30 + lv * 18) * (kind === 'BOSS' ? 12 : kind === 'ELITE' ? 3 : 1))) * CFG.mobExpMul)
   };
 }
 
-/* 掉落结算 */
+/* 掉落结算（碎片概率 / 掉落表读取统一数据源；已删除蓝图不再产出） */
 function rollDrops(dg, mob) {
   const out = [];
-  if (Math.random() < 0.35) out.push(makeItem(Math.random() < 0.5 ? 'runeFragment' : 'sealFragment', { count: randInt(1, 3) }));
+  const fragKeys = ['runeFragment','sealFragment'].filter(k => !bpDeleted(k));
+  if (fragKeys.length && Math.random() < CFG.fragmentDropRate) {
+    out.push(makeItem(fragKeys[randInt(0, fragKeys.length - 1)], { count: randInt(1, 3) }));
+  }
   if (dg.gemDrop) {
     if (mob.kind === 'BOSS') {
       if (Math.random() < 0.10) { const n = randInt(1, 2); for (let i = 0; i < n; i++) out.push(randomLv6Gem()); }
     } else if (Math.random() < 0.001) out.push(randomLv6Gem());
   }
   if (dg.epicDrop && mob.kind === 'BOSS' && Math.random() < 0.10) {
-    out.push(makeItem(EPIC_PIECES[randInt(0, EPIC_PIECES.length - 1)]));
+    const pool = EPIC_PIECES.filter(k => !bpDeleted(k));
+    if (pool.length) out.push(makeItem(pool[randInt(0, pool.length - 1)]));
   }
   return out;
 }
@@ -2694,7 +2804,7 @@ function calcHitRate(atk, def, kind, side) {
 /* 暴击判定（暴击判断规则.txt）：幸运/(幸运+对方攻击力) */
 function calcCrit(atk, def, defIsBoss) {
   const base = atk.critVal / (atk.critVal + def.atkPower);
-  let raw = base + (atk.critBuff || 0) - (def.critResistBuff || 0);
+  let raw = base + (atk.critBuff || 0) - (def.critResist || 0);
   if (atk.blessed && !defIsBoss) raw = Math.max(raw, 0.90);
   const cap = defIsBoss ? CRIT_CFG.bossMax : CRIT_CFG.max;
   const rate = clamp(raw, CRIT_CFG.min, cap);
@@ -2746,7 +2856,7 @@ function playerAttacker() {
 function playerDefender() {
   const b = calcBattle(), c = state.char;
   return { lv:c.level, hit:b.hit, dodge:b.dodge, atkPower:b.patk, def:b.pdef, mdef:b.mdef,
-    absorb:b.absorb, dmgReduce:b.dmgReduce, nativeElem:null, hasElemDefGem:false };
+    absorb:b.absorb, dmgReduce:b.dmgReduce, critResist:b.critResist, nativeElem:null, hasElemDefGem:false };
 }
 function mobAttacker(mob) {
   return { lv:mob.level, hit:mob.hit, dodge:mob.dodge, critVal:mob.level * 2, atk:mob.atk, def:mob.def, absorb:0,
@@ -2912,7 +3022,7 @@ function renderBlessBar() {
   let godFill;
   if (g.phase === 'burst') {
     /* 爆发 10 分钟内，充能轨按剩余时长从 100% 线性回退到 0% */
-    godFill = Math.round(g.remainMs / GODDESS_BURST_MS * 100);
+    godFill = Math.round(g.remainMs / CFG.goddessBurstMs * 100);
     bar.classList.add('burst');
   } else {
     godFill = Math.round(g.progress * 100);
@@ -2980,7 +3090,7 @@ function blessBurstFx() {
     p.style.cssText = `left:${cx + (Math.random() * 70 - 35)}px;top:${cy}px;width:${size}px;height:${size}px;--dx:${dx}px;animation-delay:${Math.random() * 1.8}s;animation-duration:${3.6 + Math.random() * 1.6}s;`;
     fx.appendChild(p);
   }
-  setTimeout(() => fx.remove(), 7200);
+  setTimeout(() => fx.remove(), CFG.goddessFxMs);
 }
 
 function renderAll() {
@@ -2989,7 +3099,7 @@ function renderAll() {
   document.getElementById('page-' + currentTab).classList.add('active');
   renderTabbar();
   renderBlessBar();
-  ({ home:renderHome, bag:renderBag, dungeon:renderDungeon, boss:renderBoss, shop:renderShop, god:renderGod, wing:renderWing })[currentTab]();
+  ({ home:renderHome, bag:renderBag, dungeon:renderDungeon, boss:renderBoss, shop:renderShop, god:renderGod, wing:renderWing, gm:renderGm })[currentTab]();
   refreshTopGold();
   // 重渲染后保持原滚动位置，并移除可能抢占焦点、引发滚动的元素
   window.scrollTo(0, sy);
@@ -3098,6 +3208,7 @@ function renderHome() {
         <button class="func-item" data-goto="bag"><span class="fi-ico">${iconSVG('bag')}</span><span class="fi-label">行囊</span></button>
         <button class="func-item" data-goto="boss"><span class="fi-ico">${iconSVG('boss')}</span><span class="fi-label">论道</span></button>
         <button class="func-item" data-goto="shop"><span class="fi-ico">${iconSVG('shop')}</span><span class="fi-label">玄鉴</span></button>
+        <button class="func-item" data-goto="gm"><span class="fi-ico">${iconSVG('boss')}</span><span class="fi-label">GM 管理</span></button>
       </div>
       <button class="btn btn-ghost btn-block" id="btn-reset-char" style="margin-top:12px">重新创建角色</button>
     </div>
@@ -3253,7 +3364,8 @@ function bindCreate() {
     const name = document.getElementById('char-name').value.trim();
     if (!name) { toast('请输入角色名'); return; }
     state.char = newChar(name, selectedJob);
-    state.bag = buildInitialBag();
+    state.bag = emptyBag();
+    state.storage = emptyStorage();
     const b = calcBattle(); state.char.hp = b.maxHp;
     save(); renderAll(); toast('角色创建成功');
   };
@@ -3732,6 +3844,11 @@ function renderItemTooltip(item) {
     if (bo.maxVitality) h += `<div class="tt-yellow">最大活力值 + ${bo.maxVitality}</div>`;
     sixStats.forEach(x => { h += `<div class="tt-yellow">${x.label} + ${x.v}</div>`; });
     if (bo.critDmg) h += `<div class="tt-yellow">暴击伤害 + ${Math.round(bo.critDmg * 100)}%</div>`;
+    if (bo.critResist) h += `<div class="tt-purple">爆抗 + ${Math.round(bo.critResist * 100)}%</div>`;
+    if (bo.ignoreDef) h += `<div class="tt-orange">无视防御 + ${Math.round(bo.ignoreDef * 100)}%</div>`;
+    if (bo.trueDmg) h += `<div class="tt-yellow">真实伤害 + ${Math.round(bo.trueDmg * 100)}%</div>`;
+    if (bo.dmgBoost) h += `<div class="tt-yellow">最终伤害提升 + ${Math.round(bo.dmgBoost * 100)}%</div>`;
+    if (bo.dmgReduce) h += `<div class="tt-green">最终伤害减免 + ${Math.round(bo.dmgReduce * 100)}%</div>`;
     if (armor && bo.gemAbsorb && bo.gemAbsorb > 0) h += `<div class="tt-yellow">伤害吸收 + ${bo.gemAbsorb}</div>`;
     if (item.equipLevel) h += `<div class="tt-white">等级：${item.equipLevel}</div>`;
 
@@ -4589,7 +4706,7 @@ function winBattle() {
   if (battle.mob.kind === 'BOSS') state.stats.bossKills++;
 
   const goldMul = battle.mob.kind === 'BOSS' ? 6 : battle.mob.kind === 'ELITE' ? 2 : 1;
-  const goldGain = Math.round((15 + battle.mob.level * 5) * goldMul * (isBlessed() ? 1.2 : 1));
+  const goldGain = Math.round((15 + battle.mob.level * 5) * goldMul * CFG.mobGoldMul * (isBlessed() ? 1.2 : 1));
   state.char.gold += goldGain;
 
   if (exp > 0) gainExp(exp);
@@ -5214,6 +5331,515 @@ function sellAll() {
     }
   }));
   state.char.gold += sum; save(); renderShop(); toast(`已出售 ${n} 件物品，获得 ${fmtNum(sum)} 金币`);
+}
+
+/* ============================================================
+ * 15.5 GM 管理后台（物品 / 怪物副本 / 配置 / 特性，全部读写统一数据源）
+ * ============================================================ */
+let gmTab = 'item';
+let gmEditKey = null;
+let gmFilter = 'all';
+let gmPage = 1;
+let gmNoteOpen = false;
+const GM_GROUPS = [
+  ['all','全部'], ['equip','装备'], ['god','天神'], ['gem','宝石'],
+  ['material','材料'], ['consume','消耗品'], ['tool','工具']
+];
+function gmGroupOf(type){
+  if (['weapon','helmet','chest','gloves','leggings','boots','necklace','ring','bracelet','cloak','pet'].includes(type)) return 'equip';
+  if (['god_seal','god_rune'].includes(type)) return 'god';
+  if (['stat_gem','attr_gem'].includes(type)) return 'gem';
+  if (type === 'material') return 'material';
+  if (['consumable','box'].includes(type)) return 'consume';
+  if (['hammer','extract_hammer'].includes(type)) return 'tool';
+  return 'other';
+}
+function gmPageNums(pages, cur) {
+  if (pages <= 7) return Array.from({ length: pages }, (_, i) => i + 1);
+  const set = [1, cur - 1, cur, cur + 1, pages].filter(n => n >= 1 && n <= pages);
+  const arr = [...new Set(set)].sort((a, b) => a - b);
+  const out = [];
+  for (let i = 0; i < arr.length; i++) {
+    if (i > 0 && arr[i] - arr[i - 1] > 1) out.push('…');
+    out.push(arr[i]);
+  }
+  return out;
+}
+
+const GM_TYPES = [
+  ['weapon','武器'], ['helmet','头盔'], ['chest','胸甲'], ['gloves','护手'], ['leggings','护腿'], ['boots','护鞋'],
+  ['necklace','项链'], ['ring','戒指'], ['bracelet','手镯'], ['cloak','披风'], ['pet','宠物'],
+  ['god_seal','神印'], ['god_rune','神符'], ['stat_gem','属性宝石'], ['hammer','镶嵌锤'], ['extract_hammer','拆卸锤'],
+  ['material','材料'], ['attr_gem','属性宝石'], ['consumable','消耗品'], ['box','宝箱']
+];
+const GM_SIX = [['str','力量'],['agi','敏捷'],['con','体质'],['int','智力'],['spi','精神'],['luck','幸运']];
+const GM_BONUS = [
+  ['patk','攻击力'], ['pdef','物理防御'], ['mdef','魔法防御'], ['matk','魔法攻击'],
+  ['maxHp','最大生命'], ['absorb','伤害吸收'], ['hit','命中'], ['dodge','闪避'],
+  ['critDmg','暴击伤害 %'], ['critResist','爆抗 %'], ['ignoreDef','无视防御 %'],
+  ['trueDmg','真实伤害 %'], ['dmgBoost','最终伤害提升 %'], ['dmgReduce','伤害减免 %']
+];
+const GM_GLOW = [['','普通'], ['epic','史诗'], ['god','神级']];
+function gmTypeLabel(t){ const f = GM_TYPES.find(x => x[0] === t); return f ? f[1] : t || '其他'; }
+function gmImgOptions(){ return [...new Set(Object.values(BLUEPRINTS).filter(x => !x.deleted).map(x => x.img).filter(Boolean))]; }
+
+const GM_FEATURES = [
+  { key:'critRate', name:'暴击率', color:'#caa154', formula:'幸运 /（幸运 + 对方攻击力）+ 装备命中暴击加成 − 对方爆抗',
+    desc:'普通怪上限 95%，世界首领上限 50%；祝福状态下对普通怪保底 90%。暴击判定成功后按暴击倍率结算。' },
+  { key:'critDmg', name:'暴击伤害', color:'#e8c56a', formula:'暴击倍率 = 200% + 装备暴击伤害加成',
+    desc:'在基础 2 倍暴击之上叠加百分比加成；例如 +20% 爆伤时，暴击造成 220% 伤害。' },
+  { key:'critResist', name:'爆抗', color:'#c97be6', formula:'直接抵扣对方暴击率加成（−爆抗数值）',
+    desc:'百分比减免被暴击的概率，堆得越高越难被暴击；不减免已暴击的伤害。' },
+  { key:'dmgReduce', name:'最终伤害减免', color:'#37996f', formula:'最终伤害 ×（1 − 伤害减免）',
+    desc:'乘在所有攻防、元素、等级压制之后的最终减伤；对真实伤害同样生效。' },
+  { key:'ignoreDef', name:'无视防御', color:'#d9742b', formula:'目标防御 ×（1 − 无视防御）后再参与减伤',
+    desc:'百分比穿透目标物理防御；防御收益递减公式不变：减伤率 = 防御 /（防御 + 600）。' },
+  { key:'trueDmg', name:'真实伤害', color:'#e8c56a', formula:'攻击力 × 真实伤害百分比，无视防御与减免',
+    desc:'作为独立真实伤害部分加入最终伤害，不被防御、无视防御抵消，也不吃减免。' },
+  { key:'dmgBoost', name:'最终伤害提升', color:'#f0d488', formula:'最终伤害 ×（1 + 最终伤害提升）',
+    desc:'独立增伤乘区，在攻防计算之后、减免之前相乘。' },
+  { key:'absorb', name:'伤害吸收', color:'#d9742b', formula:'结算后扣除固定吸收值',
+    desc:'固定格挡点数，从最终伤害里直接减去，减到 0 为止，不造成负伤害。' }
+];
+
+function renderGm() {
+  const page = document.getElementById('page-gm');
+  const tabs = [['item','物品'], ['mob','怪物·副本'], ['char','角色数据'], ['cfg','游戏配置'], ['feat','特性说明']];
+  const tabHtml = tabs.map(([k, label]) =>
+    `<button class="gm-tab ${gmTab===k?'active':''}" data-gmtab="${k}">${label}</button>`).join('');
+  let body = '';
+  if (gmTab === 'item') body = gmItemPanel();
+  else if (gmTab === 'mob') body = gmMobPanel();
+  else if (gmTab === 'char') body = gmCharPanel();
+  else if (gmTab === 'cfg') body = gmCfgPanel();
+  else body = gmFeaturePanel();
+
+  page.innerHTML = `
+    <div class="gm-page">
+      <div class="gm-head">
+        <div class="gm-head-top">
+          <div class="gm-title">GM 管理后台</div>
+          <button class="gm-note-toggle ${gmNoteOpen?'open':''}" data-gm="toggle-note" title="生效说明" aria-label="生效说明">
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="none"><circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.2v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="6.4" r="1.1" fill="currentColor"/></svg>
+          </button>
+        </div>
+        <div class="gm-alert" style="display:${gmNoteOpen?'flex':'none'}">
+          <span class="gm-alert-dot"></span>
+          <div class="gm-alert-txt">本后台所有修改保存后<b>即时生效，无需关闭程序或重开页面</b>：金币、背包 / 仓库物品为当前角色实时数据，保存即写入存档并刷新界面；物品蓝图、怪物副本、战斗配置则在下一次生成 / 掉落 / 穿戴 / 结算时按新数值计算。已经拥有的物品是历史快照，删除蓝图不影响在库物品。</div>
+        </div>
+      </div>
+      <div class="gm-tabs-wrap">
+        <div class="gm-tabs">${tabHtml}</div>
+      </div>
+      ${body}
+    </div>`;
+
+  const tabsEl = page.querySelector('.gm-tabs');
+  const wrapEl = page.querySelector('.gm-tabs-wrap');
+  const syncFade = () => {
+    wrapEl.classList.toggle('at-left', tabsEl.scrollLeft > 1);
+    wrapEl.classList.toggle('at-right', tabsEl.scrollLeft + tabsEl.clientWidth < tabsEl.scrollWidth - 1);
+  };
+  tabsEl.addEventListener('scroll', syncFade);
+  const activeBtn = page.querySelector('.gm-tab.active');
+  if (activeBtn) activeBtn.scrollIntoView({inline: 'nearest', block: 'nearest'});
+  syncFade();
+  page.querySelectorAll('[data-gmtab]').forEach(b => b.onclick = () => { gmTab = b.dataset.gmtab; renderGm(); });
+  page.querySelectorAll('[data-gm]').forEach(b => b.onclick = () => gmAction(b.dataset.gm, b.dataset.key, b));
+  page.querySelectorAll('[data-gmfilter]').forEach(b => b.onclick = () => { gmFilter = b.dataset.gmfilter; gmPage = 1; renderGm(); });
+  page.querySelectorAll('[data-gmpage]').forEach(b => b.onclick = () => { gmPage = +b.dataset.gmpage; renderGm(); });
+  page.querySelectorAll('[data-gmpage-dir]').forEach(b => b.onclick = () => { gmPage += (+b.dataset.gmpageDir); renderGm(); });
+  gmBindPanel();
+}
+
+/* ---------- 物品面板 ---------- */
+function gmAllItems() {
+  const bp = liveBlueprints().map(([key, bp]) => ({ src:'bp', key, bp }));
+  const gems = STAT_GEMS.map((g, i) => ({ src:'gem', key:'gem_' + i, bp: {
+    name:g.name, img:g.img, type:'stat_gem', category:'属性宝石', equipLevel:g.level, price:g.price, stack:true,
+    stats:{}, bonus:{}, _extra:`${g.stat} +${g.value}` } }));
+  const hammers = [
+    ...HAMMERS.map((h, i) => ({ src:'hammer', key:'h_' + i, bp: { name:h.name, img:h.img, type:'hammer', category:'镶嵌锤', equipLevel:h.level, price:h.price, stack:true, stats:{}, bonus:{}, _extra:`成功率 +${h.successRateBonus} 倍` } })),
+    ...EXTRACT_HAMMERS.map((h, i) => ({ src:'xhammer', key:'x_' + i, bp: { name:h.name, img:h.img, type:'extract_hammer', category:'拆卸锤', equipLevel:h.level, price:h.price, stack:true, stats:{}, bonus:{}, _extra:`成功率 +${h.successRateBonus} 倍` } }))
+  ];
+  return [...bp, ...gems, ...hammers].sort((a, b) => a.bp.name.localeCompare(b.bp.name, 'zh'));
+}
+
+function gmRowHtml(src, key, bp) {
+  const glowChip = bp.glow === 'god' ? '<span class="badge badge-purple">神级</span>' : bp.glow === 'epic' ? '<span class="badge badge-orange">史诗</span>' : src === 'bp' ? '<span class="badge badge-gray">普通</span>' : '<span class="badge badge-gray">系统</span>';
+  const extra = bp._extra ? `<div class="gm-row-sub">${escapeHtml(bp._extra)}</div>` : '';
+  const act = src === 'bp'
+    ? `<button class="btn btn-primary btn-sm" data-gm="edit" data-key="${key}">编辑</button>
+       <button class="btn btn-ghost btn-sm" data-gm="bag" data-key="${key}">入包</button>
+       <button class="btn btn-ghost btn-sm gm-danger" data-gm="del" data-key="${key}">删除</button>`
+    : `<span class="gm-row-sub">系统工具 · 不可在后台改删</span>`;
+  return `<div class="gm-row">
+    <div class="gm-row-main">
+      <img class="gm-row-icon" src="${bp.img}" alt="" onerror="this.style.visibility='hidden'">
+      <div class="gm-row-info">
+        <div class="gm-row-name">${escapeHtml(bp.name)} ${glowChip}</div>
+        <div class="gm-row-sub">${gmTypeLabel(bp.type)} · Lv.${bp.equipLevel || 1}${bp.stack ? ' · 可堆叠' : ' · 不堆叠'}</div>
+        ${extra}
+      </div>
+    </div>
+    <div class="gm-row-act">${act}</div>
+  </div>`;
+}
+
+function gmItemPanel() {
+  const entries = gmAllItems();
+  const groups = {};
+  entries.forEach(e => { const g = gmGroupOf(e.bp.type); (groups[g] = groups[g] || []).push(e); });
+  const filtered = gmFilter === 'all' ? entries : (groups[gmFilter] || []);
+  const pageSize = 6;
+  const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  if (gmPage > pages) gmPage = pages;
+  if (gmPage < 1) gmPage = 1;
+  const slice = filtered.slice((gmPage - 1) * pageSize, gmPage * pageSize);
+  const chips = GM_GROUPS.map(([k, label]) => {
+    const n = k === 'all' ? entries.length : (groups[k] || []).length;
+    if (k !== 'all' && n === 0) return '';
+    return `<button class="gm-filter-chip ${gmFilter === k ? 'active' : ''}" data-gmfilter="${k}">${label}<span class="n">${n}</span></button>`;
+  }).join('');
+  const rows = slice.map(({ src, key, bp }) => gmRowHtml(src, key, bp)).join('');
+  const pager = filtered.length > pageSize
+    ? `<div class="gm-pager">
+      <div class="gm-pager-nav">
+        <button class="gm-page-btn" data-gmpage-dir="-1" ${gmPage <= 1 ? 'disabled' : ''}>上一页</button>
+        ${gmPageNums(pages, gmPage).map(n => n === '…'
+          ? `<span class="gm-page-ellipsis">…</span>`
+          : `<button class="gm-page-btn ${gmPage === n ? 'active' : ''}" data-gmpage="${n}">${n}</button>`).join('')}
+        <button class="gm-page-btn" data-gmpage-dir="1" ${gmPage >= pages ? 'disabled' : ''}>下一页</button>
+      </div>
+      <span class="gm-pager-info">共 ${filtered.length} 项 · 第 ${gmPage}/${pages} 页</span>
+    </div>`
+    : (filtered.length ? `<div class="gm-pager"><span class="gm-pager-info">共 ${filtered.length} 项</span></div>` : '');
+  return `<div class="gm-toolbar">
+      <button class="btn btn-primary btn-sm" data-gm="new">＋ 新增物品</button>
+      <span class="gm-count">共 ${entries.length} 项</span>
+    </div>
+    <div class="gm-filter"><span class="gm-filter-label">分类</span>${chips}</div>
+    <div class="gm-list">${rows || '<div class="gm-empty">暂无物品</div>'}</div>
+    ${pager}`;
+}
+
+function gmOpenModal(html) {
+  openModal(null, html);
+  const mc = document.querySelector('.modal-card');
+  if (mc) mc.classList.add('gm-modal');
+}
+function gmEditorHtml(bp, key) {
+  const imgs = gmImgOptions();
+  const six = GM_SIX.map(([k, label]) => `
+    <label class="gm-field"><span>${label}</span><input type="number" id="gm-s-${k}" value="${bp.stats ? bp.stats[k] || 0 : 0}" min="0"></label>`).join('');
+  const bonus = GM_BONUS.map(([k, label]) => `
+    <label class="gm-field"><span>${label}</span><input type="number" id="gm-b-${k}" value="${bp.bonus ? Math.round((bp.bonus[k] || 0) * (/ %/.test(label) ? 100 : 1)) : 0}" min="0"></label>`).join('');
+  const typeOpts = GM_TYPES.map(([v, l]) => `<option value="${v}" ${bp.type===v?'selected':''}>${l}</option>`).join('');
+  const glowOpts = GM_GLOW.map(([v, l]) => `<option value="${v}" ${(bp.glow||'')===v?'selected':''}>${l}</option>`).join('');
+  const imgOpts = imgs.map(v => `<option value="${v}" ${bp.img===v?'selected':''}>${v.replace(L,'')}</option>`).join('');
+  return `
+  <div class="gm-form" id="gm-form">
+    <div class="gm-sec">基础信息</div>
+    <label class="gm-field"><span>名称</span><input id="gm-name" value="${escapeHtml(bp.name || '')}"></label>
+    <div class="gm-grid-2">
+      <label class="gm-field"><span>类型</span><select id="gm-type">${typeOpts}</select></label>
+      <label class="gm-field"><span>品质</span><select id="gm-glow">${glowOpts}</select></label>
+      <label class="gm-field"><span>种类</span><input id="gm-category" value="${escapeHtml(bp.category || '')}"></label>
+      <label class="gm-field"><span>图标</span><select id="gm-img">${imgOpts}</select></label>
+      <label class="gm-field"><span>穿戴等级</span><input type="number" id="gm-level" value="${bp.equipLevel || 1}" min="0"></label>
+      <label class="gm-field"><span>价格</span><input type="number" id="gm-price" value="${bp.price || 0}" min="0"></label>
+    </div>
+    <div class="gm-grid-2">
+      <label class="gm-field gm-check"><span>可堆叠</span><input type="checkbox" id="gm-stack" ${bp.stack?'checked':''}></label>
+      <label class="gm-field"><span>堆叠上限</span><input type="number" id="gm-maxstack" value="${bp.maxStack || 1}" min="1"></label>
+    </div>
+    <div class="gm-sec">六维附加</div>
+    <div class="gm-grid-3">${six}</div>
+    <div class="gm-sec">附加属性 / 特性</div>
+    <div class="gm-grid-3">${bonus}</div>
+    <div class="gm-actions">
+      <button class="btn btn-ghost" data-close>取消</button>
+      <button class="btn btn-primary" data-gm="save">保存并生效</button>
+    </div>
+  </div>`;
+}
+
+function gmCollectForm() {
+  const f = document.getElementById('gm-form'); if (!f) return null;
+  const num = id => { const v = parseFloat(f.querySelector('#' + id).value); return isFinite(v) ? v : 0; };
+  const pct = id => num(id) / 100;
+  const bp = {
+    name: f.querySelector('#gm-name').value.trim(),
+    type: f.querySelector('#gm-type').value,
+    category: f.querySelector('#gm-category').value.trim(),
+    img: f.querySelector('#gm-img').value,
+    equipLevel: Math.max(0, Math.round(num('gm-level'))),
+    price: Math.max(0, Math.round(num('gm-price'))),
+    glow: f.querySelector('#gm-glow').value,
+    stack: f.querySelector('#gm-stack').checked,
+    maxStack: Math.max(1, Math.round(num('gm-maxstack'))),
+    stats: {}, bonus: {}
+  };
+  GM_SIX.forEach(([k]) => bp.stats[k] = Math.round(num('gm-s-' + k)));
+  GM_BONUS.forEach(([k, label]) => { bp.bonus[k] = / %/.test(label) ? pct('gm-b-' + k) : num('gm-b-' + k); });
+  return bp;
+}
+
+function gmOpenEditor(key) {
+  gmEditKey = key || null;
+  const bp = key ? BLUEPRINTS[key] : { type:'helmet', glow:'', stack:false, maxStack:1, stats:{}, bonus:{} };
+  gmOpenModal(gmEditorHtml(dbClone(bp), key));
+  document.querySelectorAll('[data-gm="save"]').forEach(b => b.onclick = gmSaveItem);
+}
+
+function gmSaveItem() {
+  const collected = gmCollectForm(); if (!collected) return;
+  if (!collected.name) { toast('请填写物品名称', 'bad'); return; }
+  if (!collected.category) collected.category = gmTypeLabel(collected.type);
+  const key = gmEditKey || ('custom_' + Date.now().toString(36));
+  // 编辑已有蓝图时保留未在表单中暴露的字段（宝石槽、攻速等），只覆盖表单提交项
+  const existing = gmEditKey && BLUEPRINTS[gmEditKey] ? dbClone(BLUEPRINTS[gmEditKey]) : {};
+  const bp = Object.assign(existing, collected, { deleted: false });
+  BLUEPRINTS[key] = bp;
+  save(); closeModal(); renderGm();
+  toast('物品已保存，即时生效', 'ok');
+}
+
+function gmGrant(key) {
+  if (!state.char) { toast('请先创建角色', 'bad'); return; }
+  try { addToBag(makeItem(key)); toast('已放入背包', 'ok'); }
+  catch (e) { toast('该物品已删除或不可生成', 'bad'); }
+}
+
+function gmDelete(key) {
+  const bp = BLUEPRINTS[key]; if (!bp) return;
+  gmOpenModal(`
+    <div class="gm-confirm">
+      <div class="gm-title-sm">删除物品</div>
+      <div class="gm-note">「${escapeHtml(bp.name)}」删除后将不再掉落 / 不再生成；已在背包、仓库或已穿戴的历史快照保留可用，不会被清空。</div>
+      <div class="gm-actions">
+        <button class="btn btn-ghost" data-close>取消</button>
+        <button class="btn btn-primary gm-danger" data-gm="confirm-del">确认删除</button>
+      </div>
+    </div>`);
+  document.querySelector('[data-gm="confirm-del"]').onclick = () => {
+    bp.deleted = true; save(); closeModal(); renderGm();
+    toast('已删除，后续不再产出', 'ok');
+  };
+}
+
+/* ---------- 怪物 · 副本面板 ---------- */
+function gmMobPanel() {
+  const dgRows = DUNGEONS.map((dg, i) => `
+    <div class="gm-card">
+      <div class="gm-dg-head"><div class="gm-row-name">${escapeHtml(dg.name)} <span class="badge badge-gray">${dg.id}</span></div></div>
+      <div class="gm-grid-3">
+        <label class="gm-field"><span>等级下限</span><input type="number" data-dg="${i}" data-f="lvMin" value="${dg.lvMin}" min="1"></label>
+        <label class="gm-field"><span>等级上限</span><input type="number" data-dg="${i}" data-f="lvMax" value="${dg.lvMax}" min="1"></label>
+        <label class="gm-field"><span>血量倍率</span><input type="number" step="0.01" data-dg="${i}" data-f="hp" value="${dg.hp}"></label>
+      </div>
+      <label class="gm-field"><span>怪物名单（逗号分隔）</span><input data-dg="${i}" data-f="pool" value="${escapeHtml(dg.pool.join(','))}"></label>
+      <div class="gm-grid-4">
+        <label class="gm-field gm-check"><span>高经验</span><input type="checkbox" data-dg="${i}" data-f="richExp" ${dg.richExp?'checked':''}></label>
+        <label class="gm-field gm-check"><span>宝石掉落</span><input type="checkbox" data-dg="${i}" data-f="gemDrop" ${dg.gemDrop?'checked':''}></label>
+        <label class="gm-field gm-check"><span>神装掉落</span><input type="checkbox" data-dg="${i}" data-f="epicDrop" ${dg.epicDrop?'checked':''}></label>
+        <label class="gm-field gm-check"><span>仅周末</span><input type="checkbox" data-dg="${i}" data-f="weekendOnly" ${dg.weekendOnly?'checked':''}></label>
+      </div>
+      <div class="gm-row-act"><button class="btn btn-primary btn-sm" data-gm="save-dg" data-i="${i}">保存副本</button></div>
+    </div>`).join('');
+
+  const kindCards = Object.entries(MOB_KIND_MUL).map(([kind, m]) => `
+    <div class="gm-card">
+      <div class="gm-dg-head"><div class="gm-row-name">${kind === 'BOSS' ? '首领' : kind === 'ELITE' ? '精英' : '普通'}</div></div>
+      <div class="gm-grid-3">
+        ${['hp','atk','def','dodge','hit'].map(f => `
+          <label class="gm-field"><span>${{hp:'血量',atk:'攻击',def:'防御',dodge:'闪避',hit:'命中'}[f]}</span>
+          <input type="number" step="0.01" data-kind="${kind}" data-f="${f}" value="${m[f]}"></label>`).join('')}
+      </div>
+    </div>`).join('');
+
+  return `<div class="gm-note">怪物等级按副本区间生成：首领顶格、精英偏上、普通贴近玩家等级并钳制在区间内，不跟随玩家跨副本；经验 / 金币倍率在「游戏配置」页统一调整。</div>
+    <div class="gm-list">${dgRows}</div>
+    <div class="gm-sec">怪物类型倍率</div>
+    <div class="gm-list">${kindCards}</div>`;
+}
+
+function gmSaveDg(i) {
+  const dg = DUNGEONS[i]; if (!dg) return;
+  const root = document.getElementById('page-gm');
+  root.querySelectorAll(`[data-dg="${i}"]`).forEach(el => {
+    const f = el.dataset.f;
+    if (el.type === 'checkbox') dg[f] = el.checked;
+    else if (f === 'pool') dg[f] = el.value.split(',').map(s => s.trim()).filter(Boolean);
+    else dg[f] = parseFloat(el.value) || 0;
+  });
+  save(); toast('副本设置已保存', 'ok');
+}
+function gmSaveKind(kind) {
+  const m = MOB_KIND_MUL[kind]; if (!m) return;
+  const root = document.getElementById('page-gm');
+  root.querySelectorAll(`[data-kind="${kind}"]`).forEach(el => { m[el.dataset.f] = parseFloat(el.value) || 0; });
+  save(); toast('怪物倍率已保存', 'ok');
+}
+
+/* ---------- 配置面板 ---------- */
+function gmCfgPanel() {
+  const min = ms => Math.round(ms / 60000);
+  return `<div class="gm-list">
+    <div class="gm-card">
+      <div class="gm-sec">女神祝福</div>
+      <div class="gm-grid-3">
+        <label class="gm-field"><span>爆发时长（分钟）</span><input type="number" step="1" id="cfg-burst" value="${min(CFG.goddessBurstMs)}"></label>
+        <label class="gm-field"><span>充能时长（分钟）</span><input type="number" step="1" id="cfg-charge" value="${min(CFG.goddessChargeMs)}"></label>
+        <label class="gm-field"><span>特效展示（秒）</span><input type="number" step="1" id="cfg-fx" value="${Math.round(CFG.goddessFxMs / 1000)}"></label>
+      </div>
+      <div class="gm-row-act">
+        <button class="btn btn-primary btn-sm" data-gm="save-cfg">保存配置</button>
+        <button class="btn btn-ghost btn-sm" data-gm="preview-fx">预览降临特效</button>
+      </div>
+    </div>
+    <div class="gm-card">
+      <div class="gm-sec">战斗掉落</div>
+      <div class="gm-grid-3">
+        <label class="gm-field"><span>怪物经验倍率</span><input type="number" step="0.1" id="cfg-exp" value="${CFG.mobExpMul}"></label>
+        <label class="gm-field"><span>怪物金币倍率</span><input type="number" step="0.1" id="cfg-gold" value="${CFG.mobGoldMul}"></label>
+        <label class="gm-field"><span>碎片掉落概率（%）</span><input type="number" step="1" id="cfg-frag" value="${Math.round(CFG.fragmentDropRate * 100)}"></label>
+      </div>
+      <div class="gm-row-act"><button class="btn btn-primary btn-sm" data-gm="save-cfg">保存配置</button></div>
+    </div>
+    <div class="gm-note">以上配置保存后即时生效：下一次爆发 / 下一只怪物 / 下一次掉落即按新数值计算，无需重开页面。</div>
+  </div>`;
+}
+function gmSaveCfg() {
+  const n = id => { const v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : 0; };
+  CFG.goddessBurstMs = Math.max(1, n('cfg-burst')) * 60000;
+  CFG.goddessChargeMs = Math.max(1, n('cfg-charge')) * 60000;
+  CFG.goddessFxMs = Math.max(1, n('cfg-fx')) * 1000;
+  CFG.mobExpMul = Math.max(0, n('cfg-exp'));
+  CFG.mobGoldMul = Math.max(0, n('cfg-gold'));
+  CFG.fragmentDropRate = Math.min(1, Math.max(0, n('cfg-frag') / 100));
+  save(); toast('配置已保存，即时生效', 'ok');
+}
+
+/* ---------- 特性说明面板 ---------- */
+function gmFeaturePanel() {
+  const cards = GM_FEATURES.map(f => `
+    <div class="gm-feat-card">
+      <div class="gm-row-name"><span class="gm-dot" style="background:${f.color};color:${f.color}"></span>${f.name}</div>
+      <div class="gm-formula">${escapeHtml(f.formula)}</div>
+      <div class="gm-note">${escapeHtml(f.desc)}</div>
+    </div>`).join('');
+  return `<div class="gm-note">以下特性均可通过装备附加属性配置；规则沿用经典神泣的乘区划分，数值由装备累加后进入对应战斗公式。</div>
+    <div class="gm-list">${cards}</div>`;
+}
+
+/* ---------- 角色数据：金币 / 背包·仓库实例 ---------- */
+function gmCollectInsts() {
+  const out = [];
+  if (!state.char) return out;
+  for (let t = 0; t < BAG_TABS; t++) {
+    for (let i = 0; i < BAG_PER_TAB; i++) { const it = state.bag[t][i]; if (it) out.push({ area:'bag', src:'背包', tab:t, idx:i, item:it }); }
+  }
+  for (let t = 0; t < BAG_TABS; t++) {
+    for (let i = 0; i < STORAGE_PER_TAB; i++) { const it = state.storage[t][i]; if (it) out.push({ area:'storage', src:'仓库', tab:t, idx:i, item:it }); }
+  }
+  return out;
+}
+function gmCharPanel() {
+  if (!state.char) return '<div class="gm-empty">请先创建角色</div>';
+  const insts = gmCollectInsts();
+  const rows = insts.map(x => {
+    const it = x.item;
+    const countEditable = !!it.stack;
+    const count = it.count || 1;
+    const sub = `${gmTypeLabel(it.type)} · Lv.${it.equipLevel || 1}`;
+    const act = `
+      <div class="gm-inst-act">
+        <input class="gm-count-input" type="number" min="1" max="${it.maxStack||1}" value="${count}" data-count data-area="${x.area}" data-tab="${x.tab}" data-idx="${x.idx}" ${countEditable?'':'disabled'}>
+        <button class="btn btn-primary btn-sm" data-gm="save-count" data-area="${x.area}" data-tab="${x.tab}" data-idx="${x.idx}">保存</button>
+        <button class="btn btn-ghost btn-sm gm-danger" data-gm="del-inst" data-area="${x.area}" data-tab="${x.tab}" data-idx="${x.idx}">删除</button>
+      </div>`;
+    return `<div class="gm-row">
+      <div class="gm-row-main">
+        <img class="gm-row-icon" src="${it.img}" alt="" onerror="this.style.visibility='hidden'">
+        <div class="gm-row-info">
+          <div class="gm-row-name">${escapeHtml(it.name)} <span class="gm-src-tag">${x.src} ${x.tab+1}</span></div>
+          <div class="gm-row-sub">${sub}${countEditable ? ` · 堆叠上限 ${it.maxStack||1}` : ' · 单件'}</div>
+        </div>
+      </div>
+      ${act}
+    </div>`;
+  }).join('');
+  return `<div class="gm-list">
+    <div class="gm-card">
+      <div class="gm-sec">角色金币</div>
+      <div class="gm-coin-row">
+        <span class="gm-coin-now">当前 ${fmtNum(state.char.gold)}</span>
+        <label class="gm-field"><span>设置金币数量</span><input type="number" id="gm-gold" value="${state.char.gold}" min="0"></label>
+        <button class="btn btn-primary btn-sm" data-gm="save-gold">保存金币</button>
+      </div>
+    </div>
+    <div class="gm-card">
+      <div class="gm-sec">背包 / 仓库物品（${insts.length}）</div>
+      <div class="gm-note">此处为当前角色在背包、仓库中实际持有的物品实例，可直接调整数量或删除；已穿戴的装备 / 宠物不在此清单，请先在行囊卸下后再调整。</div>
+      <div class="gm-list" style="margin-top:10px;">${rows || '<div class="gm-inst-empty">背包与仓库均为空</div>'}</div>
+    </div>
+  </div>`;
+}
+function gmSaveGold() {
+  if (!state.char) return;
+  const v = parseFloat(document.getElementById('gm-gold').value);
+  state.char.gold = Math.max(0, Math.round(isFinite(v) ? v : 0));
+  save(); renderAll(); toast('金币已更新，即时生效', 'ok');
+}
+function gmSaveCount(area, tab, idx) {
+  if (!state.char) return;
+  const arr = area === 'storage' ? state.storage : state.bag;
+  const it = arr[tab][idx]; if (!it) return;
+  const input = document.querySelector(`[data-count][data-area="${area}"][data-tab="${tab}"][data-idx="${idx}"]`);
+  let v = parseFloat(input ? input.value : (it.count || 1));
+  if (!isFinite(v)) v = 1;
+  const cap = it.maxStack || 1;
+  it.count = it.stack ? Math.max(1, Math.min(cap, Math.round(v))) : 1;
+  save(); renderAll(); toast('物品数量已更新', 'ok');
+}
+function gmDeleteInst(area, tab, idx) {
+  if (!state.char) return;
+  const arr = area === 'storage' ? state.storage : state.bag;
+  const it = arr[tab][idx]; if (!it) return;
+  openModal(null, `
+    <div class="gm-confirm">
+      <div class="gm-title-sm">删除物品</div>
+      <div class="gm-note">「${escapeHtml(it.name)}」将从${area==='storage'?'仓库':'背包'}移除，此操作不可恢复（不影响已穿戴的同类装备）。</div>
+      <div class="gm-actions">
+        <button class="btn btn-ghost" data-close>取消</button>
+        <button class="btn btn-primary gm-danger" data-gm="confirm-del-inst" data-area="${area}" data-tab="${tab}" data-idx="${idx}">确认删除</button>
+      </div>
+    </div>`);
+  document.querySelector('[data-gm="confirm-del-inst"]').onclick = () => {
+    arr[tab][idx] = null;
+    save(); closeModal(); renderAll(); toast('物品已删除', 'ok');
+  };
+}
+
+function gmBindPanel() {
+  const root = document.getElementById('page-gm');
+  root.querySelectorAll('[data-gm="save-dg"]').forEach(b => b.onclick = () => gmSaveDg(+b.dataset.i));
+  root.querySelectorAll('[data-kind]').forEach(el => { el.onchange = () => gmSaveKind(el.dataset.kind); });
+  root.querySelectorAll('[data-gm="save-cfg"]').forEach(b => b.onclick = gmSaveCfg);
+  const fx = root.querySelector('[data-gm="preview-fx"]');
+  if (fx) fx.onclick = () => { blessBurstFx(); toast('仅预览特效，未改变祝福状态', 'ok'); };
+}
+
+function gmAction(action, key, btn) {
+  if (action === 'toggle-note') { gmNoteOpen = !gmNoteOpen; renderGm(); return; }
+  if (action === 'new') gmOpenEditor(null);
+  else if (action === 'edit') gmOpenEditor(key);
+  else if (action === 'bag') gmGrant(key);
+  else if (action === 'del') gmDelete(key);
+  else if (action === 'save-gold') gmSaveGold();
+  else if (action === 'save-count') gmSaveCount(btn.dataset.area, +btn.dataset.tab, +btn.dataset.idx);
+  else if (action === 'del-inst') gmDeleteInst(btn.dataset.area, +btn.dataset.tab, +btn.dataset.idx);
 }
 
 /* ============================================================
