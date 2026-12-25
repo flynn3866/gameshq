@@ -831,7 +831,29 @@ img{display:block;}
 .ws-feature{font-size:11.5px;color:var(--ink-2);line-height:1.7;margin-bottom:10px;}
 .rk-summary{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
 .rk-chip{font-size:10px;font-weight:700;padding:4px 9px;border-radius:7px;background:#f8f9fb;border:1px solid #eceef1;color:var(--ink-2);}
-.wing-subtabs{margin-bottom:14px;padding:4px;}
+/* 翅膀详情 · 合并养成卡（等级/阶级双栏并列） */
+.wing-grow{padding:14px 14px 14px;}
+.wg-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.wg-col{display:flex;flex-direction:column;gap:8px;min-width:0;}
+.wg-col-r{padding-left:12px;border-left:1px solid var(--line);}
+.wg-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;}
+.wg-title{font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--ink-2);}
+.wg-val{font-size:13px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;}
+.wg-max{font-size:10px;font-weight:700;color:var(--ink-3);}
+.wg-exp{margin-top:0;}
+.wg-cost{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;color:var(--ink-2);
+  padding:7px 10px;border-radius:9px;background:#f8f9fb;border:1px solid #eceef1;}
+.wg-sub{font-size:9.5px;font-weight:700;color:var(--ink-3);letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rk-mini{display:flex;align-items:center;gap:7px;padding:3px 2px;}
+.rm-dot{width:11px;height:11px;border-radius:50%;border:1.5px solid #d3d7dd;background:#fff;flex:none;}
+.rm-dot.done{background:linear-gradient(135deg,#f2d488,#a9792f);border-color:var(--gold);}
+.rm-dot.cur{background:#fff4dd;border-color:var(--brand);box-shadow:0 0 0 3px rgba(202,161,84,.18);}
+.rm-cap{margin-left:auto;font-size:9.5px;font-weight:700;color:var(--ink-3);white-space:nowrap;}
+.wg-actions{display:flex;gap:10px;margin-top:14px;}
+.wg-btn{flex:1;height:40px;padding:0 10px;font-size:13px;font-weight:800;letter-spacing:.3px;}
+.wg-btn-rank{background:rgba(122,92,214,.08);border:1px solid rgba(122,92,214,.42);color:#7a5cd6;}
+.wg-btn-rank:active{background:rgba(122,92,214,.16);}
+.wg-btn:disabled{opacity:.5;}
 .w-cost{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;color:var(--ink-2);
   padding:8px 11px;margin-bottom:8px;border-radius:9px;background:#f8f9fb;border:1px solid #eceef1;}
 .w-cost-left{display:flex;align-items:center;gap:6px;}
@@ -2031,7 +2053,6 @@ function renderWing() {
     renderWing();
   });
   page.querySelectorAll('.wdot').forEach(d => d.onclick = () => { wingSel = d.dataset.wtab; wingTab = d.dataset.wtab; renderWing(); });
-  page.querySelectorAll('[data-wsub]').forEach(b => b.onclick = () => { wingSub = b.dataset.wsub; renderWing(); });
   const up = page.querySelector('[data-wlevel]'); if (up) up.onclick = wingLevelUp;
   const rk = page.querySelector('[data-wrank]'); if (rk) rk.onclick = wingRankUp;
   const eq = page.querySelector('[data-wequip]'); if (eq) eq.onclick = () => unequipWing(wingSel);
@@ -2124,20 +2145,14 @@ function wingDetailHtml() {
       <span class="gu-cur">+${wb.total}</span>
     </div>`).join('');
   const lvFrac = Math.round(wd.level / WING_MAX_LEVEL * 100);
-  const rkNodes = Array.from({length: WING_MAX_RANK + 1}, (_, r) => {
+  const rkMini = Array.from({length: WING_MAX_RANK + 1}, (_, r) => {
     const cls = r < wd.rank ? 'done' : (r === wd.rank ? 'cur' : 'lock');
-    const nodeVal = def.base + r * WING_RANK_STEP;
-    return `<div class="rk-node ${cls}"><span class="rk-dot"></span><span class="rk-step">${r}阶</span><span class="rk-val">+${nodeVal}/维</span></div>`;
+    return `<span class="rm-dot ${cls}"></span>`;
   }).join('');
-  const levelPanel = `
-    <div class="gu-exp"><div class="gu-exp-track"><div class="gu-exp-fill" style="width:${lvFrac}%"></div></div><span class="gu-exp-txt">${wd.level}/${WING_MAX_LEVEL}</span></div>
-    <div class="w-cost"><span class="w-cost-left"><span class="coin"></span>升级金币</span><span class="${lvGoldOk ? 'ok' : 'bad'}">${fmtNum(lc.gold)}</span></div>
-    <button class="btn btn-primary btn-block" data-wlevel ${!owned || lvMax || !lvGoldOk ? 'disabled' : ''}>${!owned ? '未获得该翅膀' : (lvMax ? '已满级' : (lvGoldOk ? '升级（+1 级）' : '金币不足'))}</button>`;
-  const rankPanel = `
-    <div class="rk-track">${rkNodes}</div>
-    <div class="w-cost"><span class="w-cost-left">进阶条件</span><span class="${rkReqOk ? 'ok' : 'bad'}">翅膀 Lv.${rc.req}</span></div>
-    <div class="w-cost"><span class="w-cost-left"><span class="coin"></span>进阶金币</span><span class="${rkGoldOk ? 'ok' : 'bad'}">${fmtNum(rc.gold)}</span></div>
-    <button class="btn btn-primary btn-block" data-wrank ${!owned || rkMax || !rkReqOk || !rkGoldOk ? 'disabled' : ''}>${!owned ? '未获得该翅膀' : (rkMax ? '已满阶' : (!rkReqOk ? `需翅膀 Lv.${rc.req}` : (rkGoldOk ? '进阶（+1 阶）' : '金币不足')))}</button>`;
+  const lvNextTotal = def.base + wd.rank * WING_RANK_STEP + (wd.level + 1) * WING_LEVEL_STAT;
+  const rkNextTotal = wd.rank < WING_MAX_RANK ? def.base + (wd.rank + 1) * WING_RANK_STEP + wd.level * WING_LEVEL_STAT : null;
+  const lvBtnText = !owned ? '未获得该翅膀' : (lvMax ? '已满级' : (!lvGoldOk ? '金币不足' : '升级（+1 级）'));
+  const rkBtnText = !owned ? '未获得该翅膀' : (rkMax ? '已满阶' : (!rkReqOk ? `需翅膀 Lv.${rc.req}` : (!rkGoldOk ? '金币不足' : '进阶（+1 阶）')));
   const tImg = def.img.replace('.png', '_t.png');
   const detailImg = def.openImg || tImg;
   const rankChip = owned ? `<span class="ws-rank">${wb.rank} 阶</span>` : '';
@@ -2173,12 +2188,31 @@ function wingDetailHtml() {
     </div>
     <div class="gu-stats">${sixRows}</div>
   </div>
-  <div class="card">
-    <div class="god-tabs wing-subtabs">
-      <button class="god-tab ${wingSub === 'level' ? 'active' : ''}" data-wsub="level" ${owned ? '' : 'disabled'}>升级</button>
-      <button class="god-tab ${wingSub === 'rank' ? 'active' : ''}" data-wsub="rank" ${owned ? '' : 'disabled'}>进阶</button>
+  <div class="card wing-grow">
+    <div class="wg-grid">
+      <div class="wg-col">
+        <div class="wg-head">
+          <span class="wg-title">等级</span>
+          <span class="wg-val">Lv.${wd.level}<span class="wg-max">/${WING_MAX_LEVEL}</span></span>
+        </div>
+        <div class="gu-exp wg-exp"><div class="gu-exp-track"><div class="gu-exp-fill" style="width:${lvFrac}%"></div></div></div>
+        <div class="wg-cost"><span class="w-cost-left"><span class="coin"></span>升级金币</span><span class="${lvGoldOk ? 'ok' : 'bad'}">${fmtNum(lc.gold)}</span></div>
+        <div class="wg-sub">下级六维 +${WING_LEVEL_STAT}/维 → +${lvNextTotal}</div>
+      </div>
+      <div class="wg-col wg-col-r">
+        <div class="wg-head">
+          <span class="wg-title">阶级</span>
+          <span class="wg-val">${wd.rank}<span class="wg-max">/${WING_MAX_RANK} 阶</span></span>
+        </div>
+        <div class="rk-mini">${rkMini}<span class="rm-cap">${rkNextTotal ? `下一阶 +${rkNextTotal}/维` : '已满阶'}</span></div>
+        <div class="wg-cost"><span class="w-cost-left">进阶条件</span><span class="${rkReqOk ? 'ok' : 'bad'}">翅膀 Lv.${rc.req}</span></div>
+        <div class="wg-cost"><span class="w-cost-left"><span class="coin"></span>进阶金币</span><span class="${rkGoldOk ? 'ok' : 'bad'}">${fmtNum(rc.gold)}</span></div>
+      </div>
     </div>
-    ${wingSub === 'level' ? levelPanel : rankPanel}
+    <div class="wg-actions">
+      <button class="btn btn-primary wg-btn" data-wlevel ${!owned || lvMax || !lvGoldOk ? 'disabled' : ''}>${lvBtnText}</button>
+      <button class="btn wg-btn wg-btn-rank" data-wrank ${!owned || rkMax || !rkReqOk || !rkGoldOk ? 'disabled' : ''}>${rkBtnText}</button>
+    </div>
   </div>`;
 }
 function wingLevelUp() {
@@ -4749,7 +4783,7 @@ function renderShop() {
 
 /* ==================== 天神系统页面 ==================== */
 let godTab = 'formation', godSelUid = null, godUpUid = null, godAuto = false, godRosterPage = 0, godBagOpen = false;
-let wingTab = 'overview', wingSel = 'angel', wingSub = 'level';
+let wingTab = 'overview', wingSel = 'angel';
 const GOD_ROSTER_PAGE_SIZE = 6;
 const GOD_STAT_LABEL = { str:'力量', agi:'敏捷', con:'体质', int:'智力', spi:'精神', luck:'幸运', hp:'生命', patk:'物攻', pdef:'物防', mdef:'魔防' };
 const GOD_STAT_SHOW = ['str','agi','con','int','spi','luck','hp','patk','pdef','mdef'];
