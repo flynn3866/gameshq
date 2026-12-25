@@ -273,13 +273,15 @@ img{display:block;}
 /* ============================================================
    行囊 · 穿戴区 / 背包
    ============================================================ */
-.equip-wrap{display:flex;justify-content:center;padding:6px 0 2px;}
-.equip-grid{display:grid;grid-template-columns:repeat(4,auto);gap:12px 18px;justify-content:center;}
+.equip-wrap{padding:6px 0 2px;}
+.equip-grid{display:grid;grid-template-columns:repeat(4,auto);gap:12px 36px;justify-content:center;}
 .equip-card{position:relative;overflow:hidden;background:radial-gradient(ellipse 88% 100% at 50% 38%,rgba(214,178,102,.22),rgba(214,178,102,0) 62%),linear-gradient(160deg,#35283d 0%,#241f2b 100%);}
 .equip-card::before{
   content:'';position:absolute;inset:0;pointer-events:none;
-  background:url("logos/renwu_bg.png") center/auto 105% no-repeat;
-  opacity:.6;
+  background:
+    linear-gradient(180deg,rgba(32,24,38,.30),rgba(28,22,34,.52)),
+    url("logos/renwu_bg.png") calc(50% - 20px) 28%/calc(100% + 40px) auto no-repeat;
+  opacity:.9;
 }
 .equip-card>*{position:relative;z-index:1;}
 .equip-card .card-title h3{
@@ -1365,25 +1367,41 @@ body.battle-open .bless-emblem{
 
 /* ===== 女神祝福降临：圣光宽束变体（与升级金光同源不同形） ===== */
 #bless-fx{position:fixed;inset:0;z-index:200;pointer-events:none;overflow:hidden;}
-.bless-flash{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 18%,rgba(248,236,206,.45),rgba(248,236,206,0) 70%);animation:blessFlash 6.6s ease forwards;}
+.bless-flash{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 18%,rgba(248,236,206,.45),rgba(248,236,206,0) 70%);animation:blessFlash 7.2s ease forwards;}
 .bless-beam{position:absolute;left:50%;top:0;width:170px;height:100%;margin-left:-85px;filter:blur(8px);border-radius:0 0 50% 50%;
-  background:linear-gradient(180deg,rgba(255,250,230,.55),rgba(246,214,140,.22) 55%,rgba(246,214,140,0) 90%);animation:blessBeam 6.6s ease forwards;}
+  background:linear-gradient(180deg,rgba(255,250,230,.55),rgba(246,214,140,.22) 55%,rgba(246,214,140,0) 90%);animation:blessBeam 7.2s ease forwards;}
 .bless-beam::before{content:'';position:absolute;left:50%;top:0;width:26%;height:100%;transform:translateX(-50%);
   background:linear-gradient(180deg,rgba(255,253,244,.7),rgba(255,253,244,0));filter:blur(3px);}
-.bless-halo{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;
+.bless-halo{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;opacity:0;
   border:2px solid rgba(248,232,190,.6);box-shadow:0 0 26px rgba(242,212,136,.35),inset 0 0 20px rgba(242,212,136,.25);
-  animation:blessHalo 3.6s ease-out forwards;}
+  animation:blessHalo 3.4s ease-out .9s forwards;}
 .bless-p{position:absolute;border-radius:50%;background:radial-gradient(circle,#fff8e6,#eec978);
   box-shadow:0 0 6px rgba(242,212,136,.7);animation:blessParticle 4.6s ease-out forwards;}
 @keyframes blessFlash{0%{opacity:0}18%{opacity:1}70%{opacity:.9}100%{opacity:0}}
-@keyframes blessBeam{0%{opacity:0;transform:scaleY(.4)}15%{opacity:1;transform:scaleY(1)}70%{opacity:.85}100%{opacity:0;transform:scaleY(1.04)}}
+@keyframes blessBeam{0%{opacity:0;transform:scaleY(.5)}25%{opacity:1;transform:scaleY(1)}72%{opacity:.85}100%{opacity:0;transform:scaleY(1.04)}}
 @keyframes blessHalo{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.6);opacity:0}}
 @keyframes blessParticle{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-120px) scale(1)}}
-.bless-goddess{position:absolute;left:50%;top:30%;transform:translate(-50%,0);display:flex;flex-direction:column;align-items:center;gap:9px;width:200px;max-width:62vw;z-index:2;animation:blessGoddess 6.6s ease forwards;}
+.bless-goddess{position:absolute;left:50%;top:50%;z-index:2;will-change:transform;animation:blessDrop 7.2s cubic-bezier(.22,.61,.36,1) forwards;}
+.bless-g-inner{display:flex;flex-direction:column;align-items:center;gap:9px;width:200px;max-width:62vw;will-change:transform,opacity;animation:blessSettle 7.2s cubic-bezier(.22,.61,.36,1) forwards;}
 .bless-goddess::before{content:'';position:absolute;left:50%;top:42%;width:150%;padding-bottom:150%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(246,214,140,.34),rgba(246,214,140,0) 68%);filter:blur(6px);z-index:-1;}
-.bless-goddess .bg{width:100%;height:auto;border-radius:16px;display:block;mask-image:radial-gradient(ellipse 64% 62% at 50% 44%,#000 52%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 64% 62% at 50% 44%,#000 52%,transparent 80%);}
-.bless-goddess .bg-cap{font-size:11px;font-weight:700;letter-spacing:1px;color:#ffe9b8;background:rgba(58,40,14,.42);border:1px solid rgba(242,212,136,.35);border-radius:8px;padding:3px 10px;text-shadow:0 1px 4px rgba(60,40,10,.6);}
-@keyframes blessGoddess{0%{opacity:0;transform:translate(-50%,10px) scale(.86);}12%{opacity:1;transform:translate(-50%,0) scale(1);}82%{opacity:1;transform:translate(-50%,0) scale(1);}100%{opacity:0;transform:translate(-50%,-6px) scale(.95);}}
+.bless-g-inner .bg{width:100%;height:auto;border-radius:16px;display:block;mask-image:radial-gradient(ellipse 64% 62% at 50% 44%,#000 52%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 64% 62% at 50% 44%,#000 52%,transparent 80%);}
+.bless-g-inner .bg-cap{font-size:11px;font-weight:700;letter-spacing:1px;color:#ffe9b8;background:rgba(58,40,14,.42);border:1px solid rgba(242,212,136,.35);border-radius:8px;padding:3px 10px;text-shadow:0 1px 4px rgba(60,40,10,.6);}
+@keyframes blessDrop{
+  0%{transform:translate(-50%,calc(-120vh - 50%));}
+  28%{transform:translate(-50%,-50%);}
+  86%{transform:translate(-50%,-50%);}
+  100%{transform:translate(-50%,calc(-10vh - 50%));}
+}
+@keyframes blessSettle{
+  0%{opacity:0;transform:scale(.7);filter:blur(6px);}
+  14%{filter:blur(1px);}
+  18%{opacity:1;filter:blur(0);}
+  26%{transform:scale(.94);}
+  32%{transform:scale(1.03);}
+  38%{transform:scale(1);}
+  86%{opacity:1;transform:scale(1.015);}
+  100%{opacity:0;transform:scale(.94);}
+}
 @keyframes lvupFlash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
 @keyframes lvupBeam{0%{opacity:0;transform:scaleY(.4)}20%{opacity:1;transform:scaleY(1)}75%{opacity:.9}100%{opacity:0;transform:scaleY(1.05)}}
 @keyframes lvupRing{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.7);opacity:0}}
@@ -2417,23 +2435,6 @@ const MOB_KIND_MUL = {
   ELITE:  { hp: 1.8,  atk: 1.15, def: 1.15, dodge: 1.15, hit: 1.05 },
   BOSS:   { hp: 7.5,  atk: 1.35, def: 1.30, dodge: 0.85, hit: 1.20 }
 };
-/* 怪物头像：默认小怪 + 各副本 BOSS / 指定小怪专属图 */
-const MOB_IMG = {
-  normalDefault: L + 'nvsh_mubiao.png',
-  normal: {},
-  boss: {
-    fantasy:  L + 'nvsh_mubiao.png',
-    water:    L + 'nvsh_mubiao.png',
-    ruins:    L + 'nvsh_mubiao.png',
-    karamo:   L + 'nvsh_mubiao.png',
-    abyss:    L + 'nvsh_mubiao.png',
-    zodiac:   L + 'nvsh_mubiao.png',
-    desert:   L + 'nvsh_mubiao.png',
-    theodore: L + 'nvsh_mubiao.png',
-    pirate:   L + 'nvsh_mubiao.png',
-    illusion: L + '目标头像.png'
-  }
-};
 function genMonster(dg, kind = 'NORMAL', fixedLevel) {
   let lv;
   const lo = dg.lvMin, hi = dg.lvMax;
@@ -2464,7 +2465,7 @@ function genMonster(dg, kind = 'NORMAL', fixedLevel) {
     dodge: Math.round((25 + lv * 4.5) * km.dodge),
     hit: Math.round((40 + lv * 6.5) * km.hit),
     nativeElem: dg.nativeElem,
-    img: kind === 'BOSS' ? (MOB_IMG.boss[dg.id] || L + 'world-boss.png') : (MOB_IMG.normal[dg.id] || MOB_IMG.normalDefault),
+    img: L + '目标头像.png',
     exp: dg.richExp ? 2000000 + lv * 20000 : Math.round((30 + lv * 18) * (kind === 'BOSS' ? 12 : kind === 'ELITE' ? 3 : 1))
   };
 }
@@ -2780,7 +2781,7 @@ function blessBurstFx() {
   if (old) old.remove();
   const fx = document.createElement('div');
   fx.id = 'bless-fx';
-  const cx = window.innerWidth / 2, cy = window.innerHeight * 0.36;
+  const cx = window.innerWidth / 2, cy = window.innerHeight * 0.5;
   const goddessSrc = BLESS_GODDESSES[blessGoddessIdx];
   blessGoddessIdx = (blessGoddessIdx + 1) % BLESS_GODDESSES.length;
   fx.innerHTML = `
@@ -2788,8 +2789,10 @@ function blessBurstFx() {
     <div class="bless-beam"></div>
     <div class="bless-halo" style="left:${cx}px;top:${cy}px;"></div>
     <div class="bless-goddess" id="bless-goddess">
-      <img class="bg" src="${goddessSrc}" alt="女神祝福">
-      <div class="bg-cap">女神祝福 · 全属性加持</div>
+      <div class="bless-g-inner">
+        <img class="bg" src="${goddessSrc}" alt="女神祝福">
+        <div class="bg-cap">女神祝福 · 全属性加持</div>
+      </div>
     </div>`;
   document.body.appendChild(fx);
   const goddessImg = fx.querySelector('.bless-goddess .bg');
@@ -2802,7 +2805,7 @@ function blessBurstFx() {
     p.style.cssText = `left:${cx + (Math.random() * 70 - 35)}px;top:${cy}px;width:${size}px;height:${size}px;--dx:${dx}px;animation-delay:${Math.random() * 1.8}s;animation-duration:${3.6 + Math.random() * 1.6}s;`;
     fx.appendChild(p);
   }
-  setTimeout(() => fx.remove(), 6600);
+  setTimeout(() => fx.remove(), 7200);
 }
 
 function renderAll() {
