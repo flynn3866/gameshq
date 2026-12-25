@@ -782,6 +782,45 @@ img{display:block;}
 }
 .wing-stage .btn-ghost:active{background:rgba(40,30,44,.66);border-color:rgba(202,161,84,.5);}
 .wing-stage .btn:disabled{background:rgba(255,255,255,.10)!important;color:#8b919c!important;}
+
+/* ---------- 独立页：深色总览舞台 + 深色图鉴 ---------- */
+.wing-over-stage{position:relative;overflow:hidden;padding:16px 14px 14px;display:flex;flex-direction:column;gap:12px;
+  background:linear-gradient(180deg,#231d27 0%,#18141d 52%,#14111a 100%);
+  border:1px solid rgba(202,161,84,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 8px 22px rgba(20,16,24,.22);}
+.wing-over-stage .ws-amb{position:absolute;left:50%;top:42%;width:280px;height:170px;transform:translate(-50%,-50%);pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%,var(--wa,rgba(201,160,74,.18)) 0%,rgba(0,0,0,0) 72%);}
+.wo-topbar{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.wo-title-name{font-size:15px;font-weight:800;color:#f4eeda;letter-spacing:.5px;}
+.wo-pill{flex:none;font-size:10px;font-weight:700;letter-spacing:.3px;padding:3px 10px;border-radius:6px;
+  background:rgba(202,161,84,.18);border:1px solid rgba(202,161,84,.45);color:#e8c98a;white-space:nowrap;}
+.wo-stage{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 12px;min-height:78px;align-items:center;}
+.wo-wing{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;}
+.wo-img{height:56px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5));}
+.wo-wing-name{font-size:10px;color:#e8ddc4;letter-spacing:.3px;white-space:nowrap;}
+.wo-empty{font-size:12px;color:#9aa1ac;text-align:center;padding:28px 10px;line-height:1.6;}
+.wo-stats{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;}
+.wo-stats .gs-sock{background:radial-gradient(120% 120% at 30% 22%,#3a323c 0%,#241f28 100%);border-color:rgba(255,255,255,.12);}
+.wo-stats .gsr-label{color:#c9cdd4;}
+.wo-stats .gsr-val{color:#f0d9a6;}
+.wo-stats .gsr-val.zero{color:#7d828c;}
+.wo-collection{background:linear-gradient(180deg,#211b24 0%,#17131b 100%);border:1px solid rgba(202,161,84,.18);}
+.wo-title h3{color:#f4eeda;}
+.wo-title h3::before{background:linear-gradient(180deg,#e8c98a,#a9792f);}
+.wo-title .more{color:#9aa1ac;}
+.wo-grid .wing-cell{background:linear-gradient(180deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.03) 100%);border:1px solid rgba(255,255,255,.10);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 2px 6px rgba(0,0,0,.25);}
+.wo-grid .wing-cell .wing-ico{background:radial-gradient(120% 120% at 30% 22%,#3a323c 0%,#221d26 100%);border-color:rgba(202,161,84,.28);}
+.wo-grid .wing-cell .wing-name{color:#f0e9d8;}
+.wo-grid .wing-cell .wing-meta{color:#9aa1ac;}
+.wo-grid .wing-cell .wing-bonus{background:rgba(202,161,84,.14);color:#e8c98a;}
+.wo-grid .wing-cell.worn{background:linear-gradient(180deg,rgba(202,161,84,.16) 0%,rgba(202,161,84,.08) 100%);border-color:rgba(202,161,84,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 4px 12px rgba(0,0,0,.3);}
+.wo-grid .wing-cell.worn .wing-name{color:#f7e6bd;}
+.wo-grid .wing-cell.worn .wing-bonus{background:rgba(202,161,84,.22);color:#f0d9a6;}
+.wo-grid .wing-cell.worn .wing-ico{border-color:rgba(202,161,84,.5);box-shadow:inset 0 1px 2px rgba(35,37,42,.08),0 2px 6px rgba(0,0,0,.10),0 0 12px rgba(202,161,84,.22);}
+.wo-grid .wing-cell.locked{opacity:.5;filter:grayscale(.5);}
 .ws-action{position:relative;z-index:1;margin-top:0;padding:0;display:flex;justify-content:flex-end;align-items:center;min-height:24px;}
 .ws-action .btn{width:auto;min-width:0;height:auto;padding:4px 10px;font-size:12px;line-height:1.2;letter-spacing:0;font-weight:400;border-radius:7px;}
 .ws-feature{font-size:12px;color:var(--ink-2);line-height:1.75;}
@@ -1972,6 +2011,7 @@ function syncWingDots(preferKey) {
 function wingOverviewHtml() {
   const eqStats = wingStats();
   const equippedWings = WINGS.filter(w => wingState(w.key) === 'worn');
+  const aura = equippedWings.length ? equippedWings[0].aura : 'rgba(201,160,74,.18)';
   const sixRows = STAT_META.map(([k, label]) => {
     const v = eqStats[k] || 0;
     return `<div class="gs-row">
@@ -1979,6 +2019,9 @@ function wingOverviewHtml() {
       <span class="gsr-val${v === 0 ? ' zero' : ''}">+${v}</span>
     </div>`;
   }).join('');
+  const heroHtml = equippedWings.length
+    ? `<div class="wo-stage">${equippedWings.map(w => `<div class="wo-wing"><img class="wo-img" src="${w.img}" alt="${w.name}"><div class="wo-wing-name">${w.name}</div></div>`).join('')}</div>`
+    : `<div class="wo-stage"><div class="wo-empty">尚未穿戴翅膀，穿戴后附加计入角色六维</div></div>`;
   const rows = WINGS.map(w => {
     const wd = state.char.wings[w.key]; const wb = wingBonus(w, wd);
     const st = wingState(w.key); const owned = st !== 'none'; const worn = st === 'worn';
@@ -1991,18 +2034,21 @@ function wingOverviewHtml() {
       </div>
     </div>`;
   }).join('');
-  const sub = equippedWings.length
-    ? `当前穿戴 ${equippedWings.length} 只 · ${equippedWings.map(w => w.name).join('、')}`
-    : '尚未穿戴翅膀，穿戴后附加计入角色六维';
-  return `<div class="card">
-    <div class="gstat-head"><div class="gstat-title">翅膀总览</div><div class="gstat-sub">${sub}</div></div>
-    <div class="gs-sec">已穿戴附加六维</div>
-    <div class="gstat-grid">${sixRows}</div>
-  </div>
-  <div class="card">
-    <div class="card-title"><h3>六翼图鉴</h3><span class="more">点击查看详情</span></div>
-    <div class="wing-grid">${rows}</div>
-  </div>`;
+  return `
+    <div class="card wing-over-stage" style="--wa:${aura}">
+      <div class="ws-vignette"></div>
+      <div class="ws-amb"></div>
+      <div class="wo-topbar">
+        <div class="wo-title-name">翅膀总览</div>
+        <span class="wo-pill">穿戴 ${equippedWings.length} 只</span>
+      </div>
+      ${heroHtml}
+      <div class="wo-stats">${sixRows}</div>
+    </div>
+    <div class="card wo-collection">
+      <div class="card-title wo-title"><h3>六翼图鉴</h3><span class="more">点击查看详情</span></div>
+      <div class="wing-grid wo-grid">${rows}</div>
+    </div>`;
 }
 
 function wingDetailHtml() {
@@ -3952,6 +3998,7 @@ const BATTLE_LOG_CAP = 100;
 function pushLog(text, cls = 'log-sys', cat) {
   if (!battle) return;
   cat = cat || (['log-gold', 'log-exp', 'log-drop'].includes(cls) ? 'loot' : 'combat');
+  battle.logs.push({ tex : 'combat');
   battle.logs.push({ text, cls, cat });
   if (battle.logs.length > BATTLE_LOG_CAP) battle.logs.shift();
   const list = document.getElementById('bs-log-list');
@@ -5132,9 +5179,4 @@ function init() {
     if (!tbBg) return;
     tbBg.classList.toggle('on');
     if (topbar) topbar.classList.toggle('bg-on', tbBg.classList.contains('on'));
-  }, 5000);
-}
-init();
-</script>
-</body>
-</html>
+  }, 5000)
