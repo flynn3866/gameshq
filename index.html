@@ -1120,7 +1120,7 @@ img{display:block;}
 .gu-tile{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;min-width:0;
   background:linear-gradient(180deg,#fcfcfd 0%,#f1f3f6 100%);border:1px solid var(--line);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 1px 3px rgba(30,35,45,.05);}
-.gu-tile-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+.gu-tile-mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;justify-content:center;}
 .gu-tile-sub{font-size:9px;font-weight:700;color:var(--brand);letter-spacing:.2px;}
 .gu-tile .gu-cur{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;flex:none;}
 .gu-divider{height:1px;background:linear-gradient(90deg,transparent,#e6e9ec,transparent);margin:6px 0;}
@@ -1296,17 +1296,21 @@ body.battle-open .stat-fab{display:none;}
   background:linear-gradient(180deg,#251f2e 0%,#161319 100%);
   border:1px solid rgba(202,161,84,.26);border-radius:var(--r-lg);
   box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);
-  display:flex;flex-direction:column;animation:bsPopIn .38s cubic-bezier(.2,.9,.3,1.15);
+  display:flex;flex-direction:column;animation:bsPopIn .38s cubic-bezier(.2,.9,.3,1);
 }
 .battle-card.closing{animation:bsPopOut .22s ease forwards;}
 .battle-card.settled{animation:none;}
 .battle-card.settled.shake{animation:bsShake .28s ease;}
 /* 战斗开打后隐藏主页导航条，只保留女神祝福横条，把导航条高度让给战斗舞台 */
 body.battle-open .tabbar{display:none;}
-body.battle-open .bless-bar{bottom:calc(var(--safe-bottom, 0px));z-index:62;}
-/* 战斗卡背景一直铺到屏幕底部（横幅浮在其上层），不再在横幅上方留黑色空档；
-   底部操作区通过内边距避让横幅高度+安全区，战场净高度与原先一致，不压缩舞台 */
-body.battle-open .battle-card{bottom:var(--safe-bottom, 0px);}
+/* 横幅贴住屏幕最底部：自撑安全区高度，深色背景把 home 指示条下方的空档一并填满，不再露出黑色条 */
+body.battle-open .bless-bar{
+  bottom:0;z-index:62;
+  height:calc(var(--bless-h) + var(--safe-bottom, 0px));
+  padding-bottom:var(--safe-bottom, 0px);
+}
+/* 战斗卡背景一直铺到物理屏幕底部（横幅浮在其上层），底部操作区内边距避让横幅总高+安全区，按钮贴到横幅上沿 */
+body.battle-open .battle-card{bottom:0;}
 body.battle-open .battle-card .bs-bottom{padding-bottom:calc(var(--bless-h) + var(--safe-bottom, 0px) + 10px);}
 /* 战斗沉浸底色：卡片四周与底部安全区不再透出浅色主页，避免底部空荡荡的浅色缺口 */
 body.battle-open, body.battle-open #app{background:#161319;}
@@ -2141,7 +2145,7 @@ function wingDetailHtml() {
   const sixRows = STAT_META.map(([k, label]) => `
     <div class="gu-tile">
       <span class="gs-sock"><img src="${L}${STONE_IMG[k]}.png" alt=""></span>
-      <span class="gu-tile-mid"><span class="gsr-label">${label}</span><span class="gu-tile-sub">每级 +${WING_LEVEL_STAT}</span></span>
+      <span class="gu-tile-mid"><span class="gsr-label">${label}</span></span>
       <span class="gu-cur">+${wb.total}</span>
     </div>`).join('');
   const lvFrac = Math.round(wd.level / WING_MAX_LEVEL * 100);
