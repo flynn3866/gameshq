@@ -118,12 +118,15 @@ img{display:block;}
   background:linear-gradient(180deg,#ffffff 0%,#f2eee3 36%,#b3a98f 52%,#e7e0cd 64%,#ffffff 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 2px 0 rgba(0,0,0,.45)) drop-shadow(0 -1px 0 rgba(255,255,255,.28)) drop-shadow(0 3px 8px rgba(0,0,0,.5));}
-.topbar .tb-gold{position:absolute;right:12px;bottom:8px;z-index:2;display:flex;align-items:center;gap:5px;font-size:11px;font-weight:400;letter-spacing:.2px;
+.topbar .tb-wallet{position:absolute;right:12px;bottom:8px;z-index:2;display:flex;align-items:center;gap:8px;}
+.topbar .tb-money{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:400;letter-spacing:.2px;
   padding:5px 9px;border-radius:4px;background:rgba(20,18,32,.45);border:1px solid rgba(255,255,255,.12);
   backdrop-filter:blur(5px);}
-.topbar .tb-gold .coin{width:14px;height:14px;border-radius:50%;flex:none;
+.topbar .tb-money .coin{width:14px;height:14px;border-radius:50%;flex:none;
   background:linear-gradient(135deg,#f2d488,#a9792f);
   box-shadow:inset 0 1px 2px rgba(255,255,255,.6),0 1px 3px rgba(169,121,47,.4);}
+.topbar .coin-ticket{background:linear-gradient(135deg,#9fd0ff,#3f6fb0);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.6),0 1px 3px rgba(63,111,176,.4);}
 
 /* ---------- 页面容器 ---------- */
 .pages{padding:16px 16px calc(var(--tabbar-h) + var(--bless-h) + var(--safe-bottom, 0px) + 30px);}
@@ -162,6 +165,7 @@ img{display:block;}
 .btn:active{transform:scale(.96);}
 .btn-primary{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-deep) 100%);color:#fff;box-shadow:0 6px 16px rgba(124,47,58,.30);}
 .btn-gold{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#fff;box-shadow:0 6px 16px rgba(169,121,47,.32);}
+.btn-ticket{background:linear-gradient(135deg,#5b9bd6,#3f6fb0);color:#fff;box-shadow:0 6px 16px rgba(63,111,176,.32);}
 .btn-ghost{background:var(--card-2);color:var(--ink-2);border:1px solid var(--line-strong);}
 .btn-block{width:100%;}
 .btn-sm{height:30px;padding:0 12px;font-size:var(--fs-sub);border-radius:var(--r-sm);}
@@ -311,6 +315,9 @@ img{display:block;}
 .slot.slot-pet{background:linear-gradient(180deg,#322d33 0%,#231f24 100%);border-color:rgba(214,178,102,.32);}
 .slot.slot-pet .slot-label{color:#c6becd;}
 .slot.slot-pet .slot-icon{width:145%;height:145%;}
+/* 穿戴区凹槽：统一对齐宠物槽的淡炭黑底与淡金边框，空槽标签改浅色 */
+.equip-card .slot{background:linear-gradient(180deg,#322d33 0%,#231f24 100%);border-color:rgba(214,178,102,.32);}
+.equip-card .slot .slot-label{color:#c6becd;}
 
 /* 背包：文件夹式 Tab + 凹槽面板 */
 .bag-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;}
@@ -685,12 +692,28 @@ img{display:block;}
 @keyframes godDropPulse{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 8px rgba(169,121,47,.12);}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 14px rgba(169,121,47,.28);}}
 @media (prefers-reduced-motion:reduce){.pt-pill.on,.god-main.empty.drop,.god-sub.empty.drop{animation:none;}}
 
+/* ---------- 主页 · 快捷功能宫格 ---------- */
 .func-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
-.func-item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:var(--r-md);background:var(--card-2);border:1px solid var(--line);
-  box-shadow:inset 0 1px 2px rgba(30,35,45,.06);}
-.func-item .fi-ico{width:40px;height:40px;border-radius:4px;background:var(--brand-soft);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-card);}
-.func-item .fi-ico svg{width:22px;height:22px;stroke:var(--brand);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
-.func-item .fi-label{font-size:var(--fs-sub);color:var(--ink-2);font-weight:600;}
+.func-cell{display:flex;flex-direction:column;align-items:center;gap:9px;padding:15px 4px 13px;border-radius:var(--r-md);
+  background:linear-gradient(180deg,#ffffff 0%,#f7f2f8 100%);border:1px solid var(--line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 6px rgba(30,35,45,.07);cursor:pointer;
+  transition:transform .15s ease,box-shadow .15s ease;}
+.func-cell:active{transform:scale(.96);}
+.func-cell .fc-ico{width:42px;height:42px;border-radius:8px;
+  background:radial-gradient(120% 120% at 30% 22%,#ffffff 0%,#ead9f3 58%,#d6bde4 100%);
+  border:1px solid rgba(122,92,214,.22);
+  box-shadow:inset 0 1px 2px rgba(35,37,42,.08),0 2px 6px rgba(122,92,214,.14),0 0 10px rgba(122,92,214,.13);
+  display:flex;align-items:center;justify-content:center;}
+.func-cell .fc-ico svg{width:22px;height:22px;stroke:var(--brand);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+.func-cell.tone-brand .fc-ico svg{stroke:#6b4bb0;}
+.func-cell .fc-label{font-size:11.5px;font-weight:700;color:var(--ink-2);letter-spacing:.3px;white-space:nowrap;}
+.func-cell.tone-plain .fc-ico{background:radial-gradient(120% 120% at 30% 22%,#ffffff 0%,#eceef1 60%,#e3e6ea 100%);border-color:var(--line-strong);
+  box-shadow:inset 0 1px 2px rgba(35,37,42,.08),0 2px 6px rgba(30,35,45,.10);}
+.func-cell.tone-plain .fc-ico svg{stroke:var(--ink-2);}
+.func-cell.tone-danger .fc-ico{background:radial-gradient(120% 120% at 30% 22%,#ffffff 0%,#fbe5e4 60%,#f7d3d2 100%);border-color:rgba(217,72,63,.2);
+  box-shadow:inset 0 1px 2px rgba(35,37,42,.08),0 2px 6px rgba(217,72,63,.14),0 0 10px rgba(217,72,63,.10);}
+.func-cell.tone-danger .fc-ico svg{stroke:var(--red);}
+.func-cell.tone-danger .fc-label{color:var(--red);}
 
 /* 翅膀系统（纯展示，穿戴入口在后续独立翅膀系统） */
 .wing-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
@@ -1225,9 +1248,19 @@ body.battle-open .stat-fab{display:none;}
 /* 属性浮层弹窗（独立作用域，不影响物品/仓库/天神等其他弹窗） */
 .modal-peek{background:linear-gradient(180deg,#fff 0%,#fdfbfb 100%);border:1px solid #e8e4e6;
   width:min(336px,92vw);padding:16px;}
+.modal-peek,.gm-modal{display:flex;flex-direction:column;overflow:hidden;max-height:94vh;}
+.modal-peek .modal-scroll,.gm-modal .modal-scroll{flex:1;min-height:0;overflow-y:auto;
+  scrollbar-width:thin;scrollbar-color:rgba(124,47,58,.25) transparent;}
+.modal-peek .modal-scroll::-webkit-scrollbar,.gm-modal .modal-scroll::-webkit-scrollbar{width:4px;}
+.modal-peek .modal-scroll::-webkit-scrollbar-thumb,.gm-modal .modal-scroll::-webkit-scrollbar-thumb{background:rgba(124,47,58,.25);border-radius:99px;}
+.modal-peek .modal-scroll::-webkit-scrollbar-track,.gm-modal .modal-scroll::-webkit-scrollbar-track{background:transparent;}
 .peek-topbar{height:3px;margin:-16px -16px 12px;border-radius:var(--r-lg) var(--r-lg) 0 0;
   background:linear-gradient(90deg,var(--brand) 0%,var(--gold-bright) 100%);}
-.peek-head{display:flex;align-items:center;gap:10px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #eee7ea;}
+.peek-head{flex:none;display:flex;align-items:center;gap:10px;
+  margin:0 -16px 10px;padding:6px 16px 10px;
+  background:linear-gradient(180deg,#fff 0%,#fdfbfb 100%);
+  border-bottom:1px solid #eee7ea;
+  box-shadow:0 8px 16px -4px rgba(60,40,46,.22), 0 2px 5px rgba(60,40,46,.12);}
 .peek-badge{width:38px;height:38px;border-radius:6px;flex:none;background:#2a2420;border:1px solid rgba(169,121,47,.4);
   display:flex;align-items:center;justify-content:center;
   box-shadow:inset 0 1px 2px rgba(255,255,255,.14),0 2px 5px rgba(0,0,0,.18);}
@@ -1268,7 +1301,7 @@ body.battle-open .stat-fab{display:none;}
 /* 战斗内深色磨砂变体：与深紫黑战斗板同色系，浅字+淡彩芯片保可读 */
 .modal-peek.dark{background:linear-gradient(180deg,#2b2433 0%,#1a1620 100%);border:1px solid rgba(202,161,84,.28);
   box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.08);}
-.modal-peek.dark .peek-head{border-bottom:1px solid rgba(255,255,255,.08);}
+.modal-peek.dark .peek-head{background:linear-gradient(180deg,#2b2433 0%,#1a1620 100%);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 6px 10px -4px rgba(0,0,0,.5);}
 .modal-peek.dark .ph-name{color:#f3ece2;}
 .modal-peek.dark .ph-sub{color:rgba(230,222,210,.55);}
 .modal-peek.dark .peek-close{color:#caa154;background:rgba(255,255,255,.08);border:1px solid rgba(202,161,84,.35);
@@ -1664,7 +1697,6 @@ body.battle-open .bless-emblem{
 @media (max-width:380px){
   :root{--fs-display:20px;}
   .equip-grid{gap:10px 14px;}
-  .func-grid{gap:9px;}
 }
 @media (max-width:480px){
   .wing-grid{grid-template-columns:repeat(2,1fr);gap:10px;}
@@ -1675,32 +1707,41 @@ body.battle-open .bless-emblem{
   .god-cell{gap:7px;padding:10px 8px;}
   .god-cell .god-ico{width:42px;height:42px;}
   .god-cell .god-ico img{width:36px;height:36px;}
+  .func-grid{gap:9px;}
+  .func-cell{padding:12px 2px 11px;gap:7px;}
+  .func-cell .fc-ico{width:38px;height:38px;border-radius:8px;}
+  .func-cell .fc-ico svg{width:20px;height:20px;}
+  .func-cell .fc-label{font-size:11px;}
 }
 
 /* ---------- GM 管理后台 ---------- */
 .gm-page{padding:14px 14px 96px;color:var(--ink);}
-.gm-head{margin-bottom:12px;}
+/* 顶部：标题行通透，立体感集中到导航分段控件本体 */
+.gm-header{margin:0 -14px 14px;padding:14px 14px 0;background:transparent;border-bottom:none;box-shadow:none;}
+.gm-head{margin-bottom:10px;}
 .gm-head-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
 .gm-title{font-size:var(--fs-display);font-weight:800;letter-spacing:1px;color:var(--brand);}
 .gm-note-toggle{flex:none;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--card-2);color:var(--brand);border:1px solid rgba(124,47,58,.25);transition:all .15s ease;}
 .gm-note-toggle:hover{background:var(--brand-soft);}
 .gm-note-toggle.open{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-deep) 100%);color:#fff;border-color:var(--brand);box-shadow:0 3px 10px rgba(124,47,58,.26);}
 .gm-note{font-size:var(--fs-sub);color:var(--ink-3);line-height:1.6;margin-top:6px;}
-/* 一级：主页签（浅灰轨道分段控件，超出横滑+两端渐隐提示） */
-.gm-tabs-wrap{position:relative;margin-bottom:16px;}
-.gm-tabs-wrap::before,.gm-tabs-wrap::after{content:'';position:absolute;top:5px;bottom:5px;width:16px;z-index:1;pointer-events:none;opacity:0;transition:opacity .15s ease;}
-.gm-tabs-wrap::before{left:5px;background:linear-gradient(90deg,var(--card-2),transparent);}
-.gm-tabs-wrap::after{right:5px;background:linear-gradient(270deg,var(--card-2),transparent);}
+/* 一级：主页签（独立悬浮分段控件，超出两端渐隐提示） */
+.gm-tabs-wrap{position:relative;background:linear-gradient(180deg,#fbf3f4 0%,#f4e9eb 100%);border:1px solid rgba(124,47,58,.16);border-radius:12px;padding:6px 4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 8px rgba(124,47,58,.08),0 1px 2px rgba(34,38,44,.05);}
+.gm-tabs-wrap::before,.gm-tabs-wrap::after{content:'';position:absolute;top:6px;bottom:6px;width:14px;z-index:1;pointer-events:none;opacity:0;transition:opacity .15s ease;}
+.gm-tabs-wrap::before{left:0;background:linear-gradient(90deg,#fbf3f4 0%,rgba(251,243,244,0));}
+.gm-tabs-wrap::after{right:0;background:linear-gradient(270deg,#fbf3f4 0%,rgba(251,243,244,0));}
 .gm-tabs-wrap.at-left::before{opacity:1;}
 .gm-tabs-wrap.at-right::after{opacity:1;}
-.gm-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:5px;background:var(--card-2);border:1px solid var(--line);border-radius:var(--r-md);}
+.gm-tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0;cursor:grab;}
+.gm-tabs.dragging{cursor:grabbing;user-select:none;}
 .gm-tabs::-webkit-scrollbar{display:none;}
-.gm-tab{position:relative;flex:none;white-space:nowrap;height:34px;padding:0 10px;border-radius:var(--r-sm);background:transparent;color:var(--ink-2);font-size:12px;font-weight:700;border:1px solid transparent;transition:all .15s ease;}
+.gm-tab{position:relative;flex:none;white-space:nowrap;height:36px;padding:0 14px;border-radius:8px;background:transparent;color:var(--ink-2);font-size:12px;font-weight:700;border:1px solid transparent;transition:all .15s ease;}
 .gm-tab:hover:not(.active){color:var(--brand);}
 .gm-tab.active{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-deep) 100%);color:#fff;border-color:var(--brand);box-shadow:0 3px 10px rgba(124,47,58,.26);}
 .gm-tab:active{transform:scale(.96);}
-.gm-toolbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
-.gm-count{font-size:var(--fs-sub);color:var(--ink-3);}
+.gm-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;}
+.gm-toolbar-actions{display:flex;align-items:center;gap:8px;flex:none;}
+.gm-count{font-size:var(--fs-sub);color:var(--ink-3);white-space:nowrap;}
 .gm-list{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
 /* 二级：分类筛选（轻量小标签，与主页签拉开层级） */
 .gm-filter{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
@@ -1731,21 +1772,73 @@ body.battle-open .bless-emblem{
 .gm-row-info{min-width:0;}
 .gm-row-name{font-size:var(--fs-body);font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
 .gm-row-sub{font-size:var(--fs-sub);color:var(--ink-3);margin-top:2px;}
+.gm-row-lv{font-size:var(--fs-sub);font-weight:400;color:var(--ink-3);}
+.gm-row-badge{margin-top:5px;display:inline-flex;}
+.gm-act-icon{width:30px;padding:0;justify-content:center;}
+.gm-act-icon svg{width:16px;height:16px;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
 .gm-row-act{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end;}
+.gm-grid-2 + .gm-row-act,.gm-grid-3 + .gm-row-act,.gm-grid-4 + .gm-row-act,.gm-field + .gm-row-act{margin-top:12px;}
 .gm-danger{color:var(--red)!important;border-color:rgba(217,72,63,.3)!important;}
 .gm-empty{padding:30px;text-align:center;color:var(--ink-3);font-size:var(--fs-sub);}
-.gm-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.gm-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start;}
 .gm-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.gm-panel .gm-grid-2 + .gm-grid-2,.gm-panel .gm-grid-3 + .gm-grid-3{margin-top:10px;}
+.gm-panel .gm-field + .gm-grid-2,.gm-panel .gm-field + .gm-grid-3{margin-top:10px;}
+.gm-panel > .gm-grid-2 + .gm-field{margin-top:10px;}
+.gm-sec-help{flex:none;margin-left:auto;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--card-2);color:var(--brand);border:1px solid rgba(124,47,58,.22);cursor:pointer;transition:all .15s ease;padding:0;}
+.gm-sec-help:hover{background:var(--brand-soft);}
+.gm-sec-help.open{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-deep) 100%);color:#fff;border-color:var(--brand);box-shadow:0 2px 7px rgba(124,47,58,.24);}
 .gm-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;}
 .gm-field{display:flex;flex-direction:column;gap:5px;font-size:var(--fs-sub);color:var(--ink-2);}
 .gm-field span{letter-spacing:.3px;}
-.gm-field input,.gm-field select{width:100%;height:38px;border-radius:var(--r-md);border:1px solid var(--line-strong);background:#fcfcfd;color:var(--ink);padding:0 10px;font-size:var(--fs-body);outline:none;transition:border-color .15s, box-shadow .15s;}
+.gm-field input,.gm-field select,.gm-field textarea{width:100%;height:38px;border-radius:var(--r-md);border:1px solid var(--line-strong);background:#fcfcfd;color:var(--ink);padding:0 10px;font-size:var(--fs-body);outline:none;transition:border-color .15s, box-shadow .15s;}
+.gm-field textarea{height:auto;padding:8px 10px;min-height:64px;line-height:1.5;resize:vertical;}
 .gm-field select{appearance:none;padding-right:28px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%239aa1ac' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:right 11px center;background-size:10px 6px;}
-.gm-field input:focus,.gm-field select:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(124,47,58,.12);}
-.gm-check{flex-direction:row;align-items:center;justify-content:space-between;}
+.gm-field input:focus,.gm-field select:focus,.gm-field textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(124,47,58,.12);}
+.gm-check{flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;}
+.gm-check .gm-field-label{flex:1;}
+.gm-bgm-tracks{display:flex;flex-direction:column;gap:8px;margin-top:4px;}
+.gm-bgm-track{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-md);background:linear-gradient(180deg,#ffffff 0%,#f7f8fa 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9);transition:border-color .15s ease,box-shadow .15s ease;}
+.gm-bgm-track:hover{border-color:rgba(124,47,58,.26);}
+.gm-bgm-track input[type=checkbox]{width:17px;height:17px;flex:none;accent-color:var(--brand);cursor:pointer;}
+.gm-bgm-name-cell{flex:0 1 auto;display:flex;align-items:center;gap:6px;min-width:0;}
+.gm-bgm-track-name{flex:0 1 auto;font-size:var(--fs-body);font-weight:700;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.gm-bgm-track.is-editing .gm-bgm-name-cell{flex:1 1 0;}
+.gm-bgm-rename{flex:none;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:var(--ink-3);background:transparent;border:1px solid transparent;border-radius:var(--r-sm);cursor:pointer;transition:all .15s ease;}
+.gm-bgm-rename:hover{color:var(--brand);background:var(--brand-soft);border-color:rgba(124,47,58,.22);}
+.gm-bgm-name-input{flex:1;min-width:0;padding:5px 8px;font-size:var(--fs-body);color:var(--ink);border:1px solid rgba(124,47,58,.28);border-radius:var(--r-sm);background:#fff;}
+.gm-bgm-name-input:focus{outline:none;border-color:var(--brand);}
+.gm-bgm-name-ok,.gm-bgm-name-cancel{flex:none;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;border-radius:var(--r-sm);cursor:pointer;transition:all .15s ease;}
+.gm-bgm-name-ok{color:#fff;background:var(--brand);border:1px solid var(--brand);}
+.gm-bgm-name-cancel{color:var(--ink-2);background:#fff;border:1px solid var(--line);}
+.gm-bgm-track-weight{font-size:var(--fs-sub);color:var(--ink-3);letter-spacing:.3px;}
+.gm-bgm-preview{flex:none;margin-left:auto;padding:5px 11px;font-size:var(--fs-sub);font-weight:700;color:var(--brand);background:#fff;border:1px solid rgba(124,47,58,.28);border-radius:var(--r-md);cursor:pointer;transition:all .15s ease;}
+.gm-bgm-preview:hover{border-color:var(--brand);}
+.gm-bgm-preview.active{color:#fff;background:var(--brand);border-color:var(--brand);}
+.gm-bgm-exclusive{background:linear-gradient(180deg,#fbf3f4 0%,#f7eef0 100%);border-color:rgba(124,47,58,.18);}
+.gm-bgm-exclusive .gm-bgm-track-weight{color:var(--brand);}
+/* 移动端：改名触控目标放大到 34px；编辑态两行 grid，给输入框让出整行宽度 */
+@media (max-width:480px){
+  .gm-bgm-rename,.gm-bgm-name-ok,.gm-bgm-name-cancel{width:34px;height:34px;font-size:15px;flex:none;}
+  .gm-bgm-name-input{padding:8px 10px;font-size:var(--fs-body);min-width:0;}
+  .gm-bgm-track.is-editing{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-items:center;column-gap:10px;row-gap:8px;}
+  .gm-bgm-track.is-editing .gm-bgm-name-cell{grid-column:2;grid-row:1;min-width:0;}
+  .gm-bgm-track.is-editing .gm-bgm-track-weight{grid-column:1;grid-row:2;}
+  .gm-bgm-track.is-editing .gm-bgm-preview{grid-column:2;grid-row:2;justify-self:end;}
+}
 .gm-check input[type="checkbox"]{width:18px;height:18px;accent-color:var(--brand);}
+/* 上架开关行：淡酒红底 + 精致胶囊滑动开关 */
+.gm-listed-row{display:flex;flex-direction:row;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r-md);background:linear-gradient(135deg,rgba(124,47,58,.08),rgba(124,47,58,.03));border:1px solid rgba(124,47,58,.13);}
+.gm-listed-row .gm-field-label{flex:0 1 auto;font-size:12px;font-weight:600;color:var(--ink-2);}
+.gm-modal .gm-listed-row input[type="checkbox"]{position:relative;flex:none;width:42px;height:24px;margin:0;appearance:none;-webkit-appearance:none;border:1px solid transparent;border-radius:24px;background:#dbd5d7;cursor:pointer;box-shadow:inset 0 1px 3px rgba(0,0,0,.14);transition:background .2s ease,box-shadow .2s ease;}
+.gm-modal .gm-listed-row input[type="checkbox"]::before{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.30),inset 0 -1px 2px rgba(0,0,0,.06),inset 0 1px 0 rgba(255,255,255,.65);transition:transform .22s cubic-bezier(.34,1.4,.64,1);}
+.gm-modal .gm-listed-row input[type="checkbox"]:checked{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-deep) 100%);box-shadow:0 2px 8px rgba(124,47,58,.32),inset 0 1px 2px rgba(255,255,255,.18);}
+.gm-modal .gm-listed-row input[type="checkbox"]:checked::before{transform:translateX(18px);}
+.gm-modal .gm-listed-row input[type="checkbox"]:hover:not(:checked){background:#cfc8cb;}
+.gm-ph-weak::placeholder{color:#c2c7cf;opacity:.85;}
 .gm-form{display:flex;flex-direction:column;gap:12px;}
 .gm-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:6px;}
+.gm-actions.gm-actions-center{justify-content:center;margin-top:12px;padding-bottom:2px;}
 .gm-confirm{display:flex;flex-direction:column;gap:12px;}
 .gm-title-sm{font-size:var(--fs-title);font-weight:800;color:var(--ink);}
 .gm-formula{font-size:var(--fs-body);font-weight:600;color:var(--brand);margin:6px 0;line-height:1.5;}
@@ -1756,11 +1849,67 @@ body.battle-open .bless-emblem{
 .gm-feat-card .gm-dot{margin-right:6px;box-shadow:0 0 7px currentColor;}
 .gm-feat-card .gm-formula{color:#c45f6c;margin:8px 0 6px;}
 .gm-feat-card .gm-note{color:#9aa1ac;}
-.gm-modal{background:linear-gradient(180deg,#ffffff 0%,#f7f8fa 100%)!important;color:var(--ink);}
+.gm-modal{background:linear-gradient(180deg,#ffffff 0%,#fdfbfb 100%)!important;color:var(--ink);border:1px solid #e8e4e6;padding:16px;}
+.gm-peek-head{margin:0 -16px 12px;}
+.gm-modal .gm-sec{font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--gold);}
+.gm-modal .gm-sec::before{background:linear-gradient(180deg,var(--gold-bright),var(--brand));}
 .gm-modal .gm-note{color:var(--ink-2);}
 .gm-modal .gm-field{color:var(--ink-2);}
+.gm-field-full{width:100%;}
+#gm-gemslot-row{margin-top:10px;}
+#gm-gemslot-row:empty{margin-top:0;}
+#gm-gemfit-row{margin-top:10px;}
+#gm-gemfit-row:empty{margin-top:0;}
+.gm-fit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px;}
+.gm-fit-chip{display:flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:1px solid var(--line-strong);background:#fcfcfd;border-radius:var(--r-md);font-size:12px;color:var(--ink-2);cursor:pointer;transition:all .15s ease;}
+.gm-fit-chip input{position:absolute;opacity:0;width:0;height:0;}
+.gm-fit-chip .gm-fit-ico{width:14px;height:14px;border-radius:4px;border:1px solid var(--line-strong);background:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none;}
+.gm-fit-chip:hover{border-color:rgba(124,47,58,.35);}
+.gm-fit-chip.on{background:linear-gradient(135deg,var(--brand-soft),rgba(124,47,58,.05));border-color:rgba(124,47,58,.42);color:var(--brand-deep);font-weight:600;}
+.gm-fit-chip.on .gm-fit-ico{background:var(--brand);border-color:var(--brand);}
+.gm-fit-chip.on .gm-fit-ico::after{content:'';width:7px;height:4px;border-left:1.6px solid #fff;border-bottom:1.6px solid #fff;transform:rotate(-45deg) translate(1px,-1px);}
+@media (max-width:428px){ .gm-fit-grid{grid-template-columns:repeat(2,1fr);} }
+.gm-modal .gm-note--weak{color:#a7adb7;font-size:11px;line-height:1.55;margin-top:6px;letter-spacing:.2px;}
+/* ===== 编辑器弹窗精致化：子卡 / 槽位质感 / 徽章 / 操作栏 ===== */
+.gm-modal{border-radius:16px;box-shadow:0 24px 60px rgba(40,28,34,.28), inset 0 1px 0 rgba(255,255,255,.9);}
+.gm-modal .peek-badge{width:42px;height:42px;border-radius:10px;
+  background:radial-gradient(circle at 32% 26%,#4a3a30 0%,#2a211c 70%);
+  border:1px solid rgba(202,161,84,.4);
+  box-shadow:inset 0 1px 2px rgba(255,238,205,.18), inset 0 -1px 2px rgba(0,0,0,.35), 0 3px 8px rgba(60,40,20,.28);}
+.gm-modal .peek-badge img{width:78%;height:78%;}
+.gm-modal .ph-name{font-size:16px;letter-spacing:.4px;color:var(--ink);}
+.gm-modal .ph-name.gm-name-epic{color:rgb(255,128,0);}
+.gm-modal .ph-name.gm-name-god{color:rgb(190,10,190);}
+.gm-panel{background:linear-gradient(180deg,#faf7f8 0%,#f6f3f4 100%);
+  border:1px solid #ece4e6;border-radius:12px;padding:12px 12px 10px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 1px 3px rgba(124,47,58,.05);}
+.gm-modal .gm-sec{margin:2px 2px 10px;}
+.gm-field{gap:6px;}
+.gm-field-label{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;letter-spacing:.3px;color:var(--ink-2);}
+.gm-stat-ico{width:17px;height:17px;object-fit:contain;}
+.gm-modal .gm-field input,.gm-modal .gm-field select,.gm-modal .gm-field textarea{
+  height:34px;border-radius:6px;border:1px solid #d9dde2;
+  background:#ffffff;padding:0 10px;font-size:13px;color:var(--ink);
+  box-shadow:0 1px 2px rgba(35,37,42,.04);}
+.gm-modal .gm-field textarea{height:auto;min-height:60px;padding:8px 10px;line-height:1.5;}
+.gm-modal .gm-field input:focus,.gm-modal .gm-field select:focus,.gm-modal .gm-field textarea:focus{
+  border-color:var(--brand);box-shadow:0 0 0 3px rgba(124,47,58,.12);outline:none;}
+.gm-modal .gm-field input[disabled],.gm-modal .gm-field select[disabled],.gm-modal .gm-field input[readonly],.gm-modal .gm-field textarea[readonly]{
+  background:#f7f4f5;color:var(--ink);border-color:#ece4e6;cursor:default;box-shadow:none;}
+.gm-ro{height:34px;border-radius:6px;border:1px solid #ece4e6;background:#f7f4f5;
+  display:flex;align-items:center;padding:0 10px;font-size:13px;color:var(--ink-2);}
+.gm-ro.gm-ro-brand{color:var(--brand);font-weight:600;}
+.gm-stat-field input{background:#fff;}
+#gm-glow.gm-name-epic{color:rgb(255,128,0);}
+#gm-glow.gm-name-god{color:rgb(190,10,190);}
+.gm-actions{border-top:1px solid #f0e9eb;padding-top:12px;margin-top:12px;}
+.gm-actions .btn{height:38px;padding:0 18px;}
 .gm-card .btn-ghost,.gm-modal .btn-ghost{background:var(--card-2);color:var(--ink-2);border:1px solid var(--line-strong);}
 .gm-card .btn-ghost:active,.gm-modal .btn-ghost:active{background:var(--brand-soft);}
+/* 顶部操作行主按钮降级为浅品牌描边：实心酒红只留给导航选中态，避免上下撞色抢视角 */
+.gm-toolbar .btn-primary{background:var(--brand-soft);color:var(--brand);border:1px solid rgba(124,47,58,.28);box-shadow:0 2px 6px rgba(124,47,58,.12);}
+.gm-toolbar .btn-primary:hover:not(:disabled){background:var(--brand-2-soft);}
+.gm-toolbar .btn-primary:active{background:var(--brand-soft);}
 @media (max-width:400px){
   .gm-grid-3{grid-template-columns:1fr 1fr;}
   .gm-grid-4{grid-template-columns:1fr 1fr;}
@@ -1772,16 +1921,20 @@ body.battle-open .bless-emblem{
 .gm-alert .gm-alert-dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 7px var(--brand);margin-top:6px;}
 .gm-alert .gm-alert-txt{font-size:var(--fs-sub);font-weight:700;color:var(--brand);line-height:1.65;letter-spacing:.2px;}
 .gm-alert .gm-alert-txt b{color:var(--brand-deep);}
-/* 角色数据：金币行 / 实例清单 */
-.gm-coin-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
-.gm-coin-row .gm-coin-now{font-size:var(--fs-num);font-weight:800;color:var(--gold);}
-.gm-coin-row .gm-field{flex:1;min-width:130px;}
-.gm-src-tag{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:var(--card-2);border:1px solid var(--line);color:var(--ink-3);font-size:11px;font-weight:600;}
-.gm-inst-act{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
-.gm-inst-act .gm-count-input{width:64px;height:32px;border-radius:var(--r-sm);border:1px solid var(--line-strong);background:#fcfcfd;color:var(--ink);padding:0 8px;font-size:var(--fs-sub);font-weight:700;text-align:center;outline:none;}
-.gm-inst-act .gm-count-input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(124,47,58,.12);}
-.gm-inst-act .gm-count-input:disabled{opacity:.45;}
+/* 角色数据：货币卡片 / 实例清单 */
+.gm-coin-grid{gap:12px;}
+.gm-coin-card{display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,#fcfcfd 0%,#f3f5f8 100%);border:1px solid var(--line);border-radius:var(--r-md);padding:13px 13px 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 3px rgba(34,38,44,.05);}
+.gm-coin-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+.gm-coin-title{font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:.6px;}
+.gm-coin-title::before{content:'';display:inline-block;width:3px;height:11px;border-radius:1px;background:linear-gradient(180deg,var(--brand),var(--gold-bright));margin-right:6px;vertical-align:-1px;}
+.gm-coin-now{font-size:var(--fs-num);font-weight:800;color:var(--gold);letter-spacing:.3px;}
+.gm-coin-foot{display:flex;justify-content:flex-end;}
+.gm-inst-placeholder{background:linear-gradient(180deg,#fafafb 0%,#f4f5f7 100%);}
+.gm-ph-inline{font-size:var(--fs-sub);color:var(--ink-3);line-height:1.6;}
 .gm-inst-empty{padding:26px;text-align:center;color:var(--ink-3);font-size:var(--fs-sub);}
+@media (max-width:400px){
+  .gm-coin-grid{grid-template-columns:1fr;}
+}
 </style>
 </head>
 <body>
@@ -1793,7 +1946,10 @@ body.battle-open .bless-emblem{
       <div class="tb-eyebrow">SHAIYA · 晓夜之歌</div>
       <div class="tb-title">神泣</div>
     </div>
-    <div class="tb-gold"><span class="coin"></span><span id="top-gold">0</span></div>
+    <div class="tb-wallet">
+      <span class="tb-money"><span class="coin"></span><span id="top-gold">0</span></span>
+      <span class="tb-money"><span class="coin coin-ticket"></span><span id="top-ticket">0</span></span>
+    </div>
   </header>
 
   <main class="pages">
@@ -1870,12 +2026,12 @@ const WING_MAX_LEVEL = 200;
 const WING_RANK_STEP = 30;   // 每升一阶，阶基础附加 +30
 const WING_LEVEL_STAT = 2;   // 每升一级，六维各 +2
 const WINGS = [
-  { key:'angel',  name:'天使之翼', img:L+'天使之翼.png', openImg:L+'天使之翅_zk_t.png', aura:'rgba(150,200,255,.30)', base:20, feature:'「圣光护佑」纯白羽翼，均衡守护，光明之力抚平伤痛。' },
-  { key:'flower', name:'花神之翼', img:L+'花神之翼.png', openImg:L+'花神之翼_zk_t.png', aura:'rgba(190,130,235,.30)', base:30, feature:'「花语律动」繁花簇拥，生机盎然，象征自然与柔美。' },
-  { key:'naraku', name:'奈落之翼', img:L+'奈落之翼.png', openImg:L+'奈落之翼_zk_t.png', aura:'rgba(120,200,140,.30)', base:30, feature:'「幽界回响」自深渊归来的幽绿羽翼，沉静而坚韧。' },
-  { key:'night',  name:'暗夜溯影', img:L+'暗夜溯影.png', openImg:L+'暗夜溯影_zk_t.png', aura:'rgba(150,110,200,.30)', base:30, feature:'「溯影潜行」紫影相随，迅捷诡秘，如夜色般难以捉摸。' },
-  { key:'fire',   name:'火龙之翼', img:L+'火龙之翼.png', openImg:L+'火龙之翼_zk_t.png', aura:'rgba(220,110,70,.30)', base:50, feature:'「烈焰焚天」龙焰锻翼，炽热霸道，攻伐之气灼然夺目。' },
-  { key:'moon',   name:'曦月神翼', img:L+'曦月神翼.png', openImg:L+'曦月神翼_zk_t.png', aura:'rgba(240,180,200,.30)', base:80, feature:'「曦月神辉」月华眷顾，六翼之巅，初始附加最为丰厚。' }
+  { key:'angel',  name:'天使之翼', img:L+'天使之翼.png', openImg:L+'天使之翅_zk_t.png', aura:'rgba(150,200,255,.30)', base:20, equipLevel:1, feature:'「圣光护佑」纯白羽翼，均衡守护，光明之力抚平伤痛。' },
+  { key:'flower', name:'花神之翼', img:L+'花神之翼.png', openImg:L+'花神之翼_zk_t.png', aura:'rgba(190,130,235,.30)', base:30, equipLevel:1, feature:'「花语律动」繁花簇拥，生机盎然，象征自然与柔美。' },
+  { key:'naraku', name:'奈落之翼', img:L+'奈落之翼.png', openImg:L+'奈落之翼_zk_t.png', aura:'rgba(120,200,140,.30)', base:30, equipLevel:1, feature:'「幽界回响」自深渊归来的幽绿羽翼，沉静而坚韧。' },
+  { key:'night',  name:'暗夜溯影', img:L+'暗夜溯影.png', openImg:L+'暗夜溯影_zk_t.png', aura:'rgba(150,110,200,.30)', base:30, equipLevel:1, feature:'「溯影潜行」紫影相随，迅捷诡秘，如夜色般难以捉摸。' },
+  { key:'fire',   name:'火龙之翼', img:L+'火龙之翼.png', openImg:L+'火龙之翼_zk_t.png', aura:'rgba(220,110,70,.30)', base:50, equipLevel:1, feature:'「烈焰焚天」龙焰锻翼，炽热霸道，攻伐之气灼然夺目。' },
+  { key:'moon',   name:'曦月神翼', img:L+'曦月神翼.png', openImg:L+'曦月神翼_zk_t.png', aura:'rgba(240,180,200,.30)', base:80, equipLevel:1, feature:'「曦月神辉」月华眷顾，六翼之巅，初始附加最为丰厚。' }
 ];
 const BLUEPRINTS = {
   /* ---- 史诗 奥格顿套装（橙色光影） ---- */
@@ -1893,15 +2049,15 @@ const BLUEPRINTS = {
     stats:{str:48, agi:0, con:0, int:0, spi:0, luck:0}, bonus:{patk:168}, gemSlots:Array(5).fill(null) },
 
   /* ---- 首饰 ---- */
-  domNecklace: { name:'魔灵统御项链', type:'necklace', img:L+'项链.png', category:'项链', equipLevel:57, price:18888888,
+  domNecklace: { name:'魔灵统御项链', type:'necklace', img:L+'项链.png', category:'项链', equipLevel:57, price:18888888, glow:'epic',
     stats:{str:9, agi:9, con:9, int:9, spi:9, luck:9}, bonus:{}, gemSlots:Array(6).fill(null) },
-  domRing: { name:'魔灵统御戒指', type:'ring', img:L+'戒指.png', category:'戒指', equipLevel:58, price:16888888,
+  domRing: { name:'魔灵统御戒指', type:'ring', img:L+'戒指.png', category:'戒指', equipLevel:58, price:16888888, glow:'epic',
     stats:{str:6, agi:6, con:6, int:6, spi:6, luck:6}, bonus:{}, gemSlots:Array(6).fill(null) },
-  domBracelet: { name:'魔灵统御手镯', type:'bracelet', img:L+'手镯.png', category:'手镯', equipLevel:59, price:13888888,
+  domBracelet: { name:'魔灵统御手镯', type:'bracelet', img:L+'手镯.png', category:'手镯', equipLevel:59, price:13888888, glow:'epic',
     stats:{str:5, agi:5, con:5, int:5, spi:5, luck:5}, bonus:{}, gemSlots:Array(6).fill(null) },
 
   /* ---- 宠物（不可堆叠，穿戴至宠物凹槽） ---- */
-  petLinyin: { name:'宠物：凛音乐手', type:'pet', img:L+'pet_linyin.png', category:'宠物', equipLevel:1,
+  petLinyin: { name:'宠物：凛音乐手', type:'pet', img:L+'pet_linyin.png', category:'宠物', equipLevel:1, glow:'god',
     stats:{str:20, agi:20, con:20, int:20, spi:20, luck:20}, bonus:{critDmg:0.20} },
 
   /* ---- 神级 奥格顿套装（紫色光影，图标与史诗相同） ---- */
@@ -1930,19 +2086,89 @@ const BLUEPRINTS = {
   /* ---- 材料 & 宝石（可堆叠） ---- */
   runeFragment: { name:'神符神力碎片', type:'material', img:L+'神符神力碎片.png', stack:true, maxStack:99, price:5000 },
   sealFragment: { name:'神印神力碎片', type:'material', img:L+'神印神力碎片.png', stack:true, maxStack:99, price:5000 },
-  earthGem: { name:'大地祝福宝石', type:'attr_gem', img:L+'大地祝福宝石.png', stack:true, maxStack:99, price:30000, attribute:'土属性' },
-  fireGem: { name:'火焰祝福宝石', type:'attr_gem', img:L+'火焰祝福宝石.png', stack:true, maxStack:99, price:30000, attribute:'火属性' },
-  waterGem: { name:'流水祝福宝石', type:'attr_gem', img:L+'流水祝福宝石.png', stack:true, maxStack:99, price:30000, attribute:'水属性' },
-  windGem: { name:'清风祝福宝石', type:'attr_gem', img:L+'清风祝福宝石.png', stack:true, maxStack:99, price:30000, attribute:'风属性' },
+  earthGem: { name:'大地祝福宝石', type:'attr_gem', category:'元素宝石', img:L+'大地祝福宝石.png', stack:true, maxStack:99, price:30000, attribute:'土属性' },
+  fireGem: { name:'火焰祝福宝石', type:'attr_gem', category:'元素宝石', img:L+'火焰祝福宝石.png', stack:true, maxStack:99, price:30000, attribute:'火属性' },
+  waterGem: { name:'流水祝福宝石', type:'attr_gem', category:'元素宝石', img:L+'流水祝福宝石.png', stack:true, maxStack:99, price:30000, attribute:'水属性' },
+  windGem: { name:'清风祝福宝石', type:'attr_gem', category:'元素宝石', img:L+'清风祝福宝石.png', stack:true, maxStack:99, price:30000, attribute:'风属性' },
   godPowerFragment: { name:'神力碎片', type:'material', img:L+'神力碎片.png', stack:true, maxStack:99, price:2000 },
   godCrystal: { name:'神力结晶', type:'material', img:L+'神力结晶.png', stack:true, maxStack:99, price:20000 },
 
   /* ---- 消耗品 ---- */
-  potionHoly: { name:'神圣药水', type:'consumable', img:L+'神圣药水.png', stack:true, maxStack:99, price:5000, heal:3000, desc:'立即恢复 3000 生命' },
-  potionAll: { name:'全能药水', type:'consumable', img:L+'全能药水.png', stack:true, maxStack:99, price:12000, heal:99999, desc:'完全恢复生命' },
-  gemBox: { name:'祝福宝石箱', type:'box', img:L+'祝福宝石箱.png', stack:true, maxStack:50, price:88000, desc:'开启可得随机祝福宝石' },
-  legendBox: { name:'传说宝箱', type:'box', img:L+'传说宝箱.png', stack:true, maxStack:50, price:188000, desc:'开启可得稀有装备' }
+  potionHoly: { name:'神圣药水', type:'consumable', img:L+'神圣药水.png', stack:true, maxStack:99, price:5000, listed:true, heal:3000, desc:'立即恢复 3000 生命' },
+  potionAll: { name:'全能药水', type:'consumable', img:L+'全能药水.png', stack:true, maxStack:99, price:12000, listed:true, heal:99999, desc:'完全恢复生命' },
+  gemBox: { name:'祝福宝石箱', type:'box', img:L+'祝福宝石箱.png', stack:true, maxStack:50, price:88000, listed:true, desc:'开启可得随机祝福宝石' },
+  legendBox: { name:'传说宝箱', type:'box', img:L+'传说宝箱.png', stack:true, maxStack:50, price:188000, listed:true, desc:'开启可得稀有装备' }
 };
+
+/* 物品图标清单：下拉框与素材选择都只查这份；file 为 logos 下文件名，desc 为显示名。后续新增图标在此/GM 后台补充 */
+const ITEM_ICONS = [
+  /* 翅膀 */
+  { file:'天使之翼.png', desc:'天使之翼' },
+  { file:'花神之翼.png', desc:'花神之翼' },
+  { file:'奈落之翼.png', desc:'奈落之翼' },
+  { file:'暗夜溯影.png', desc:'暗夜溯影' },
+  { file:'火龙之翼.png', desc:'火龙之翼' },
+  { file:'曦月神翼.png', desc:'曦月神翼' },
+  /* 装备 */
+  { file:'史诗 奥格顿头盔.png', desc:'奥格顿头盔' },
+  { file:'史诗 奥格顿胸甲.png', desc:'奥格顿胸甲' },
+  { file:'史诗 奥格顿护手.png', desc:'奥格顿护手' },
+  { file:'史诗 奥格顿护腿.png', desc:'奥格顿护腿' },
+  { file:'史诗 奥格顿长鞋.png', desc:'奥格顿长鞋' },
+  { file:'魔翼.png', desc:'魔翼' },
+  { file:'项链.png', desc:'项链' },
+  { file:'戒指.png', desc:'戒指' },
+  { file:'手镯.png', desc:'手镯' },
+  /* 宠物 */
+  { file:'pet_linyin.png', desc:'凛音乐手' },
+  /* 天神 */
+  { file:'神印-战神的青睐.png', desc:'神印-战神的青睐' },
+  { file:'神印-亚当骸骨.png', desc:'神印-亚当骸骨' },
+  { file:'神印-墨丘利公羊.png', desc:'神印-墨丘利公羊' },
+  { file:'神符-战神之力.png', desc:'神符-战神之力' },
+  { file:'神印-全知之神谕.png', desc:'神印-全知之神谕' },
+  { file:'神印-众神的礼赞.png', desc:'神印-众神的礼赞' },
+  { file:'神符-众神的寄托.png', desc:'神符-众神的寄托' },
+  /* 材料 / 宝石 */
+  { file:'神符神力碎片.png', desc:'神符神力碎片' },
+  { file:'神印神力碎片.png', desc:'神印神力碎片' },
+  { file:'大地祝福宝石.png', desc:'大地祝福宝石' },
+  { file:'火焰祝福宝石.png', desc:'火焰祝福宝石' },
+  { file:'流水祝福宝石.png', desc:'流水祝福宝石' },
+  { file:'清风祝福宝石.png', desc:'清风祝福宝石' },
+  { file:'神力碎片.png', desc:'神力碎片' },
+  { file:'神力结晶.png', desc:'神力结晶' },
+  /* 消耗品 */
+  { file:'神圣药水.png', desc:'神圣药水' },
+  { file:'全能药水.png', desc:'全能药水' },
+  { file:'祝福宝石箱.png', desc:'祝福宝石箱' },
+  { file:'传说宝箱.png', desc:'传说宝箱' },
+  /* 属性石 */
+  { file:'力量之石.png', desc:'力量之石' },
+  { file:'敏捷之石.png', desc:'敏捷之石' },
+  { file:'体质之石.png', desc:'体质之石' },
+  { file:'智力之石.png', desc:'智力之石' },
+  { file:'精神之石.png', desc:'精神之石' },
+  { file:'幸运之石.png', desc:'幸运之石' },
+  { file:'专注宝石.png', desc:'专注宝石' },
+  { file:'生命之石.png', desc:'生命之石' },
+  { file:'攻击之石.png', desc:'攻击之石' },
+  { file:'海伦力量之石.png', desc:'海伦力量之石' },
+  { file:'海伦敏捷之石.png', desc:'海伦敏捷之石' },
+  { file:'海伦幸运之石.png', desc:'海伦幸运之石' },
+  { file:'海伦体质之石.png', desc:'海伦体质之石' },
+  { file:'混沌神石.png', desc:'混沌神石' },
+  /* 锤子 */
+  { file:'镶嵌之锤lv7.png', desc:'镶嵌之锤 Lv7' },
+  { file:'镶嵌之锤lv6.png', desc:'镶嵌之锤 Lv6' },
+  { file:'镶嵌之锤lv5.png', desc:'镶嵌之锤 Lv5' },
+  { file:'镶嵌之锤lv4.png', desc:'镶嵌之锤 Lv4' },
+  { file:'拆卸之锤lv2.png', desc:'拆卸之锤 Lv2' },
+  { file:'拆卸之锤lv1.png', desc:'拆卸之锤 Lv1' },
+  /* 技能 */
+  { file:'刺击.png', desc:'刺击' },
+  { file:'肆虐风暴.png', desc:'肆虐风暴' }
+];
 
 /* 属性宝石 / 镶嵌锤（可堆叠） */
 const STAT_GEMS = [
@@ -1991,12 +2217,32 @@ function makeItem(bpKey, overrides = {}) {
   Object.assign(item, overrides);
   return item;
 }
-function makeStatGem(g) {
-  return { uid:'g' + (uidSeq++) + '_' + Date.now().toString(36), type:'stat_gem', stack:true, maxStack:99, count:1, ...g };
+/* 把内置属性石 / 镶嵌锤 / 拆卸锤并入蓝图持久化体系（与装备、材料一套：可入包 / 编辑 / 删除 / 恢复初始）。
+   播种必须在 INITIAL_BLUEPRINTS 快照拷贝之前，使初始基准快照也包含它们。 */
+function seedStaticItems() {
+  STAT_GEMS.forEach((g, i) => {
+    BLUEPRINTS['sgem_' + i] = {
+      name: g.name, type:'stat_gem', category:'属性宝石', img: g.img, price: g.price,
+      stack: true, maxStack: 99, stat: g.stat, value: g.value, level: g.level,
+      listed: (g.level === 5 || g.level === 6), stats: {}, bonus: {}
+    };
+  });
+  HAMMERS.forEach((h, i) => {
+    BLUEPRINTS['hammer_' + i] = {
+      name: h.name, type:'hammer', category:'镶嵌锤', img: h.img, price: h.price,
+      stack: true, maxStack: 99, level: h.level, successRateBonus: h.successRateBonus, desc: h.desc,
+      listed: true, stats: {}, bonus: {}
+    };
+  });
+  EXTRACT_HAMMERS.forEach((h, i) => {
+    BLUEPRINTS['xhammer_' + i] = {
+      name: h.name, type:'extract_hammer', category:'拆卸锤', img: h.img, price: h.price,
+      stack: true, maxStack: 99, level: h.level, successRateBonus: h.successRateBonus, desc: h.desc,
+      listed: false, stats: {}, bonus: {}
+    };
+  });
 }
-function makeHammer(h, extract = false) {
-  return { uid:'h' + (uidSeq++) + '_' + Date.now().toString(36), type: extract ? 'extract_hammer' : 'hammer', stack:true, maxStack:99, count:1, ...h };
-}
+seedStaticItems();
 
 function emptyBag() { return Array.from({ length: BAG_TABS }, () => Array(BAG_PER_TAB).fill(null)); }
 function emptyStorage() { return Array.from({ length: BAG_TABS }, () => Array(STORAGE_PER_TAB).fill(null)); }
@@ -2029,6 +2275,10 @@ function save() {
  *    GM 面板的新增 / 修改 / 删除直接改写这些运行期对象，再 persistDB 落盘。
  * ============================================================ */
 function dbClone(o){ return JSON.parse(JSON.stringify(o)); }
+/* 不可变初始蓝本基准：冷启动前深拷贝一份，任何 GM 修改/落盘都不动它，仅用于单件/全部恢复初始值 */
+const INITIAL_BLUEPRINTS = dbClone(BLUEPRINTS);
+const INITIAL_WINGS = dbClone(WINGS);
+const INITIAL_ITEM_ICONS = dbClone(ITEM_ICONS);
 /* 快照当前数据源到存档（掉落在外的背包物品是历史快照，不受蓝图删除影响） */
 function persistDB() {
   const items = {};
@@ -2036,6 +2286,8 @@ function persistDB() {
   state.db = {
     version: 1,
     items,
+    wings: WINGS.map(w => ({ key: w.key, name: w.name, base: w.base, equipLevel: w.equipLevel || 1, feature: w.feature })),
+    icons: dbClone(ITEM_ICONS),
     dungeons: dbClone(DUNGEONS),
     mobKind: dbClone(MOB_KIND_MUL),
     cfg: dbClone(CFG)
@@ -2044,8 +2296,21 @@ function persistDB() {
 /* 冷启动：把存档里的定制合并回运行期默认源；后续版本新增的默认项自动保留 */
 function restoreDB() {
   const d = state.db; if (!d || typeof d !== 'object') return;
-  if (d.items) for (const k in d.items) BLUEPRINTS[k] = dbClone(d.items[k]);
+  if (d.items) for (const k in d.items) {
+    if (BLUEPRINTS[k]) BLUEPRINTS[k] = Object.assign(dbClone(BLUEPRINTS[k]), d.items[k]);
+    else BLUEPRINTS[k] = dbClone(d.items[k]);
+  }
   if (Array.isArray(d.dungeons)) d.dungeons.forEach((sd, i) => { if (DUNGEONS[i] && sd) Object.assign(DUNGEONS[i], sd); });
+  if (Array.isArray(d.wings)) d.wings.forEach(sw => { const def = WINGS.find(w => w.key === sw.key); if (def) Object.assign(def, { name: sw.name, base: sw.base, equipLevel: sw.equipLevel || 1, feature: sw.feature }); });
+  if (Array.isArray(d.icons) && d.icons.length) {
+    const defaults = new Map(INITIAL_ITEM_ICONS.map(i => [i.file, i]));
+    ITEM_ICONS.length = 0;
+    d.icons.forEach(s => {
+      if (!s || !s.file) return;
+      const dflt = defaults.get(s.file);
+      ITEM_ICONS.push(Object.assign(dbClone(dflt || {}), { file: s.file, desc: s.desc || (dflt && dflt.desc) || '' }));
+    });
+  }
   if (d.mobKind) for (const k in d.mobKind) if (MOB_KIND_MUL[k]) Object.assign(MOB_KIND_MUL[k], d.mobKind[k]);
   if (d.cfg) Object.assign(CFG, d.cfg);
 }
@@ -2059,6 +2324,7 @@ function load() {
       const parsed = JSON.parse(raw);
       if (parsed && parsed.char && parsed.char.stats && Array.isArray(parsed.bag)) {
       state = Object.assign(defaultState(), parsed);
+      if (state.char && state.char.ticket == null) state.char.ticket = 0;
       if (state.char && state.char.wings) {
         WINGS.forEach(def => { const old = state.char.wings[def.key]; if (old && old.owned === undefined) old.owned = true; });
         ensureWings(); migrateWingsToBag(); grantPetIfMissing();
@@ -2093,7 +2359,7 @@ function ensureWings() {
 function makeWingItem(key) {
   const def = wingDef(key);
   return { uid: 'w' + (uidSeq++) + '_' + Date.now().toString(36), type: 'wing', wingKey: key,
-    name: def.name, img: def.img, stack: false, maxStack: 1, count: 1, price: 0 };
+    name: def.name, img: def.img, equipLevel: def.equipLevel || 1, stack: false, maxStack: 1, count: 1, price: 0 };
 }
 function findWingItem(key) {
   for (let t = 0; t < BAG_TABS; t++) {
@@ -2504,6 +2770,7 @@ function newChar(name, job) {
     name, job, level: 1, exp: 0, points: 0,
     stats: { str:10, agi:10, con:10, int:10, spi:10, luck:10 },
     gold: 100000,
+    ticket: 0,
     equip: {},
     wings: defaultWings(),
     gods: [],
@@ -2567,6 +2834,8 @@ function refreshTopGold() {
     tg.style.color = c;
     tg.style.textShadow = 'none';
   }
+  const tt = document.getElementById('top-ticket');
+  if (tt && state.char) tt.textContent = fmtNum(state.char.ticket || 0);
 }
 
 /* 女神祝福：充能 / 爆发时长与战斗奖励倍率集中在可编辑配置（GM 可改，实时生效） */
@@ -2576,7 +2845,15 @@ const DEFAULT_CFG = {
   goddessFxMs: 7200,                  // 降临特效展示时长（毫秒）
   mobExpMul: 1,                      // 怪物经验全局倍率
   mobGoldMul: 1,                     // 怪物金币全局倍率
-  fragmentDropRate: 0.35             // 碎片基础掉落概率
+  fragmentDropRate: 0.35,             // 碎片基础掉落概率
+  bgm: {
+    volume: 0.8,                      // BGM 音量（0~1，用户可调，不在代码里锁死）
+    defaultWeight: 0.30,              // 默认背景音乐在随机池中的权重
+    gapMin: 2000,                    // 一首播完后的最短停顿（毫秒）
+    gapMax: 6000,                    // 最长停顿（毫秒）
+    enabled: { default:true, b1:true, dl:true, jz:true, yls:true, z3:true, z4:true, pirate:true },
+    labels: {}
+  }
 };
 let CFG = JSON.parse(JSON.stringify(DEFAULT_CFG));
 function goddessState() {
@@ -2706,8 +2983,12 @@ const DUNGEONS = [
 
 const EPIC_PIECES = ['epicHelmet','epicChest','epicGloves','epicLeggings','epicBoots','epicWings'];
 function randomLv6Gem() {
-  const g = STAT_GEMS.filter(x => x.level === 6 || x.level === '海伦' || x.level === 8);
-  return makeStatGem(g[randInt(0, g.length - 1)]);
+  const pool = Object.keys(BLUEPRINTS).filter(k => {
+    const b = BLUEPRINTS[k];
+    return b && b.type === 'stat_gem' && !b.deleted && (b.level === 6 || b.level === '海伦' || b.level === 8);
+  });
+  if (!pool.length) return null;
+  return makeItem(pool[randInt(0, pool.length - 1)]);
 }
 
 /* 怪物生成：等级按副本推荐区间独立生成，不跟随玩家；BOSS 顶格、精英偏上、普通铺满区间 */
@@ -2760,8 +3041,8 @@ function rollDrops(dg, mob) {
   }
   if (dg.gemDrop) {
     if (mob.kind === 'BOSS') {
-      if (Math.random() < 0.10) { const n = randInt(1, 2); for (let i = 0; i < n; i++) out.push(randomLv6Gem()); }
-    } else if (Math.random() < 0.001) out.push(randomLv6Gem());
+      if (Math.random() < 0.10) { const n = randInt(1, 2); for (let i = 0; i < n; i++) { const g = randomLv6Gem(); if (g) out.push(g); } }
+    } else if (Math.random() < 0.001) { const g = randomLv6Gem(); if (g) out.push(g); }
   }
   if (dg.epicDrop && mob.kind === 'BOSS' && Math.random() < 0.10) {
     const pool = EPIC_PIECES.filter(k => !bpDeleted(k));
@@ -2924,6 +3205,11 @@ const TABS = [
   { id:'shop',    label:'玄鉴' }
 ];
 
+/* 主页「快捷功能」宫格入口：后续新增功能（如任务系统）在此追加一项即可自动进入宫格
+   字段：{ key:'quest', label:'任务', icon:'quest', goto:'quest' }；icon 需在 iconSVG 中注册 */
+const FUNC_ENTRIES = [
+];
+
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 }
@@ -2995,7 +3281,11 @@ function iconSVG(kind) {
     con:   '<svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg>',
     int:   '<svg viewBox="0 0 24 24"><path d="M12 6.5 9.5 4H5v15h4.5L12 16.5 14.5 19H19V4h-4.5z"/></svg>',
     spi:   '<svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg>',
-    luck:  '<svg viewBox="0 0 24 24"><path d="M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8z"/></svg>'
+    luck:  '<svg viewBox="0 0 24 24"><path d="M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8z"/></svg>',
+    tool:  '<svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+    refresh:'<svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>',
+    trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>',
+    grant:'<svg viewBox="0 0 24 24"><path d="M3 13.5h3.5l2 3h7l2-3H21"/><path d="M12 4v7"/><path d="M8.5 7.5 12 11l3.5-3.5"/></svg>'
   };
   return icons[kind] || icons.home;
 }
@@ -3008,7 +3298,7 @@ function renderTabbar() {
   ).join('');
   bar.querySelectorAll('.tab').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 }
-function switchTab(id) { if (modalCard && !modalCard.classList.contains('battle-card')) closeModal(); currentTab = id; renderAll(); window.scrollTo(0, 0); }
+function switchTab(id) { if (modalCard && !modalCard.classList.contains('battle-card')) closeModal(); gmStopPreviewBgm(); currentTab = id; renderAll(); window.scrollTo(0, 0); if (id === 'gm') stopBgm(); else playNormalBgm(); }
 
 /* ---------- 女神祝福横幅 ---------- */
 let goddessPrevPhase = null;
@@ -3109,6 +3399,21 @@ function renderAll() {
 /* ============================================================
  * 10. 神泣 · 主页
  * ============================================================ */
+function funcEntriesHtml() {
+  const entries = [
+    ...FUNC_ENTRIES.map(e => ({ tone: 'brand', ...e })),
+    { key: 'gm',    label: 'GM 管理',      icon: 'tool',    goto: 'gm',           tone: 'plain'  },
+    { key: 'reset', label: '重建角色',     icon: 'refresh', id: 'btn-reset-char', tone: 'danger' }
+  ];
+  return `<div class="func-grid">` + entries.map(e => {
+    const attrGoto = e.goto ? ` data-goto="${e.goto}"` : '';
+    const attrId = e.id ? ` id="${e.id}"` : '';
+    return `<button class="func-cell tone-${e.tone}"${attrId}${attrGoto}>
+      <span class="fc-ico">${iconSVG(e.icon)}</span>
+      <span class="fc-label">${escapeHtml(e.label)}</span>
+    </button>`;
+  }).join('') + `</div>`;
+}
 function renderHome() {
   const sy = window.scrollY;
   const page = document.getElementById('page-home');
@@ -3203,14 +3508,7 @@ function renderHome() {
     </div>
     <div class="card">
       <div class="card-title"><h3>快捷功能</h3></div>
-      <div class="func-grid">
-        <button class="func-item" data-goto="dungeon"><span class="fi-ico">${iconSVG('dungeon')}</span><span class="fi-label">秘境</span></button>
-        <button class="func-item" data-goto="bag"><span class="fi-ico">${iconSVG('bag')}</span><span class="fi-label">行囊</span></button>
-        <button class="func-item" data-goto="boss"><span class="fi-ico">${iconSVG('boss')}</span><span class="fi-label">论道</span></button>
-        <button class="func-item" data-goto="shop"><span class="fi-ico">${iconSVG('shop')}</span><span class="fi-label">玄鉴</span></button>
-        <button class="func-item" data-goto="gm"><span class="fi-ico">${iconSVG('boss')}</span><span class="fi-label">GM 管理</span></button>
-      </div>
-      <button class="btn btn-ghost btn-block" id="btn-reset-char" style="margin-top:12px">重新创建角色</button>
+      ${funcEntriesHtml()}
     </div>
     <div class="card">
       <div class="card-title"><h3>神装掉落</h3><span class="more">最近记录</span></div>
@@ -3438,12 +3736,216 @@ function firstEmptyBag() {
   return null;
 }
 
+/* ---------- 音效系统（HTMLAudio 复用池：固定实例轮转、可重叠重播，不频繁新建对象） ----------
+ * file:// 下 fetch 被拦截，走不了 Web Audio decodeAudioData；audio 标签 src 可直接加载本地文件。
+ * 每个音效分配固定数量实例成池，连点轮转取用并重置 currentTime 重播，支持短促重叠；
+ * 实例常驻复用、播完不销毁，避免频繁 new Audio 累积对象造成内存溢出。 */
+const SFX_FILES = {
+  weapon: 'sound/武器.mp3',
+  armor: 'sound/防具.mp3',
+  accessory: 'sound/首饰.mp3',
+  socket_ok: 'sound/镶嵌成功.mp3',
+  socket_fail: 'sound/镶嵌失败.mp3',
+  enhance_fail: 'sound/强化失败.mp3',
+};
+const SFX_POOL_SIZE = 3;
+const _sfxPools = {};
+const _sfxCursor = {};
+let _sfxUnlocked = false;
+
+function _sfxPool(key) {
+  if (_sfxPools[key]) return _sfxPools[key];
+  const pool = [];
+  for (let i = 0; i < SFX_POOL_SIZE; i++) {
+    const a = new Audio(SFX_FILES[key]);
+    a.preload = 'auto';
+    a.volume = 0.8;
+    pool.push(a);
+  }
+  _sfxPools[key] = pool;
+  _sfxCursor[key] = 0;
+  return pool;
+}
+function playSfx(key) {
+  if (!key || !SFX_FILES[key]) return;
+  try {
+    const pool = _sfxPool(key);
+    const a = pool[_sfxCursor[key] % pool.length];
+    _sfxCursor[key]++;
+    a.currentTime = 0;
+    const p = a.play();
+    if (p && p.catch) p.catch(() => {});
+  } catch (e) { /* 音效失败不影响主流程 */ }
+}
+function unlockSfx() {
+  if (_sfxUnlocked) return;
+  _sfxUnlocked = true;
+  Object.keys(SFX_FILES).forEach(_sfxPool);
+}
+/* 装备类型 → 音效：武器 / 防具(头盔·胸甲·护手·护腿·护鞋) / 首饰(项链·戒指·手镯)；披风/坐骑/宠物/翅膀不出声 */
+const SFX_EQUIP_MAP = {
+  weapon: 'weapon',
+  helmet: 'armor', chest: 'armor', gloves: 'armor', leggings: 'armor', boots: 'armor',
+  necklace: 'accessory', ring: 'accessory', bracelet: 'accessory',
+};
+function playEquipSfx(type) { const k = SFX_EQUIP_MAP[type]; if (k) playSfx(k); }
+
+/* ---------- 背景音乐系统（单例 Audio：懒加载、权重随机、曲间间歇、淡入淡出） ----------
+ * 规则：
+ * - 普通页面切换不打断当前 BGM；只有 GM 后台静音、进入指定固定曲副本才切曲。
+ * - normal 模式：一首播完停顿片刻再随机下一首，不自动重复同一首；
+ * - fixed 模式：副本后台指定的固定曲，单曲循环。
+ * - 音量 / 默认曲权重 / 播完间隔 / 曲目启用勾选都由 CFG.bgm 配置，GM 可调，不在代码里锁死。
+ * file:// 下 fetch 被拦，走 <audio> 标签 src（同音效系统）；失败静默兜底，不影响主流程。 */
+const BGM_TRACKS = {
+  default: { file: 'sound/默认背景音乐.mp3', label: '默认背景音乐' },
+  b1:      { file: 'sound/背景音乐1.mp3',   label: '背景音乐1' },
+  dl:      { file: 'sound/背景音乐_DL.mp3', label: '背景音乐_DL' },
+  jz:      { file: 'sound/背景音乐_JZ.mp3', label: '背景音乐_JZ' },
+  yls:     { file: 'sound/背景音乐_YLS.mp3', label: '背景音乐_YLS' },
+  z3:      { file: 'sound/背景音乐_Z3.mp3', label: '背景音乐_Z3' },
+  z4:      { file: 'sound/背景音乐_Z4.mp3', label: '背景音乐_Z4' },
+  pirate:  { file: 'sound/背景音乐_海盗岛.mp3', label: '海盗岛' },
+};
+const BGM_FADE_IN_MS = 800;
+/* 曲名展示：优先 GM 自定义覆盖名，否则回退默认 label；底层 file/key 不变 */
+function bgmLabel(key) {
+  const t = BGM_TRACKS[key]; if (!t) return key;
+  const lv = CFG.bgm && CFG.bgm.labels && CFG.bgm.labels[key];
+  return (lv && String(lv).trim()) || t.label;
+}
+const BGM_FADE_OUT_MS = 600;
+
+let _bgm = null;
+let _bgmTrack = null;          // 当前曲目 key
+let _bgmMode = 'idle';         // idle | normal | fixed
+let _bgmUnlocked = false;
+let _bgmGapTimer = null;
+let _bgmFadeTimer = null;
+const _bgmFailed = new Set();   // 本轮加载 / 播放失败的曲目，跳过不重试
+
+function _bgmCfg() { return CFG.bgm; }
+/* 已被任一副本指定为专属曲的 key：这些曲子只在对应副本循环，不进公共随机池 */
+function _bgmExclusiveKeys() {
+  const set = new Set();
+  (typeof DUNGEONS !== 'undefined' && DUNGEONS ? DUNGEONS : []).forEach(dg => { if (dg && dg.bgm) set.add(dg.bgm); });
+  return set;
+}
+function _bgmEnabledKeys() {
+  const en = (_bgmCfg() && _bgmCfg().enabled) || {};
+  const ex = _bgmExclusiveKeys();
+  return Object.keys(BGM_TRACKS).filter(k => en[k] !== false && !ex.has(k) && !_bgmFailed.has(k));
+}
+function _bgmWeightOf(key) {
+  const cfg = _bgmCfg();
+  if (key === 'default') return Math.max(0, cfg.defaultWeight || 0);
+  const others = _bgmEnabledKeys().filter(k => k !== 'default');
+  const rest = Math.max(0, 1 - Math.max(0, cfg.defaultWeight || 0));
+  return others.length ? rest / others.length : 0;
+}
+function _bgmPick(exclude) {
+  let keys = _bgmEnabledKeys().filter(k => k !== exclude);
+  if (!keys.length) {
+    const ex = _bgmExclusiveKeys();
+    const any = Object.keys(BGM_TRACKS).filter(k => !_bgmFailed.has(k) && !ex.has(k));
+    return any[0] || null;
+  }
+  let total = 0; keys.forEach(k => total += _bgmWeightOf(k));
+  if (total <= 0) return keys[0];
+  let r = Math.random() * total;
+  for (const k of keys) { r -= _bgmWeightOf(k); if (r <= 0) return k; }
+  return keys[keys.length - 1];
+}
+function _bgmAudio() {
+  if (_bgm) return _bgm;
+  _bgm = new Audio();
+  _bgm.preload = 'auto';
+  _bgm.volume = 0;
+  _bgm.addEventListener('ended', () => _bgmOnEnded());
+  _bgm.addEventListener('error', () => { if (_bgmTrack) _bgmFailed.add(_bgmTrack); });
+  return _bgm;
+}
+function _bgmClearTimers() {
+  if (_bgmGapTimer) { clearTimeout(_bgmGapTimer); _bgmGapTimer = null; }
+  if (_bgmFadeTimer) { clearTimeout(_bgmFadeTimer); _bgmFadeTimer = null; }
+}
+function _bgmFadeTo(targetVol, done) {
+  if (!_bgm) { if (done) done(); return; }
+  _bgmClearTimers();
+  const from = _bgm.volume;
+  const start = performance.now();
+  const dur = targetVol > from ? BGM_FADE_IN_MS : BGM_FADE_OUT_MS;
+  const step = () => {
+    const t = Math.min(1, (performance.now() - start) / dur);
+    _bgm.volume = from + (targetVol - from) * t;
+    if (t < 1) _bgmFadeTimer = setTimeout(step, 40);
+    else { _bgmFadeTimer = null; if (done) done(); }
+  };
+  step();
+}
+function _bgmPlay(key, mode) {
+  if (_bgmTrack === key && _bgm) { _bgmMode = mode; _bgm.loop = (mode === 'fixed'); return; }
+  const def = BGM_TRACKS[key]; if (!def) return;
+  const start = () => {
+    const a = _bgmAudio();
+    _bgmTrack = key; _bgmMode = mode;
+    a.loop = (mode === 'fixed');
+    a.src = def.file; a.currentTime = 0;
+    const p = a.play();
+    if (p && p.catch) p.catch(() => _bgmFailed.add(key));
+    _bgmFadeTo(_bgmCfg().volume);
+  };
+  if (_bgm && !_bgm.paused) _bgmFadeTo(0, start); else start();
+}
+function _bgmOnEnded() {
+  if (_bgmMode === 'fixed') return; // 固定曲 loop=true，不会走到 ended
+  const cfg = _bgmCfg();
+  const gapMin = Math.min(cfg.gapMin, cfg.gapMax);
+  const gap = gapMin + Math.random() * Math.max(0, cfg.gapMax - gapMin);
+  _bgmGapTimer = setTimeout(() => {
+    const next = _bgmPick(_bgmTrack);
+    if (next) _bgmPlay(next, 'normal');
+  }, gap);
+}
+function _bgmStop() {
+  _bgmClearTimers();
+  if (_bgm) _bgmFadeTo(0, () => { try { _bgm.pause(); } catch (e) {} });
+  _bgmTrack = null; _bgmMode = 'idle';
+}
+/* 普通页面入口：不打断当前正在播的 BGM；没在播才抽一首 normal */
+function playNormalBgm() {
+  if (_bgmMode === 'fixed') return;
+  if (_bgm && !_bgm.paused && _bgmTrack) return;
+  const next = _bgmPick(null);
+  if (next) _bgmPlay(next, 'normal');
+}
+/* 副本指定固定曲；未指定则回退普通。专属曲不受公共勾选开关限制，进副本照常循环 */
+function playFixedBgm(key) {
+  if (!key || !BGM_TRACKS[key]) { playNormalBgm(); return; }
+  _bgmPlay(key, 'fixed');
+}
+/* 离开固定副本，回到普通播放状态 */
+function releaseFixedBgm() {
+  if (_bgmMode !== 'fixed') return;
+  _bgmStop();
+}
+/* GM 后台等静音场景 */
+function stopBgm() { _bgmStop(); }
+function unlockBgm() {
+  _bgmUnlocked = true;
+  if (_bgmMode === 'idle' || !_bgm) playNormalBgm();
+  else if (_bgm.paused) { const p = _bgm.play(); if (p && p.catch) p.catch(() => {}); }
+}
+
 /* ---------- 穿戴 / 卸下 ---------- */
 function equipFromBag(meta) {
   const item = state.bag[meta.tab][meta.idx]; if (!item) return;
   if (item.type === 'wing') {
     const wd = state.char.wings[item.wingKey];
     if (!wd || !wd.owned) { toast('该翅膀尚未获得'); return; }
+    const wdef = WINGS.find(w => w.key === item.wingKey);
+    const needLv = (wdef && wdef.equipLevel) || 1;
+    if (state.char.level < needLv) { toast(`需要等级 ${needLv}`); return; }
     wd.equipped = true;
     state.bag[meta.tab][meta.idx] = null;
     afterEquip(); save(); return;
@@ -3455,6 +3957,7 @@ function equipFromBag(meta) {
   state.char.equip[slot.key] = item;
   state.bag[meta.tab][meta.idx] = existing || null;
   afterEquip(); save();
+  playEquipSfx(item.type);
 }
 function equipToSlot(src, tgt) {
   const item = state.bag[src.tab][src.idx]; if (!item) return;
@@ -3465,6 +3968,7 @@ function equipToSlot(src, tgt) {
   state.char.equip[tgt.key] = item;
   state.bag[src.tab][src.idx] = existing || null;
   afterEquip(); save();
+  playEquipSfx(item.type);
 }
 function unequipToSlot(src, tgt) {
   const item = state.char.equip[src.key]; if (!item) return;
@@ -3472,6 +3976,7 @@ function unequipToSlot(src, tgt) {
   state.bag[tgt.tab][tgt.idx] = item;
   delete state.char.equip[src.key];
   afterEquip(); save();
+  playEquipSfx(item.type);
 }
 function unequipAuto(src) {
   const item = state.char.equip[src.key]; if (!item) return;
@@ -3480,6 +3985,7 @@ function unequipAuto(src) {
   state.bag[pos.tab][pos.idx] = item;
   delete state.char.equip[src.key];
   afterEquip(); save(); renderBag(); toast('已卸下至背包');
+  playEquipSfx(item.type);
 }
 /* 背包内互换 / 移动；跨标签页放入首个空格 */
 function swapBag(src, tgt) {
@@ -3743,8 +4249,10 @@ function statPeekHtml() {
     <div class="peek-head-text"><div class="ph-name">角色属性</div><div class="ph-sub">基础 + 装备 + 翅膀 + 天神 · 剩余 ${points} 点</div></div>
     <button class="peek-close" data-close aria-label="关闭">×</button>
   </div>
+  <div class="modal-scroll">
   <div class="pk-section"><div class="pk-section-title">六维属性</div><div class="attr-grid">${six}</div></div>
-  <div class="pk-section"><div class="pk-section-title">战斗属性</div>${bat}</div>`;
+  <div class="pk-section"><div class="pk-section-title">战斗属性</div>${bat}</div>
+  </div>`;
 }
 function bindPeek() {
   if (!modalCard) return;
@@ -3790,6 +4298,30 @@ const GEM_EQUIP_MAP = {
 function gemEquipList(name) {
   for (const k in GEM_EQUIP_MAP) if (name.includes(k)) return GEM_EQUIP_MAP[k];
   return '';
+}
+/* 宝石可镶嵌部位标签：优先蓝图 gemFit 字段（类型 key → 中文），无字段时回退旧名称映射文本 */
+function gemFitLabels(item) {
+  if (item && Array.isArray(item.gemFit) && item.gemFit.length) {
+    return item.gemFit.filter(t => GM_GEM_FIT_TYPES.includes(t)).map(gmTypeLabel);
+  }
+  const legacy = gemEquipList(item ? item.name : '');
+  return legacy ? legacy.split('，').map(s => s.trim()).filter(Boolean) : [];
+}
+/* 镶嵌部位校验：宝石是否可镶到目标装备上。
+ * 非宝石类型不拦截；宝石未配置 gemFit（旧宝石/内置兜底）视为通用可镶；
+ * 已配置时目标装备类型必须在 gemFit 列表内。后续镶嵌流程写入装备凹槽前先调用本函数。 */
+function gemFitAllows(gem, equip) {
+  if (!gem || !equip) return true;
+  if (!GM_GEM_TYPES.includes(gem.type)) return true;
+  const fit = Array.isArray(gem.gemFit) ? gem.gemFit.filter(t => GM_GEM_FIT_TYPES.includes(t)) : [];
+  if (!fit.length) return true;
+  return fit.includes(equip.type);
+}
+/* 校验不通过时的提示文案；通过返回空串 */
+function gemFitRejectText(gem, equip) {
+  if (gemFitAllows(gem, equip)) return '';
+  const parts = gemFitLabels(gem);
+  return parts.length ? `该宝石只能镶嵌到：${parts.join('、')}` : '该宝石无法镶嵌到此装备';
 }
 function gemNameClass(item) {
   const n = item.name || '';
@@ -3853,7 +4385,9 @@ function renderItemTooltip(item) {
     if (item.equipLevel) h += `<div class="tt-white">等级：${item.equipLevel}</div>`;
 
     h += '<div class="tt-gap"></div>';
-    if (item.price != null && item.price > 0) h += `<div class="tt-white">购买价格：${item.price.toLocaleString()}</div>`;
+    if (item.ticketPrice != null && item.ticketPrice > 0) h += `<div class="tt-white">点卡购买价：${item.ticketPrice.toLocaleString()} 点卡</div>`;
+    else if (item.price != null && item.price > 0) h += `<div class="tt-white">商店售价：${item.price.toLocaleString()}</div>`;
+    if (sellValue(item) > 0) h += `<div class="tt-white">回收价：${sellValue(item).toLocaleString()}</div>`;
     if (item.durability) h += `<div class="tt-white">持久度：${item.durability}</div>`;
     h += '<div class="tt-gap"></div>';
 
@@ -3884,18 +4418,19 @@ function renderItemTooltip(item) {
     h += '<div class="tt-gap"></div>';
     h += line('道具状态：', '允许交易');
   } else if (item.type === 'attr_gem') {
-    // 属性石
+    // 元素宝石
     let attrTxt = item.attribute || '属性';
     if (attrTxt === '土属性') attrTxt = '大地属性';
     const attrType = (item.attribute || '属性').charAt(0);
     h += '<div class="tt-gap"></div>';
+    const fitLabels = gemFitLabels(item).length ? gemFitLabels(item) : ['武器类'];
     h += `<div class="tt-white">可装备道具</div>`;
-    h += `<div class="tt-white">武器类</div>`;
+    fitLabels.forEach(t => h += `<div class="tt-white">${escapeHtml(t)}</div>`);
     h += `<div class="tt-yellow">${escapeHtml(attrTxt)} I</div>`;
     h += '<div class="tt-gap"></div>';
     h += line('限制：', '16级以上');
-    h += `<div class="tt-white">镶嵌在装备上可以发挥${escapeHtml(attrType)}神力量的大地属性宝石。</div>`;
-    h += `<div class="tt-yellow">不可与其他种类属性宝石一同镶嵌在装备上，否则会变为无属性装备</div>`;
+    h += `<div class="tt-white">镶嵌在装备上可以赋予${escapeHtml(attrTxt)}的元素宝石。</div>`;
+    h += `<div class="tt-yellow">不可与其他种类元素宝石一同镶嵌在装备上，否则会变为无属性装备</div>`;
     h += `<div class="tt-white">(时间限制掉落道具)</div>`;
     h += '<div class="tt-gap"></div>';
     h += line('道具状态：', '允许交易');
@@ -3917,8 +4452,9 @@ function renderItemTooltip(item) {
 
     if (isHelen) {
       h += '<div class="tt-gap"></div>';
+      const helenFit = gemFitLabels(item).length ? gemFitLabels(item) : ['头盔类'];
       h += `<div class="tt-white">可装备道具</div>`;
-      h += `<div class="tt-white">头盔类</div>`;
+      helenFit.forEach(t => h += `<div class="tt-white">${escapeHtml(t)}</div>`);
       h += `<div class="tt-yellow">${escapeHtml(item.stat)} +${item.value || 0}</div>`;
       h += '<div class="tt-gap"></div>';
       h += line('限制：', '16级以上');
@@ -3929,10 +4465,11 @@ function renderItemTooltip(item) {
       // 名称已在头部按品质着色
       h += '<div class="tt-gap"></div>';
 
-      const equipList = gemEquipList(n);
-      if (equipList) {
+      const fitLabels = gemFitLabels(item);
+      const equipList = fitLabels.length ? fitLabels.join('，') : '';
+      if (fitLabels.length) {
         h += `<div class="tt-white">可装备道具：</div>`;
-        equipList.split('，').forEach(t => h += `<div class="tt-white">${escapeHtml(t)}</div>`);
+        fitLabels.forEach(t => h += `<div class="tt-white">${escapeHtml(t)}</div>`);
       }
       if (isGodStone) {
         let godStatShown = false;
@@ -4035,13 +4572,18 @@ function resetWing(key) {
   if (state.char && state.char.wings && state.char.wings[key])
     state.char.wings[key] = { rank: 0, level: 0, owned: false, equipped: false };
 }
+/* 回收价：优先取 sellPrice（卖给系统价），未填则回退商店售价 price */
+function sellValue(it) {
+  if (!it) return 0;
+  return (it.sellPrice != null) ? it.sellPrice : (it.price || 0);
+}
 function sellItem(meta) {
   let item;
   if (meta.area === 'bag') { item = state.bag[meta.tab][meta.idx]; if (!item) return; state.bag[meta.tab][meta.idx] = null; }
   else { item = state.char.equip[meta.key]; if (!item) return; delete state.char.equip[meta.key]; afterEquip(); }
   if (item.type === 'wing') resetWing(item.wingKey);
-  state.char.gold += item.price || 0;
-  save(); toast(`已出售 ${item.name}，获得 ${fmtNum(item.price || 0)} 金币`);
+  state.char.gold += sellValue(item);
+  save(); toast(`已出售 ${item.name}，获得 ${fmtNum(sellValue(item))} 金币`);
 }
 
 /* ============================================================
@@ -4126,6 +4668,7 @@ function enterDungeon(dg) {
   if (dg.id === 'illusion' && illusionState().alive) kind = 'BOSS';
   const mob = genMonster(dg, kind);
   initBattle(dg, mob, kind !== 'BOSS');
+  playFixedBgm(dg.bgm || null);
   renderBattle();
   setTimeout(ensureFloatLayer, 380);
   battle.timer = setInterval(battleTick, 150);
@@ -4782,6 +5325,8 @@ function endBattle() {
   document.body.classList.remove('battle-open');
   clearFloatLayer();
   renderDungeon();
+  releaseFixedBgm();
+  playNormalBgm();
 }
 function clearRevive() {
   if (battle && battle.reviveClock) { clearInterval(battle.reviveClock); battle.reviveClock = null; }
@@ -4873,6 +5418,7 @@ function fightWorldBoss() {
   const dg = { id:'world', name:'论道世界首领', lvMin:80, lvMax:85, nativeElem:null, hp:1.8, pool:['塔里奥希斯·迪奥斯'] };
   const mob = genMonster(dg, 'BOSS');
   initBattle(dg, mob, false);
+  playNormalBgm();
   renderBattle();
   setTimeout(ensureFloatLayer, 380);
   battle.timer = setInterval(battleTick, 150);
@@ -4890,9 +5436,10 @@ function renderShop() {
     <div class="card">
       <div class="shop-tabs">
         <button class="shop-tab ${shopTab === 'buy' ? 'active' : ''}" data-shop="buy">系统商店</button>
+        <button class="shop-tab ${shopTab === 'ticket' ? 'active' : ''}" data-shop="ticket">点卡商店</button>
         <button class="shop-tab ${shopTab === 'sell' ? 'active' : ''}" data-shop="sell">出售列表</button>
       </div>
-      ${shopTab === 'buy' ? shopBuyHtml() : shopSellHtml()}
+      ${shopTab === 'sell' ? shopSellHtml() : shopTab === 'ticket' ? shopBuyHtml('ticket') : shopBuyHtml('gold')}
     </div>`;
   page.querySelectorAll('[data-shop]').forEach(b => b.onclick = () => { shopTab = b.dataset.shop; renderShop(); });
   page.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => buyItem(+b.dataset.buy));
@@ -5266,37 +5813,47 @@ function godUpgrade(auto) {
   refreshHp(); renderGod(); refreshTopGold();
 }
 
-function shopBuyList() {
-  const gems = STAT_GEMS.filter(g => g.level === 5 || g.level === 6).map(g => ({ gem: g }));
-  const hammers = HAMMERS.map(h => ({ hammer: h }));
-  return [
-    { bp: 'potionHoly' }, { bp: 'potionAll' }, { bp: 'gemBox' }, { bp: 'legendBox' },
-    ...gems, ...hammers
-  ];
+function shopGoldList() {
+  return Object.keys(BLUEPRINTS).filter(k => { const b = BLUEPRINTS[k]; return b.listed && !b.deleted && !(b.ticketPrice > 0); }).map(k => ({ bp: k }));
 }
-function shopBuyHtml() {
-  return shopBuyList().map((it, i) => {
-    const name = it.bp ? BLUEPRINTS[it.bp].name : it.gem ? it.gem.name : it.hammer.name;
-    const img = it.bp ? BLUEPRINTS[it.bp].img : it.gem ? it.gem.img : it.hammer.img;
-    const price = it.bp ? BLUEPRINTS[it.bp].price : it.gem ? it.gem.price : it.hammer.price;
-    const sub = it.bp ? BLUEPRINTS[it.bp].desc : it.gem ? `${it.gem.stat} +${it.gem.value}` : it.hammer.desc;
+function shopTicketList() {
+  return Object.keys(BLUEPRINTS).filter(k => { const b = BLUEPRINTS[k]; return b.listed && !b.deleted && (b.ticketPrice > 0); }).map(k => ({ bp: k }));
+}
+function shopList(kind) { return kind === 'ticket' ? shopTicketList() : shopGoldList(); }
+function shopItemPrice(it, kind) {
+  const b = BLUEPRINTS[it.bp];
+  return kind === 'ticket' ? b.ticketPrice : b.price;
+}
+function shopBuyHtml(kind) {
+  const list = shopList(kind);
+  if (!list.length) return '<div class="empty-tip">暂无可购买物品</div>';
+  const isTicket = kind === 'ticket';
+  return list.map((it, i) => {
+    const b = BLUEPRINTS[it.bp];
+    const name = b.name;
+    const img = b.img;
+    const price = shopItemPrice(it, kind);
+    const sub = b.desc || (b.stat ? `${b.stat} +${b.value}` : '');
+    const btnCls = isTicket ? 'btn btn-sm btn-ticket' : 'btn btn-sm btn-gold';
     return `<div class="shop-row">
       <span class="sr-ico"><img src="${img}"></span>
       <div class="sr-info"><div class="sr-name">${name}</div><div class="sr-sub">${sub}</div></div>
-      <button class="btn btn-sm btn-gold" data-buy="${i}">${fmtNum(price)}</button>
+      <button class="${btnCls}" data-buy="${i}">${fmtNum(price)}</button>
     </div>`;
   }).join('');
 }
 function buyItem(i) {
-  const it = shopBuyList()[i];
-  const price = it.bp ? BLUEPRINTS[it.bp].price : it.gem ? it.gem.price : it.hammer.price;
-  if (state.char.gold < price) { toast('金币不足'); return; }
-  let item;
-  if (it.bp) item = makeItem(it.bp);
-  else if (it.gem) item = makeStatGem(it.gem);
-  else item = makeHammer(it.hammer, false);
+  const kind = shopTab === 'ticket' ? 'ticket' : 'gold';
+  const list = shopList(kind);
+  const it = list[i]; if (!it) return;
+  const isTicket = kind === 'ticket';
+  const price = shopItemPrice(it, kind);
+  if (isTicket) { if (state.char.ticket < price) { toast('点卡不足'); return; } }
+  else { if (state.char.gold < price) { toast('金币不足'); return; } }
+  let item = makeItem(it.bp);
   if (!addToBag(item)) return;
-  state.char.gold -= price; save(); renderShop(); toast(`购买成功：${item.name}`);
+  if (isTicket) state.char.ticket -= price; else state.char.gold -= price;
+  save(); refreshTopGold(); renderShop(); toast(`购买成功：${item.name}`);
 }
 
 function shopSellHtml() {
@@ -5306,7 +5863,7 @@ function shopSellHtml() {
   return rows.map(({ it }) => `
     <div class="shop-row">
       <span class="sr-ico"><img src="${it.img}"></span>
-      <div class="sr-info"><div class="sr-name">${it.name}</div><div class="sr-sub">${it.count > 1 ? '×' + it.count : ''} 回收 ${fmtNum(it.price || 0)}</div></div>
+      <div class="sr-info"><div class="sr-name">${it.name}</div><div class="sr-sub">${it.count > 1 ? '×' + it.count : ''} 回收 ${fmtNum(sellValue(it))}</div></div>
       <button class="btn btn-sm btn-ghost" data-sell="${it.uid}">出售</button>
     </div>`).join('') + `<div class="modal-actions"><button class="btn btn-ghost" id="btn-sell-all">全部出售</button></div>`;
 }
@@ -5315,7 +5872,7 @@ function sellByUid(uid) {
     const i = state.bag[t].findIndex(x => x && x.uid === uid);
     if (i >= 0) {
       const it = state.bag[t][i];
-      state.char.gold += (it.price || 0) * (it.count || 1);
+      state.char.gold += sellValue(it) * (it.count || 1);
       if (it.type === 'wing') resetWing(it.wingKey);
       state.bag[t][i] = null; save(); renderShop(); toast(`已出售 ${it.name}`); return;
     }
@@ -5325,7 +5882,7 @@ function sellAll() {
   let sum = 0, n = 0;
   state.bag.forEach(tab => tab.forEach((it, i) => {
     if (it) {
-      sum += (it.price || 0) * (it.count || 1);
+      sum += sellValue(it) * (it.count || 1);
       if (it.type === 'wing') resetWing(it.wingKey);
       tab[i] = null; n++;
     }
@@ -5340,12 +5897,15 @@ let gmTab = 'item';
 let gmEditKey = null;
 let gmFilter = 'all';
 let gmPage = 1;
+let gmIconAddOpen = false;
+let gmIconPage = 1;
 let gmNoteOpen = false;
 const GM_GROUPS = [
-  ['all','全部'], ['equip','装备'], ['god','天神'], ['gem','宝石'],
+  ['all','全部'], ['equip','装备'], ['wing','翅膀'], ['god','天神'], ['gem','宝石'],
   ['material','材料'], ['consume','消耗品'], ['tool','工具']
 ];
 function gmGroupOf(type){
+  if (type === 'wing') return 'wing';
   if (['weapon','helmet','chest','gloves','leggings','boots','necklace','ring','bracelet','cloak','pet'].includes(type)) return 'equip';
   if (['god_seal','god_rune'].includes(type)) return 'god';
   if (['stat_gem','attr_gem'].includes(type)) return 'gem';
@@ -5368,9 +5928,9 @@ function gmPageNums(pages, cur) {
 
 const GM_TYPES = [
   ['weapon','武器'], ['helmet','头盔'], ['chest','胸甲'], ['gloves','护手'], ['leggings','护腿'], ['boots','护鞋'],
-  ['necklace','项链'], ['ring','戒指'], ['bracelet','手镯'], ['cloak','披风'], ['pet','宠物'],
+  ['necklace','项链'], ['ring','戒指'], ['bracelet','手镯'], ['cloak','披风'], ['pet','宠物'], ['wing','翅膀'],
   ['god_seal','神印'], ['god_rune','神符'], ['stat_gem','属性宝石'], ['hammer','镶嵌锤'], ['extract_hammer','拆卸锤'],
-  ['material','材料'], ['attr_gem','属性宝石'], ['consumable','消耗品'], ['box','宝箱']
+  ['material','材料'], ['attr_gem','元素宝石'], ['consumable','消耗品'], ['box','宝箱']
 ];
 const GM_SIX = [['str','力量'],['agi','敏捷'],['con','体质'],['int','智力'],['spi','精神'],['luck','幸运']];
 const GM_BONUS = [
@@ -5380,8 +5940,24 @@ const GM_BONUS = [
   ['trueDmg','真实伤害 %'], ['dmgBoost','最终伤害提升 %'], ['dmgReduce','伤害减免 %']
 ];
 const GM_GLOW = [['','普通'], ['epic','史诗'], ['god','神级']];
+/* 可穿戴装备类型：一件占一个凹槽，不可堆叠 */
+const GM_EQUIP_TYPES = ['weapon','helmet','chest','gloves','leggings','boots','necklace','ring','bracelet','cloak','pet','wing'];
+/* 可镶嵌宝石的装备：武器 / 防具 / 首饰（披风、宠物、翅膀不可镶嵌） */
+const GM_GEMSLOT_TYPES = ['weapon','helmet','chest','gloves','leggings','boots','necklace','ring','bracelet'];
+/* 宝石类型：可配置"可镶嵌装备部位"的物品 */
+const GM_GEM_TYPES = ['stat_gem','attr_gem'];
+/* 宝石可勾选的镶嵌部位（与可镶嵌装备分组一致） */
+const GM_GEM_FIT_TYPES = GM_GEMSLOT_TYPES;
+/* 天神类型 */
+const GM_GOD_TYPES = ['god_seal','god_rune'];
+/* 显示六维附加 / 附加属性面板的类型：仅装备 / 宠物（面板字段 stats/bonus 只被穿戴槽汇总）；天神走 full、宝石走 stat/value/attribute，锤子 / 材料 / 消耗品 / 宝箱均隐藏 */
+const GM_STAT_PANEL_TYPES = [...GM_EQUIP_TYPES];
 function gmTypeLabel(t){ const f = GM_TYPES.find(x => x[0] === t); return f ? f[1] : t || '其他'; }
-function gmImgOptions(){ return [...new Set(Object.values(BLUEPRINTS).filter(x => !x.deleted).map(x => x.img).filter(Boolean))]; }
+function gmImgOptions(currentImg){
+  const files = ITEM_ICONS.map(i => L + i.file).filter(Boolean);
+  if (currentImg && !files.includes(currentImg)) files.push(currentImg);
+  return [...new Set(files)];
+}
 
 const GM_FEATURES = [
   { key:'critRate', name:'暴击率', color:'#caa154', formula:'幸运 /（幸运 + 对方攻击力）+ 装备命中暴击加成 − 对方爆抗',
@@ -5404,47 +5980,101 @@ const GM_FEATURES = [
 
 function renderGm() {
   const page = document.getElementById('page-gm');
-  const tabs = [['item','物品'], ['mob','怪物·副本'], ['char','角色数据'], ['cfg','游戏配置'], ['feat','特性说明']];
+  const tabs = [['item','游戏物品'], ['icon','图标清单'], ['mob','怪物·副本'], ['char','角色数据'], ['cfg','游戏配置'], ['bgm','BGM 管理'], ['feat','特性说明']];
   const tabHtml = tabs.map(([k, label]) =>
     `<button class="gm-tab ${gmTab===k?'active':''}" data-gmtab="${k}">${label}</button>`).join('');
   let body = '';
   if (gmTab === 'item') body = gmItemPanel();
+  else if (gmTab === 'icon') body = gmIconPanel();
   else if (gmTab === 'mob') body = gmMobPanel();
   else if (gmTab === 'char') body = gmCharPanel();
   else if (gmTab === 'cfg') body = gmCfgPanel();
+  else if (gmTab === 'bgm') body = gmBgmPanel();
   else body = gmFeaturePanel();
 
+  // 重建 DOM 前记录旧轨道横向位置，避免重渲染后新轨道 scrollLeft 归 0、跳回最左
+  const oldTabs = page.querySelector('.gm-tabs');
+  const restoreScroll = oldTabs ? oldTabs.scrollLeft : 0;
   page.innerHTML = `
     <div class="gm-page">
-      <div class="gm-head">
-        <div class="gm-head-top">
-          <div class="gm-title">GM 管理后台</div>
-          <button class="gm-note-toggle ${gmNoteOpen?'open':''}" data-gm="toggle-note" title="生效说明" aria-label="生效说明">
-            <svg viewBox="0 0 20 20" width="14" height="14" fill="none"><circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.2v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="6.4" r="1.1" fill="currentColor"/></svg>
-          </button>
+      <div class="gm-header">
+        <div class="gm-head">
+          <div class="gm-head-top">
+            <div class="gm-title">GM 管理后台</div>
+            <button class="gm-note-toggle ${gmNoteOpen?'open':''}" data-gm="toggle-note" title="生效说明" aria-label="生效说明">
+              <svg viewBox="0 0 20 20" width="14" height="14" fill="none"><circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.2v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="6.4" r="1.1" fill="currentColor"/></svg>
+            </button>
+          </div>
+          <div class="gm-alert" style="display:${gmNoteOpen?'flex':'none'}">
+            <span class="gm-alert-dot"></span>
+            <div class="gm-alert-txt">本后台所有修改保存后<b>即时生效，无需关闭程序或重开页面</b>：金币、背包 / 仓库物品为当前角色实时数据，保存即写入存档并刷新界面；物品蓝图、怪物副本、战斗配置则在下一次生成 / 掉落 / 穿戴 / 结算时按新数值计算。已经拥有的物品是历史快照，删除蓝图不影响在库物品。</div>
+          </div>
         </div>
-        <div class="gm-alert" style="display:${gmNoteOpen?'flex':'none'}">
-          <span class="gm-alert-dot"></span>
-          <div class="gm-alert-txt">本后台所有修改保存后<b>即时生效，无需关闭程序或重开页面</b>：金币、背包 / 仓库物品为当前角色实时数据，保存即写入存档并刷新界面；物品蓝图、怪物副本、战斗配置则在下一次生成 / 掉落 / 穿戴 / 结算时按新数值计算。已经拥有的物品是历史快照，删除蓝图不影响在库物品。</div>
+        <div class="gm-tabs-wrap">
+          <div class="gm-tabs">${tabHtml}</div>
         </div>
-      </div>
-      <div class="gm-tabs-wrap">
-        <div class="gm-tabs">${tabHtml}</div>
       </div>
       ${body}
     </div>`;
 
   const tabsEl = page.querySelector('.gm-tabs');
   const wrapEl = page.querySelector('.gm-tabs-wrap');
+  tabsEl.scrollLeft = restoreScroll;
   const syncFade = () => {
     wrapEl.classList.toggle('at-left', tabsEl.scrollLeft > 1);
     wrapEl.classList.toggle('at-right', tabsEl.scrollLeft + tabsEl.clientWidth < tabsEl.scrollWidth - 1);
   };
   tabsEl.addEventListener('scroll', syncFade);
-  const activeBtn = page.querySelector('.gm-tab.active');
-  if (activeBtn) activeBtn.scrollIntoView({inline: 'nearest', block: 'nearest'});
   syncFade();
-  page.querySelectorAll('[data-gmtab]').forEach(b => b.onclick = () => { gmTab = b.dataset.gmtab; renderGm(); });
+  // 当前激活标签若被遮挡，仅横向贴到最近边缘可见（不纵向滚页面、不拉到最右）
+  const activeBtn = tabsEl.querySelector('.gm-tab.active');
+  if (activeBtn) {
+    const tr = tabsEl.getBoundingClientRect(), ar = activeBtn.getBoundingClientRect();
+    if (ar.left < tr.left + 2) tabsEl.scrollLeft -= (tr.left - ar.left);
+    else if (ar.right > tr.right - 2) tabsEl.scrollLeft += (ar.right - tr.right);
+    syncFade();
+  }
+  // 电脑端横滑增强：鼠标滚轮转横向滚动 + 按住拖拽；位移超阈值才算拖拽，纯点击不被拦截
+  let dragDown = false, dragging = false, dragStartX = 0, dragStartScroll = 0, dragMoved = 0;
+  let dragEndAt = 0; // 最近一次拖拽结束时间戳：仅用于吞掉松手紧跟的那次 click，超时不再拦截
+  tabsEl.addEventListener('wheel', e => {
+    if (tabsEl.scrollWidth <= tabsEl.clientWidth) return;
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (!d) return;
+    e.preventDefault();
+    tabsEl.scrollLeft += d;
+  }, { passive: false });
+  const onDocDragMove = e => {
+    if (!dragDown) return;
+    const dx = e.clientX - dragStartX;
+    dragMoved = Math.max(dragMoved, Math.abs(dx));
+    if (!dragging && dragMoved > 6) { dragging = true; tabsEl.classList.add('dragging'); }
+    if (dragging) tabsEl.scrollLeft = dragStartScroll - dx;
+  };
+  const onDocDragEnd = () => {
+    if (dragging) dragEndAt = Date.now();
+    dragDown = false; dragging = false;
+    tabsEl.classList.remove('dragging');
+    document.removeEventListener('pointermove', onDocDragMove);
+    document.removeEventListener('pointerup', onDocDragEnd);
+    document.removeEventListener('pointercancel', onDocDragEnd);
+  };
+  tabsEl.addEventListener('pointerdown', e => {
+    document.removeEventListener('pointermove', onDocDragMove);
+    document.removeEventListener('pointerup', onDocDragEnd);
+    document.removeEventListener('pointercancel', onDocDragEnd);
+    dragDown = true; dragging = false; dragMoved = 0;
+    dragStartX = e.clientX; dragStartScroll = tabsEl.scrollLeft;
+    document.addEventListener('pointermove', onDocDragMove);
+    document.addEventListener('pointerup', onDocDragEnd);
+    document.addEventListener('pointercancel', onDocDragEnd);
+  });
+  tabsEl.addEventListener('click', e => {
+    if (Date.now() - dragEndAt < 250) return; // 仅吞掉拖拽松手后紧跟的那次 click
+    const b = e.target.closest('[data-gmtab]');
+    if (!b) return;
+    gmTab = b.dataset.gmtab; renderGm();
+  });
   page.querySelectorAll('[data-gm]').forEach(b => b.onclick = () => gmAction(b.dataset.gm, b.dataset.key, b));
   page.querySelectorAll('[data-gmfilter]').forEach(b => b.onclick = () => { gmFilter = b.dataset.gmfilter; gmPage = 1; renderGm(); });
   page.querySelectorAll('[data-gmpage]').forEach(b => b.onclick = () => { gmPage = +b.dataset.gmpage; renderGm(); });
@@ -5455,32 +6085,46 @@ function renderGm() {
 /* ---------- 物品面板 ---------- */
 function gmAllItems() {
   const bp = liveBlueprints().map(([key, bp]) => ({ src:'bp', key, bp }));
-  const gems = STAT_GEMS.map((g, i) => ({ src:'gem', key:'gem_' + i, bp: {
-    name:g.name, img:g.img, type:'stat_gem', category:'属性宝石', equipLevel:g.level, price:g.price, stack:true,
-    stats:{}, bonus:{}, _extra:`${g.stat} +${g.value}` } }));
-  const hammers = [
-    ...HAMMERS.map((h, i) => ({ src:'hammer', key:'h_' + i, bp: { name:h.name, img:h.img, type:'hammer', category:'镶嵌锤', equipLevel:h.level, price:h.price, stack:true, stats:{}, bonus:{}, _extra:`成功率 +${h.successRateBonus} 倍` } })),
-    ...EXTRACT_HAMMERS.map((h, i) => ({ src:'xhammer', key:'x_' + i, bp: { name:h.name, img:h.img, type:'extract_hammer', category:'拆卸锤', equipLevel:h.level, price:h.price, stack:true, stats:{}, bonus:{}, _extra:`成功率 +${h.successRateBonus} 倍` } }))
-  ];
-  return [...bp, ...gems, ...hammers].sort((a, b) => a.bp.name.localeCompare(b.bp.name, 'zh'));
+  const wings = WINGS.map(w => ({ src:'wing', key:w.key, bp: {
+    name:w.name, img:w.img, type:'wing', category:'翅膀', equipLevel:w.equipLevel || 1, price:0, glow:'god', stack:false, maxStack:1, stats:{}, bonus:{}, base:w.base, feature:w.feature,
+    _extra:`初始六维各 +${w.base} · 每级 +${WING_LEVEL_STAT}/维，每阶 +${WING_RANK_STEP}/维`
+  }}));
+  return [...bp, ...wings].sort((a, b) => a.bp.name.localeCompare(b.bp.name, 'zh'));
 }
 
 function gmRowHtml(src, key, bp) {
-  const glowChip = bp.glow === 'god' ? '<span class="badge badge-purple">神级</span>' : bp.glow === 'epic' ? '<span class="badge badge-orange">史诗</span>' : src === 'bp' ? '<span class="badge badge-gray">普通</span>' : '<span class="badge badge-gray">系统</span>';
-  const extra = bp._extra ? `<div class="gm-row-sub">${escapeHtml(bp._extra)}</div>` : '';
+  const glowChip = bp.type === 'god_rune' ? '<span class="badge badge-gold">神符·金</span>'
+    : bp.type === 'god_seal' ? '<span class="badge badge-purple">神印·紫</span>'
+    : bp.glow === 'god' ? '<span class="badge badge-purple">神级</span>' : bp.glow === 'epic' ? '<span class="badge badge-orange">史诗</span>' : src === 'wing' ? '<span class="badge badge-gray">翅膀</span>' : src === 'bp' ? '<span class="badge badge-gray">普通</span>' : '<span class="badge badge-gray">系统</span>';
+  const isWing = src === 'wing';
+  const isBp = src === 'bp';
+  const lv = bp.equipLevel ? `<span class="gm-row-lv">Lv.${bp.equipLevel}</span>` : '';
+  const bpExtra = bp.stat ? `${bp.stat} +${bp.value}`
+    : bp.attribute ? bp.attribute
+    : bp.desc ? bp.desc
+    : bp.successRateBonus ? `成功率 +${bp.successRateBonus} 倍`
+    : '';
+  let info;
+  if (isWing || isBp) {
+    info = `<div class="gm-row-name">${escapeHtml(bp.name)} ${lv}</div><div class="gm-row-badge">${glowChip}</div>`
+      + (bpExtra ? `<div class="gm-row-sub">${escapeHtml(bpExtra)}</div>` : '');
+  } else {
+    const sub = `<div class="gm-row-sub">${gmTypeLabel(bp.type)}${bp._extra ? '' : ''}</div>`;
+    const extra = bp._extra ? `<div class="gm-row-sub">${escapeHtml(bp._extra)}</div>` : '';
+    info = `<div class="gm-row-name">${escapeHtml(bp.name)} ${glowChip}</div>${sub}${extra}`;
+  }
   const act = src === 'bp'
-    ? `<button class="btn btn-primary btn-sm" data-gm="edit" data-key="${key}">编辑</button>
-       <button class="btn btn-ghost btn-sm" data-gm="bag" data-key="${key}">入包</button>
-       <button class="btn btn-ghost btn-sm gm-danger" data-gm="del" data-key="${key}">删除</button>`
-    : `<span class="gm-row-sub">系统工具 · 不可在后台改删</span>`;
+    ? `<button class="btn btn-ghost btn-sm gm-act-icon" data-gm="bag" data-key="${key}" title="入包">${iconSVG('grant')}</button>
+       <button class="btn btn-ghost btn-sm gm-danger gm-act-icon" data-gm="del" data-key="${key}" title="删除">${iconSVG('trash')}</button>
+       <button class="btn btn-primary btn-sm" data-gm="edit" data-key="${key}">编辑</button>`
+    : isWing
+      ? `<button class="btn btn-ghost btn-sm gm-act-icon" data-gm="wing-bag" data-key="${key}" title="入包">${iconSVG('grant')}</button>
+         <button class="btn btn-primary btn-sm" data-gm="edit-wing" data-key="${key}">编辑</button>`
+      : `<span class="gm-row-sub">系统工具 · 不可在后台改删</span>`;
   return `<div class="gm-row">
     <div class="gm-row-main">
       <img class="gm-row-icon" src="${bp.img}" alt="" onerror="this.style.visibility='hidden'">
-      <div class="gm-row-info">
-        <div class="gm-row-name">${escapeHtml(bp.name)} ${glowChip}</div>
-        <div class="gm-row-sub">${gmTypeLabel(bp.type)} · Lv.${bp.equipLevel || 1}${bp.stack ? ' · 可堆叠' : ' · 不堆叠'}</div>
-        ${extra}
-      </div>
+      <div class="gm-row-info">${info}</div>
     </div>
     <div class="gm-row-act">${act}</div>
   </div>`;
@@ -5515,11 +6159,68 @@ function gmItemPanel() {
     </div>`
     : (filtered.length ? `<div class="gm-pager"><span class="gm-pager-info">共 ${filtered.length} 项</span></div>` : '');
   return `<div class="gm-toolbar">
-      <button class="btn btn-primary btn-sm" data-gm="new">＋ 新增物品</button>
+      <div class="gm-toolbar-actions">
+        <button class="btn btn-primary btn-sm" data-gm="new">＋ 新增物品</button>
+        <button class="btn btn-ghost btn-sm" data-gm="reset-all">恢复全部初始</button>
+      </div>
       <span class="gm-count">共 ${entries.length} 项</span>
     </div>
     <div class="gm-filter"><span class="gm-filter-label">分类</span>${chips}</div>
     <div class="gm-list">${rows || '<div class="gm-empty">暂无物品</div>'}</div>
+    ${pager}`;
+}
+
+function gmIconPanel() {
+  const pageSize = 6;
+  const total = ITEM_ICONS.length;
+  const pages = Math.max(1, Math.ceil(total / pageSize));
+  if (gmIconPage > pages) gmIconPage = pages;
+  if (gmIconPage < 1) gmIconPage = 1;
+  const slice = ITEM_ICONS.slice((gmIconPage - 1) * pageSize, gmIconPage * pageSize);
+  const rows = slice.map(it => `
+    <div class="gm-row">
+      <div class="gm-row-main">
+        <img class="gm-row-icon" src="${L}${escapeHtml(it.file)}" alt="" onerror="this.style.visibility='hidden'">
+        <div class="gm-row-info">
+          <div class="gm-row-name">${escapeHtml(it.desc || it.file)}</div>
+          <div class="gm-row-sub">${escapeHtml(it.file)}</div>
+        </div>
+      </div>
+      <div class="gm-row-act">
+        <button class="btn btn-ghost btn-sm gm-danger" data-gm="icon-del" data-key="${escapeHtml(it.file)}">移除</button>
+      </div>
+    </div>`).join('');
+  const pager = total > pageSize
+    ? `<div class="gm-pager">
+      <div class="gm-pager-nav">
+        <button class="gm-page-btn" data-gm="icon-prev" ${gmIconPage <= 1 ? 'disabled' : ''}>上一页</button>
+        ${gmPageNums(pages, gmIconPage).map(n => n === '…'
+          ? `<span class="gm-page-ellipsis">…</span>`
+          : `<button class="gm-page-btn ${gmIconPage === n ? 'active' : ''}" data-gm="icon-page" data-key="${n}">${n}</button>`).join('')}
+        <button class="gm-page-btn" data-gm="icon-next" ${gmIconPage >= pages ? 'disabled' : ''}>下一页</button>
+      </div>
+      <span class="gm-pager-info">共 ${total} 项 · 第 ${gmIconPage}/${pages} 页</span>
+    </div>`
+    : `<div class="gm-pager"><span class="gm-pager-info">共 ${total} 项</span></div>`;
+  const form = gmIconAddOpen ? `
+    <div class="gm-panel">
+      <div class="gm-sec">新增图标</div>
+      <div class="gm-form">
+        <label class="gm-field"><span class="gm-field-label">文件名（logos 目录下）</span><input id="gm-icon-file" class="gm-ph-weak" placeholder="如：新图标.png"></label>
+        <label class="gm-field"><span class="gm-field-label">描述 / 显示名</span><input id="gm-icon-desc" class="gm-ph-weak" placeholder="如：新图标"></label>
+        <div class="gm-actions gm-actions-center">
+          <button class="btn btn-ghost" data-gm="icon-toggle-add">收起</button>
+          <button class="btn btn-primary" data-gm="icon-add">添加到清单</button>
+        </div>
+      </div>
+    </div>` : '';
+  return `
+    <div class="gm-toolbar">
+      <button class="btn btn-primary btn-sm" data-gm="icon-toggle-add">＋ 新增图标</button>
+      <span class="gm-count">共 ${total} 项</span>
+    </div>
+    ${form}
+    <div class="gm-list">${rows || '<div class="gm-empty">清单暂无图标</div>'}</div>
     ${pager}`;
 }
 
@@ -5528,39 +6229,155 @@ function gmOpenModal(html) {
   const mc = document.querySelector('.modal-card');
   if (mc) mc.classList.add('gm-modal');
 }
+function gmStackRowHtml(type, bp) {
+  const equip = GM_EQUIP_TYPES.includes(type);
+  if (equip) {
+    return '<label class="gm-field"><span class="gm-field-label">可堆叠</span><div class="gm-ro gm-ro-brand">不可堆叠</div></label><label class="gm-field"><span class="gm-field-label">堆叠上限</span><div class="gm-ro">一件一槽</div></label>';
+  }
+  const stack = !(bp && bp.stack === false);
+  const max = bp && bp.maxStack ? bp.maxStack : 99;
+  return `<label class="gm-field"><span class="gm-field-label">可堆叠</span>
+    <select id="gm-stack">
+      <option value="1" ${stack?'selected':''}>可堆叠</option>
+      <option value="0" ${!stack?'selected':''}>不可堆叠</option>
+    </select></label>
+    <label class="gm-field"><span class="gm-field-label">堆叠上限</span><input type="number" id="gm-maxstack" value="${max}" min="1" ${stack?'':'disabled'}></label>`;
+}
+
+/* 宝石凹槽数：仅武器/防具/首饰可镶嵌，其余类型不渲染该行 */
+function gmGemSlotRowHtml(type, bp) {
+  if (!GM_GEMSLOT_TYPES.includes(type)) return '';
+  const n = Array.isArray(bp && bp.gemSlots) ? bp.gemSlots.length : 6;
+  return `<label class="gm-field gm-field-full"><span class="gm-field-label">宝石凹槽数（镶嵌槽位）</span><input type="number" id="gm-gemslots" value="${n}" min="0" max="6"></label>`;
+}
+
+/* 宝石可镶嵌部位：仅属性宝石 / 元素宝石渲染多选；其余类型不渲染 */
+function gmGemFitRowHtml(type, bp) {
+  if (!GM_GEM_TYPES.includes(type)) return '';
+  const fit = Array.isArray(bp && bp.gemFit) ? bp.gemFit : [];
+  const chips = GM_GEM_FIT_TYPES.map(t => {
+    const on = fit.includes(t);
+    return `<label class="gm-fit-chip${on ? ' on' : ''}">
+      <input type="checkbox" data-gemfit="${t}" ${on ? 'checked' : ''}>
+      <span class="gm-fit-ico"></span><span>${gmTypeLabel(t)}</span></label>`;
+  }).join('');
+  return `<div class="gm-field gm-field-full" id="gm-gemfit-wrap">
+    <span class="gm-field-label">可镶嵌装备部位（仅可勾选部位的装备凹槽可镶嵌）</span>
+    <div class="gm-fit-grid">${chips}</div>
+  </div>`;
+}
+
+/* 属性石加成类型 / 元素宝石元素属性 可选值 */
+const GM_STAT_OPTS = ['力量','敏捷','体质','幸运','伤害吸收','生命值','物理攻击','所有属性'];
+const GM_ATTR_OPTS = ['土属性','火属性','水属性','风属性'];
+
+/* 类型专用数值字段：属性石（加成类型/数值/层级）、元素宝石（元素属性）、锤子（等级/成功率倍率/说明）；其余类型不渲染 */
+function gmSpecialRowHtml(type, bp) {
+  bp = bp || {};
+  if (type === 'stat_gem') {
+    const statOpts = GM_STAT_OPTS.map(s => `<option ${bp.stat===s?'selected':''}>${s}</option>`).join('');
+    return `<label class="gm-field"><span class="gm-field-label">加成类型</span><select id="gm-special-stat">${statOpts}</select></label>
+      <label class="gm-field"><span class="gm-field-label">加成数值</span><input type="number" id="gm-special-value" value="${bp.value||0}" min="0"></label>
+      <label class="gm-field gm-field-full"><span class="gm-field-label">层级 / 品质标识</span><input type="text" id="gm-special-level" class="gm-ph-weak" value="${escapeHtml(bp.level!=null?String(bp.level):'')}" placeholder="如 5 / 6 / 海伦 / 8"></label>`;
+  }
+  if (type === 'attr_gem') {
+    const attrOpts = GM_ATTR_OPTS.map(s => `<option ${bp.attribute===s?'selected':''}>${s}</option>`).join('');
+    return `<label class="gm-field gm-field-full"><span class="gm-field-label">元素属性</span><select id="gm-special-attr">${attrOpts}</select></label>`;
+  }
+  if (type === 'hammer' || type === 'extract_hammer') {
+    return `<label class="gm-field"><span class="gm-field-label">等级</span><input type="number" id="gm-special-level" value="${bp.level||1}" min="0"></label>
+      <label class="gm-field"><span class="gm-field-label">成功率倍率</span><input type="number" id="gm-special-rate" value="${bp.successRateBonus||1}" min="0" step="0.1"></label>
+      <label class="gm-field gm-field-full"><span class="gm-field-label">说明文案</span><input type="text" id="gm-special-desc" class="gm-ph-weak" value="${escapeHtml(bp.desc||'')}" placeholder="如：镶嵌成功率提升 3 倍（上限 50%）"></label>`;
+  }
+  return '';
+}
+
+/* 天神满级基准属性字段与标签（full，满重满星基准；上阵时再按重星/等级折算） */
+const GM_GOD_STAT_LABEL = { str:'力量', agi:'敏捷', con:'体质', int:'智力', spi:'精神', luck:'幸运', hp:'生命', vit:'活力', patk:'物攻', pdef:'物防', mdef:'魔防' };
+const GM_GOD_STAT_KEYS = ['str','agi','con','int','spi','luck','hp','vit','patk','pdef','mdef'];
+/* 天神专用录入区：仅神印 / 神符渲染整套满级基准属性 */
+function gmGodRowHtml(type, bp) {
+  if (!GM_GOD_TYPES.includes(type)) return '';
+  const f = (bp && bp.full) || {};
+  const fields = GM_GOD_STAT_KEYS.map(k => `<label class="gm-field"><span class="gm-field-label">${GM_GOD_STAT_LABEL[k]}</span><input type="number" data-godstat="${k}" value="${f[k]||0}" min="0"></label>`).join('');
+  return `<div class="gm-panel" id="gm-god-panel">
+    <div class="gm-sec">满级基准属性（满重满星）</div>
+    <div class="gm-grid-3">${fields}</div>
+  </div>`;
+}
+
 function gmEditorHtml(bp, key) {
-  const imgs = gmImgOptions();
+  const imgs = gmImgOptions(bp.img);
+  const hasInit = !!(key && INITIAL_BLUEPRINTS[key]);
+  const isNew = !key;
+  const isEquip = GM_EQUIP_TYPES.includes(bp.type);
+  const showStat = GM_STAT_PANEL_TYPES.includes(bp.type);
   const six = GM_SIX.map(([k, label]) => `
-    <label class="gm-field"><span>${label}</span><input type="number" id="gm-s-${k}" value="${bp.stats ? bp.stats[k] || 0 : 0}" min="0"></label>`).join('');
+    <label class="gm-field gm-stat-field"><span class="gm-field-label"><img class="gm-stat-ico" src="${L}${STONE_IMG[k]}.png" alt="" onerror="this.style.visibility='hidden'">${label}</span><input type="number" id="gm-s-${k}" value="${bp.stats ? bp.stats[k] || 0 : 0}" min="0"></label>`).join('');
   const bonus = GM_BONUS.map(([k, label]) => `
     <label class="gm-field"><span>${label}</span><input type="number" id="gm-b-${k}" value="${bp.bonus ? Math.round((bp.bonus[k] || 0) * (/ %/.test(label) ? 100 : 1)) : 0}" min="0"></label>`).join('');
   const typeOpts = GM_TYPES.map(([v, l]) => `<option value="${v}" ${bp.type===v?'selected':''}>${l}</option>`).join('');
   const glowOpts = GM_GLOW.map(([v, l]) => `<option value="${v}" ${(bp.glow||'')===v?'selected':''}>${l}</option>`).join('');
-  const imgOpts = imgs.map(v => `<option value="${v}" ${bp.img===v?'selected':''}>${v.replace(L,'')}</option>`).join('');
+  const imgOpts = imgs.map(v => { const m = ITEM_ICONS.find(i => L + i.file === v); const label = m ? m.desc : v.replace(L,''); return `<option value="${v}" ${bp.img===v?'selected':''}>${escapeHtml(label)}</option>`; }).join('');
+  const nameCls = bp.glow === 'god' ? 'gm-name-god' : bp.glow === 'epic' ? 'gm-name-epic' : '';
   return `
+  <div class="peek-topbar"></div>
+  <div class="peek-head gm-peek-head">
+    <span class="peek-badge"><img src="${bp.img || ''}" alt="" onerror="this.style.visibility='hidden'"></span>
+    <div class="peek-head-text"><div class="ph-name ${nameCls}">${escapeHtml(bp.name || '未命名')}</div><div class="ph-sub" id="gm-type-sub">${gmTypeLabel(bp.type)} · ${showStat ? '定义与附加属性' : '定义与基础信息'}</div></div>
+    <button class="peek-close" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="modal-scroll">
   <div class="gm-form" id="gm-form">
-    <div class="gm-sec">基础信息</div>
-    <label class="gm-field"><span>名称</span><input id="gm-name" value="${escapeHtml(bp.name || '')}"></label>
-    <div class="gm-grid-2">
-      <label class="gm-field"><span>类型</span><select id="gm-type">${typeOpts}</select></label>
-      <label class="gm-field"><span>品质</span><select id="gm-glow">${glowOpts}</select></label>
-      <label class="gm-field"><span>种类</span><input id="gm-category" value="${escapeHtml(bp.category || '')}"></label>
-      <label class="gm-field"><span>图标</span><select id="gm-img">${imgOpts}</select></label>
-      <label class="gm-field"><span>穿戴等级</span><input type="number" id="gm-level" value="${bp.equipLevel || 1}" min="0"></label>
-      <label class="gm-field"><span>价格</span><input type="number" id="gm-price" value="${bp.price || 0}" min="0"></label>
+    <div class="gm-panel">
+      <div class="gm-sec">基础信息</div>
+      ${isNew
+        ? `<label class="gm-field"><span class="gm-field-label">物品名称</span><input type="text" id="gm-name" class="gm-ph-weak" placeholder="请输入物品名称" value="${escapeHtml(bp.name || '')}"></label>`
+        : `<input type="hidden" id="gm-name" value="${escapeHtml(bp.name || '')}">`}
+      <div class="gm-grid-2">
+        <label class="gm-field"><span class="gm-field-label">类型</span><select id="gm-type" ${isNew ? '' : 'disabled'}>${typeOpts}</select></label>
+        <label class="gm-field"><span class="gm-field-label">品质</span><select id="gm-glow" class="${nameCls}" ${isNew ? '' : 'disabled'}>${glowOpts}</select></label>
+        <input type="hidden" id="gm-category" value="${escapeHtml(bp.category || '')}">
+        <label class="gm-field"><span class="gm-field-label">图标</span><select id="gm-img">${imgOpts}</select></label>
+        <label class="gm-field"><span class="gm-field-label">穿戴等级</span><input type="number" id="gm-level" value="${bp.equipLevel || 1}" min="0"></label>
+      </div>
+      <div class="gm-grid-2" id="gm-stack-row">${gmStackRowHtml(bp.type, bp)}</div>
+      <div id="gm-gemslot-row">${gmGemSlotRowHtml(bp.type, bp)}</div>
+      <div id="gm-gemfit-row">${gmGemFitRowHtml(bp.type, bp)}</div>
+      <div id="gm-special-row" class="gm-grid-2">${gmSpecialRowHtml(bp.type, bp)}</div>
     </div>
-    <div class="gm-grid-2">
-      <label class="gm-field gm-check"><span>可堆叠</span><input type="checkbox" id="gm-stack" ${bp.stack?'checked':''}></label>
-      <label class="gm-field"><span>堆叠上限</span><input type="number" id="gm-maxstack" value="${bp.maxStack || 1}" min="1"></label>
+    <div id="gm-god-row">${gmGodRowHtml(bp.type, bp)}</div>
+    <div class="gm-panel">
+      <div class="gm-sec">商店与定价
+        <button class="gm-sec-help" data-gm="toggle-pricing-note" title="定价说明" aria-label="定价说明">
+          <svg viewBox="0 0 20 20" width="12" height="12" fill="none"><circle cx="10" cy="10" r="8.2" stroke="currentColor" stroke-width="1.6"/><path d="M10 9.2v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="6.4" r="1.1" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <label class="gm-field gm-check gm-listed-row">
+        <span class="gm-field-label">上架系统商店</span>
+        <input type="checkbox" id="gm-listed" ${bp.listed ? 'checked' : ''}>
+      </label>
+      <div class="gm-grid-2">
+        <label class="gm-field"><span class="gm-field-label">金币购买价</span><input type="number" id="gm-price" value="${bp.price || 0}" min="0"></label>
+        <label class="gm-field"><span class="gm-field-label">点卡购买价</span><input type="number" id="gm-ticketprice" class="gm-ph-weak" value="${bp.ticketPrice || 0}" min="0" placeholder="0 = 不以点卡购买"></label>
+      </div>
+      <label class="gm-field gm-field-full"><span class="gm-field-label">回收价 · 卖给系统（金币）</span><input type="number" id="gm-sellprice" class="gm-ph-weak" value="${bp.sellPrice != null ? bp.sellPrice : ''}" min="0" placeholder="留空按购买价回收"></label>
+      <div class="gm-note gm-note--weak" id="gm-pricing-note" style="display:none">开启上架后物品才进入商店；点卡价填大于 0 时进入「点卡商店」，否则按金币出售；回收价是玩家出售给系统时所得金币，留空则按购买价回收。</div>
     </div>
-    <div class="gm-sec">六维附加</div>
-    <div class="gm-grid-3">${six}</div>
-    <div class="gm-sec">附加属性 / 特性</div>
-    <div class="gm-grid-3">${bonus}</div>
-    <div class="gm-actions">
+    ${showStat ? `<div class="gm-panel" id="gm-stat-panel">
+      <div class="gm-sec">六维附加</div>
+      <div class="gm-grid-3">${six}</div>
+    </div>` : ''}
+    ${showStat ? `<div class="gm-panel" id="gm-bonus-panel">
+      <div class="gm-sec">附加属性 / 特性</div>
+      <div class="gm-grid-3">${bonus}</div>
+    </div>` : ''}
+    <div class="gm-actions gm-actions-center">
       <button class="btn btn-ghost" data-close>取消</button>
+      ${hasInit ? '<button class="btn btn-ghost" data-gm="reset-one">恢复初始</button>' : ''}
       <button class="btn btn-primary" data-gm="save">保存并生效</button>
     </div>
+  </div>
   </div>`;
 }
 
@@ -5568,38 +6385,187 @@ function gmCollectForm() {
   const f = document.getElementById('gm-form'); if (!f) return null;
   const num = id => { const v = parseFloat(f.querySelector('#' + id).value); return isFinite(v) ? v : 0; };
   const pct = id => num(id) / 100;
+  const typeVal = f.querySelector('#gm-type').value;
+  const equip = GM_EQUIP_TYPES.includes(typeVal);
+  const showStat = GM_STAT_PANEL_TYPES.includes(typeVal);
+  const hasSlot = GM_GEMSLOT_TYPES.includes(typeVal);
+  const isGem = GM_GEM_TYPES.includes(typeVal);
+  const spRaw = (f.querySelector('#gm-sellprice').value || '').trim();
+  const stackSel = f.querySelector('#gm-stack');
+  const stackOn = stackSel ? stackSel.value === '1' : true;
+  let slotCount = 0;
+  if (hasSlot) { const slotEl = f.querySelector('#gm-gemslots'); slotCount = slotEl ? Math.max(0, Math.min(6, Math.round(parseFloat(slotEl.value) || 0))) : 0; }
+  const gemFit = Array.from(f.querySelectorAll('[data-gemfit]:checked')).map(c => c.dataset.gemfit).filter(Boolean);
+  /* 类型专用字段：属性石 / 元素宝石 / 锤子 */
+  const q = id => f.querySelector('#' + id);
+  const sp = {};
+  if (typeVal === 'stat_gem') {
+    sp.stat = q('gm-special-stat') ? q('gm-special-stat').value : GM_STAT_OPTS[0];
+    sp.value = Math.max(0, Math.round(parseFloat(q('gm-special-value') ? q('gm-special-value').value : 0) || 0));
+    sp.level = q('gm-special-level') ? q('gm-special-level').value.trim() : '';
+  } else if (typeVal === 'attr_gem') {
+    sp.attribute = q('gm-special-attr') ? q('gm-special-attr').value : GM_ATTR_OPTS[0];
+  } else if (typeVal === 'hammer' || typeVal === 'extract_hammer') {
+    sp.level = Math.max(0, Math.round(parseFloat(q('gm-special-level') ? q('gm-special-level').value : 1) || 1));
+    sp.successRateBonus = Math.max(0, parseFloat(q('gm-special-rate') ? q('gm-special-rate').value : 1) || 1);
+    sp.desc = q('gm-special-desc') ? q('gm-special-desc').value.trim() : '';
+  }
+  /* 天神满级基准属性 full */
+  const godFull = {};
+  if (GM_GOD_TYPES.includes(typeVal)) {
+    f.querySelectorAll('[data-godstat]').forEach(el => {
+      godFull[el.dataset.godstat] = Math.max(0, Math.round(parseFloat(el.value) || 0));
+    });
+  }
   const bp = {
     name: f.querySelector('#gm-name').value.trim(),
-    type: f.querySelector('#gm-type').value,
+    type: typeVal,
     category: f.querySelector('#gm-category').value.trim(),
     img: f.querySelector('#gm-img').value,
     equipLevel: Math.max(0, Math.round(num('gm-level'))),
+    listed: !!f.querySelector('#gm-listed').checked,
     price: Math.max(0, Math.round(num('gm-price'))),
+    ticketPrice: Math.max(0, Math.round(num('gm-ticketprice'))),
+    sellPrice: spRaw === '' ? null : Math.max(0, Math.round(parseFloat(spRaw) || 0)),
     glow: f.querySelector('#gm-glow').value,
-    stack: f.querySelector('#gm-stack').checked,
-    maxStack: Math.max(1, Math.round(num('gm-maxstack'))),
+    stack: equip ? false : stackOn,
+    maxStack: equip ? 1 : (stackOn ? Math.max(1, Math.round(num('gm-maxstack'))) : 1),
+    _slotCount: slotCount,
+    _gemFit: gemFit,
+    _special: sp,
+    _god: godFull,
     stats: {}, bonus: {}
   };
-  GM_SIX.forEach(([k]) => bp.stats[k] = Math.round(num('gm-s-' + k)));
-  GM_BONUS.forEach(([k, label]) => { bp.bonus[k] = / %/.test(label) ? pct('gm-b-' + k) : num('gm-b-' + k); });
+  if (showStat) {
+    GM_SIX.forEach(([k]) => bp.stats[k] = Math.round(num('gm-s-' + k)));
+    GM_BONUS.forEach(([k, label]) => { bp.bonus[k] = / %/.test(label) ? pct('gm-b-' + k) : num('gm-b-' + k); });
+  }
   return bp;
 }
 
 function gmOpenEditor(key) {
   gmEditKey = key || null;
-  const bp = key ? BLUEPRINTS[key] : { type:'helmet', glow:'', stack:false, maxStack:1, stats:{}, bonus:{} };
+  const bp = key ? BLUEPRINTS[key] : { type:'helmet', glow:'', listed:false, ticketPrice:0, stack:false, maxStack:1, stats:{}, bonus:{} };
   gmOpenModal(gmEditorHtml(dbClone(bp), key));
+  const typeSel = document.getElementById('gm-type');
+  const bindStackToggle = () => {
+    const s = document.getElementById('gm-stack');
+    const m = document.getElementById('gm-maxstack');
+    if (s && m) s.onchange = () => {
+      const off = s.value === '0';
+      m.disabled = off;
+      if (off) { m._last = m.value; m.value = 1; }
+      else { m.value = m._last || 99; }
+    };
+  };
+  const bindFitChips = () => {
+    document.querySelectorAll('#gm-gemfit-row input[data-gemfit]').forEach(inp => {
+      inp.onchange = () => inp.closest('.gm-fit-chip').classList.toggle('on', inp.checked);
+    });
+  };
+  const syncStatPanels = () => {
+    const on = GM_STAT_PANEL_TYPES.includes(typeSel.value);
+    ['gm-stat-panel', 'gm-bonus-panel'].forEach(id => {
+      const p = document.getElementById(id);
+      if (p) p.style.display = on ? '' : 'none';
+    });
+    const sub = document.getElementById('gm-type-sub');
+    if (sub) sub.textContent = gmTypeLabel(typeSel.value) + ' · ' + (on ? '定义与附加属性' : '定义与基础信息');
+  };
+  if (typeSel) typeSel.onchange = () => {
+    const row = document.getElementById('gm-stack-row');
+    if (row) row.innerHTML = gmStackRowHtml(typeSel.value, {});
+    const slotRow = document.getElementById('gm-gemslot-row');
+    if (slotRow) slotRow.innerHTML = gmGemSlotRowHtml(typeSel.value, { gemSlots: null });
+    const fitRow = document.getElementById('gm-gemfit-row');
+    if (fitRow) fitRow.innerHTML = gmGemFitRowHtml(typeSel.value, {});
+    const spRow = document.getElementById('gm-special-row');
+    if (spRow) spRow.innerHTML = gmSpecialRowHtml(typeSel.value, {});
+    const godRow = document.getElementById('gm-god-row');
+    if (godRow) godRow.innerHTML = gmGodRowHtml(typeSel.value, {});
+    bindStackToggle();
+    bindFitChips();
+    syncStatPanels();
+  };
+  bindStackToggle();
+  bindFitChips();
+  const listedEl = document.getElementById('gm-listed');
+  const priceEl = document.getElementById('gm-price');
+  const ticketEl = document.getElementById('gm-ticketprice');
+  const syncPricing = () => {
+    const listed = listedEl.checked;
+    const isTicket = listed && (+(ticketEl && ticketEl.value || 0) > 0);
+    if (priceEl) priceEl.disabled = !listed || isTicket;
+    if (ticketEl) ticketEl.disabled = !listed;
+  };
+  if (listedEl) { listedEl.onchange = syncPricing; if (ticketEl) ticketEl.onchange = syncPricing; syncPricing(); }
+  const helpBtn = document.querySelector('[data-gm="toggle-pricing-note"]');
+  const pricingNote = document.getElementById('gm-pricing-note');
+  if (helpBtn && pricingNote) helpBtn.onclick = () => {
+    const open = pricingNote.style.display === 'none';
+    pricingNote.style.display = open ? 'block' : 'none';
+    helpBtn.classList.toggle('open', open);
+  };
   document.querySelectorAll('[data-gm="save"]').forEach(b => b.onclick = gmSaveItem);
+  document.querySelectorAll('[data-gm="reset-one"]').forEach(b => b.onclick = gmResetOneActive);
 }
 
 function gmSaveItem() {
   const collected = gmCollectForm(); if (!collected) return;
   if (!collected.name) { toast('请填写物品名称', 'bad'); return; }
   if (!collected.category) collected.category = gmTypeLabel(collected.type);
-  const key = gmEditKey || ('custom_' + Date.now().toString(36));
-  // 编辑已有蓝图时保留未在表单中暴露的字段（宝石槽、攻速等），只覆盖表单提交项
   const existing = gmEditKey && BLUEPRINTS[gmEditKey] ? dbClone(BLUEPRINTS[gmEditKey]) : {};
+  if (!collected.img && existing.img) collected.img = existing.img;
+  const key = gmEditKey || ('custom_' + Date.now().toString(36));
+  // 编辑已有蓝图时保留未在表单中暴露的字段（攻速等），只覆盖表单提交项
   const bp = Object.assign(existing, collected, { deleted: false });
+  // 宝石凹槽：可镶嵌类型按表单槽数重建（保留原有已镶嵌宝石，槽数变小时截断），其余类型清除槽位
+  const oldSlots = Array.isArray(existing.gemSlots) ? existing.gemSlots : [];
+  if (GM_GEMSLOT_TYPES.includes(bp.type)) {
+    const n = Math.max(0, Math.min(6, Math.round(collected._slotCount != null ? collected._slotCount : oldSlots.length || 6)));
+    bp.gemSlots = Array.from({ length: n }, (_, i) => oldSlots[i] || null);
+  } else {
+    delete bp.gemSlots;
+  }
+  // 宝石可镶嵌部位：宝石类型按勾选项落字段（空数组=不限制，校验层通用放行），其余类型清除
+  if (GM_GEM_TYPES.includes(bp.type)) {
+    bp.gemFit = (collected._gemFit || []).filter(t => GM_GEM_FIT_TYPES.includes(t));
+  } else {
+    delete bp.gemFit;
+  }
+  // 类型专用字段：按类型落库，类型不符则清除其它专用字段
+  const sp = collected._special || {};
+  if (bp.type === 'stat_gem') {
+    bp.stat = sp.stat || GM_STAT_OPTS[0];
+    bp.value = sp.value || 0;
+    bp.level = sp.level != null ? sp.level : '';
+    delete bp.attribute; delete bp.successRateBonus; delete bp.desc;
+  } else if (bp.type === 'attr_gem') {
+    bp.attribute = sp.attribute || GM_ATTR_OPTS[0];
+    delete bp.stat; delete bp.value; delete bp.successRateBonus; delete bp.desc;
+  } else if (bp.type === 'hammer' || bp.type === 'extract_hammer') {
+    bp.level = sp.level || 1;
+    bp.successRateBonus = sp.successRateBonus || 1;
+    bp.desc = sp.desc || '';
+    delete bp.stat; delete bp.value; delete bp.attribute;
+  } else if (GM_GOD_TYPES.includes(bp.type)) {
+    bp.full = collected._god || {};
+    delete bp.stat; delete bp.value; delete bp.attribute; delete bp.successRateBonus; delete bp.desc;
+  } else {
+    delete bp.stat; delete bp.value; delete bp.attribute; delete bp.successRateBonus; delete bp.desc;
+  }
+  // 六维/附加属性面板仅装备类可编辑；其余类型清除 stats/bonus，避免残留死数据
+  if (!GM_STAT_PANEL_TYPES.includes(bp.type)) {
+    delete bp.stats; delete bp.bonus;
+  }
+  // 天神 full 仅天神类型保留，其余类型清除
+  if (!GM_GOD_TYPES.includes(bp.type)) {
+    delete bp.full;
+  }
+  delete bp._slotCount;
+  delete bp._gemFit;
+  delete bp._special;
+  delete bp._god;
   BLUEPRINTS[key] = bp;
   save(); closeModal(); renderGm();
   toast('物品已保存，即时生效', 'ok');
@@ -5609,6 +6575,145 @@ function gmGrant(key) {
   if (!state.char) { toast('请先创建角色', 'bad'); return; }
   try { addToBag(makeItem(key)); toast('已放入背包', 'ok'); }
   catch (e) { toast('该物品已删除或不可生成', 'bad'); }
+}
+
+/* GM 给翅膀入包：不判断是否已穿戴/已有实例，点一次就生成一个翅膀物品放入背包 */
+function gmGrantWing(key) {
+  if (!state.char) { toast('请先创建角色', 'bad'); return; }
+  const def = WINGS.find(w => w.key === key); if (!def) return;
+  if (!state.char.wings[key]) state.char.wings[key] = { rank: 0, level: 0, owned: false, equipped: false };
+  state.char.wings[key].owned = true;
+  if (addToBag(makeWingItem(key))) { toast('翅膀已放入背包', 'ok'); save(); }
+  else toast('背包已满，未能放入', 'bad');
+}
+
+/* ---------- 翅膀定义编辑（初始基础值 / 特性文案） ---------- */
+let gmWingKey = null;
+function gmOpenWingEditor(key) {
+  const def = WINGS.find(w => w.key === key); if (!def) return;
+  gmWingKey = key;
+  gmOpenModal(`
+  <div class="peek-topbar"></div>
+  <div class="peek-head gm-peek-head">
+    <span class="peek-badge"><img src="${def.img}" alt=""></span>
+    <div class="peek-head-text"><div class="ph-name gm-name-god">${escapeHtml(def.name)}</div><div class="ph-sub">翅膀 · 初始基础值与特性</div></div>
+    <button class="peek-close" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="modal-scroll">
+  <div class="gm-form" id="gm-wing-form">
+    <div class="gm-panel">
+      <div class="gm-sec">初始属性</div>
+      <input type="hidden" id="gm-wing-name" value="${escapeHtml(def.name)}">
+      <div class="gm-grid-2">
+        <label class="gm-field"><span class="gm-field-label">品质</span><div class="gm-ro" style="color:rgb(190,10,190);font-weight:600">神级</div></label>
+        <label class="gm-field"><span class="gm-field-label">穿戴等级</span><input type="number" id="gm-wing-level" value="${def.equipLevel || 1}" min="1"></label>
+      </div>
+      <label class="gm-field"><span class="gm-field-label">初始六维加成（穿戴后六维各 +N）</span><input type="number" id="gm-wing-base" value="${def.base}" min="0"></label>
+      <label class="gm-field"><span class="gm-field-label">特性文案</span><textarea id="gm-wing-feature" rows="3">${escapeHtml(def.feature || '')}</textarea></label>
+      <div class="gm-note">成长规则沿用既有设定：每升一级六维各 +${WING_LEVEL_STAT}，每升一阶 +${WING_RANK_STEP}/维；此处修改的是初始基础值，保存后即时生效并写入存档。图标与立绘素材不在此修改。</div>
+    </div>
+    <div class="gm-actions gm-actions-center">
+      <button class="btn btn-ghost" data-close>取消</button>
+      <button class="btn btn-ghost" data-gm="reset-wing">恢复初始</button>
+      <button class="btn btn-primary" data-gm="save-wing">保存并生效</button>
+    </div>
+  </div>
+  </div>`);
+  document.querySelectorAll('[data-gm="save-wing"]').forEach(b => b.onclick = gmSaveWing);
+  document.querySelectorAll('[data-gm="reset-wing"]').forEach(b => b.onclick = gmResetWingActive);
+}
+function gmSaveWing() {
+  const def = WINGS.find(w => w.key === gmWingKey); if (!def) return;
+  const f = document.getElementById('gm-wing-form'); if (!f) return;
+  const name = f.querySelector('#gm-wing-name').value.trim();
+  const base = Math.max(0, Math.round(parseFloat(f.querySelector('#gm-wing-base').value) || 0));
+  const equipLevel = Math.max(1, Math.round(parseFloat(f.querySelector('#gm-wing-level').value) || 1));
+  const feature = f.querySelector('#gm-wing-feature').value.trim();
+  if (!name) { toast('请填写翅膀名称', 'bad'); return; }
+  def.name = name; def.base = base; def.equipLevel = equipLevel; def.feature = feature;
+  save(); closeModal(); renderGm();
+  toast('翅膀初始属性已保存，即时生效', 'ok');
+}
+/* 单件恢复：内置物品还原为代码初始基准；GM 自定义新增项保留不变（方案B：仅主动删除才移除） */
+function gmResetOne(key) {
+  if (INITIAL_BLUEPRINTS[key]) { BLUEPRINTS[key] = dbClone(INITIAL_BLUEPRINTS[key]); return 'init'; }
+  return 'custom';
+}
+/* 全部恢复：内置物品/翅膀/图标回到代码初始基准；GM 自定义新增项永久保留，不被清掉 */
+function gmResetAll() {
+  // 物品：内置项覆盖回初始基准（同时清除被改属性与删除标记）；不在基准内的自定义新增原样保留
+  Object.keys(INITIAL_BLUEPRINTS).forEach(k => { BLUEPRINTS[k] = dbClone(INITIAL_BLUEPRINTS[k]); });
+  // 翅膀：内置按初始基准还原
+  WINGS.forEach((w, i) => { if (INITIAL_WINGS[i]) Object.assign(w, dbClone(INITIAL_WINGS[i])); });
+  // 图标：内置项还原初始；清单里的自定义新增图标保留
+  const initIconMap = new Map(INITIAL_ITEM_ICONS.map(i => [i.file, i]));
+  const keptIcons = ITEM_ICONS.filter(i => !initIconMap.has(i.file));
+  ITEM_ICONS.length = 0;
+  ITEM_ICONS.push(...dbClone(keptIcons));
+  ITEM_ICONS.push(...dbClone(INITIAL_ITEM_ICONS));
+}
+/* 图标清单：新增一条 */
+function gmSaveIcon() {
+  const file = (document.getElementById('gm-icon-file').value || '').trim();
+  const desc = (document.getElementById('gm-icon-desc').value || '').trim();
+  if (!file) { toast('请填写图标文件名', 'bad'); return; }
+  if (!/\.(png|jpe?g|gif|webp|apng)$/i.test(file)) { toast('文件名需带 .png / .jpg 等图片扩展名', 'bad'); return; }
+  if (ITEM_ICONS.some(i => i.file === file)) { toast('该图标已在清单中', 'bad'); return; }
+  ITEM_ICONS.push({ file, desc: desc || file.replace(/\.[^.]+$/, '') });
+  gmIconPage = Math.max(1, Math.ceil(ITEM_ICONS.length / 6));
+  save(); renderGm(); toast('图标已加入清单', 'ok');
+}
+/* 图标清单：移除一条（已绑定该图标的物品不受影响） */
+function gmDeleteIcon(file) {
+  const it = ITEM_ICONS.find(i => i.file === file); if (!it) return;
+  gmOpenModal(`
+    <div class="gm-confirm">
+      <div class="gm-title-sm">移除图标</div>
+      <div class="gm-note">「${escapeHtml(it.desc || it.file)}」从清单移除后，编辑器下拉将不再可选；已绑定该图标的物品仍保留原图标，不受影响。确定移除？</div>
+      <div class="gm-actions">
+        <button class="btn btn-ghost" data-close>取消</button>
+        <button class="btn btn-primary gm-danger" data-gm="confirm-icon-del">确认移除</button>
+      </div>
+    </div>`);
+  document.querySelector('[data-gm="confirm-icon-del"]').onclick = () => {
+    const idx = ITEM_ICONS.findIndex(i => i.file === file);
+    if (idx >= 0) ITEM_ICONS.splice(idx, 1);
+  const maxPage = Math.max(1, Math.ceil(ITEM_ICONS.length / 6));
+  if (gmIconPage > maxPage) gmIconPage = maxPage;
+    save(); closeModal(); renderGm(); toast('已从清单移除', 'ok');
+  };
+}
+/* 编辑器内单件恢复物品 */
+function gmResetOneActive() {
+  if (!gmEditKey) return;
+  const r = gmResetOne(gmEditKey);
+  save(); renderGm();
+  if (r === 'init') { gmOpenEditor(gmEditKey); toast('已恢复为初始值', 'ok'); }
+  else { toast('自定义新增物品保留不变', 'ok'); }
+}
+/* 编辑器内单件恢复翅膀 */
+function gmResetWingActive() {
+  if (!gmWingKey) return;
+  const init = INITIAL_WINGS.find(w => w.key === gmWingKey);
+  const def = WINGS.find(w => w.key === gmWingKey);
+  if (init && def) Object.assign(def, dbClone(init));
+  save(); renderGm(); gmOpenWingEditor(gmWingKey); toast('已恢复为初始值', 'ok');
+}
+/* 全部恢复二次确认 */
+function gmResetAllConfirm() {
+  gmOpenModal(`
+    <div class="gm-confirm">
+      <div class="gm-title-sm">恢复全部初始</div>
+      <div class="gm-note">将把内置物品、翅膀与图标重置为代码初始值（被改过的属性、被删除的内置项一并还原）；你在 GM 里新增的自定义物品、翅膀与图标会保留不变。此操作不可撤销，确定继续？</div>
+      <div class="gm-actions">
+        <button class="btn btn-ghost" data-close>取消</button>
+        <button class="btn btn-primary gm-danger" data-gm="reset-all-confirm">确定恢复</button>
+      </div>
+    </div>`);
+  document.querySelector('[data-gm="reset-all-confirm"]').onclick = () => {
+    gmResetAll(); save(); closeModal(); renderGm();
+    toast('全部物品与翅膀已恢复初始值', 'ok');
+  };
 }
 
 function gmDelete(key) {
@@ -5639,6 +6744,12 @@ function gmMobPanel() {
         <label class="gm-field"><span>血量倍率</span><input type="number" step="0.01" data-dg="${i}" data-f="hp" value="${dg.hp}"></label>
       </div>
       <label class="gm-field"><span>怪物名单（逗号分隔）</span><input data-dg="${i}" data-f="pool" value="${escapeHtml(dg.pool.join(','))}"></label>
+      <label class="gm-field"><span>背景音乐</span>
+        <select data-dg="${i}" data-f="bgm">
+          <option value="" ${!dg.bgm ? 'selected' : ''}>默认（随机播放）</option>
+          ${Object.entries(BGM_TRACKS).map(([k, t]) => `<option value="${k}" ${dg.bgm === k ? 'selected' : ''}>${escapeHtml(bgmLabel(k))}</option>`).join('')}
+        </select>
+      </label>
       <div class="gm-grid-4">
         <label class="gm-field gm-check"><span>高经验</span><input type="checkbox" data-dg="${i}" data-f="richExp" ${dg.richExp?'checked':''}></label>
         <label class="gm-field gm-check"><span>宝石掉落</span><input type="checkbox" data-dg="${i}" data-f="gemDrop" ${dg.gemDrop?'checked':''}></label>
@@ -5671,6 +6782,7 @@ function gmSaveDg(i) {
     const f = el.dataset.f;
     if (el.type === 'checkbox') dg[f] = el.checked;
     else if (f === 'pool') dg[f] = el.value.split(',').map(s => s.trim()).filter(Boolean);
+    else if (f === 'bgm') { const v = el.value; if (v) dg[f] = v; else delete dg[f]; }
     else dg[f] = parseFloat(el.value) || 0;
   });
   save(); toast('副本设置已保存', 'ok');
@@ -5721,6 +6833,120 @@ function gmSaveCfg() {
   save(); toast('配置已保存，即时生效', 'ok');
 }
 
+/* ---------- BGM 管理面板 ---------- */
+function gmBgmPanel() {
+  const cfg = CFG.bgm;
+  const enabled = cfg.enabled || {};
+  const exMap = {};
+  DUNGEONS.forEach(dg => { if (dg.bgm) (exMap[dg.bgm] = exMap[dg.bgm] || []).push(dg.name); });
+  const renameBtn = k => `<button class="gm-bgm-rename" data-gm="rename-bgm" data-key="${k}" title="改名" aria-label="改名">✎</button>`;
+  const normalRows = Object.keys(BGM_TRACKS).filter(k => !exMap[k]).map(k => {
+    const t = BGM_TRACKS[k];
+    const on = enabled[k] !== false;
+    const active = _bgmPreviewKey === k;
+    return `<div class="gm-bgm-track">
+      <input type="checkbox" data-bgm-track="${k}" ${on ? 'checked' : ''}>
+      <span class="gm-bgm-name-cell">
+        <span class="gm-bgm-track-name">${escapeHtml(bgmLabel(k))}</span>
+        ${renameBtn(k)}
+      </span>
+      <button class="gm-bgm-preview ${active ? 'active' : ''}" data-gm="preview-bgm" data-key="${k}">${active ? '■ 停止' : '▶ 试听'}</button>
+    </div>`;
+  }).join('');
+  const exRows = Object.keys(exMap).map(k => {
+    const t = BGM_TRACKS[k]; if (!t) return '';
+    const active = _bgmPreviewKey === k;
+    const names = exMap[k].join('、');
+    return `<div class="gm-bgm-track gm-bgm-exclusive">
+      <span class="gm-bgm-name-cell">
+        <span class="gm-bgm-track-name">${escapeHtml(bgmLabel(k))}</span>
+        ${renameBtn(k)}
+      </span>
+      <span class="gm-bgm-track-weight">专属 · ${escapeHtml(names)}</span>
+      <button class="gm-bgm-preview ${active ? 'active' : ''}" data-gm="preview-bgm" data-key="${k}">${active ? '■ 停止' : '▶ 试听'}</button>
+    </div>`;
+  }).join('');
+  return `<div class="gm-list">
+    <div class="gm-card">
+      <div class="gm-sec">公共轮询曲目</div>
+      <div class="gm-note">勾选的曲目在主城 / 普通秘境随机轮播；取消勾选后不再出现（当前正在播放的曲目会自然播完再轮换）。试听仅为后台预览，不影响游戏内播放。</div>
+      <div class="gm-bgm-tracks">${normalRows}</div>
+    </div>
+    ${exRows ? `<div class="gm-card">
+      <div class="gm-sec">副本专属曲目</div>
+      <div class="gm-note">以下曲目已绑定到指定副本，仅在进入对应副本时循环播放，不参与公共随机轮播。</div>
+      <div class="gm-bgm-tracks">${exRows}</div>
+    </div>` : ''}
+    <div class="gm-card">
+      <div class="gm-sec">轮询策略</div>
+      <div class="gm-grid-2">
+        <label class="gm-field"><span>BGM 音量（0~100）</span><input type="number" min="0" max="100" step="5" id="cfg-bgm-vol" value="${Math.round((cfg.volume || 0) * 100)}"></label>
+        <label class="gm-field"><span>默认曲权重（%）</span><input type="number" min="0" max="100" step="5" id="cfg-bgm-weight" value="${Math.round((cfg.defaultWeight || 0) * 100)}"></label>
+        <label class="gm-field"><span>间隔最短（秒）</span><input type="number" min="0" max="60" step="0.5" id="cfg-bgm-gapmin" value="${(cfg.gapMin / 1000).toFixed(1)}"></label>
+        <label class="gm-field"><span>间隔最长（秒）</span><input type="number" min="0" max="60" step="0.5" id="cfg-bgm-gapmax" value="${(cfg.gapMax / 1000).toFixed(1)}"></label>
+      </div>
+      <div class="gm-row-act">
+        <button class="btn btn-primary btn-sm" data-gm="save-bgm">保存 BGM 设置</button>
+      </div>
+    </div>
+  </div>`;
+}
+/* BGM 试听：独立临时 Audio，不影响游戏内 BGM 单例；同时只试听一首 */
+let _bgmPreview = null, _bgmPreviewKey = null;
+function gmStopPreviewBgm() {
+  if (_bgmPreview) { try { _bgmPreview.pause(); _bgmPreview.src = ''; } catch (e) {} _bgmPreview = null; }
+  _bgmPreviewKey = null;
+  document.querySelectorAll('.gm-bgm-preview').forEach(b => { b.textContent = '▶ 试听'; b.classList.remove('active'); });
+}
+function gmPreviewBgm(key, btn) {
+  if (_bgmPreviewKey === key) { gmStopPreviewBgm(); return; }
+  gmStopPreviewBgm();
+  const def = BGM_TRACKS[key]; if (!def) return;
+  const a = new Audio(); a.src = def.file; a.loop = false;
+  const p = a.play(); if (p && p.catch) p.catch(() => {});
+  _bgmPreview = a; _bgmPreviewKey = key;
+  if (btn) { btn.textContent = '■ 停止'; btn.classList.add('active'); }
+}
+/* BGM 行内改名：名称位置切输入框；回车/✓ 保存，Esc/✗ 取消。空名或改回默认名即清除覆盖 */
+function gmBgmEnterRename(key, btn) {
+  const cell = btn.closest('.gm-bgm-name-cell'); if (!cell) return;
+  const row = cell.closest('.gm-bgm-track'); if (row) row.classList.add('is-editing');
+  const cur = bgmLabel(key);
+  cell.innerHTML = `<input class="gm-bgm-name-input" data-key="${key}" value="${escapeHtml(cur)}" maxlength="20">
+    <button class="gm-bgm-name-ok" data-gm="rename-bgm-ok" data-key="${key}" aria-label="确定">✓</button>
+    <button class="gm-bgm-name-cancel" data-gm="rename-bgm-cancel" data-key="${key}" aria-label="取消">✗</button>`;
+  const inp = cell.querySelector('input');
+  inp.focus(); inp.select();
+  cell.querySelector('.gm-bgm-name-ok').onclick = () => gmBgmCommitRename(key);
+  cell.querySelector('.gm-bgm-name-cancel').onclick = () => renderGm();
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); gmBgmCommitRename(key); }
+    else if (e.key === 'Escape') { renderGm(); }
+  });
+}
+function gmBgmCommitRename(key) {
+  const cell = document.querySelector(`[data-gm="rename-bgm-ok"][data-key="${key}"]`)?.closest('.gm-bgm-name-cell');
+  const inp = cell ? cell.querySelector('.gm-bgm-name-input') : null;
+  const v = (inp ? inp.value : '').trim();
+  if (!CFG.bgm.labels) CFG.bgm.labels = {};
+  if (v && v !== BGM_TRACKS[key].label) CFG.bgm.labels[key] = v;
+  else delete CFG.bgm.labels[key];
+  save(); renderGm();
+}
+function gmSaveBgm() {
+  const n = id => { const v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : 0; };
+  const cfg = CFG.bgm;
+  cfg.volume = Math.min(1, Math.max(0, n('cfg-bgm-vol') / 100));
+  cfg.defaultWeight = Math.min(1, Math.max(0, n('cfg-bgm-weight') / 100));
+  cfg.gapMin = Math.max(0, n('cfg-bgm-gapmin') * 1000);
+  cfg.gapMax = Math.max(cfg.gapMin, n('cfg-bgm-gapmax') * 1000);
+  if (!cfg.enabled) cfg.enabled = {};
+  document.querySelectorAll('[data-bgm-track]').forEach(el => { cfg.enabled[el.dataset.bgmTrack] = el.checked; });
+  save();
+  if (_bgm) _bgm.volume = cfg.volume;
+  toast('BGM 设置已保存，即时生效', 'ok');
+}
+
 /* ---------- 特性说明面板 ---------- */
 function gmFeaturePanel() {
   const cards = GM_FEATURES.map(f => `
@@ -5745,46 +6971,109 @@ function gmCollectInsts() {
   }
   return out;
 }
+function gmInstGlowChip(it){
+  if (it.glow === 'god') return '<span class="badge badge-purple">神级</span>';
+  if (it.glow === 'epic') return '<span class="badge badge-orange">史诗</span>';
+  return '<span class="badge badge-gray">普通</span>';
+}
 function gmCharPanel() {
   if (!state.char) return '<div class="gm-empty">请先创建角色</div>';
   const insts = gmCollectInsts();
-  const rows = insts.map(x => {
+  const editable = insts.filter(x => GM_GEMSLOT_TYPES.includes(x.item.type));
+  const rows = editable.map(x => {
     const it = x.item;
-    const countEditable = !!it.stack;
-    const count = it.count || 1;
-    const sub = `${gmTypeLabel(it.type)} · Lv.${it.equipLevel || 1}`;
-    const act = `
-      <div class="gm-inst-act">
-        <input class="gm-count-input" type="number" min="1" max="${it.maxStack||1}" value="${count}" data-count data-area="${x.area}" data-tab="${x.tab}" data-idx="${x.idx}" ${countEditable?'':'disabled'}>
-        <button class="btn btn-primary btn-sm" data-gm="save-count" data-area="${x.area}" data-tab="${x.tab}" data-idx="${x.idx}">保存</button>
-        <button class="btn btn-ghost btn-sm gm-danger" data-gm="del-inst" data-area="${x.area}" data-tab="${x.tab}" data-idx="${x.idx}">删除</button>
-      </div>`;
     return `<div class="gm-row">
       <div class="gm-row-main">
         <img class="gm-row-icon" src="${it.img}" alt="" onerror="this.style.visibility='hidden'">
         <div class="gm-row-info">
-          <div class="gm-row-name">${escapeHtml(it.name)} <span class="gm-src-tag">${x.src} ${x.tab+1}</span></div>
-          <div class="gm-row-sub">${sub}${countEditable ? ` · 堆叠上限 ${it.maxStack||1}` : ' · 单件'}</div>
+          <div class="gm-row-name">${escapeHtml(it.name)} ${gmInstGlowChip(it)}</div>
         </div>
       </div>
-      ${act}
+      <div class="gm-row-act">
+        <button class="btn btn-primary btn-sm" data-gm="edit-inst" data-area="${x.area}" data-tab="${x.tab}" data-idx="${x.idx}">修改</button>
+      </div>
     </div>`;
   }).join('');
   return `<div class="gm-list">
     <div class="gm-card">
-      <div class="gm-sec">角色金币</div>
-      <div class="gm-coin-row">
-        <span class="gm-coin-now">当前 ${fmtNum(state.char.gold)}</span>
-        <label class="gm-field"><span>设置金币数量</span><input type="number" id="gm-gold" value="${state.char.gold}" min="0"></label>
-        <button class="btn btn-primary btn-sm" data-gm="save-gold">保存金币</button>
+      <div class="gm-sec">角色货币</div>
+      <div class="gm-grid-2 gm-coin-grid">
+        <div class="gm-coin-card">
+          <div class="gm-coin-head">
+            <span class="gm-coin-title">金币</span>
+            <span class="gm-coin-now">${fmtNum(state.char.gold)}</span>
+          </div>
+          <label class="gm-field"><span class="gm-field-label">设置金币数量</span><input type="number" id="gm-gold" value="${state.char.gold}" min="0"></label>
+          <div class="gm-coin-foot"><button class="btn btn-primary btn-sm" data-gm="save-gold">保存金币</button></div>
+        </div>
+        <div class="gm-coin-card">
+          <div class="gm-coin-head">
+            <span class="gm-coin-title">点卡</span>
+            <span class="gm-coin-now">${fmtNum(state.char.ticket || 0)}</span>
+          </div>
+          <label class="gm-field"><span class="gm-field-label">设置点卡数量</span><input type="number" id="gm-ticket" value="${state.char.ticket || 0}" min="0"></label>
+          <div class="gm-coin-foot"><button class="btn btn-primary btn-sm" data-gm="save-ticket">保存点卡</button></div>
+        </div>
       </div>
     </div>
     <div class="gm-card">
-      <div class="gm-sec">背包 / 仓库物品（${insts.length}）</div>
-      <div class="gm-note">此处为当前角色在背包、仓库中实际持有的物品实例，可直接调整数量或删除；已穿戴的装备 / 宠物不在此清单，请先在行囊卸下后再调整。</div>
-      <div class="gm-list" style="margin-top:10px;">${rows || '<div class="gm-inst-empty">背包与仓库均为空</div>'}</div>
+      <div class="gm-sec">背包 / 仓库装备（${editable.length}）</div>
+      <div class="gm-note">仅列出武器、防具、首饰等可编辑装备；宝石、材料、消耗品、宠物、翅膀等不在此清单。点击「修改」可调整该装备的六维属性，洗炼与强化系统后续开放。</div>
+      <div class="gm-list" style="margin-top:10px;">${rows || '<div class="gm-inst-empty">背包与仓库中暂无可编辑的装备</div>'}</div>
     </div>
   </div>`;
+}
+function gmOpenInstEditor(area, tab, idx) {
+  const arr = area === 'storage' ? state.storage : state.bag;
+  const it = arr[tab] && arr[tab][idx];
+  if (!it) return;
+  const st = it.stats || {};
+  const six = GM_SIX.map(([k, label]) => `
+    <label class="gm-field"><span class="gm-field-label">${label}</span><input type="number" id="gm-i-s-${k}" value="${st[k] || 0}" min="0"></label>`).join('');
+  const glowChip = gmInstGlowChip(it);
+  const nameCls = it.glow === 'god' ? 'gm-name-god' : it.glow === 'epic' ? 'gm-name-epic' : '';
+  const areaLabel = area === 'storage' ? '仓库' : '背包';
+  const html = `
+  <div class="peek-topbar"></div>
+  <div class="peek-head gm-peek-head">
+    <span class="peek-badge"><img src="${it.img || ''}" alt="" onerror="this.style.visibility='hidden'"></span>
+    <div class="peek-head-text"><div class="ph-name ${nameCls}">${escapeHtml(it.name)} ${glowChip}</div><div class="ph-sub">${areaLabel} · Lv.${it.equipLevel || 1} · 实例属性调整</div></div>
+    <button class="peek-close" data-close aria-label="关闭">×</button>
+  </div>
+  <div class="modal-scroll">
+  <div class="gm-form" id="gm-inst-form">
+    <div class="gm-panel">
+      <div class="gm-sec">六维属性</div>
+      <div class="gm-grid-3">${six}</div>
+    </div>
+    <div class="gm-panel gm-inst-placeholder">
+      <div class="gm-sec">洗炼属性</div>
+      <div class="gm-ph-inline">洗炼系统筹备中，暂未开放；此处后续用于调整洗炼词条与洗炼数值。</div>
+    </div>
+    <div class="gm-panel gm-inst-placeholder">
+      <div class="gm-sec">强化等级</div>
+      <div class="gm-ph-inline">强化系统筹备中，当前强化等级 +0；此处后续用于调整强化等级与强化加成。</div>
+    </div>
+    <div class="gm-actions gm-actions-center">
+      <button class="btn btn-ghost" data-close>取消</button>
+      <button class="btn btn-primary" data-gm="save-inst" data-area="${area}" data-tab="${tab}" data-idx="${idx}">保存并生效</button>
+    </div>
+  </div>
+  </div>`;
+  gmOpenModal(html);
+  const saveBtn = document.querySelector('[data-gm="save-inst"]');
+  if (saveBtn) saveBtn.onclick = () => gmSaveInst(saveBtn.dataset.area, +saveBtn.dataset.tab, +saveBtn.dataset.idx);
+}
+function gmSaveInst(area, tab, idx) {
+  const arr = area === 'storage' ? state.storage : state.bag;
+  const it = arr[tab] && arr[tab][idx];
+  if (!it) return;
+  if (!it.stats) it.stats = {};
+  GM_SIX.forEach(([k]) => {
+    const el = document.getElementById('gm-i-s-' + k);
+    it.stats[k] = Math.max(0, Math.round(el ? parseFloat(el.value) || 0 : (it.stats[k] || 0)));
+  });
+  save(); closeModal(); renderAll(); toast('装备实例属性已更新，即时生效', 'ok');
 }
 function gmSaveGold() {
   if (!state.char) return;
@@ -5792,34 +7081,11 @@ function gmSaveGold() {
   state.char.gold = Math.max(0, Math.round(isFinite(v) ? v : 0));
   save(); renderAll(); toast('金币已更新，即时生效', 'ok');
 }
-function gmSaveCount(area, tab, idx) {
+function gmSaveTicket() {
   if (!state.char) return;
-  const arr = area === 'storage' ? state.storage : state.bag;
-  const it = arr[tab][idx]; if (!it) return;
-  const input = document.querySelector(`[data-count][data-area="${area}"][data-tab="${tab}"][data-idx="${idx}"]`);
-  let v = parseFloat(input ? input.value : (it.count || 1));
-  if (!isFinite(v)) v = 1;
-  const cap = it.maxStack || 1;
-  it.count = it.stack ? Math.max(1, Math.min(cap, Math.round(v))) : 1;
-  save(); renderAll(); toast('物品数量已更新', 'ok');
-}
-function gmDeleteInst(area, tab, idx) {
-  if (!state.char) return;
-  const arr = area === 'storage' ? state.storage : state.bag;
-  const it = arr[tab][idx]; if (!it) return;
-  openModal(null, `
-    <div class="gm-confirm">
-      <div class="gm-title-sm">删除物品</div>
-      <div class="gm-note">「${escapeHtml(it.name)}」将从${area==='storage'?'仓库':'背包'}移除，此操作不可恢复（不影响已穿戴的同类装备）。</div>
-      <div class="gm-actions">
-        <button class="btn btn-ghost" data-close>取消</button>
-        <button class="btn btn-primary gm-danger" data-gm="confirm-del-inst" data-area="${area}" data-tab="${tab}" data-idx="${idx}">确认删除</button>
-      </div>
-    </div>`);
-  document.querySelector('[data-gm="confirm-del-inst"]').onclick = () => {
-    arr[tab][idx] = null;
-    save(); closeModal(); renderAll(); toast('物品已删除', 'ok');
-  };
+  const v = parseFloat(document.getElementById('gm-ticket').value);
+  state.char.ticket = Math.max(0, Math.round(isFinite(v) ? v : 0));
+  save(); renderAll(); toast('点卡已更新，即时生效', 'ok');
 }
 
 function gmBindPanel() {
@@ -5827,6 +7093,9 @@ function gmBindPanel() {
   root.querySelectorAll('[data-gm="save-dg"]').forEach(b => b.onclick = () => gmSaveDg(+b.dataset.i));
   root.querySelectorAll('[data-kind]').forEach(el => { el.onchange = () => gmSaveKind(el.dataset.kind); });
   root.querySelectorAll('[data-gm="save-cfg"]').forEach(b => b.onclick = gmSaveCfg);
+  root.querySelectorAll('[data-gm="save-bgm"]').forEach(b => b.onclick = gmSaveBgm);
+  root.querySelectorAll('[data-gm="preview-bgm"]').forEach(b => b.onclick = () => gmPreviewBgm(b.dataset.key, b));
+  root.querySelectorAll('[data-gm="rename-bgm"]').forEach(b => b.onclick = () => gmBgmEnterRename(b.dataset.key, b));
   const fx = root.querySelector('[data-gm="preview-fx"]');
   if (fx) fx.onclick = () => { blessBurstFx(); toast('仅预览特效，未改变祝福状态', 'ok'); };
 }
@@ -5835,11 +7104,23 @@ function gmAction(action, key, btn) {
   if (action === 'toggle-note') { gmNoteOpen = !gmNoteOpen; renderGm(); return; }
   if (action === 'new') gmOpenEditor(null);
   else if (action === 'edit') gmOpenEditor(key);
+  else if (action === 'edit-wing') gmOpenWingEditor(key);
   else if (action === 'bag') gmGrant(key);
+  else if (action === 'wing-bag') gmGrantWing(key);
   else if (action === 'del') gmDelete(key);
+  else if (action === 'reset-one') gmResetOneActive();
+  else if (action === 'reset-wing') gmResetWingActive();
+  else if (action === 'reset-all') gmResetAllConfirm();
+  else if (action === 'icon-add') gmSaveIcon();
+  else if (action === 'icon-del') gmDeleteIcon(key);
+  else if (action === 'icon-toggle-add') { gmIconAddOpen = !gmIconAddOpen; renderGm(); }
+  else if (action === 'icon-page') { gmIconPage = +key || 1; renderGm(); }
+  else if (action === 'icon-prev') { gmIconPage = Math.max(1, gmIconPage - 1); renderGm(); }
+  else if (action === 'icon-next') { gmIconPage = Math.min(Math.max(1, Math.ceil(ITEM_ICONS.length / 6)), gmIconPage + 1); renderGm(); }
   else if (action === 'save-gold') gmSaveGold();
-  else if (action === 'save-count') gmSaveCount(btn.dataset.area, +btn.dataset.tab, +btn.dataset.idx);
-  else if (action === 'del-inst') gmDeleteInst(btn.dataset.area, +btn.dataset.tab, +btn.dataset.idx);
+  else if (action === 'save-ticket') gmSaveTicket();
+  else if (action === 'edit-inst') gmOpenInstEditor(btn.dataset.area, +btn.dataset.tab, +btn.dataset.idx);
+  else if (action === 'save-inst') gmSaveInst(btn.dataset.area, +btn.dataset.tab, +btn.dataset.idx);
 }
 
 /* ============================================================
@@ -5906,6 +7187,10 @@ function init() {
   goddessState();
   setInterval(goddessTick, 1000);
   setInterval(save, 5000);
+  // 移动端自动播放限制：首次手势后解锁并预热音效 / BGM 实例，之后点击才能出声
+  const _onSfxUnlock = () => { unlockSfx(); unlockBgm(); };
+  window.addEventListener('pointerdown', _onSfxUnlock, { passive: true });
+  window.addEventListener('click', _onSfxUnlock);
   /* 顶部横幅背景轮换：5 秒一切，1.2s 交叉淡入；原图由 CSS 背景保留原始渲染 */
   const tbBg = document.querySelector('.tb-bg');
   const topbar = document.querySelector('.topbar');
