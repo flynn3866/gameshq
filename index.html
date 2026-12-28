@@ -2486,6 +2486,92 @@ body.battle-open .bless-emblem{
 .gm-inst-placeholder{background:linear-gradient(180deg,#fafafb 0%,#f4f5f7 100%);}
 .gm-ph-inline{font-size:var(--fs-sub);color:var(--ink-3);line-height:1.6;}
 .gm-inst-empty{padding:26px;text-align:center;color:var(--ink-3);font-size:var(--fs-sub);}
+
+/* ================= 锻造 · 宝石镶嵌 / 拆卸 ================= */
+.fg-stage{
+  position:relative;display:flex;flex-direction:column;gap:13px;
+  border-radius:var(--r-md);padding:14px 12px 16px;
+  background:linear-gradient(180deg,#2b2125 0%,#211a1d 100%);
+  border:1px solid rgba(202,161,84,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 2px 10px rgba(0,0,0,.25),0 6px 18px rgba(30,18,22,.28);
+}
+/* 工作台弹窗：整块深色实底卡片，头部与工作台同处一块质感面板，不透出外层 */
+.modal-card.fg-modal{
+  background:linear-gradient(180deg,#2b2125 0%,#211a1d 100%);
+  border:1px solid rgba(202,161,84,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 2px 10px rgba(0,0,0,.25),0 6px 18px rgba(30,18,22,.28);
+  padding:14px 12px 16px;width:min(380px,92vw);
+}
+.modal-card.fg-modal .fg-stage{background:transparent;border:0;box-shadow:none;padding:0;gap:13px;}
+#forge-stage-mount{display:flex;flex-direction:column;gap:13px;}
+/* 选装备叠层：浮在工作台弹窗之上，层级高于工作台卡片 */
+.modal-card.fg-picker{z-index:70;}
+.fg-modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;padding:0 2px;}
+.fg-modal-head .mh-name{font-size:15px;font-weight:800;color:#f2e4c2;letter-spacing:.5px;}
+.fg-modal-head .mh-sub{font-size:10.5px;color:#b7a98f;margin-top:2px;}
+.fg-modal-close{width:30px;height:30px;border-radius:9px;border:1px solid rgba(202,161,84,.28);background:rgba(0,0,0,.3);color:#e8cf9a;font-size:14px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+.fg-modal-close:active{transform:scale(.93);}
+.fg-mode-tabs{display:flex;gap:6px;padding:4px;border-radius:11px;background:rgba(0,0,0,.28);border:1px solid rgba(202,161,84,.12);}
+.fg-mode-tab{flex:1;height:34px;border-radius:8px;background:transparent;border:1px solid transparent;color:#cdbfc4;font-size:12.5px;font-weight:700;letter-spacing:.3px;transition:all .15s;}
+.fg-mode-tab.active{background:linear-gradient(135deg,var(--brand),var(--brand-deep));color:#fff;border-color:rgba(124,47,58,.4);box-shadow:0 3px 10px rgba(124,47,58,.3);}
+.fg-main{display:flex;flex-direction:column;align-items:center;gap:9px;padding:4px 0 2px;}
+.fg-sec-title{font-size:11px;font-weight:800;letter-spacing:1px;color:#e8cf9a;text-align:center;}
+.fg-main-slot{position:relative;width:100%;max-width:128px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:13px 12px;border-radius:15px;
+  background:radial-gradient(circle at 50% 28%,#3c2e33,#241c1f 72%);
+  border:1px solid rgba(202,161,84,.35);
+  box-shadow:inset 0 2px 7px rgba(0,0,0,.5),inset 0 -1px 0 rgba(255,255,255,.06),0 5px 14px rgba(0,0,0,.32);}
+.fg-main-slot.filled{border-color:rgba(202,161,84,.55);}
+.fg-ms-plus{font-size:26px;font-weight:300;color:#8a7a66;line-height:1;}
+.fg-ms-tip{font-size:10px;color:#b7a98f;letter-spacing:.3px;}
+.fg-ms-icon{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));}
+.fg-ms-name{font-size:11px;font-weight:800;color:#f2e4c2;text-align:center;line-height:1.25;max-width:130px;}
+.fg-ms-part{font-size:9.5px;color:#b7a98f;letter-spacing:.3px;}
+.fg-section{display:flex;flex-direction:column;gap:8px;}
+.fg-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.fg-row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;}
+.fg-slot{position:relative;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;
+  background:linear-gradient(180deg,#34292d,#231c1f);
+  border:1px solid rgba(202,161,84,.22);
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,255,255,.05);
+  cursor:pointer;transition:transform .12s,border-color .15s,box-shadow .15s;}
+.fg-slot:active{transform:scale(.94);}
+.fg-slot img{width:72%;height:72%;object-fit:contain;pointer-events:none;}
+.fg-slot.empty{cursor:default;}
+.fg-slot.set{border-color:rgba(202,161,84,.45);box-shadow:inset 0 2px 5px rgba(0,0,0,.4),0 0 0 1px rgba(202,161,84,.12);}
+.fg-slot.pending{border-color:rgba(150,130,138,.35);}
+.fg-slot.pending img{filter:grayscale(.72) brightness(.6);}
+.fg-slot.sel-hammer{border-color:#3fbf6f;box-shadow:0 0 0 1px rgba(63,191,111,.5),0 0 14px rgba(63,191,111,.32),inset 0 2px 5px rgba(0,0,0,.4);}
+.fg-slot.sel-extract{border-color:var(--gold-bright);box-shadow:0 0 0 1px rgba(202,161,84,.5),0 0 14px rgba(202,161,84,.3),inset 0 2px 5px rgba(0,0,0,.4);}
+.fg-count{position:absolute;right:3px;bottom:2px;font-size:9px;font-weight:800;color:#f2e4c2;text-shadow:0 1px 2px #000;}
+.fg-badge{position:absolute;left:3px;bottom:2px;font-size:8.5px;font-weight:800;color:#e8cf9a;text-shadow:0 1px 2px #000;}
+.fg-pager{display:flex;align-items:center;gap:8px;justify-content:flex-end;min-height:24px;}
+.fg-arrow{width:26px;height:26px;border-radius:8px;border:1px solid rgba(202,161,84,.3);background:rgba(0,0,0,.25);color:#e8cf9a;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1;}
+.fg-arrow:disabled{opacity:.3;cursor:default;}
+.fg-page-num{font-size:10px;color:#b7a98f;font-variant-numeric:tabular-nums;min-width:34px;text-align:center;}
+.fg-info{display:flex;flex-direction:column;gap:9px;padding:11px 12px;border-radius:12px;background:rgba(0,0,0,.22);border:1px solid rgba(202,161,84,.16);}
+.fg-info-row{display:flex;gap:10px;}
+.fg-info-item{flex:1;display:flex;align-items:baseline;justify-content:space-between;gap:6px;}
+.fg-ii-k{font-size:11px;color:#cdbfc4;}
+.fg-ii-v{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;}
+.fg-ii-v.ok{color:#5fd68a;}
+.fg-ii-v.mid{color:#e8cf9a;}
+.fg-ii-v.low{color:#e07a7a;}
+.fg-ii-v.gold{color:#f2d488;}
+.fg-rate-track{height:6px;border-radius:99px;background:rgba(0,0,0,.4);overflow:hidden;}
+.fg-rate-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--gold-bright));}
+.fg-amulet{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:10px;border:1px dashed rgba(202,161,84,.3);background:rgba(202,161,84,.06);cursor:pointer;}
+.fg-amulet-check{width:18px;height:18px;border-radius:6px;border:1px solid rgba(202,161,84,.45);display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;flex:none;}
+.fg-amulet.on .fg-amulet-check{background:linear-gradient(135deg,var(--brand),var(--brand-deep));border-color:var(--brand);}
+.fg-amulet-txt{font-size:11.5px;font-weight:700;color:#f2e4c2;display:flex;flex-direction:column;gap:2px;}
+.fg-amulet-sub{font-size:9.5px;color:#b7a98f;font-weight:600;}
+.fg-act{display:block;width:100%;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#fff;font-size:14px;font-weight:800;letter-spacing:2px;text-align:center;box-shadow:0 6px 16px rgba(169,121,47,.32);}
+.fg-act:active{transform:scale(.98);}
+.fe-list{display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow-y:auto;}
+.fe-pick{display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(202,161,84,.18);cursor:pointer;}
+.fe-pick:active{background:rgba(255,255,255,.09);}
+.fe-pick img{width:42px;height:42px;object-fit:contain;flex:none;}
+.fe-pick-name{font-size:13px;font-weight:700;color:#f2e4c2;}
+.fe-pick-part{font-size:10.5px;color:#a99c88;margin-top:2px;}
 @media (max-width:400px){
   .gm-coin-grid{grid-template-columns:1fr;}
 }
@@ -4991,6 +5077,12 @@ function seedStaticItems() {
       listed: false, stats: {}, bonus: {}
     };
   });
+  /* 安全护符：镶嵌易破碎宝石（失败会连装备一起碎）时使用，保护装备不被摧毁 */
+  if (!BLUEPRINTS['amulet']) BLUEPRINTS['amulet'] = {
+    name: '安全护符', type: 'amulet', category: '安全护符', img: L + '安全护符.png', price: 50000,
+    stack: true, maxStack: 99, listed: false, stats: {}, bonus: {},
+    desc: '镶嵌专注宝石等易破碎宝石时使用，失败可保护装备不随宝石一同破碎。'
+  };
 }
 seedStaticItems();
 
@@ -5086,6 +5178,7 @@ function restoreDB() {
       CFG.wing.expStep = DEFAULT_CFG.wing.expStep;
       CFG.wing.expQuad = DEFAULT_CFG.wing.expQuad;
     }
+    if (d.cfg.forge) CFG.forge = Object.assign(dbClone(DEFAULT_CFG.forge), d.cfg.forge);
   }
   /* 翅膀升阶材料迁移：旧两段结构（own 碎片/羽毛 + base 火种）补齐为 碎片 / 专属羽毛 / 火种 三段 */
   const SHARD_BY_WING = { angel:'angelShard', flower:'flowerShard', naraku:'narakuShard', night:'nightShard', fire:'fireShard', moon:'moonShard' };
@@ -5577,11 +5670,251 @@ const FORGE_TABS = [
   { key:'refine',  name:'装备洗炼',       line:'洗去旧痕，重铸新韵，属性亦可焕然一新。', desc:'重洗装备的附加属性与特性，随机刷新六维加成与附加词条，洗炼结果可自由取舍。' },
   { key:'enhance', name:'装备强化',       line:'千锤百炼，神兵自可更上一层。', desc:'消耗材料与金币逐级强化装备，稳步提升基础属性；强化等级越高，加成越显著。' }
 ];
+/* ================= 锻造 · 宝石镶嵌 / 拆卸 ================= */
+function forgeBagAll() {
+  const out = [];
+  state.bag.forEach((t, tab) => t.forEach((it, idx) => { if (it) out.push({ it, tab, idx }); }));
+  return out;
+}
+function forgeEquipItem() {
+  if (!forgeEquip) return null;
+  if (forgeEquip.area === 'equip') return state.char.equip[forgeEquip.key] || null;
+  return (state.bag[forgeEquip.tab] && state.bag[forgeEquip.tab][forgeEquip.idx]) || null;
+}
+function forgeEquipList() {
+  const out = [];
+  forgeBagAll().forEach(x => { if (GM_GEMSLOT_TYPES.includes(x.it.type)) out.push({ area:'bag', tab:x.tab, idx:x.idx, item:x.it }); });
+  Object.entries(state.char.equip || {}).forEach(([key, it]) => { if (it && GM_GEMSLOT_TYPES.includes(it.type)) out.push({ area:'equip', key, item:it }); });
+  return out;
+}
+function forgeBagGems(equip) {
+  return forgeBagAll().filter(x => GM_GEM_TYPES.includes(x.it.type) && x.it.count > 0 && gemFitAllows(x.it, equip));
+}
+function forgeBagHammers() {
+  const type = forgeMode === 'extract' ? 'extract_hammer' : 'hammer';
+  return forgeBagAll().filter(x => x.it.type === type && x.it.count > 0);
+}
+function forgeHammerItem() {
+  if (!forgeHammer) return null;
+  const x = forgeBagAll().find(y => y.it.uid === forgeHammer);
+  return x ? x.it : null;
+}
+function forgeAmuletCount() {
+  return forgeBagAll().filter(x => x.it.type === 'amulet').reduce((s, x) => s + (x.it.count || 1), 0);
+}
+function fragileGem(gem) { return !!gem && (gem.stat === '伤害吸收' || gem.fragile === true); }
+function forgeGemLevelFactor(gem) {
+  const lv = +gem.level || 0;
+  if (gem.level === '海伦') return 1.6;
+  if (lv >= 8) return 2.2;
+  if (lv === 6) return 1.5;
+  if (lv === 5) return 1;
+  return 0.8;
+}
+function forgeSocketCost(gem) { return Math.round((CFG.forge.socketGold || 10000) * forgeGemLevelFactor(gem)); }
+function forgeRate() {
+  const f = CFG.forge, h = forgeHammerItem();
+  let base = forgeMode === 'extract' ? (f.extractBase || 0.35) : (f.socketBase || 0.4);
+  if (h && h.successRateBonus) base = Math.min(f.hammerCap || 0.5, base * h.successRateBonus);
+  return clamp(base, 0, 0.95);
+}
+function forgePageSlice(list, page) {
+  const size = FORGE_PAGE_SIZE, pages = Math.max(1, Math.ceil(list.length / size));
+  const cur = clamp(page, 0, pages - 1);
+  return { pages, cur, slice: list.slice(cur * size, cur * size + size) };
+}
+function forgePendingRefs() {
+  return forgePending.map(uid => { const x = forgeBagAll().find(y => y.it.uid === uid); return x ? x.it : null; }).filter(Boolean);
+}
+function forgeFirstPending() { return forgePendingRefs()[0] || null; }
+function forgeSlotBadge(g) { return g && g.value ? `+${g.value}` : ''; }
+
+function forgePagerHtml(pages, cur, kind) {
+  if (pages <= 1) return '';
+  return `<div class="fg-pager">
+    <button class="fg-arrow" data-fg="page" data-kind="${kind}" data-dir="-1" ${cur<=0?'disabled':''}>‹</button>
+    <span class="fg-page-num">${cur+1}/${pages}</span>
+    <button class="fg-arrow" data-fg="page" data-kind="${kind}" data-dir="1" ${cur>=pages-1?'disabled':''}>›</button>
+  </div>`;
+}
+
+function forgeMainSlotHtml() {
+  const eq = forgeEquipItem();
+  if (!eq) return `<div class="fg-main-slot" data-fg="pick-equip">
+    <div class="fg-ms-plus">+</div><div class="fg-ms-tip">点击选择要锻造的装备</div>
+  </div>`;
+  return `<div class="fg-main-slot filled" data-fg="pick-equip">
+    <img class="fg-ms-icon" src="${eq.img}" alt="">
+    <div class="fg-ms-name">${escapeHtml(eq.name)}</div>
+    <div class="fg-ms-part">${gmTypeLabel(eq.type)}</div>
+  </div>`;
+}
+
+/* 镶嵌页：已镶宝石（本色）+ 待镶宝石（灰色）合并在 6 槽 */
+function forgeMountedSlotsHtml() {
+  const eq = forgeEquipItem();
+  const slots = Array.isArray(eq && eq.gemSlots) ? eq.gemSlots.slice(0, 6) : [];
+  while (slots.length < 6) slots.push(null);
+  const pend = forgePendingRefs(); let pi = 0;
+  return slots.map((g, i) => {
+    if (g) return `<div class="fg-slot set" data-fg="mounted" data-i="${i}">
+      <img src="${g.img}" alt=""><span class="fg-badge">${forgeSlotBadge(g)}</span></div>`;
+    if (pi < pend.length) {
+      const pg = pend[pi++];
+      return `<div class="fg-slot pending" data-fg="pending" data-uid="${pg.uid}">
+        <img src="${pg.img}" alt=""><span class="fg-badge">${forgeSlotBadge(pg)}</span></div>`;
+    }
+    return `<div class="fg-slot empty"></div>`;
+  }).join('');
+}
+
+function forgeGemRowHtml() {
+  const eq = forgeEquipItem();
+  const list = eq ? forgeBagGems(eq) : [];
+  const { pages, cur, slice } = forgePageSlice(list, gemPage); gemPage = cur;
+  const cells = slice.map(x => {
+    const it = x.it, pending = forgePending.includes(it.uid);
+    return `<div class="fg-slot ${pending ? 'pending' : ''}" data-fg="gem" data-uid="${it.uid}">
+      <img src="${it.img}" alt=""><span class="fg-count">×${it.count}</span></div>`;
+  });
+  while (cells.length < FORGE_PAGE_SIZE) cells.push('<div class="fg-slot empty"></div>');
+  return forgePagerHtml(pages, cur, 'gem') + `<div class="fg-row">${cells.join('')}</div>`;
+}
+
+function forgeHammerRowHtml() {
+  const list = forgeBagHammers();
+  const { pages, cur, slice } = forgePageSlice(list, hammerPage); hammerPage = cur;
+  const cells = slice.map(x => {
+    const it = x.it, sel = forgeHammer === it.uid;
+    return `<div class="fg-slot ${sel ? 'sel-hammer' : ''}" data-fg="hammer" data-uid="${it.uid}">
+      <img src="${it.img}" alt=""><span class="fg-count">×${it.count}</span></div>`;
+  });
+  while (cells.length < FORGE_PAGE_SIZE) cells.push('<div class="fg-slot empty"></div>');
+  return forgePagerHtml(pages, cur, 'hammer') + `<div class="fg-row">${cells.join('')}</div>`;
+}
+
+function forgeInfoHtml() {
+  const eq = forgeEquipItem();
+  const pend = forgeFirstPending();
+  const rate = forgeRate();
+  const cost = forgeMode === 'extract' ? (CFG.forge.extractGold || 8000) : (pend ? forgeSocketCost(pend) : (CFG.forge.socketGold || 10000));
+  const fragile = !!(pend && fragileGem(pend));
+  const amuletN = forgeAmuletCount();
+  const ratePct = Math.round(rate * 100);
+  let amuletRow = '';
+  if (forgeMode === 'socket' && fragile) {
+    amuletRow = `<label class="fg-amulet ${forgeAmuletOn ? 'on' : ''}" data-fg="amulet">
+      <span class="fg-amulet-check">${forgeAmuletOn ? '✓' : ''}</span>
+      <span class="fg-amulet-txt">启用安全护符<span class="fg-amulet-sub">失败时保护装备不破碎（持有 ${amuletN}）</span></span>
+    </label>`;
+  }
+  return `<div class="fg-info">
+    <div class="fg-info-row">
+      <div class="fg-info-item"><span class="fg-ii-k">成功概率</span><span class="fg-ii-v ${ratePct>=40?'ok':ratePct>=25?'mid':'low'}">${ratePct}%</span></div>
+      <div class="fg-info-item"><span class="fg-ii-k">所需金币</span><span class="fg-ii-v gold">${fmtNum(cost)}</span></div>
+    </div>
+    <div class="fg-rate-track"><i style="width:${ratePct}%"></i></div>
+    ${amuletRow}
+  </div>`;
+}
+
+function forgeSocketPanelHtml() {
+  return `
+    <div class="fg-mode-tabs">
+      <button class="fg-mode-tab ${forgeMode==='socket'?'active':''}" data-fg="mode" data-mode="socket">宝石镶嵌</button>
+      <button class="fg-mode-tab ${forgeMode==='extract'?'active':''}" data-fg="mode" data-mode="extract">宝石拆卸</button>
+    </div>
+    <div class="fg-main">
+      <div class="fg-sec-title">需要镶嵌的道具</div>
+      ${forgeMainSlotHtml()}
+    </div>
+    <div class="fg-section">
+      <div class="fg-sec-head"><div class="fg-sec-title">镶嵌的宝石</div></div>
+      <div class="fg-row">${forgeMountedSlotsHtml()}</div>
+    </div>
+    <div class="fg-section">
+      <div class="fg-sec-head"><div class="fg-sec-title">可使用的宝石</div></div>
+      ${forgeGemRowHtml()}
+    </div>
+    <div class="fg-section">
+      <div class="fg-sec-head"><div class="fg-sec-title">镶嵌之锤</div></div>
+      ${forgeHammerRowHtml()}
+    </div>
+    ${forgeInfoHtml()}
+    <button class="fg-act" data-fg="action" data-act="socket">开始镶嵌</button>`;
+}
+
+function forgeExtractSlotsHtml() {
+  const eq = forgeEquipItem();
+  const slots = Array.isArray(eq && eq.gemSlots) ? eq.gemSlots.slice(0, 6) : [];
+  while (slots.length < 6) slots.push(null);
+  return slots.map((g, i) => {
+    if (!g) return `<div class="fg-slot empty"></div>`;
+    const sel = forgeExtractSel === i;
+    return `<div class="fg-slot ${sel ? 'sel-extract' : 'set'}" data-fg="extract-gem" data-i="${i}">
+      <img src="${g.img}" alt=""><span class="fg-badge">${forgeSlotBadge(g)}</span></div>`;
+  }).join('');
+}
+
+function forgeExtractPanelHtml() {
+  return `
+    <div class="fg-mode-tabs">
+      <button class="fg-mode-tab ${forgeMode==='socket'?'active':''}" data-fg="mode" data-mode="socket">宝石镶嵌</button>
+      <button class="fg-mode-tab ${forgeMode==='extract'?'active':''}" data-fg="mode" data-mode="extract">宝石拆卸</button>
+    </div>
+    <div class="fg-main">
+      <div class="fg-sec-title">需要拆卸的道具</div>
+      ${forgeMainSlotHtml()}
+    </div>
+    <div class="fg-section">
+      <div class="fg-sec-head"><div class="fg-sec-title">已镶嵌的宝石</div></div>
+      <div class="fg-row">${forgeExtractSlotsHtml()}</div>
+    </div>
+    <div class="fg-section fg-section-placeholder">
+      <div class="fg-sec-head"><div class="fg-sec-title">可使用的宝石</div></div>
+      <div class="fg-row">${Array.from({length:FORGE_PAGE_SIZE},()=>'<div class="fg-slot empty"></div>').join('')}</div>
+    </div>
+    <div class="fg-section">
+      <div class="fg-sec-head"><div class="fg-sec-title">拆卸之锤</div></div>
+      ${forgeHammerRowHtml()}
+    </div>
+    ${forgeInfoHtml()}
+    <button class="fg-act" data-fg="action" data-act="extract">开始拆卸</button>`;
+}
+
 function renderForge() {
   const page = document.getElementById('page-forge');
   if (!state.char) { page.innerHTML = '<div class="empty-tip">请先创建角色</div>'; return; }
   const cur = FORGE_TABS.find(t => t.key === forgeTab) || FORGE_TABS[0];
   const tabsHtml = FORGE_TABS.map(t => `<button class="qt-btn ${t.key===forgeTab?'active':''}" data-forge="${t.key}">${t.name}</button>`).join('');
+  let body;
+  if (forgeTab === 'socket') {
+    body = `<div class="card quest-main forge-entry">
+      <div class="qh-npc-col">
+        <div class="qh-npc"><img class="qh-npc-img" src="${L}nszf_1.png" alt="锻造师 拉提奥斯"></div>
+        <div class="qh-npc-sign">锻造师 · 拉提奥斯</div>
+      </div>
+      <div class="qh-panel">
+        <div class="qh-npc-name">宝石镶嵌 · 拆卸 <span class="qh-tag-mini">锻造</span></div>
+        <div class="qh-npc-line">「宝石之光，尽可灌注神兵；卸除亦可无损。」</div>
+        <div class="quest-desc">将宝石嵌入装备凹槽以提升属性，或拆卸已镶嵌的宝石；仅武器、防具、首饰可进行镶嵌。</div>
+        <div class="quest-actions">
+          <button class="btn btn-primary" data-fg="open-stage" data-mode="socket">宝石镶嵌</button>
+          <button class="btn btn-gold" data-fg="open-stage" data-mode="extract">宝石拆卸</button>
+        </div>
+      </div>
+    </div>`;
+  } else {
+    body = `<div class="card quest-main">
+      <div class="qh-panel">
+        <div class="qh-npc-name">${cur.name} <span class="qh-tag-mini">锻造</span></div>
+        <div class="qh-npc-line">「${cur.line}」</div>
+        <div class="quest-desc">${cur.desc}</div>
+        <div class="quest-cycle">功能筹备中，敬请期待</div>
+        <div class="quest-actions"><button class="btn btn-ghost" disabled>即将开放</button></div>
+      </div>
+    </div>`;
+  }
   page.innerHTML = `
     <div class="quest-hero">
       <img class="qh-bg" src="${L}world-boss_zf.png" alt="">
@@ -5593,22 +5926,213 @@ function renderForge() {
       </div>
     </div>
     <div class="quest-tabs">${tabsHtml}</div>
-    <div class="quest-list">
-      <div class="card quest-main">
-        <div class="qh-npc-col">
-          <div class="qh-npc"><img class="qh-npc-img" src="logos/nsbg5.png" alt="拉提奥斯 - 尼米亚"></div>
-          <div class="qh-npc-sign">拉提奥斯 - 尼米亚</div>
-        </div>
-        <div class="qh-panel">
-          <div class="qh-npc-name">${cur.name} <span class="qh-tag-mini">锻造</span></div>
-          <div class="qh-npc-line">「${cur.line}」</div>
-          <div class="quest-desc">${cur.desc}</div>
-          <div class="quest-cycle">功能筹备中，敬请期待</div>
-          <div class="quest-actions"><button class="btn btn-ghost" disabled>即将开放</button></div>
-        </div>
-      </div>
-    </div>`;
+    <div class="quest-list">${body}</div>`;
   page.querySelectorAll('[data-forge]').forEach(b => b.onclick = () => { forgeTab = b.dataset.forge; renderForge(); });
+  page.querySelectorAll('[data-fg]').forEach(el => el.onclick = () => forgeDispatch(el));
+  refreshTopGold();
+}
+
+function forgeStageHtml() {
+  return forgeMode === 'extract' ? forgeExtractPanelHtml() : forgeSocketPanelHtml();
+}
+function bindForgeStage() {
+  const mount = document.getElementById('forge-stage-mount');
+  if (!mount) return;
+  mount.querySelectorAll('[data-fg]').forEach(el => el.onclick = () => forgeDispatch(el));
+}
+function closeForgeStage() {
+  closeForgePicker();
+  closeModal();
+  forgeStageOpen = false;
+  renderForge();
+}
+function openForgeStage(mode) {
+  forgeMode = mode;
+  forgePending = []; forgeHammer = null; forgeAmuletOn = false; forgeExtractSel = null; gemPage = 0; hammerPage = 0;
+  const title = forgeMode === 'extract' ? '宝石拆卸' : '宝石镶嵌';
+  openModal(null, `
+    <div class="fg-modal-head">
+      <div><div class="mh-name" id="fg-modal-title">${title}</div><div class="mh-sub">选择装备与宝石，确认后执行操作</div></div>
+      <button class="fg-modal-close" data-fg="stage-close">✕</button>
+    </div>
+    <div id="forge-stage-mount">${forgeStageHtml()}</div>`);
+  modalCard.classList.add('fg-modal');
+  forgeStageOpen = true;
+  bindForgeStage();
+  const mask = document.getElementById('modal-mask');
+  if (mask) mask.onclick = closeForgeStage;
+  const closeBtn = modalCard.querySelector('[data-fg="stage-close"]');
+  if (closeBtn) closeBtn.onclick = closeForgeStage;
+}
+function refreshForgeStage() {
+  if (forgeStageOpen && modalCard) {
+    const mount = document.getElementById('forge-stage-mount');
+    if (mount) {
+      mount.innerHTML = forgeStageHtml(); bindForgeStage();
+      const title = modalCard.querySelector('#fg-modal-title');
+      if (title) title.textContent = forgeMode === 'extract' ? '宝石拆卸' : '宝石镶嵌';
+      refreshTopGold();
+      return;
+    }
+  }
+  renderForge();
+}
+
+function forgeDispatch(el) {
+  const act = el.dataset.fg;
+  if (act === 'open-stage') { openForgeStage(el.dataset.mode); return; }
+  if (act === 'mode') {
+    forgeMode = el.dataset.mode; forgePending = []; forgeHammer = null; forgeAmuletOn = false;
+    forgeExtractSel = null; gemPage = 0; hammerPage = 0; refreshForgeStage(); return;
+  }
+  if (act === 'pick-equip') { openForgeEquipPicker(); return; }
+  if (act === 'gem') { forgeAddPending(el.dataset.uid); return; }
+  if (act === 'pending') { forgePending = forgePending.filter(u => u !== el.dataset.uid); refreshForgeStage(); return; }
+  if (act === 'hammer') { forgeHammer = forgeHammer === el.dataset.uid ? null : el.dataset.uid; refreshForgeStage(); return; }
+  if (act === 'extract-gem') { forgeExtractSel = +el.dataset.i; refreshForgeStage(); return; }
+  if (act === 'page') { forgePage(+el.dataset.dir, el.dataset.kind); return; }
+  if (act === 'amulet') { forgeAmuletOn = !forgeAmuletOn; refreshForgeStage(); return; }
+  if (act === 'action') { el.dataset.act === 'extract' ? doForgeExtract() : doForgeSocket(); }
+}
+
+function closeForgePicker() {
+  if (forgePickerCard) { forgePickerCard.remove(); forgePickerCard = null; }
+  const mask = document.getElementById('modal-mask');
+  if (mask && forgeStageOpen) mask.onclick = closeForgeStage;
+}
+function openForgeEquipPicker() {
+  const list = forgeEquipList();
+  if (!list.length) { toast('背包与穿戴中暂无可镶嵌装备'); return; }
+  closeForgePicker();
+  const rows = list.map((x, i) => `
+    <div class="fe-pick" data-fe="${i}">
+      <img src="${x.item.img}" alt="">
+      <div class="fe-pick-info">
+        <div class="fe-pick-name">${escapeHtml(x.item.name)}</div>
+        <div class="fe-pick-part">${gmTypeLabel(x.item.type)}${x.area === 'equip' ? ' · 已穿戴' : ''}</div>
+      </div>
+    </div>`).join('');
+  const card = document.createElement('div');
+  card.className = 'modal-card theme-item fg-picker';
+  card.innerHTML = `
+    <div class="modal-head"><div class="mh-name">选择锻造装备</div><div class="mh-sub">仅武器、防具、首饰可镶嵌宝石</div></div>
+    <div class="modal-body"><div class="fe-list">${rows}</div></div>
+    <div class="modal-actions"><button class="btn btn-ghost" data-fe-cancel>取消</button></div>`;
+  document.body.appendChild(card);
+  forgePickerCard = card;
+  const mask = document.getElementById('modal-mask');
+  if (mask) mask.onclick = closeForgePicker;
+  card.querySelectorAll('[data-fe]').forEach(el => el.onclick = () => {
+    const x = list[+el.dataset.fe];
+    forgeEquip = x.area === 'equip' ? { area:'equip', key:x.key } : { area:'bag', tab:x.tab, idx:x.idx };
+    forgePending = []; forgeHammer = null; forgeAmuletOn = false; gemPage = 0; hammerPage = 0; forgeExtractSel = null;
+    closeForgePicker();
+    refreshForgeStage();
+  });
+  const cancelBtn = card.querySelector('[data-fe-cancel]');
+  if (cancelBtn) cancelBtn.onclick = closeForgePicker;
+}
+
+function forgeAddPending(uid) {
+  const eq = forgeEquipItem();
+  if (!eq) { toast('请先选择装备'); return; }
+  if (forgePending.includes(uid)) { forgePending = forgePending.filter(u => u !== uid); refreshForgeStage(); return; }
+  const mounted = Array.isArray(eq.gemSlots) ? eq.gemSlots.filter(Boolean).length : 0;
+  if (mounted + forgePending.length >= 6) { toast('凹槽位不足，一件装备最多镶嵌 6 颗宝石'); return; }
+  forgePending.push(uid); refreshForgeStage();
+}
+
+function forgePage(dir, kind) {
+  const list = kind === 'gem' ? forgeBagGems(forgeEquipItem()) : forgeBagHammers();
+  const pages = Math.max(1, Math.ceil(list.length / FORGE_PAGE_SIZE));
+  if (kind === 'gem') gemPage = clamp(gemPage + dir, 0, pages - 1);
+  else hammerPage = clamp(hammerPage + dir, 0, pages - 1);
+  refreshForgeStage();
+}
+
+function spendAmulet(n) {
+  for (let i = 0; i < n; i++) {
+    const x = forgeBagAll().find(y => y.it.type === 'amulet');
+    if (x) deductBagItem(x.it.uid); else break;
+  }
+}
+
+function removeForgeEquip() {
+  if (!forgeEquip) return;
+  if (forgeEquip.area === 'equip') { delete state.char.equip[forgeEquip.key]; afterEquip(); }
+  else { state.bag[forgeEquip.tab][forgeEquip.idx] = null; }
+  forgeEquip = null; forgePending = []; forgeHammer = null; forgeExtractSel = null;
+}
+
+function doForgeSocket() {
+  const eq = forgeEquipItem();
+  if (!eq) { toast('请先选择装备'); return; }
+  const gem = forgeFirstPending();
+  if (!gem) { toast('请先在「可使用的宝石」中选择要镶嵌的宝石'); return; }
+  if (!Array.isArray(eq.gemSlots)) eq.gemSlots = Array(6).fill(null);
+  const emptyIdx = eq.gemSlots.findIndex(g => !g);
+  if (emptyIdx < 0) { toast('该装备凹槽已满'); return; }
+  const cost = forgeSocketCost(gem);
+  if (state.char.gold < cost) { toast('金币不足'); return; }
+  let hammer = forgeHammerItem();
+  if (forgeHammer && !hammer) { forgeHammer = null; hammer = null; }
+  const fragile = fragileGem(gem);
+  if (fragile && forgeAmuletOn && forgeAmuletCount() < (CFG.forge.amuletCost || 1)) { toast('安全护符不足'); return; }
+  const success = Math.random() < forgeRate();
+  state.char.gold -= cost;
+  if (success) {
+    const copy = dbClone(gem); delete copy.count; delete copy.uid;
+    eq.gemSlots[emptyIdx] = copy;
+    deductBagItem(gem.uid);
+    if (hammer) deductBagItem(hammer.uid);
+    if (fragile && forgeAmuletOn) spendAmulet(CFG.forge.amuletCost || 1);
+    forgePending = forgePending.filter(u => u !== gem.uid);
+    toast(`镶嵌成功：${gem.name} 已嵌入装备`, 'ok');
+  } else {
+    deductBagItem(gem.uid); // 宝石损毁
+    if (hammer) deductBagItem(hammer.uid);
+    if (fragile) {
+      if (forgeAmuletOn) {
+        spendAmulet(CFG.forge.amuletCost || 1);
+        toast('镶嵌失败，安全护符护住了装备，宝石已损毁', 'bad');
+      } else {
+        removeForgeEquip();
+        toast('镶嵌失败，装备与宝石一同破碎', 'bad');
+      }
+    } else {
+      toast('镶嵌失败，宝石已损毁', 'bad');
+    }
+    const left = forgeBagAll().find(y => y.it.uid === gem.uid);
+    if (!left) forgePending = forgePending.filter(u => u !== gem.uid);
+  }
+  save(); refreshForgeStage();
+}
+
+function doForgeExtract() {
+  const eq = forgeEquipItem();
+  if (!eq) { toast('请先选择装备'); return; }
+  if (forgeExtractSel == null || !Array.isArray(eq.gemSlots) || !eq.gemSlots[forgeExtractSel]) { toast('请先选择要拆卸的宝石'); return; }
+  const gem = eq.gemSlots[forgeExtractSel];
+  const cost = CFG.forge.extractGold || 8000;
+  if (state.char.gold < cost) { toast('金币不足'); return; }
+  let hammer = forgeHammerItem();
+  if (forgeHammer && !hammer) { forgeHammer = null; hammer = null; }
+  const success = Math.random() < forgeRate();
+  state.char.gold -= cost;
+  if (success) {
+    const copy = dbClone(gem); copy.count = 1;
+    if (gem.stack) { copy.stack = true; copy.maxStack = 99; }
+    addToBag(copy);
+    eq.gemSlots[forgeExtractSel] = null;
+    if (hammer) deductBagItem(hammer.uid);
+    toast(`拆卸成功，${gem.name} 已收回背包`, 'ok');
+  } else {
+    eq.gemSlots[forgeExtractSel] = null; // 宝石破碎损毁
+    if (hammer) deductBagItem(hammer.uid);
+    toast('拆卸失败，宝石已损毁', 'bad');
+  }
+  forgeExtractSel = null;
+  save(); refreshForgeStage();
 }
 
 /* ---------------- 任务系统 · 声望商店 ---------------- */
@@ -5911,12 +6435,28 @@ function equipBonus() {
     b.critDmg += bo.critDmg || 0; b.critResist += bo.critResist || 0;
     b.ignoreDef += bo.ignoreDef || 0; b.trueDmg += bo.trueDmg || 0;
     b.dmgBoost += bo.dmgBoost || 0; b.dmgReduce += bo.dmgReduce || 0;
+    if (Array.isArray(it.gemSlots)) it.gemSlots.forEach(g => { if (!g) return; const gb = gemToStatBonus(g).bonus; for (const k in b) b[k] += gb[k] || 0; });
   });
   return b;
 }
+const GEM_STAT_MAP = { '力量':'str','敏捷':'agi','体质':'con','智力':'int','精神':'spi','幸运':'luck' };
+const GEM_BONUS_MAP = { '生命值':'maxHp','物理攻击':'patk','魔法攻击':'matk','物理防御':'pdef','魔法防御':'mdef','伤害吸收':'absorb' };
+/* 宝石 → 六维 / 附加属性映射：属性石按 stat 中文归类，元素石不提供数值（走元素链路） */
+function gemToStatBonus(gem) {
+  const out = { stats:{str:0,agi:0,con:0,int:0,spi:0,luck:0}, bonus:{maxHp:0,maxVitality:0,patk:0,pdef:0,mdef:0,matk:0,absorb:0,hit:0,dodge:0,critDmg:0,critResist:0,ignoreDef:0,trueDmg:0,dmgBoost:0,dmgReduce:0} };
+  if (!gem) return out;
+  const v = +gem.value || 0;
+  if (gem.stat === '所有属性') STAT_META.forEach(([k]) => out.stats[k] += v);
+  else if (GEM_STAT_MAP[gem.stat]) out.stats[GEM_STAT_MAP[gem.stat]] += v;
+  else if (GEM_BONUS_MAP[gem.stat]) out.bonus[GEM_BONUS_MAP[gem.stat]] += v;
+  return out;
+}
 function equipStats() {
   const e = { str:0, agi:0, con:0, int:0, spi:0, luck:0 };
-  equippedList().forEach(it => { const st = it.stats || {}; for (const k in e) e[k] += st[k] || 0; });
+  equippedList().forEach(it => {
+    const st = it.stats || {}; for (const k in e) e[k] += st[k] || 0;
+    if (Array.isArray(it.gemSlots)) it.gemSlots.forEach(g => { if (!g) return; const gb = gemToStatBonus(g).stats; for (const k in e) e[k] += gb[k] || 0; });
+  });
   return e;
 }
 /* 有效六维 = 基础点数 + 装备 + 翅膀 + 天神可转化 */
@@ -5980,6 +6520,15 @@ const DEFAULT_CFG = {
       fire:   { shard:{ key:'fireShard',    count:2 }, own:{ key:'dragonScaleFeather', count:2 }, base:{ key:'eternalFlame', count:1 } },
       moon:   { shard:{ key:'moonShard',    count:2 }, own:{ key:'elfFeather',      count:2 }, base:{ key:'eternalFlame', count:1 } }
     }
+  },
+  /* 锻造 · 宝石镶嵌 / 拆卸：成功率、金币花费、锤子加成上限、安全护符消耗（GM 可在配置页调整） */
+  forge: {
+    socketBase: 0.40,          // 镶嵌基础成功率（未使用锤子）
+    socketGold: 10000,         // 镶嵌金币花费基数（按宝石等级系数放大）
+    extractBase: 0.35,         // 拆卸基础成功率（未使用拆卸锤）
+    extractGold: 8000,          // 拆卸金币花费
+    hammerCap: 0.50,           // 锤子加成后成功率上限
+    amuletCost: 1              // 开启安全护符时每次镶嵌消耗的护符数量
   }
 };
 let CFG = JSON.parse(JSON.stringify(DEFAULT_CFG));
@@ -6699,6 +7248,7 @@ let modalCard = null;
 let battleShell = null;
 let modalScrollY = 0;
 let modalRemoveTimer = null;
+let modalBgBlock = null;
 
 const STAT_META = [['str','力量'],['agi','敏捷'],['con','体质'],['int','智力'],['spi','精神'],['luck','幸运']];
 const STONE_IMG = { str:'力量之石', agi:'敏捷之石', con:'体质之石', int:'智力之石', spi:'精神之石', luck:'幸运之石' };
@@ -7890,17 +8440,32 @@ function openModal(anchorEl, html) {
   // 所有弹窗统一在遮罩内水平垂直居中，不按点击槽位坐标定位，避免落点不一或被屏幕边缘裁切
   if (mask) { mask.style.display = 'flex'; mask.onclick = closeModal; }
   modalCard = card;
-  // 记录并保留背景滚动位置：body 是内容盒、html 才是实际滚动元素，两者一起锁才能彻底去掉背景残留滚动条；
+  // 记录并保留背景滚动位置：body 是内容盒、html 才是实际滚动元素，#app 是居中内容层，三者一起锁才能彻底去掉背景残留滚动条；
   // 卡片/遮罩均为 fixed 相对视口定位，锁 html 不会再把卡片顶出视口（见经验 modal-card-fixed-overflow-lock）
   modalScrollY = window.scrollY;
   document.body.style.overflow = 'hidden';
   document.documentElement.style.overflow = 'hidden';
+  const appEl = document.getElementById('app');
+  if (appEl) appEl.style.overflow = 'hidden';
+  // 兜底阻断背景手势穿透：卡片是遮罩的兄弟节点、不在遮罩内，遮罩上收到的 wheel/touchmove 都来自背景，preventDefault 不会挡住卡片内部滚动
+  if (mask) {
+    modalBgBlock = (e) => { e.preventDefault(); };
+    mask.addEventListener('wheel', modalBgBlock, { passive: false });
+    mask.addEventListener('touchmove', modalBgBlock, { passive: false });
+  }
   card.querySelectorAll('[data-close]').forEach(b => b.onclick = closeModal);
 }
 function releaseBackground() {
   document.body.style.overflow = '';
   document.documentElement.style.overflow = '';
+  const appEl = document.getElementById('app');
+  if (appEl) appEl.style.overflow = '';
   const mask = document.getElementById('modal-mask');
+  if (mask && modalBgBlock) {
+    mask.removeEventListener('wheel', modalBgBlock);
+    mask.removeEventListener('touchmove', modalBgBlock);
+    modalBgBlock = null;
+  }
   if (mask) mask.style.display = 'none';
 }
 function closeModal() {
@@ -7917,6 +8482,8 @@ function closeModal() {
     if (mask) mask.style.display = 'flex';
     document.body.style.overflow = 'hidden';
     document.documentElement.style.overflow = 'hidden';
+    const appElB = document.getElementById('app');
+    if (appElB) appElB.style.overflow = 'hidden';
   } else {
     releaseBackground();
     window.scrollTo(0, modalScrollY);
@@ -9339,6 +9906,17 @@ let godTab = 'formation', godSelUid = null, godUpUid = null, godAuto = false, go
 let wingTab = 'overview', wingSel = 'angel', wingGrowTab = 'level', wingAutoFeed = false;
 let questTab = 'list';
 let forgeTab = 'socket';
+/* 锻造 · 宝石镶嵌/拆卸 面板状态 */
+let forgeMode = 'socket';            // socket 镶嵌 / extract 拆卸
+let forgeEquip = null;                // 选中装备元数据 {area:'bag',tab,idx} | {area:'equip',key}
+let forgePending = [];                // 待镶宝石（背包实例 uid 列表，灰色态，未成功前常驻）
+let forgeHammer = null;              // 选中锤子 uid（镶嵌锤 / 拆卸锤，按模式区分）
+let forgeAmuletOn = false;            // 是否启用安全护符（仅易破碎宝石可见）
+let gemPage = 0, hammerPage = 0;     // 可用宝石 / 锤子翻页
+let forgeExtractSel = null;          // 拆卸：选中的已镶宝石槽位索引
+let forgeStageOpen = false;          // 工作台弹窗是否处于打开状态
+let forgePickerCard = null;           // 选装备叠层卡片（浮在工作台弹窗之上，不顶替工作台）
+const FORGE_PAGE_SIZE = 6;
 const GOD_ROSTER_PAGE_SIZE = 6;
 const GOD_STAT_LABEL = { str:'力量', agi:'敏捷', con:'体质', int:'智力', spi:'精神', luck:'幸运', hp:'生命', patk:'物攻', pdef:'物防', mdef:'魔防' };
 const GOD_STAT_SHOW = ['str','agi','con','int','spi','luck','hp','patk','pdef','mdef'];
@@ -10006,7 +10584,7 @@ function gmGroupOf(type){
   if (['stat_gem','attr_gem'].includes(type)) return 'gem';
   if (type === 'material') return 'material';
   if (['consumable','box'].includes(type)) return 'consume';
-  if (['hammer','extract_hammer'].includes(type)) return 'tool';
+  if (['hammer','extract_hammer','amulet'].includes(type)) return 'tool';
   return 'other';
 }
 function gmPageNums(pages, cur) {
@@ -10025,7 +10603,7 @@ const GM_TYPES = [
   ['weapon','武器'], ['helmet','头盔'], ['chest','胸甲'], ['gloves','护手'], ['leggings','护腿'], ['boots','护鞋'],
   ['necklace','项链'], ['ring','戒指'], ['bracelet','手镯'], ['cloak','披风'], ['pet','宠物'], ['wing','翅膀'],
   ['god_seal','神印'], ['god_rune','神符'], ['stat_gem','属性宝石'], ['hammer','镶嵌锤'], ['extract_hammer','拆卸锤'],
-  ['material','材料'], ['attr_gem','元素宝石'], ['consumable','消耗品'], ['box','宝箱']
+  ['amulet','安全护符'], ['material','材料'], ['attr_gem','元素宝石'], ['consumable','消耗品'], ['box','宝箱']
 ];
 const GM_SIX = [['str','力量'],['agi','敏捷'],['con','体质'],['int','智力'],['spi','精神'],['luck','幸运']];
 const GM_BONUS = [
@@ -11210,6 +11788,18 @@ function gmCfgPanel() {
       </div>
       <div class="gm-row-act"><button class="btn btn-primary btn-sm" data-gm="save-cfg">保存配置</button></div>
     </div>
+    <div class="gm-card">
+      <div class="gm-sec">锻造 · 宝石镶嵌 / 拆卸</div>
+      <div class="gm-grid-2">
+        <label class="gm-field"><span>镶嵌基础成功率（%）</span><input type="number" step="1" min="0" max="95" id="fg-socket-base" value="${Math.round((CFG.forge.socketBase || 0.4) * 100)}"></label>
+        <label class="gm-field"><span>拆卸基础成功率（%）</span><input type="number" step="1" min="0" max="95" id="fg-extract-base" value="${Math.round((CFG.forge.extractBase || 0.35) * 100)}"></label>
+        <label class="gm-field"><span>镶嵌金币基数</span><input type="number" step="1000" min="0" id="fg-socket-gold" value="${CFG.forge.socketGold || 10000}"></label>
+        <label class="gm-field"><span>拆卸金币花费</span><input type="number" step="1000" min="0" id="fg-extract-gold" value="${CFG.forge.extractGold || 8000}"></label>
+        <label class="gm-field"><span>锤子加成成功率上限（%）</span><input type="number" step="1" min="0" max="95" id="fg-hammer-cap" value="${Math.round((CFG.forge.hammerCap || 0.5) * 100)}"></label>
+        <label class="gm-field"><span>安全护符消耗（个/次）</span><input type="number" step="1" min="0" id="fg-amulet-cost" value="${CFG.forge.amuletCost || 1}"></label>
+      </div>
+      <div class="gm-row-act"><button class="btn btn-primary btn-sm" data-gm="save-cfg">保存配置</button></div>
+    </div>
     <div class="gm-note">以上配置保存后即时生效：下一次爆发 / 下一只怪物 / 下一次掉落即按新数值计算，无需重开页面。</div>
   </div>`;
 }
@@ -11220,6 +11810,12 @@ function gmSaveCfg() {
   CFG.goddessFxMs = Math.max(1, n('cfg-fx')) * 1000;
   CFG.mobExpMul = Math.max(0, n('cfg-exp'));
   CFG.mobGoldMul = Math.max(0, n('cfg-gold'));
+  CFG.forge.socketBase = clamp(n('fg-socket-base') / 100, 0, 0.95);
+  CFG.forge.extractBase = clamp(n('fg-extract-base') / 100, 0, 0.95);
+  CFG.forge.socketGold = Math.max(0, n('fg-socket-gold'));
+  CFG.forge.extractGold = Math.max(0, n('fg-extract-gold'));
+  CFG.forge.hammerCap = clamp(n('fg-hammer-cap') / 100, 0, 0.95);
+  CFG.forge.amuletCost = Math.max(0, Math.round(n('fg-amulet-cost')));
   save(); toast('配置已保存，即时生效', 'ok');
 }
 
