@@ -963,6 +963,24 @@ img{display:block;}
 .wg-btn-rank{background:rgba(122,92,214,.08);border:1px solid rgba(122,92,214,.42);color:#7a5cd6;}
 .wg-btn-rank:active{background:rgba(122,92,214,.16);}
 .wg-btn:disabled{opacity:.5;}
+/* 翅膀合成面板 */
+.wing-craft .wg-head{margin-bottom:10px;}
+.craft-desc{font-size:11px;color:var(--ink-2);line-height:1.6;margin-bottom:12px;}
+.craft-mats{display:flex;flex-direction:column;gap:9px;}
+.craft-mat{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid #eceef1;border-radius:10px;background:#f8f9fb;}
+.craft-mat.ok{border-color:rgba(55,153,111,.30);background:rgba(55,153,111,.06);}
+.craft-mat.bad{border-color:rgba(217,72,63,.28);background:rgba(217,72,63,.05);}
+.craft-mat-ico{width:38px;height:38px;flex:none;border-radius:9px;overflow:hidden;background:#fff;border:1px solid #eceef1;display:flex;align-items:center;justify-content:center;}
+.craft-mat-ico img{width:30px;height:30px;object-fit:contain;}
+.craft-mat-empty{font-size:14px;color:var(--ink-3);}
+.craft-mat-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.craft-mat-label{font-size:9.5px;font-weight:700;color:var(--ink-3);letter-spacing:.3px;}
+.craft-mat-name{font-size:12.5px;font-weight:700;color:var(--ink);}
+.craft-mat-num{font-size:12px;font-weight:800;letter-spacing:.3px;}
+.craft-mat.ok .craft-mat-num{color:var(--green);}
+.craft-mat.bad .craft-mat-num{color:var(--red);}
+.wing-bonus.craft-ready{color:var(--green);background:rgba(55,153,111,.10);}
+.wo-grid .wing-cell .wing-bonus.craft-ready{background:rgba(55,153,111,.22);color:#7fd6ad;}
 .w-cost{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;color:var(--ink-2);
   padding:8px 11px;margin-bottom:8px;border-radius:9px;background:#f8f9fb;border:1px solid #eceef1;}
 .w-cost-left{display:flex;align-items:center;gap:6px;}
@@ -1665,6 +1683,7 @@ body.battle-open .bless-emblem{
 .crit-num{display:block;margin-top:2px;}
 @keyframes critPop{0%{opacity:0;transform:translateX(-50%) translateY(10px) scale(.5)}25%{opacity:1;transform:translateX(-50%) translateY(0) scale(1.25)}45%{transform:translateX(-50%) translateY(-6px) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-70px) scale(1)}}
 .float-miss{color:#b9c0cc;font-size:14px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6);}
+.float-deflect{color:#9fc3d6;font-size:20px;-webkit-text-stroke:1px #2f3a44;text-shadow:0 1px 2px rgba(0,0,0,.7);}
 .float-heal{color:#7ed3a6;font-size:17px;text-shadow:0 2px 6px rgba(0,0,0,.7);}
 .float-gold{color:#f2d488;font-size:15px;font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.7),0 0 10px rgba(242,180,80,.4);}
 
@@ -2054,8 +2073,20 @@ body.battle-open .bless-emblem{
 .rb-label{font-size:12px;font-weight:700;color:var(--ink-2);}
 .rb-val{font-size:18px;font-weight:800;color:var(--purple);font-variant-numeric:tabular-nums;}
 .si-limit{font-size:10px;font-weight:700;color:var(--ink-3);text-align:center;}
-.si-buy.is-rep{background:linear-gradient(135deg,#9c7fe0,#7a5cd6);box-shadow:0 4px 10px rgba(122,92,214,.28);}
-.si-buy.is-rep .rep-coin{background:linear-gradient(135deg,#e6d9ff,#7a5cd6);}
+/* 声望商店：卡片对齐与质感强化（作用域限定 rep-item，不影响金币/点卡商城） */
+.rep-item{background:linear-gradient(165deg,#ffffff 0%,#f7f4fc 100%);border-color:#e4ddf4;box-shadow:0 3px 10px rgba(122,92,214,.10),inset 0 1px 0 rgba(255,255,255,.9);gap:4px;padding:12px 10px 11px;}
+.rep-item .si-ico{width:54px;height:54px;background:radial-gradient(120% 120% at 30% 22%,#ffffff 0%,#ece7f8 60%,#e2dbf2 100%);border-color:#ddd3f5;box-shadow:inset 0 1px 2px rgba(35,37,42,.06);}
+.rep-item .si-name{margin-top:1px;}
+.rep-item .si-sub{min-height:0;font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+.rep-item .si-limit{min-height:0;margin-top:1px;font-size:10px;color:var(--ink-3);white-space:nowrap;}
+.rep-item .si-buy{margin-top:auto;height:34px;border-radius:10px;border:1px solid rgba(106,73,201,.5);background:linear-gradient(135deg,#8b6bd8 0%,#6a49c9 100%);box-shadow:0 4px 12px rgba(122,92,214,.30),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(60,30,120,.18);letter-spacing:.4px;position:relative;overflow:hidden;}
+.rep-item .si-buy::before{content:'';position:absolute;left:0;right:0;top:0;height:52%;background:linear-gradient(180deg,rgba(255,255,255,.20),transparent);pointer-events:none;}
+.rep-item .si-buy .rep-coin{width:12px;height:12px;background:radial-gradient(circle at 32% 28%,#f3ecff 0%,#b79bf0 45%,#6a49c9 100%);box-shadow:inset 0 1px 2px rgba(255,255,255,.7),0 1px 3px rgba(60,30,120,.35);}
+.rep-item .si-buy.is-poor{border-color:rgba(160,70,70,.4);background:linear-gradient(135deg,#b05656,#8c3b3b);box-shadow:0 4px 12px rgba(140,59,59,.28),inset 0 1px 0 rgba(255,255,255,.22);}
+.rep-balance{background:linear-gradient(135deg,rgba(122,92,214,.14),rgba(202,161,84,.12));border-color:rgba(122,92,214,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 8px rgba(122,92,214,.10);}
+.rb-label{display:inline-flex;align-items:center;gap:7px;}
+.rb-label::before{content:'';width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#f3ecff,#6a49c9);box-shadow:0 0 6px rgba(122,92,214,.6);}
+.rb-val{letter-spacing:.5px;}
 .rep-coin{width:13px;height:13px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:9px;color:#fff;}
 
 /* 卡片品质分层 */
@@ -2260,10 +2291,18 @@ body.battle-open .bless-emblem{
 .gm-field-min{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--ink-3);white-space:nowrap;}
 .gm-field-min input{width:50px;height:32px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:#fcfcfd;color:var(--ink);padding:0 8px;font-size:12px;outline:none;}
 .gm-field-min input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(124,47,58,.12);}
-.gm-wing-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);}
-.gwr-name{flex:1;font-size:12.5px;font-weight:700;color:var(--ink);min-width:84px;}
-.gwr-fields{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
-.gwr-fields select{height:32px;border:1px solid var(--line-strong);border-radius:var(--r-sm);background:#fcfcfd;color:var(--ink);padding:0 8px;font-size:12px;outline:none;max-width:150px;}
+.gm-wing-card{padding:12px 12px 10px;border:1px solid var(--line);border-radius:var(--r-md);background:linear-gradient(180deg,#ffffff 0%,#f7f8fa 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9);}
+.gm-wing-card + .gm-wing-card{margin-top:10px;}
+.gwc-head{font-size:12.5px;font-weight:800;color:var(--ink);margin-bottom:10px;display:flex;align-items:center;gap:7px;}
+.gwc-head::before{content:'';width:3px;height:12px;border-radius:1px;background:linear-gradient(180deg,var(--brand),var(--gold-bright));}
+.gwc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.gwc-field{display:flex;flex-direction:column;gap:5px;font-size:var(--fs-sub);color:var(--ink-2);min-width:0;}
+.gwc-field>span{letter-spacing:.3px;font-weight:600;}
+.gwc-field select,.gwc-field input,.gwc-fixed{width:100%;height:38px;border:1px solid var(--line-strong);border-radius:var(--r-md);background:#fcfcfd;color:var(--ink);padding:0 10px;font-size:var(--fs-body);outline:none;box-sizing:border-box;}
+.gwc-field select{appearance:none;-webkit-appearance:none;padding-right:28px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%239aa1ac' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:right 11px center;background-size:10px 6px;cursor:pointer;}
+.gwc-field select:focus,.gwc-field input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(124,47,58,.12);}
+.gwc-fixed{display:flex;align-items:center;color:var(--ink-2);background:#f4f5f7;}
+.gwc-qty{height:34px;}
 .gm-exp-table{margin-top:10px;}
 .gwt{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
 .gwt-row{display:flex;flex-direction:column;gap:3px;padding:9px 10px;border:1px solid var(--line);border-radius:var(--r-md);background:linear-gradient(180deg,#fff,#f7f8fa);font-size:10.5px;color:var(--ink-2);}
@@ -2398,7 +2437,7 @@ body.battle-open .bless-emblem{
   .gm-row{flex-direction:column;align-items:stretch;}
   .gm-row-act{justify-content:flex-start;}
   .gwt{grid-template-columns:repeat(2,1fr);}
-  .gm-wing-row{flex-direction:column;align-items:flex-start;gap:8px;}
+  .gwc-grid{grid-template-columns:1fr;gap:12px;}
 }
 /* GM 顶部醒目生效说明（酒红） */
 .gm-alert{display:flex;gap:9px;align-items:flex-start;background:linear-gradient(180deg,rgba(124,47,58,.09) 0%,rgba(124,47,58,.05) 100%);border:1px solid rgba(124,47,58,.28);border-left:3px solid var(--brand);border-radius:var(--r-md);padding:11px 13px;margin-top:10px;}
@@ -2484,8 +2523,8 @@ const STORAGE_PER_TAB = STORAGE_COLS * STORAGE_ROWS;
 
 const JOBS = {
   fighter: { key:'fighter', name:'斗士', desc:'近战勇武，力量体质见长，冲锋陷阵坚不可摧' },
-  wizard:  { key:'wizard',  name:'巫师', desc:'智慧奥术，智力主魔法攻击，精神主魔法防御' },
-  hunter:  { key:'hunter',  name:'猎人', desc:'灵动射术，敏捷决定物攻与射击，先发制人' }
+  wizard:  { key:'wizard',  name:'巫师', desc:'智慧奥术，智力主魔法攻击，精神体质主魔法防御' },
+  hunter:  { key:'hunter',  name:'猎人', desc:'灵动射术，敏捷提升命中与闪避，先发制人' }
 };
 /* 各职业主属性：升级时系统自动 +1，不占用自由属性点 */
 const JOB_MAIN_STAT = { fighter:'str', wizard:'int', hunter:'agi' };
@@ -2522,99 +2561,2236 @@ const WINGS = [
   { key:'moon',   name:'曦月神翼', img:L+'曦月神翼.png', openImg:L+'曦月神翼_zk_t.png', aura:'rgba(240,180,200,.30)', base:80, equipLevel:1, feature:'「曦月神辉」月华眷顾，六翼之巅，初始附加最为丰厚。' }
 ];
 const BLUEPRINTS = {
-  /* ---- 史诗 奥格顿套装（橙色光影） ---- */
-  epicHelmet: { name:'史诗 奥格顿头盔', type:'helmet', img:L+'史诗 奥格顿头盔.png', category:'头盔', equipLevel:55, price:18888888, glow:'epic',
-    stats:{str:5, agi:0, con:5, int:0, spi:0, luck:0}, bonus:{maxHp:500, pdef:25, mdef:12}, gemSlots:Array(6).fill(null) },
-  epicChest: { name:'史诗 奥格顿胸甲', type:'chest', img:L+'史诗 奥格顿胸甲.png', category:'胸甲', equipLevel:59, price:18888888, glow:'epic',
-    stats:{str:5, agi:4, con:9, int:0, spi:0, luck:0}, bonus:{maxHp:750, pdef:38, mdef:18}, gemSlots:Array(6).fill(null) },
-  epicGloves: { name:'史诗 奥格顿护手', type:'gloves', img:L+'史诗 奥格顿护手.png', category:'护手', equipLevel:57, price:18888888, glow:'epic',
-    stats:{str:9, agi:0, con:9, int:0, spi:0, luck:0}, bonus:{maxHp:300, pdef:18, mdef:8}, gemSlots:Array(6).fill(null) },
-  epicLeggings: { name:'史诗 奥格顿护腿', type:'leggings', img:L+'史诗 奥格顿护腿.png', category:'护腿', equipLevel:56, price:18888888, glow:'epic',
-    stats:{str:9, agi:9, con:0, int:0, spi:0, luck:0}, bonus:{maxHp:600, pdef:28, mdef:14}, gemSlots:Array(6).fill(null) },
-  epicBoots: { name:'史诗 奥格顿长鞋', type:'boots', img:L+'史诗 奥格顿长鞋.png', category:'护鞋', equipLevel:55, price:18888888, glow:'epic',
-    stats:{str:0, agi:9, con:9, int:0, spi:0, luck:0}, bonus:{maxHp:400, pdef:20, mdef:10}, gemSlots:Array(6).fill(null) },
-  epicWings: { name:'魔翼', type:'weapon', img:L+'魔翼.png', category:'武器', equipLevel:59, price:18888888, glow:'epic', attackSpeed:'最快',
-    stats:{str:48, agi:0, con:0, int:0, spi:0, luck:0}, bonus:{patk:168}, gemSlots:Array(5).fill(null) },
-
-  /* ---- 首饰 ---- */
-  domNecklace: { name:'魔灵统御项链', type:'necklace', img:L+'项链.png', category:'项链', equipLevel:57, price:18888888, glow:'epic',
-    stats:{str:9, agi:9, con:9, int:9, spi:9, luck:9}, bonus:{}, gemSlots:Array(6).fill(null) },
-  domRing: { name:'魔灵统御戒指', type:'ring', img:L+'戒指.png', category:'戒指', equipLevel:58, price:16888888, glow:'epic',
-    stats:{str:6, agi:6, con:6, int:6, spi:6, luck:6}, bonus:{}, gemSlots:Array(6).fill(null) },
-  domBracelet: { name:'魔灵统御手镯', type:'bracelet', img:L+'手镯.png', category:'手镯', equipLevel:59, price:13888888, glow:'epic',
-    stats:{str:5, agi:5, con:5, int:5, spi:5, luck:5}, bonus:{}, gemSlots:Array(6).fill(null) },
-
-  /* ---- 神级 天神首饰（项链 / 戒指×2 / 手镯×2） ---- */
-  godNecklace: { name:'天神项链', type:'necklace', img:L+'天神项链.png', category:'项链', equipLevel:80, price:88888888, glow:'god',
-    stats:{str:90, agi:90, con:90, int:90, spi:90, luck:90}, bonus:{maxHp:900, maxVitality:900}, gemSlots:Array(6).fill(null) },
-  godRing1: { name:'天神戒指', type:'ring', img:L+'天神戒指.png', category:'戒指', equipLevel:80, price:88888888, glow:'god',
-    stats:{str:60, agi:60, con:60, int:60, spi:60, luck:60}, bonus:{maxHp:600, maxVitality:600}, gemSlots:Array(6).fill(null) },
-  godRing2: { name:'天神戒指', type:'ring', img:L+'天神戒指.png', category:'戒指', equipLevel:80, price:88888888, glow:'god',
-    stats:{str:60, agi:60, con:60, int:60, spi:60, luck:60}, bonus:{maxHp:600, maxVitality:600}, gemSlots:Array(6).fill(null) },
-  godBracelet1: { name:'天神手镯', type:'bracelet', img:L+'天神手镯.png', category:'手镯', equipLevel:80, price:88888888, glow:'god',
-    stats:{str:50, agi:50, con:50, int:50, spi:50, luck:50}, bonus:{maxHp:500, maxVitality:500}, gemSlots:Array(6).fill(null) },
-  godBracelet2: { name:'天神手镯', type:'bracelet', img:L+'天神手镯.png', category:'手镯', equipLevel:80, price:88888888, glow:'god',
-    stats:{str:50, agi:50, con:50, int:50, spi:50, luck:50}, bonus:{maxHp:500, maxVitality:500}, gemSlots:Array(6).fill(null) },
-
-  /* ---- 宠物（不可堆叠，穿戴至宠物凹槽） ---- */
-  petLinyin: { name:'宠物：凛音乐手', type:'pet', img:L+'pet_linyin.png', category:'宠物', equipLevel:1, glow:'god',
-    stats:{str:20, agi:20, con:20, int:20, spi:20, luck:20}, bonus:{critDmg:0.20} },
-
-  /* ---- 神级 奥格顿套装（紫色光影，图标与史诗相同） ---- */
-  godHelmet: { name:'神级 奥格顿头盔', type:'helmet', img:L+'史诗 奥格顿头盔.png', category:'头盔', equipLevel:80, price:88888888, glow:'god',
-    stats:{str:9, agi:2, con:9, int:0, spi:0, luck:2}, bonus:{maxHp:1200, pdef:42, mdef:22}, gemSlots:Array(6).fill(null) },
-  godChest: { name:'神级 奥格顿胸甲', type:'chest', img:L+'史诗 奥格顿胸甲.png', category:'胸甲', equipLevel:80, price:88888888, glow:'god',
-    stats:{str:9, agi:7, con:15, int:0, spi:0, luck:2}, bonus:{maxHp:1800, pdef:62, mdef:32}, gemSlots:Array(6).fill(null) },
-  godGloves: { name:'神级 奥格顿护手', type:'gloves', img:L+'史诗 奥格顿护手.png', category:'护手', equipLevel:80, price:88888888, glow:'god',
-    stats:{str:15, agi:2, con:15, int:0, spi:0, luck:2}, bonus:{maxHp:720, pdef:30, mdef:15}, gemSlots:Array(6).fill(null) },
-  godLeggings: { name:'神级 奥格顿护腿', type:'leggings', img:L+'史诗 奥格顿护腿.png', category:'护腿', equipLevel:80, price:88888888, glow:'god',
-    stats:{str:15, agi:15, con:2, int:0, spi:0, luck:2}, bonus:{maxHp:1450, pdef:46, mdef:24}, gemSlots:Array(6).fill(null) },
-  godBoots: { name:'神级 奥格顿长鞋', type:'boots', img:L+'史诗 奥格顿长鞋.png', category:'护鞋', equipLevel:80, price:88888888, glow:'god',
-    stats:{str:2, agi:15, con:15, int:0, spi:0, luck:2}, bonus:{maxHp:950, pdef:34, mdef:18}, gemSlots:Array(6).fill(null) },
-  godWings: { name:'神级 魔翼', type:'weapon', img:L+'魔翼.png', category:'武器', equipLevel:80, price:88888888, glow:'god', attackSpeed:'最快',
-    stats:{str:78, agi:0, con:0, int:0, spi:0, luck:0}, bonus:{patk:280}, gemSlots:Array(5).fill(null) },
-
-  /* ---- 天神神印 / 神符（珍藏，入背包） ---- */
-  sealFavor: { name:'神印-战神的青睐', type:'god_seal', img:L+'神印-战神的青睐.png', price:99999999, full:{str:130, con:149, int:124, spi:114, agi:126, luck:122, hp:14810, vit:1610, patk:644, pdef:6, mdef:2} },
-  sealAdam: { name:'神印-亚当骸骨', type:'god_seal', img:L+'神印-亚当骸骨.png', price:99999999, full:{str:226, con:169, int:76, spi:76, agi:76, luck:133, hp:11379, vit:359, patk:655, pdef:68, mdef:0} },
-  sealRam: { name:'神印-墨丘利公羊', type:'god_seal', img:L+'神印-墨丘利公羊.png', price:99999999, full:{str:76, con:169, int:76, spi:76, agi:226, luck:133, hp:15349, vit:1684, patk:599, pdef:0, mdef:0} },
-  runePower: { name:'神符-战神之力', type:'god_rune', img:L+'神符-战神之力.png', price:99999999, full:{str:94, con:108, int:90, spi:82, agi:91, luck:87, hp:11212, vit:1195, patk:483, pdef:5, mdef:2} },
-  sealOracle: { name:'神印-全知之神谕', type:'god_seal', img:L+'神印-全知之神谕.png', price:99999999, full:{str:124, con:160, int:124, spi:114, agi:122, luck:122, hp:14846, vit:1562, patk:644, pdef:7, mdef:1} },
-  sealPraise: { name:'神印-众神的礼赞', type:'god_seal', img:L+'神印-众神的礼赞.png', price:99999999, full:{str:131, con:149, int:124, spi:114, agi:122, luck:125, hp:14810, vit:1574, patk:644, pdef:6, mdef:2} },
-  runeTrust: { name:'神符-众神的寄托', type:'god_rune', img:L+'神符-众神的寄托.png', price:99999999, full:{str:94, con:108, int:90, spi:82, agi:87, luck:90, hp:11212, vit:1195, patk:483, pdef:5, mdef:2} },
-
-  /* ---- 材料 & 宝石（可堆叠） ---- */
-  runeFragment: { name:'神符神力碎片', type:'material', img:L+'神符神力碎片.png', stack:true, maxStack:99, price:5000, repShop:true, repPrice:360, repLimitMonth:10, desc:'声望商店兑换，每月限购 10 个' },
-  sealFragment: { name:'神印神力碎片', type:'material', img:L+'神印神力碎片.png', stack:true, maxStack:99, price:5000 },
-  earthGem: { name:'大地祝福宝石', type:'attr_gem', category:'元素宝石', img:L+'大地祝福宝石.png', stack:true, maxStack:99, price:30000, attribute:'土属性' },
-  fireGem: { name:'火焰祝福宝石', type:'attr_gem', category:'元素宝石', img:L+'火焰祝福宝石.png', stack:true, maxStack:99, price:30000, attribute:'火属性' },
-  waterGem: { name:'流水祝福宝石', type:'attr_gem', category:'元素宝石', img:L+'流水祝福宝石.png', stack:true, maxStack:99, price:30000, attribute:'水属性' },
-  windGem: { name:'清风祝福宝石', type:'attr_gem', category:'元素宝石', img:L+'清风祝福宝石.png', stack:true, maxStack:99, price:30000, attribute:'风属性' },
-  godPowerFragment: { name:'神力碎片', type:'material', img:L+'神力碎片.png', stack:true, maxStack:99, price:2000 },
-  godCrystal: { name:'神力结晶', type:'material', img:L+'神力结晶.png', stack:true, maxStack:99, price:20000 },
-
-  /* ---- 声望商店 · 翅膀升阶材料 ---- */
-  excellentFeather: { name:'卓越之羽', type:'material', img:L+'卓越之羽.png', stack:true, maxStack:99, price:0, repShop:true, repPrice:150,
-    wingMat:'night', desc:'暗夜溯影升阶主材料' },
-  eternalFlame: { name:'常燃火种', type:'material', img:L+'常燃火种.png', stack:true, maxStack:99, price:0, repShop:true, repPrice:1200,
-    wingMat:'base', desc:'所有翅膀升阶的必需基础材料' },
-  phoenixFeather: { name:'凤凰之羽', type:'material', img:L+'凤凰之羽.png', stack:true, maxStack:99, price:0, repShop:true, repPrice:150,
-    wingMat:'angel,naraku', desc:'天使之翼 / 奈落之翼进阶材料' },
-  dragonScaleFeather: { name:'龙鳞之羽', type:'material', img:L+'龙鳞之羽.png', stack:true, maxStack:99, price:0, repShop:true, repPrice:150,
-    wingMat:'fire', desc:'火龙之翼升阶材料' },
-  elfFeather: { name:'精灵之羽', type:'material', img:L+'精灵之羽.png', stack:true, maxStack:99, price:0, repShop:true, repPrice:150,
-    wingMat:'flower,moon', desc:'花神之翼 / 曦月神翼升阶材料' },
-  /* ---- 声望商店 · 翅膀升级经验材料 ---- */
-  phoenixGiftL: { name:'凤凰精品[大]', type:'material', img:L+'凤凰精品[大].png', stack:true, maxStack:99, price:0, repShop:true, repPrice:20,
-    wingExp:500, desc:'使用后为指定翅膀注入 500 点升级经验' },
-  soulCore: { name:'灵魂核心', type:'material', img:L+'灵魂核心.png', stack:true, maxStack:99, price:0, questItem:'resource',
-    desc:'资源任务委托物品；仅在已接受资源任务后才会于副本掉落' },
-
-  /* ---- 消耗品 ---- */
-  potionHoly: { name:'神圣药水', type:'consumable', img:L+'神圣药水.png', stack:true, maxStack:99, price:5000, listed:true, heal:3000, desc:'立即恢复 3000 生命' },
-  potionAll: { name:'全能药水', type:'consumable', img:L+'全能药水.png', stack:true, maxStack:99, price:12000, listed:true, heal:99999, desc:'完全恢复生命' },
-  gemBox: { name:'祝福宝石箱', type:'box', img:L+'祝福宝石箱.png', stack:true, maxStack:50, price:88000, listed:true, desc:'开启可得随机祝福宝石' },
-  legendBox: { name:'传说宝箱', type:'box', img:L+'传说宝箱.png', stack:true, maxStack:50, price:188000, listed:true, desc:'开启可得稀有装备' }
+  "epicHelmet": {
+    "name": "史诗 奥格顿头盔",
+    "type": "helmet",
+    "img": "logos/史诗 奥格顿头盔.png",
+    "category": "头盔",
+    "equipLevel": 55,
+    "price": 18888888,
+    "glow": "epic",
+    "stats": {
+      "str": 5,
+      "agi": 0,
+      "con": 5,
+      "int": 0,
+      "spi": 0,
+      "luck": 0
+    },
+    "bonus": {
+      "patk": 0,
+      "pdef": 25,
+      "mdef": 12,
+      "matk": 0,
+      "maxHp": 500,
+      "absorb": 0,
+      "hit": 0,
+      "dodge": 0,
+      "critDmg": 0,
+      "critResist": 0,
+      "ignoreDef": 0,
+      "trueDmg": 0,
+      "dmgBoost": 0,
+      "dmgReduce": 0
+    },
+    "gemSlots": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 200000,
+    "stack": false,
+    "maxStack": 1,
+    "deleted": false
+  },
+  "epicChest": {
+    "name": "史诗 奥格顿胸甲",
+    "type": "chest",
+    "img": "logos/史诗 奥格顿胸甲.png",
+    "category": "胸甲",
+    "equipLevel": 59,
+    "price": 18888888,
+    "glow": "epic",
+    "stats": {
+      "str": 5,
+      "agi": 4,
+      "con": 9,
+      "int": 0,
+      "spi": 0,
+      "luck": 0
+    },
+    "bonus": {
+      "patk": 0,
+      "pdef": 38,
+      "mdef": 18,
+      "matk": 0,
+      "maxHp": 750,
+      "absorb": 0,
+      "hit": 0,
+      "dodge": 0,
+      "critDmg": 0,
+      "critResist": 0,
+      "ignoreDef": 0,
+      "trueDmg": 0,
+      "dmgBoost": 0,
+      "dmgReduce": 0
+    },
+    "gemSlots": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 200000,
+    "stack": false,
+    "maxStack": 1,
+    "deleted": false
+  },
+  "epicGloves": {
+    "name": "史诗 奥格顿护手",
+    "type": "gloves",
+    "img": "logos/史诗 奥格顿护手.png",
+    "category": "护手",
+    "equipLevel": 57,
+    "price": 18888888,
+    "glow": "epic",
+    "stats": {
+      "str": 9,
+      "agi": 0,
+      "con": 9,
+      "int": 0,
+      "spi": 0,
+      "luck": 0
+    },
+    "bonus": {
+      "patk": 0,
+      "pdef": 18,
+      "mdef": 8,
+      "matk": 0,
+      "maxHp": 300,
+      "absorb": 0,
+      "hit": 0,
+      "dodge": 0,
+      "critDmg": 0,
+      "critResist": 0,
+      "ignoreDef": 0,
+      "trueDmg": 0,
+      "dmgBoost": 0,
+      "dmgReduce": 0
+    },
+    "gemSlots": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 200000,
+    "stack": false,
+    "maxStack": 1,
+    "deleted": false
+  },
+  "epicLeggings": {
+    "name": "史诗 奥格顿护腿",
+    "type": "leggings",
+    "img": "logos/史诗 奥格顿护腿.png",
+    "category": "护腿",
+    "equipLevel": 56,
+    "price": 18888888,
+    "glow": "epic",
+    "stats": {
+      "str": 9,
+      "agi": 9,
+      "con": 0,
+      "int": 0,
+      "spi": 0,
+      "luck": 0
+    },
+    "bonus": {
+      "patk": 0,
+      "pdef": 28,
+      "mdef": 14,
+      "matk": 0,
+      "maxHp": 600,
+      "absorb": 0,
+      "hit": 0,
+      "dodge": 0,
+      "critDmg": 0,
+      "critResist": 0,
+      "ignoreDef": 0,
+      "trueDmg": 0,
+      "dmgBoost": 0,
+      "dmgReduce": 0
+    },
+    "gemSlots": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 200000,
+    "stack": false,
+    "maxStack": 1,
+    "deleted": false
+  },
+  "epicBoots": {
+    "name": "史诗 奥格顿长鞋",
+    "type": "boots",
+    "img": "logos/史诗 奥格顿长鞋.png",
+    "category": "护鞋",
+    "equipLevel": 55,
+    "price": 18888888,
+    "glow": "epic",
+    "stats": {
+      "str": 0,
+      "agi": 9,
+      "con": 9,
+      "int": 0,
+      "spi": 0,
+      "luck": 0
+    },
+    "bonus": {
+      "patk": 0,
+      "pdef": 20,
+      "mdef": 10,
+      "matk": 0,
+      "maxHp": 400,
+      "absorb": 0,
+      "hit": 0,
+      "dodge": 0,
+      "critDmg": 0,
+      "critResist": 0,
+      "ignoreDef": 0,
+      "trueDmg": 0,
+      "dmgBoost": 0,
+      "dmgReduce": 0
+    },
+    "gemSlots": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 200000,
+    "stack": false,
+    "maxStack": 1,
+    "deleted": false
+  },
+  "epicWings": {
+    "name": "魔翼",
+    "type": "weapon",
+    "img": "logos/魔翼.png",
+    "category": "武器",
+    "equipLevel": 59,
+    "price": 18888888,
+    "glow": "epic",
+    "attackSpeed": "最快",
+    "stats": {
+      "str": 48,
+      "agi": 0,
+      "con": 0,
+      "int": 0,
+      "spi": 0,
+      "luck": 0
+    },
+    "bonus": {
+      "patk": 168,
+      "pdef": 0,
+      "mdef": 0,
+      "matk": 0,
+      "maxHp": 0,
+      "absorb": 0,
+      "hit": 0,
+      "dodge": 0,
+      "critDmg": 0,
+      "critResist": 0,
+      "ignoreDef": 0,
+      "trueDmg": 0,
+      "dmgBoost": 0,
+      "dmgReduce": 0
+    },
+    "gemSlots": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 200000,
+    "stack": false,
+    "maxStack": 1,
+    "deleted": false
+  },
+  "domNecklace": {
+    "name": "魔灵统御项链",
+    "type": "necklace",
+    "img": "logos/项链.png",
+    "category": "项链",
+    "equipLevel": 57,
+    "price": 18888888,
+    "glow": "epic",
+    "stats": {
+      "str": 9,
+      "agi": 9,
+      "con": 9,
+      "int": 9,
+      "spi": 9,
+      "luck": 9
+    },
+    "bonus": {
+      "patk": 0,
+      "pdef": 0,
+      "mdef": 0,
+      "matk": 0,
+      "maxHp": 0,
+      "absorb": 0,
+      "hit": 0,
+      "dodge": 0,
+      "critDmg": 0,
+      "critResist": 0,
+      "ignoreDef": 0,
+      "trueDmg": 0,
+      "dmgBoost": 0,
+      "dmgReduce": 0
+    },
+    "gemSlots": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "stack": false,
+    "maxStack": 1,
+    "deleted": false
+  },
+  "domRing": {
+    "name": "魔灵统御戒指",
+    "type": "ring",
+    "img": "logos/戒指.png",
+    "category": "戒指",
+    "equipLevel": 58,
+    "price": 16888888,
+    "glow": "epic",
+    "stats": {
+      "str": 6,
+      "agi": 6,
+      "con": 6,
+      "int": 6,
+      "spi": 6,
+      "luck": 6
+    },
+    "bonus": {
+      "patk": 0,
+      "pdef": 0,
+      "mdef": 0,
+      "matk": 0,
+      "maxHp": 0,
+      "absorb": 0,
+      "hit": 0,
+      "dodge": 0,
+      "critDmg": 0,
+      "critResist": 0,
+      "ignoreDef": 0,
+      "trueDmg": 0,
+      "dmgBoost": 0,
+      "dmgReduce": 0
+    },
+    "gemSlots": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "stack": false,
+    "maxStack": 1,
+    "deleted": false
+  },
+  "domBracelet": {
+    "name": "魔灵统御手镯",
+    "type": "bracelet",
+    "img": "logos/手镯.png",
+    "category": "手镯",
+    "equipLevel": 59,
+    "price": 13888888,
+    "glow": "epic",
+    "stats": {
+      "str": 5,
+      "agi": 5,
+      "con": 5,
+      "int": 5,
+      "spi": 5,
+      "luck": 5
+    },
+    "bonus": {
+      "patk": 0,
+      "pdef": 0,
+      "mdef": 0,
+      "matk": 0,
+      "maxHp": 0,
+      "absorb": 0,
+      "hit": 0,
+      "dodge": 0,
+      "critDmg": 0,
+      "critResist": 0,
+      "ignoreDef": 0,
+      "trueDmg": 0,
+      "dmgBoost": 0,
+      "dmgReduce": 0
+    },
+    "gemSlots": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "stack": false,
+    "maxStack": 1,
+    "deleted": false
+  },
+  "godNecklace": {
+    "name": "天神项链",
+    "type": "necklace",
+    "img": "logos/天神项链.png",
+    "category": "项链",
+    "equipLevel": 80,
+    "price": 88888888,
+    "glow": "god",
+    "stats": {
+      "str": 90,
+      "agi": 90,
+      "con": 90,
+      "int": 90,
+      "spi": 90,
+      "luck": 90
+    },
+    "bonus": {
+      "patk": 0,
+      "pdef": 0,
+      "mdef": 0,
+      "matk": 0,
+      "maxHp": 900,
+      "maxVitality": 900,
+      "absorb": 0,
+      "hit": 0,
+      "dodge": 0,
+      "critDmg": 0,
+      "critResist": 0,
+      "ignoreDef": 0,
+      "trueDmg": 0,
+      "dmgBoost": 0,
+      "dmgReduce": 0
+    },
+    "gemSlots": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 1000000,
+    "stack": false,
+    "maxStack": 1,
+    "deleted": false
+  },
+  "godRing1": {
+    "name": "天神戒指",
+    "type": "ring",
+    "img": "logos/天神戒指.png",
+    "category": "戒指",
+    "equipLevel": 80,
+    "price": 88888888,
+    "glow": "god",
+    "stats": {
+      "str": 60,
+      "agi": 60,
+      "con": 60,
+      "int": 60,
+      "spi": 60,
+      "luck": 60
+    },
+    "bonus": {
+      "patk": 0,
+      "pdef": 0,
+      "mdef": 0,
+      "matk": 0,
+      "maxHp": 600,
+      "maxVitality": 600,
+      "absorb": 0,
+      "hit": 0,
+      "dodge": 0,
+      "critDmg": 0,
+      "critResist": 0,
+      "ignoreDef": 0,
+      "trueDmg": 0,
+      "dmgBoost": 0,
+      "dmgReduce": 0
+    },
+    "gemSlots": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 1000000,
+    "stack": false,
+    "maxStack": 1,
+    "deleted": false
+  },
+  "godRing2": {
+    "name": "天神戒指",
+    "type": "ring",
+    "img": "logos/天神戒指.png",
+    "category": "戒指",
+    "equipLevel": 80,
+    "price": 88888888,
+    "glow": "god",
+    "stats": {
+      "str": 60,
+      "agi": 60,
+      "con": 60,
+      "int": 60,
+      "spi": 60,
+      "luck": 60
+    },
+    "bonus": {
+      "patk": 0,
+      "pdef": 0,
+      "mdef": 0,
+      "matk": 0,
+      "maxHp": 600,
+      "maxVitality": 600,
+      "absorb": 0,
+      "hit": 0,
+      "dodge": 0,
+      "critDmg": 0,
+      "critResist": 0,
+      "ignoreDef": 0,
+      "trueDmg": 0,
+      "dmgBoost": 0,
+      "dmgReduce": 0
+    },
+    "gemSlots": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 1000000,
+    "stack": false,
+    "maxStack": 1,
+    "deleted": false
+  },
+  "godBracelet1": {
+    "name": "天神手镯",
+    "type": "bracelet",
+    "img": "logos/天神手镯.png",
+    "category": "手镯",
+    "equipLevel": 80,
+    "price": 88888888,
+    "glow": "god",
+    "stats": {
+      "str": 50,
+      "agi": 50,
+      "con": 50,
+      "int": 50,
+      "spi": 50,
+      "luck": 50
+    },
+    "bonus": {
+      "patk": 0,
+      "pdef": 0,
+      "mdef": 0,
+      "matk": 0,
+      "maxHp": 500,
+      "maxVitality": 500,
+      "absorb": 0,
+      "hit": 0,
+      "dodge": 0,
+      "critDmg": 0,
+      "critResist": 0,
+      "ignoreDef": 0,
+      "trueDmg": 0,
+      "dmgBoost": 0,
+      "dmgReduce": 0
+    },
+    "gemSlots": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 1000000,
+    "stack": false,
+    "maxStack": 1,
+    "deleted": false
+  },
+  "godBracelet2": {
+    "name": "天神手镯",
+    "type": "bracelet",
+    "img": "logos/天神手镯.png",
+    "category": "手镯",
+    "equipLevel": 80,
+    "price": 88888888,
+    "glow": "god",
+    "stats": {
+      "str": 50,
+      "agi": 50,
+      "con": 50,
+      "int": 50,
+      "spi": 50,
+      "luck": 50
+    },
+    "bonus": {
+      "patk": 0,
+      "pdef": 0,
+      "mdef": 0,
+      "matk": 0,
+      "maxHp": 500,
+      "maxVitality": 500,
+      "absorb": 0,
+      "hit": 0,
+      "dodge": 0,
+      "critDmg": 0,
+      "critResist": 0,
+      "ignoreDef": 0,
+      "trueDmg": 0,
+      "dmgBoost": 0,
+      "dmgReduce": 0
+    },
+    "gemSlots": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 1000000,
+    "stack": false,
+    "maxStack": 1,
+    "deleted": false
+  },
+  "petLinyin": {
+    "name": "宠物：凛音乐手",
+    "type": "pet",
+    "img": "logos/pet_linyin.png",
+    "category": "宠物",
+    "equipLevel": 1,
+    "glow": "god",
+    "stats": {
+      "str": 20,
+      "agi": 20,
+      "con": 20,
+      "int": 20,
+      "spi": 20,
+      "luck": 20
+    },
+    "bonus": {
+      "patk": 0,
+      "pdef": 0,
+      "mdef": 0,
+      "matk": 0,
+      "maxHp": 0,
+      "absorb": 0,
+      "hit": 0,
+      "dodge": 0,
+      "critDmg": 0.2,
+      "critResist": 0,
+      "ignoreDef": 0,
+      "trueDmg": 0,
+      "dmgBoost": 0.2,
+      "dmgReduce": 0.2
+    },
+    "listed": true,
+    "price": 0,
+    "ticketPrice": 80000,
+    "sellPrice": 10000,
+    "stack": false,
+    "maxStack": 1,
+    "deleted": false
+  },
+  "godHelmet": {
+    "name": "神级 奥格顿头盔",
+    "type": "helmet",
+    "img": "logos/史诗 奥格顿头盔.png",
+    "category": "头盔",
+    "equipLevel": 80,
+    "price": 88888888,
+    "glow": "god",
+    "stats": {
+      "str": 50,
+      "agi": 20,
+      "con": 50,
+      "int": 0,
+      "spi": 0,
+      "luck": 20
+    },
+    "bonus": {
+      "patk": 0,
+      "pdef": 42,
+      "mdef": 22,
+      "matk": 0,
+      "maxHp": 1200,
+      "absorb": 0,
+      "hit": 0,
+      "dodge": 0,
+      "critDmg": 0,
+      "critResist": 0,
+      "ignoreDef": 0,
+      "trueDmg": 0,
+      "dmgBoost": 0,
+      "dmgReduce": 0
+    },
+    "gemSlots": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 5000000,
+    "stack": false,
+    "maxStack": 1,
+    "deleted": false
+  },
+  "godChest": {
+    "name": "神级 奥格顿胸甲",
+    "type": "chest",
+    "img": "logos/史诗 奥格顿胸甲.png",
+    "category": "胸甲",
+    "equipLevel": 80,
+    "price": 88888888,
+    "glow": "god",
+    "stats": {
+      "str": 50,
+      "agi": 40,
+      "con": 90,
+      "int": 0,
+      "spi": 0,
+      "luck": 0
+    },
+    "bonus": {
+      "patk": 0,
+      "pdef": 62,
+      "mdef": 32,
+      "matk": 0,
+      "maxHp": 1800,
+      "absorb": 0,
+      "hit": 0,
+      "dodge": 0,
+      "critDmg": 0,
+      "critResist": 0,
+      "ignoreDef": 0,
+      "trueDmg": 0,
+      "dmgBoost": 0,
+      "dmgReduce": 0
+    },
+    "gemSlots": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 5000000,
+    "stack": false,
+    "maxStack": 1,
+    "deleted": false
+  },
+  "godGloves": {
+    "name": "神级 奥格顿护手",
+    "type": "gloves",
+    "img": "logos/史诗 奥格顿护手.png",
+    "category": "护手",
+    "equipLevel": 80,
+    "price": 88888888,
+    "glow": "god",
+    "stats": {
+      "str": 90,
+      "agi": 0,
+      "con": 90,
+      "int": 0,
+      "spi": 0,
+      "luck": 0
+    },
+    "bonus": {
+      "patk": 0,
+      "pdef": 30,
+      "mdef": 15,
+      "matk": 0,
+      "maxHp": 860,
+      "absorb": 0,
+      "hit": 0,
+      "dodge": 0,
+      "critDmg": 0,
+      "critResist": 0,
+      "ignoreDef": 0,
+      "trueDmg": 0,
+      "dmgBoost": 0,
+      "dmgReduce": 0
+    },
+    "gemSlots": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 5000000,
+    "stack": false,
+    "maxStack": 1,
+    "deleted": false
+  },
+  "godLeggings": {
+    "name": "神级 奥格顿护腿",
+    "type": "leggings",
+    "img": "logos/史诗 奥格顿护腿.png",
+    "category": "护腿",
+    "equipLevel": 80,
+    "price": 88888888,
+    "glow": "god",
+    "stats": {
+      "str": 90,
+      "agi": 90,
+      "con": 0,
+      "int": 0,
+      "spi": 0,
+      "luck": 0
+    },
+    "bonus": {
+      "patk": 0,
+      "pdef": 46,
+      "mdef": 24,
+      "matk": 0,
+      "maxHp": 1450,
+      "absorb": 0,
+      "hit": 0,
+      "dodge": 0,
+      "critDmg": 0,
+      "critResist": 0,
+      "ignoreDef": 0,
+      "trueDmg": 0,
+      "dmgBoost": 0,
+      "dmgReduce": 0
+    },
+    "gemSlots": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 5000000,
+    "stack": false,
+    "maxStack": 1,
+    "deleted": false
+  },
+  "godBoots": {
+    "name": "神级 奥格顿长鞋",
+    "type": "boots",
+    "img": "logos/史诗 奥格顿长鞋.png",
+    "category": "护鞋",
+    "equipLevel": 80,
+    "price": 88888888,
+    "glow": "god",
+    "stats": {
+      "str": 0,
+      "agi": 90,
+      "con": 90,
+      "int": 0,
+      "spi": 0,
+      "luck": 0
+    },
+    "bonus": {
+      "patk": 0,
+      "pdef": 34,
+      "mdef": 18,
+      "matk": 0,
+      "maxHp": 1080,
+      "absorb": 0,
+      "hit": 0,
+      "dodge": 0,
+      "critDmg": 0,
+      "critResist": 0,
+      "ignoreDef": 0,
+      "trueDmg": 0,
+      "dmgBoost": 0,
+      "dmgReduce": 0
+    },
+    "gemSlots": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 5000000,
+    "stack": false,
+    "maxStack": 1,
+    "deleted": false
+  },
+  "godWings": {
+    "name": "神级 魔翼",
+    "type": "weapon",
+    "img": "logos/魔翼.png",
+    "category": "武器",
+    "equipLevel": 80,
+    "price": 88888888,
+    "glow": "god",
+    "attackSpeed": "最快",
+    "stats": {
+      "str": 78,
+      "agi": 0,
+      "con": 0,
+      "int": 0,
+      "spi": 0,
+      "luck": 0
+    },
+    "bonus": {
+      "patk": 280,
+      "pdef": 0,
+      "mdef": 0,
+      "matk": 0,
+      "maxHp": 0,
+      "absorb": 0,
+      "hit": 0,
+      "dodge": 0,
+      "critDmg": 0,
+      "critResist": 0,
+      "ignoreDef": 0,
+      "trueDmg": 0,
+      "dmgBoost": 0,
+      "dmgReduce": 0
+    },
+    "gemSlots": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 5000000,
+    "stack": false,
+    "maxStack": 1,
+    "deleted": false
+  },
+  "sealFavor": {
+    "name": "神印-战神的青睐",
+    "type": "god_seal",
+    "img": "logos/神印-战神的青睐.png",
+    "price": 99999999,
+    "full": {
+      "str": 130,
+      "agi": 126,
+      "con": 149,
+      "int": 124,
+      "spi": 114,
+      "luck": 122,
+      "hp": 14810,
+      "vit": 1610,
+      "patk": 644,
+      "pdef": 6,
+      "mdef": 2
+    },
+    "category": "神印",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "glow": "",
+    "stack": true,
+    "maxStack": 99,
+    "deleted": false
+  },
+  "sealAdam": {
+    "name": "神印-亚当骸骨",
+    "type": "god_seal",
+    "img": "logos/神印-亚当骸骨.png",
+    "price": 99999999,
+    "full": {
+      "str": 226,
+      "agi": 76,
+      "con": 169,
+      "int": 76,
+      "spi": 76,
+      "luck": 133,
+      "hp": 11379,
+      "vit": 359,
+      "patk": 655,
+      "pdef": 68,
+      "mdef": 0
+    },
+    "category": "神印",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "glow": "",
+    "stack": true,
+    "maxStack": 99,
+    "deleted": false
+  },
+  "sealRam": {
+    "name": "神印-墨丘利公羊",
+    "type": "god_seal",
+    "img": "logos/神印-墨丘利公羊.png",
+    "price": 99999999,
+    "full": {
+      "str": 76,
+      "agi": 226,
+      "con": 169,
+      "int": 76,
+      "spi": 76,
+      "luck": 133,
+      "hp": 15349,
+      "vit": 1684,
+      "patk": 599,
+      "pdef": 0,
+      "mdef": 0
+    },
+    "category": "神印",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "glow": "",
+    "stack": true,
+    "maxStack": 99,
+    "deleted": false
+  },
+  "runePower": {
+    "name": "神符-战神之力",
+    "type": "god_rune",
+    "img": "logos/神符-战神之力.png",
+    "price": 99999999,
+    "full": {
+      "str": 94,
+      "agi": 91,
+      "con": 108,
+      "int": 90,
+      "spi": 82,
+      "luck": 87,
+      "hp": 11212,
+      "vit": 1195,
+      "patk": 483,
+      "pdef": 5,
+      "mdef": 2
+    },
+    "category": "神符",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "glow": "",
+    "stack": true,
+    "maxStack": 99,
+    "deleted": false
+  },
+  "sealOracle": {
+    "name": "神印-全知之神谕",
+    "type": "god_seal",
+    "img": "logos/神印-全知之神谕.png",
+    "price": 99999999,
+    "full": {
+      "str": 124,
+      "agi": 122,
+      "con": 160,
+      "int": 124,
+      "spi": 114,
+      "luck": 122,
+      "hp": 14846,
+      "vit": 1562,
+      "patk": 644,
+      "pdef": 7,
+      "mdef": 1
+    },
+    "category": "神印",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "glow": "",
+    "stack": true,
+    "maxStack": 99,
+    "deleted": false
+  },
+  "sealPraise": {
+    "name": "神印-众神的礼赞",
+    "type": "god_seal",
+    "img": "logos/神印-众神的礼赞.png",
+    "price": 99999999,
+    "full": {
+      "str": 131,
+      "agi": 122,
+      "con": 149,
+      "int": 124,
+      "spi": 114,
+      "luck": 125,
+      "hp": 14810,
+      "vit": 1574,
+      "patk": 644,
+      "pdef": 6,
+      "mdef": 2
+    },
+    "category": "神印",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "glow": "",
+    "stack": true,
+    "maxStack": 99,
+    "deleted": false
+  },
+  "runeTrust": {
+    "name": "神符-众神的寄托",
+    "type": "god_rune",
+    "img": "logos/神符-众神的寄托.png",
+    "price": 99999999,
+    "full": {
+      "str": 94,
+      "agi": 87,
+      "con": 108,
+      "int": 90,
+      "spi": 82,
+      "luck": 90,
+      "hp": 11212,
+      "vit": 1195,
+      "patk": 483,
+      "pdef": 5,
+      "mdef": 2
+    },
+    "category": "神符",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "glow": "",
+    "stack": true,
+    "maxStack": 99,
+    "deleted": false
+  },
+  "runeFragment": {
+    "name": "神符神力碎片",
+    "type": "material",
+    "img": "logos/神符神力碎片.png",
+    "stack": true,
+    "maxStack": 255,
+    "price": 5000,
+    "repShop": true,
+    "repPrice": 360,
+    "repLimitMonth": 10,
+    "category": "材料",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 0,
+    "glow": "",
+    "deleted": false
+  },
+  "sealFragment": {
+    "name": "神印神力碎片",
+    "type": "material",
+    "img": "logos/神印神力碎片.png",
+    "stack": true,
+    "maxStack": 255,
+    "price": 5000,
+    "category": "材料",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 0,
+    "glow": "",
+    "deleted": false
+  },
+  "earthGem": {
+    "name": "大地祝福宝石",
+    "type": "attr_gem",
+    "category": "元素宝石",
+    "img": "logos/大地祝福宝石.png",
+    "stack": false,
+    "maxStack": 1,
+    "price": 30000,
+    "attribute": "土属性",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "weapon"
+    ]
+  },
+  "fireGem": {
+    "name": "火焰祝福宝石",
+    "type": "attr_gem",
+    "category": "元素宝石",
+    "img": "logos/火焰祝福宝石.png",
+    "stack": false,
+    "maxStack": 1,
+    "price": 30000,
+    "attribute": "火属性",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "weapon"
+    ]
+  },
+  "waterGem": {
+    "name": "流水祝福宝石",
+    "type": "attr_gem",
+    "category": "元素宝石",
+    "img": "logos/流水祝福宝石.png",
+    "stack": false,
+    "maxStack": 1,
+    "price": 30000,
+    "attribute": "水属性",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "weapon"
+    ]
+  },
+  "windGem": {
+    "name": "清风祝福宝石",
+    "type": "attr_gem",
+    "category": "元素宝石",
+    "img": "logos/清风祝福宝石.png",
+    "stack": false,
+    "maxStack": 1,
+    "price": 30000,
+    "attribute": "风属性",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "weapon"
+    ]
+  },
+  "fireCrystal": {
+    "name": "火灵结晶",
+    "type": "attr_gem",
+    "category": "元素宝石",
+    "img": "logos/火灵结晶.png",
+    "stack": false,
+    "maxStack": 1,
+    "price": 30000,
+    "attribute": "火属性",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "chest"
+    ]
+  },
+  "waterCrystal": {
+    "name": "水灵结晶",
+    "type": "attr_gem",
+    "category": "元素宝石",
+    "img": "logos/水灵结晶.png",
+    "stack": false,
+    "maxStack": 1,
+    "price": 30000,
+    "attribute": "水属性",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "chest"
+    ]
+  },
+  "windCrystal": {
+    "name": "风灵结晶",
+    "type": "attr_gem",
+    "category": "元素宝石",
+    "img": "logos/风灵结晶.png",
+    "stack": false,
+    "maxStack": 1,
+    "price": 30000,
+    "attribute": "风属性",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "chest"
+    ]
+  },
+  "earthCrystal": {
+    "name": "土灵结晶",
+    "type": "attr_gem",
+    "category": "元素宝石",
+    "img": "logos/土灵结晶.png",
+    "stack": false,
+    "maxStack": 1,
+    "price": 30000,
+    "attribute": "土属性",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "chest"
+    ]
+  },
+  "godPowerFragment": {
+    "name": "神力碎片",
+    "type": "material",
+    "img": "logos/神力碎片.png",
+    "stack": true,
+    "maxStack": 255,
+    "price": 2000,
+    "category": "材料",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 0,
+    "glow": "",
+    "deleted": false
+  },
+  "godCrystal": {
+    "name": "神力结晶",
+    "type": "material",
+    "img": "logos/神力结晶.png",
+    "stack": true,
+    "maxStack": 255,
+    "price": 20000,
+    "category": "材料",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": 0,
+    "glow": "",
+    "deleted": false
+  },
+  "excellentFeather": {
+    "name": "卓越之羽",
+    "type": "material",
+    "img": "logos/卓越之羽.png",
+    "stack": true,
+    "maxStack": 255,
+    "price": 0,
+    "repShop": true,
+    "repPrice": 150,
+    "wingMat": "night",
+    "category": "材料",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": null,
+    "glow": "",
+    "deleted": false
+  },
+  "eternalFlame": {
+    "name": "常燃火种",
+    "type": "material",
+    "img": "logos/常燃火种.png",
+    "stack": true,
+    "maxStack": 255,
+    "price": 0,
+    "repShop": true,
+    "repPrice": 1200,
+    "wingMat": "base",
+    "category": "材料",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": null,
+    "glow": "",
+    "deleted": false
+  },
+  "phoenixFeather": {
+    "name": "凤凰之羽",
+    "type": "material",
+    "img": "logos/凤凰之羽.png",
+    "stack": true,
+    "maxStack": 255,
+    "price": 0,
+    "repShop": true,
+    "repPrice": 150,
+    "wingMat": "angel,naraku",
+    "category": "材料",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": null,
+    "glow": "",
+    "deleted": false
+  },
+  "dragonScaleFeather": {
+    "name": "龙鳞之羽",
+    "type": "material",
+    "img": "logos/龙鳞之羽.png",
+    "stack": true,
+    "maxStack": 255,
+    "price": 0,
+    "repShop": true,
+    "repPrice": 150,
+    "wingMat": "fire",
+    "category": "材料",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": null,
+    "glow": "",
+    "deleted": false
+  },
+  "elfFeather": {
+    "name": "精灵之羽",
+    "type": "material",
+    "img": "logos/精灵之羽.png",
+    "stack": true,
+    "maxStack": 255,
+    "price": 0,
+    "repShop": true,
+    "repPrice": 150,
+    "wingMat": "flower,moon",
+    "category": "材料",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": null,
+    "glow": "",
+    "deleted": false
+  },
+  "phoenixGiftL": {
+    "name": "凤凰精品[大]",
+    "type": "material",
+    "img": "logos/凤凰精品[大].png",
+    "stack": true,
+    "maxStack": 255,
+    "price": 0,
+    "repShop": true,
+    "repPrice": 20,
+    "wingExp": 500,
+    "category": "材料",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": null,
+    "glow": "",
+    "deleted": false
+  },
+  "soulCore": {
+    "name": "灵魂核心",
+    "type": "material",
+    "img": "logos/灵魂核心.png",
+    "stack": true,
+    "maxStack": 255,
+    "price": 0,
+    "questItem": "resource",
+    "category": "材料",
+    "equipLevel": 1,
+    "listed": false,
+    "ticketPrice": 0,
+    "sellPrice": null,
+    "glow": "",
+    "deleted": false
+  },
+  "angelShard": {
+    "name": "天使之翼碎片",
+    "type": "material",
+    "category": "材料",
+    "img": "logos/天使之翼碎片.png",
+    "stack": true,
+    "maxStack": 255,
+    "glow": "god",
+    "price": 0,
+    "ticketPrice": 90000,
+    "listed": true,
+    "wingShard": "angel",
+    "equipLevel": 1,
+    "sellPrice": 1000,
+    "deleted": false
+  },
+  "moonShard": {
+    "name": "曦月神翼碎片",
+    "type": "material",
+    "category": "材料",
+    "img": "logos/曦月神翼碎片.png",
+    "stack": true,
+    "maxStack": 255,
+    "glow": "god",
+    "price": 0,
+    "ticketPrice": 90000,
+    "listed": true,
+    "wingShard": "moon",
+    "equipLevel": 1,
+    "sellPrice": 1000,
+    "deleted": false
+  },
+  "narakuShard": {
+    "name": "奈落之翼碎片",
+    "type": "material",
+    "category": "材料",
+    "img": "logos/奈落之翼碎片.png",
+    "stack": true,
+    "maxStack": 255,
+    "glow": "god",
+    "price": 0,
+    "ticketPrice": 90000,
+    "listed": true,
+    "wingShard": "naraku",
+    "equipLevel": 1,
+    "sellPrice": 1000,
+    "deleted": false
+  },
+  "fireShard": {
+    "name": "火龙之翼碎片",
+    "type": "material",
+    "category": "材料",
+    "img": "logos/火龙之翼碎片.png",
+    "stack": true,
+    "maxStack": 255,
+    "glow": "god",
+    "price": 0,
+    "ticketPrice": 90000,
+    "listed": true,
+    "wingShard": "fire",
+    "equipLevel": 1,
+    "sellPrice": null,
+    "deleted": false
+  },
+  "flowerShard": {
+    "name": "花神之翼碎片",
+    "type": "material",
+    "category": "材料",
+    "img": "logos/花神之翼碎片.png",
+    "stack": true,
+    "maxStack": 255,
+    "glow": "god",
+    "price": 0,
+    "ticketPrice": 90000,
+    "listed": true,
+    "wingShard": "flower",
+    "equipLevel": 1,
+    "sellPrice": 1000,
+    "deleted": false
+  },
+  "nightShard": {
+    "name": "暗夜溯影碎片",
+    "type": "material",
+    "category": "材料",
+    "img": "logos/暗夜溯影碎片.png",
+    "stack": true,
+    "maxStack": 255,
+    "glow": "god",
+    "price": 0,
+    "ticketPrice": 90000,
+    "listed": true,
+    "wingShard": "night",
+    "equipLevel": 1,
+    "sellPrice": 1000,
+    "deleted": false
+  },
+  "potionHoly": {
+    "name": "神圣药水",
+    "type": "consumable",
+    "img": "logos/神圣药水.png",
+    "stack": true,
+    "maxStack": 255,
+    "price": 5000,
+    "listed": true,
+    "heal": 3000,
+    "category": "消耗品",
+    "equipLevel": 1,
+    "ticketPrice": 0,
+    "sellPrice": 100,
+    "glow": "",
+    "deleted": false
+  },
+  "potionAll": {
+    "name": "全能药水",
+    "type": "consumable",
+    "img": "logos/全能药水.png",
+    "stack": true,
+    "maxStack": 255,
+    "price": 12000,
+    "listed": true,
+    "heal": 99999,
+    "category": "消耗品",
+    "equipLevel": 1,
+    "ticketPrice": 0,
+    "sellPrice": 100,
+    "glow": "",
+    "deleted": false
+  },
+  "gemBox": {
+    "name": "祝福宝石箱",
+    "type": "box",
+    "img": "logos/祝福宝石箱.png",
+    "stack": true,
+    "maxStack": 100,
+    "price": 88000,
+    "listed": true,
+    "category": "宝箱",
+    "equipLevel": 1,
+    "ticketPrice": 0,
+    "sellPrice": 100,
+    "glow": "",
+    "deleted": false
+  },
+  "legendBox": {
+    "name": "传说宝箱",
+    "type": "box",
+    "img": "logos/传说宝箱.png",
+    "stack": true,
+    "maxStack": 100,
+    "price": 188000,
+    "listed": false,
+    "category": "宝箱",
+    "equipLevel": 1,
+    "ticketPrice": 0,
+    "sellPrice": 100,
+    "glow": "",
+    "deleted": false
+  },
+  "sgem_0": {
+    "name": "力量之石Lv5",
+    "type": "stat_gem",
+    "category": "属性宝石",
+    "img": "logos/力量之石.png",
+    "price": 60000,
+    "stack": true,
+    "maxStack": 255,
+    "stat": "力量",
+    "value": 20,
+    "level": "5",
+    "listed": true,
+    "equipLevel": 1,
+    "ticketPrice": 0,
+    "sellPrice": 100,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "weapon",
+      "chest",
+      "leggings",
+      "boots"
+    ]
+  },
+  "sgem_1": {
+    "name": "力量之石Lv6",
+    "type": "stat_gem",
+    "category": "属性宝石",
+    "img": "logos/力量之石.png",
+    "price": 120000,
+    "stack": true,
+    "maxStack": 255,
+    "stat": "力量",
+    "value": 30,
+    "level": "6",
+    "listed": true,
+    "equipLevel": 1,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "weapon",
+      "chest",
+      "leggings",
+      "boots"
+    ]
+  },
+  "sgem_2": {
+    "name": "敏捷之石Lv5",
+    "type": "stat_gem",
+    "category": "属性宝石",
+    "img": "logos/敏捷之石.png",
+    "price": 60000,
+    "stack": true,
+    "maxStack": 255,
+    "stat": "敏捷",
+    "value": 20,
+    "level": "5",
+    "listed": true,
+    "equipLevel": 1,
+    "ticketPrice": 0,
+    "sellPrice": 100,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "weapon",
+      "chest",
+      "gloves",
+      "boots"
+    ]
+  },
+  "sgem_3": {
+    "name": "敏捷之石Lv6",
+    "type": "stat_gem",
+    "category": "属性宝石",
+    "img": "logos/敏捷之石.png",
+    "price": 120000,
+    "stack": true,
+    "maxStack": 255,
+    "stat": "敏捷",
+    "value": 30,
+    "level": "6",
+    "listed": true,
+    "equipLevel": 1,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "weapon",
+      "chest",
+      "gloves",
+      "boots"
+    ]
+  },
+  "sgem_4": {
+    "name": "体质之石Lv5",
+    "type": "stat_gem",
+    "category": "属性宝石",
+    "img": "logos/体质之石.png",
+    "price": 60000,
+    "stack": true,
+    "maxStack": 255,
+    "stat": "体质",
+    "value": 20,
+    "level": "5",
+    "listed": true,
+    "equipLevel": 1,
+    "ticketPrice": 0,
+    "sellPrice": 100,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "weapon",
+      "gloves",
+      "leggings",
+      "boots"
+    ]
+  },
+  "sgem_5": {
+    "name": "体质之石Lv6",
+    "type": "stat_gem",
+    "category": "属性宝石",
+    "img": "logos/体质之石.png",
+    "price": 120000,
+    "stack": true,
+    "maxStack": 255,
+    "stat": "体质",
+    "value": 30,
+    "level": "6",
+    "listed": true,
+    "equipLevel": 1,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "weapon",
+      "gloves",
+      "leggings",
+      "boots"
+    ]
+  },
+  "sgem_6": {
+    "name": "幸运之石Lv5",
+    "type": "stat_gem",
+    "category": "属性宝石",
+    "img": "logos/幸运之石.png",
+    "price": 60000,
+    "stack": true,
+    "maxStack": 255,
+    "stat": "幸运",
+    "value": 20,
+    "level": "5",
+    "listed": true,
+    "equipLevel": 1,
+    "ticketPrice": 0,
+    "sellPrice": 100,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "weapon",
+      "chest",
+      "leggings",
+      "boots"
+    ]
+  },
+  "sgem_7": {
+    "name": "幸运之石Lv6",
+    "type": "stat_gem",
+    "category": "属性宝石",
+    "img": "logos/幸运之石.png",
+    "price": 120000,
+    "stack": true,
+    "maxStack": 255,
+    "stat": "幸运",
+    "value": 30,
+    "level": "6",
+    "listed": true,
+    "equipLevel": 1,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "weapon",
+      "chest",
+      "leggings",
+      "boots"
+    ]
+  },
+  "sgem_8": {
+    "name": "专注宝石Lv5",
+    "type": "stat_gem",
+    "category": "属性宝石",
+    "img": "logos/专注宝石.png",
+    "price": 0,
+    "stack": true,
+    "maxStack": 255,
+    "stat": "伤害吸收",
+    "value": 50,
+    "level": "5",
+    "listed": false,
+    "equipLevel": 1,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "chest",
+      "gloves",
+      "leggings",
+      "boots"
+    ]
+  },
+  "sgem_9": {
+    "name": "专注宝石Lv6",
+    "type": "stat_gem",
+    "category": "属性宝石",
+    "img": "logos/专注宝石.png",
+    "price": 0,
+    "stack": true,
+    "maxStack": 255,
+    "stat": "伤害吸收",
+    "value": 75,
+    "level": "6",
+    "listed": false,
+    "equipLevel": 1,
+    "ticketPrice": 0,
+    "sellPrice": 200000,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "chest",
+      "gloves",
+      "leggings",
+      "boots"
+    ]
+  },
+  "sgem_10": {
+    "name": "生命之石Lv5",
+    "type": "stat_gem",
+    "category": "属性宝石",
+    "img": "logos/生命之石.png",
+    "price": 60000,
+    "stack": true,
+    "maxStack": 255,
+    "stat": "生命值",
+    "value": 350,
+    "level": "5",
+    "listed": true,
+    "equipLevel": 1,
+    "ticketPrice": 0,
+    "sellPrice": 100,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "helmet",
+      "chest",
+      "gloves",
+      "leggings",
+      "boots"
+    ]
+  },
+  "sgem_11": {
+    "name": "生命之石Lv6",
+    "type": "stat_gem",
+    "category": "属性宝石",
+    "img": "logos/生命之石.png",
+    "price": 120000,
+    "stack": true,
+    "maxStack": 255,
+    "stat": "生命值",
+    "value": 500,
+    "level": "6",
+    "listed": true,
+    "equipLevel": 1,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "helmet",
+      "chest",
+      "gloves",
+      "leggings",
+      "boots"
+    ]
+  },
+  "sgem_12": {
+    "name": "攻击之石Lv5",
+    "type": "stat_gem",
+    "category": "属性宝石",
+    "img": "logos/攻击之石.png",
+    "price": 60000,
+    "stack": true,
+    "maxStack": 255,
+    "stat": "物理攻击",
+    "value": 20,
+    "level": "5",
+    "listed": true,
+    "equipLevel": 1,
+    "ticketPrice": 0,
+    "sellPrice": 100,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "weapon"
+    ]
+  },
+  "sgem_13": {
+    "name": "攻击之石Lv6",
+    "type": "stat_gem",
+    "category": "属性宝石",
+    "img": "logos/攻击之石.png",
+    "price": 120000,
+    "stack": true,
+    "maxStack": 255,
+    "stat": "物理攻击",
+    "value": 30,
+    "level": "6",
+    "listed": true,
+    "equipLevel": 1,
+    "ticketPrice": 0,
+    "sellPrice": 10000,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "weapon"
+    ]
+  },
+  "sgem_14": {
+    "name": "海伦 力量之石",
+    "type": "stat_gem",
+    "category": "属性宝石",
+    "img": "logos/海伦力量之石.png",
+    "price": 0,
+    "stack": true,
+    "maxStack": 255,
+    "stat": "力量",
+    "value": 20,
+    "level": "海伦",
+    "listed": true,
+    "equipLevel": 1,
+    "ticketPrice": 30000,
+    "sellPrice": 10000,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "helmet"
+    ]
+  },
+  "sgem_15": {
+    "name": "海伦 敏捷之石",
+    "type": "stat_gem",
+    "category": "属性宝石",
+    "img": "logos/海伦敏捷之石.png",
+    "price": 0,
+    "stack": true,
+    "maxStack": 255,
+    "stat": "敏捷",
+    "value": 20,
+    "level": "海伦",
+    "listed": true,
+    "equipLevel": 1,
+    "ticketPrice": 30000,
+    "sellPrice": 10000,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "helmet"
+    ]
+  },
+  "sgem_16": {
+    "name": "海伦 幸运之石",
+    "type": "stat_gem",
+    "category": "属性宝石",
+    "img": "logos/海伦幸运之石.png",
+    "price": 0,
+    "stack": true,
+    "maxStack": 255,
+    "stat": "幸运",
+    "value": 20,
+    "level": "海伦",
+    "listed": true,
+    "equipLevel": 1,
+    "ticketPrice": 30000,
+    "sellPrice": 10000,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "helmet"
+    ]
+  },
+  "sgem_17": {
+    "name": "海伦 体质之石",
+    "type": "stat_gem",
+    "category": "属性宝石",
+    "img": "logos/海伦体质之石.png",
+    "price": 0,
+    "stack": true,
+    "maxStack": 255,
+    "stat": "体质",
+    "value": 20,
+    "level": "海伦",
+    "listed": true,
+    "equipLevel": 1,
+    "ticketPrice": 30000,
+    "sellPrice": 10000,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "helmet"
+    ]
+  },
+  "sgem_18": {
+    "name": "混沌神石",
+    "type": "stat_gem",
+    "category": "属性宝石",
+    "img": "logos/混沌神石.png",
+    "price": 888888,
+    "stack": true,
+    "maxStack": 255,
+    "stat": "所有属性",
+    "value": 168,
+    "level": "8",
+    "listed": false,
+    "equipLevel": 1,
+    "ticketPrice": 0,
+    "sellPrice": 1000000,
+    "glow": "",
+    "deleted": false,
+    "gemFit": [
+      "weapon",
+      "helmet",
+      "chest",
+      "gloves",
+      "leggings",
+      "boots",
+      "necklace",
+      "ring",
+      "bracelet"
+    ]
+  },
+  "hammer_0": {
+    "name": "镶嵌之锤Lv7",
+    "type": "hammer",
+    "category": "镶嵌锤",
+    "img": "logos/镶嵌之锤lv7.png",
+    "price": 0,
+    "stack": true,
+    "maxStack": 255,
+    "level": 7,
+    "successRateBonus": 4.5,
+    "desc": "镶嵌成功率提升 4.5 倍（上限 50%）",
+    "listed": true,
+    "equipLevel": 1,
+    "ticketPrice": 2000,
+    "sellPrice": 1000,
+    "glow": "",
+    "deleted": false
+  },
+  "hammer_1": {
+    "name": "镶嵌之锤Lv6",
+    "type": "hammer",
+    "category": "镶嵌锤",
+    "img": "logos/镶嵌之锤lv6.png",
+    "price": 0,
+    "stack": true,
+    "maxStack": 255,
+    "level": 6,
+    "successRateBonus": 3,
+    "desc": "镶嵌成功率提升 3 倍（上限 50%）",
+    "listed": true,
+    "equipLevel": 1,
+    "ticketPrice": 1200,
+    "sellPrice": 1000,
+    "glow": "",
+    "deleted": false
+  },
+  "hammer_2": {
+    "name": "镶嵌之锤Lv5",
+    "type": "hammer",
+    "category": "镶嵌锤",
+    "img": "logos/镶嵌之锤lv5.png",
+    "price": 0,
+    "stack": true,
+    "maxStack": 255,
+    "level": 5,
+    "successRateBonus": 2,
+    "desc": "镶嵌成功率提升 2 倍（上限 50%）",
+    "listed": true,
+    "equipLevel": 1,
+    "ticketPrice": 800,
+    "sellPrice": 1000,
+    "glow": "",
+    "deleted": false
+  },
+  "hammer_3": {
+    "name": "镶嵌之锤Lv4",
+    "type": "hammer",
+    "category": "镶嵌锤",
+    "img": "logos/镶嵌之锤lv4.png",
+    "price": 0,
+    "stack": true,
+    "maxStack": 255,
+    "level": 4,
+    "successRateBonus": 1.8,
+    "desc": "镶嵌成功率提升 1.8 倍（上限 50%）",
+    "listed": true,
+    "equipLevel": 1,
+    "ticketPrice": 500,
+    "sellPrice": 1000,
+    "glow": "",
+    "deleted": false
+  },
+  "xhammer_0": {
+    "name": "拆卸之锤Lv2",
+    "type": "extract_hammer",
+    "category": "拆卸锤",
+    "img": "logos/拆卸之锤lv2.png",
+    "price": 0,
+    "stack": true,
+    "maxStack": 255,
+    "level": 2,
+    "successRateBonus": 1.5,
+    "desc": "拆卸成功率提升 1.5 倍（上限 50%）",
+    "listed": true,
+    "equipLevel": 1,
+    "ticketPrice": 1000,
+    "sellPrice": 1000,
+    "glow": "",
+    "deleted": false
+  },
+  "xhammer_1": {
+    "name": "拆卸之锤Lv1",
+    "type": "extract_hammer",
+    "category": "拆卸锤",
+    "img": "logos/拆卸之锤lv1.png",
+    "price": 0,
+    "stack": true,
+    "maxStack": 255,
+    "level": 1,
+    "successRateBonus": 1.2,
+    "desc": "拆卸成功率提升 1.2 倍（上限 50%）",
+    "listed": true,
+    "equipLevel": 1,
+    "ticketPrice": 500,
+    "sellPrice": 1000,
+    "glow": "",
+    "deleted": false
+  }
 };
 
 /* 物品图标清单：下拉框与素材选择都只查这份；file 为 logos 下文件名，desc 为显示名。后续新增图标在此/GM 后台补充 */
@@ -2653,6 +4829,10 @@ const ITEM_ICONS = [
   { file:'火焰祝福宝石.png', desc:'火焰祝福宝石' },
   { file:'流水祝福宝石.png', desc:'流水祝福宝石' },
   { file:'清风祝福宝石.png', desc:'清风祝福宝石' },
+  { file:'火灵结晶.png', desc:'火灵结晶' },
+  { file:'水灵结晶.png', desc:'水灵结晶' },
+  { file:'风灵结晶.png', desc:'风灵结晶' },
+  { file:'土灵结晶.png', desc:'土灵结晶' },
   { file:'神力碎片.png', desc:'神力碎片' },
   { file:'神力结晶.png', desc:'神力结晶' },
   /* 声望商店 · 翅膀材料 */
@@ -2663,6 +4843,13 @@ const ITEM_ICONS = [
   { file:'精灵之羽.png', desc:'精灵之羽' },
   { file:'凤凰精品[大].png', desc:'凤凰精品[大]' },
   { file:'灵魂核心.png', desc:'灵魂核心' },
+  /* 翅膀合成碎片 */
+  { file:'天使之翼碎片.png', desc:'天使之翼碎片' },
+  { file:'曦月神翼碎片.png', desc:'曦月神翼碎片' },
+  { file:'奈落之翼碎片.png', desc:'奈落之翼碎片' },
+  { file:'火龙之翼碎片.png', desc:'火龙之翼碎片' },
+  { file:'花神之翼碎片.png', desc:'花神之翼碎片' },
+  { file:'暗夜溯影碎片.png', desc:'暗夜溯影碎片' },
   /* 消耗品 */
   { file:'神圣药水.png', desc:'神圣药水' },
   { file:'全能药水.png', desc:'全能药水' },
@@ -2743,24 +4930,31 @@ function makeItem(bpKey, overrides = {}) {
   return item;
 }
 /* 把内置属性石 / 镶嵌锤 / 拆卸锤并入蓝图持久化体系（与装备、材料一套：可入包 / 编辑 / 删除 / 恢复初始）。
-   播种必须在 INITIAL_BLUEPRINTS 快照拷贝之前，使初始基准快照也包含它们。 */
+   播种必须在 INITIAL_BLUEPRINTS 快照拷贝之前，使初始基准快照也包含它们。
+   常量蓝本中已定稿的 seed 项优先保留，仅当缺失时才按下方数组兜底补位，不覆盖出厂定稿。 */
 function seedStaticItems() {
   STAT_GEMS.forEach((g, i) => {
-    BLUEPRINTS['sgem_' + i] = {
+    const key = 'sgem_' + i;
+    if (BLUEPRINTS[key]) return;
+    BLUEPRINTS[key] = {
       name: g.name, type:'stat_gem', category:'属性宝石', img: g.img, price: g.price,
       stack: true, maxStack: 99, stat: g.stat, value: g.value, level: g.level,
       listed: (g.level === 5 || g.level === 6), stats: {}, bonus: {}
     };
   });
   HAMMERS.forEach((h, i) => {
-    BLUEPRINTS['hammer_' + i] = {
+    const key = 'hammer_' + i;
+    if (BLUEPRINTS[key]) return;
+    BLUEPRINTS[key] = {
       name: h.name, type:'hammer', category:'镶嵌锤', img: h.img, price: h.price,
       stack: true, maxStack: 99, level: h.level, successRateBonus: h.successRateBonus, desc: h.desc,
       listed: true, stats: {}, bonus: {}
     };
   });
   EXTRACT_HAMMERS.forEach((h, i) => {
-    BLUEPRINTS['xhammer_' + i] = {
+    const key = 'xhammer_' + i;
+    if (BLUEPRINTS[key]) return;
+    BLUEPRINTS[key] = {
       name: h.name, type:'extract_hammer', category:'拆卸锤', img: h.img, price: h.price,
       stack: true, maxStack: 99, level: h.level, successRateBonus: h.successRateBonus, desc: h.desc,
       listed: false, stats: {}, bonus: {}
@@ -2846,7 +5040,36 @@ function restoreDB() {
   }
   if (d.mobKind) for (const k in d.mobKind) if (MOB_KIND_MUL[k]) Object.assign(MOB_KIND_MUL[k], d.mobKind[k]);
   if (d.mobDiff) for (const k in d.mobDiff) if (MOB_DIFF_MUL[k]) Object.assign(MOB_DIFF_MUL[k], d.mobDiff[k]);
-  if (d.cfg) Object.assign(CFG, d.cfg);
+  if (d.cfg) {
+    Object.assign(CFG, d.cfg);
+    // 经验曲线属全局平衡参数，以代码新默认为准，不复活旧存档里的历史失衡值
+    CFG.levelExp = dbClone(DEFAULT_CFG.levelExp);
+  }
+  /* 翅膀升阶材料迁移：旧两段结构（own 碎片/羽毛 + base 火种）补齐为 碎片 / 专属羽毛 / 火种 三段 */
+  const SHARD_BY_WING = { angel:'angelShard', flower:'flowerShard', naraku:'narakuShard', night:'nightShard', fire:'fireShard', moon:'moonShard' };
+  const FEATHER_BY_WING = { angel:'phoenixFeather', flower:'elfFeather', naraku:'phoenixFeather', night:'excellentFeather', fire:'dragonScaleFeather', moon:'elfFeather' };
+  const SHARD_KEYS = new Set(Object.values(SHARD_BY_WING));
+  const FEATHER_KEYS = new Set(Object.values(FEATHER_BY_WING));
+  if (CFG.wing && CFG.wing.mats) {
+    Object.keys(SHARD_BY_WING).forEach(wk => {
+      const m = CFG.wing.mats[wk]; if (!m) return;
+      const oldOwn = m.own || { key: SHARD_BY_WING[wk], count: 2 };
+      const oldBase = m.base || { key: 'eternalFlame', count: 1 };
+      const oldKey = oldOwn.key;
+      if (!m.shard) {
+        m.shard = (SHARD_KEYS.has(oldKey) && BLUEPRINTS[oldKey])
+          ? { key: oldKey, count: oldOwn.count || 2 }
+          : { key: SHARD_BY_WING[wk], count: 2 };
+      }
+      const ownIsFeather = FEATHER_KEYS.has(oldKey) && BLUEPRINTS[oldKey];
+      if (!m.own || !ownIsFeather) {
+        m.own = ownIsFeather
+          ? { key: oldKey, count: oldOwn.count || 2 }
+          : { key: FEATHER_BY_WING[wk], count: 2 };
+      }
+      if (!m.base) m.base = { key: oldBase.key || 'eternalFlame', count: oldBase.count || 1 };
+    });
+  }
 }
 /* 物品蓝图是否已被 GM 删除（删除后不再掉落 / 不再生成，已拥有的历史快照保留可用） */
 function bpDeleted(key){ const bp = BLUEPRINTS[key]; return !!(bp && bp.deleted); }
@@ -2971,6 +5194,27 @@ function wingDef(key) { return WINGS.find(w => w.key === key) || WINGS[0]; }
 function wingRankLevelReq(rank) { return (rank + 1) * 40; } // 进阶到下一阶所需翅膀等级
 function wingLevelCost(wd) { return { gold: 1000 + (wd.level || 0) * 300, next: (wd.level || 0) + 1 }; }
 function wingRankCost(wd) { return { gold: 20000 + (wd.rank || 0) * 15000, req: wingRankLevelReq(wd.rank || 0), next: (wd.rank || 0) + 1 }; }
+/* 翅膀合成：仅消耗碎片 + 专属羽毛（不扣金币、不扣常燃火种）；火种只用于升阶 */
+function wingCraftMats(key) {
+  const m = (CFG.wing.mats && CFG.wing.mats[key]) || {};
+  const sh = m.shard || { key: '', count: 0 };
+  const ow = m.own || { key: '', count: 0 };
+  const shHave = sh.key ? bagMatCount(sh.key) : 0;
+  const owHave = ow.key ? bagMatCount(ow.key) : 0;
+  return { sh, ow, shHave, owHave, ok: shHave >= sh.count && owHave >= ow.count };
+}
+function wingCraft() {
+  const def = wingDef(wingSel); const wd = state.char.wings[def.key];
+  if (!wd) return;
+  if (wd.owned) { toast('该翅膀已合成', 'bad'); return; }
+  const c = wingCraftMats(def.key);
+  if (!c.ok) { toast('合成材料不足', 'bad'); return; }
+  deductMat(c.sh.key, c.sh.count);
+  deductMat(c.ow.key, c.ow.count);
+  wd.owned = true; wd.rank = 0; wd.level = 0; wd.exp = 0; wd.equipped = false;
+  addToBag(makeWingItem(def.key));
+  save(); refreshHp(); renderAll(); toast(`已合成 ${def.name}`, 'ok');
+}
 
 function renderWing() {
   const sy = window.scrollY;
@@ -3011,6 +5255,7 @@ function renderWing() {
   const up = page.querySelector('[data-wlevel]'); if (up) up.onclick = wingLevelUp;
   const rk = page.querySelector('[data-wrank]'); if (rk) rk.onclick = wingRankUp;
   const eq = page.querySelector('[data-wequip]'); if (eq) eq.onclick = () => unequipWing(wingSel);
+  const cr = page.querySelector('[data-wingcraft]'); if (cr) cr.onclick = wingCraft;
   const rail = page.querySelector('.wing-rail');
   if (rail) {
     rail.addEventListener('scroll', () => syncWingDots(), { passive: true });
@@ -3058,12 +5303,13 @@ function wingOverviewHtml() {
   const rows = WINGS.map(w => {
     const wd = state.char.wings[w.key]; const wb = wingBonus(w, wd);
     const st = wingState(w.key); const owned = st !== 'none'; const worn = st === 'worn';
+    const craftReady = owned ? false : wingCraftMats(w.key).ok;
     return `<div class="wing-cell ${worn ? 'worn' : ''} ${owned ? '' : 'locked'}" data-wtab="${w.key}" style="--wa:${w.aura}">
       <div class="wing-ico"><img src="${w.img}" alt="${w.name}"></div>
       <div class="wing-info">
         <div class="wing-name">${w.name}</div>
-        <div class="wing-meta">${owned ? `${wb.rank}阶 · ${wb.level}级` : '尚未获得该翅膀'}</div>
-        ${owned ? `<div class="wing-bonus">六维 +${wb.total}</div>` : ''}
+        <div class="wing-meta">${owned ? `${wb.rank}阶 · ${wb.level}级` : (craftReady ? '材料充足 · 可合成' : '尚未获得该翅膀')}</div>
+        ${owned ? `<div class="wing-bonus">六维 +${wb.total}</div>` : (craftReady ? `<div class="wing-bonus craft-ready">可合成</div>` : '')}
       </div>
     </div>`;
   }).join('');
@@ -3087,6 +5333,18 @@ function wingOverviewHtml() {
 function wingDetailHtml() {
   const def = wingDef(wingSel); const wd = state.char.wings[def.key]; const wb = wingBonus(def, wd);
   const st = wingState(def.key); const owned = st !== 'none'; const worn = st === 'worn';
+  const craft = owned ? null : wingCraftMats(def.key);
+  const craftRow = (m, have, label) => {
+    const bp = m.key ? BLUEPRINTS[m.key] : null;
+    const ok = have >= m.count;
+    const ico = bp ? `<img src="${bp.img}" alt="">` : '<span class="craft-mat-empty">—</span>';
+    const name = bp ? bp.name : '未配置';
+    return `<div class="craft-mat ${ok ? 'ok' : 'bad'}">
+      <span class="craft-mat-ico">${ico}</span>
+      <span class="craft-mat-info"><span class="craft-mat-label">${label}</span><span class="craft-mat-name">${name}</span></span>
+      <span class="craft-mat-num">${have}/${m.count}</span>
+    </div>`;
+  };
   const lc = wingLevelCost(wd); const rc = wingRankCost(wd);
   const lvMax = wd.level >= WING_MAX_LEVEL;
   const rkMax = wd.rank >= WING_MAX_RANK;
@@ -3144,6 +5402,7 @@ function wingDetailHtml() {
     </div>
     <div class="gu-stats">${sixRows}</div>
   </div>
+  ${owned ? `
   <div class="card wing-grow">
     <div class="wg-grid">
       <div class="wg-col">
@@ -3170,7 +5429,18 @@ function wingDetailHtml() {
       <button class="btn btn-primary wg-btn" data-wlevel ${!owned || lvMax || !lvGoldOk ? 'disabled' : ''}>${lvBtnText}</button>
       <button class="btn wg-btn wg-btn-rank" data-wrank ${!owned || rkMax || !rkReqOk || !rkGoldOk ? 'disabled' : ''}>${rkBtnText}</button>
     </div>
-  </div>`;
+  </div>` : `
+  <div class="card wing-grow wing-craft">
+    <div class="wg-head"><span class="wg-title">翅膀合成</span></div>
+    <div class="craft-desc">消耗碎片与专属羽毛铸就该翅膀；合成后为 0 阶 0 级，即可进行升级与进阶。</div>
+    <div class="craft-mats">
+      ${craftRow(craft.sh, craft.shHave, '翅膀碎片')}
+      ${craftRow(craft.ow, craft.owHave, '专属材料')}
+    </div>
+    <div class="wg-actions">
+      <button class="btn btn-primary wg-btn" data-wingcraft ${craft.ok ? '' : 'disabled'}>${craft.ok ? '合成翅膀' : '材料不足'}</button>
+    </div>
+  </div>`}`;
 }
 function wingExpGain(key, amount) {
   const wd = state.char.wings[key]; if (!wd || !wd.owned) return 0;
@@ -3385,7 +5655,7 @@ function repShopHtml() {
     const left = repLimitLeft(it.bp, b);
     const afford = rep >= price;
     const limited = b.repLimitMonth ? `限购 ${b.repLimitMonth} · 剩 ${Math.max(0, left)}` : '';
-    const tag = b.wingExp ? `翅膀经验 +${b.wingExp}` : (b.desc || '');
+    const tag = repSubLabel(it.bp, b);
     return `<div class="shop-item rep-item q-norm">
       <div class="si-ico"><img src="${b.img}" alt=""></div>
       <div class="si-name">${b.name}</div>
@@ -3594,8 +5864,8 @@ const DEFAULT_CFG = {
   goddessFxMs: 7200,                  // 降临特效展示时长（毫秒）
   mobExpMul: 1,                      // 怪物经验全局倍率
   mobGoldMul: 1,                     // 怪物金币全局倍率
-  /* 角色升级经验曲线：本级经验（Lv n→n+1）= floor( (n²×quad + n×linear) × mul ) */
-  levelExp: { quad: 190, linear: 120, mul: 2 },
+  /* 角色升级经验曲线：curve=[[等级, 同级普通怪目标只数]…]，等级间对数内插；本级经验 = 目标只数 × 同级怪基础经验 × mul */
+  levelExp: { mul: 1, curve: [[1,6],[10,15],[20,40],[30,90],[40,160],[60,300],[80,666]] },
   bagTheme: 'light',                  // 行囊/仓库主题：light 现状浅色 / dark 深色贯通舞台
   worldBoss: {
     expMul: 3, expSpread: 10,         // 世界首领经验倍率 / 浮动 ±%
@@ -3616,12 +5886,12 @@ const DEFAULT_CFG = {
     expBase: 100,                     // Lv1 升 Lv2 所需基础经验
     expStep: 80,                      // 每升一级，所需经验递增值
     mats: {
-      angel:  { own: { key:'phoenixFeather',      count:2 }, base: { key:'eternalFlame', count:1 } },
-      flower: { own: { key:'elfFeather',         count:2 }, base: { key:'eternalFlame', count:1 } },
-      naraku: { own: { key:'phoenixFeather',     count:2 }, base: { key:'eternalFlame', count:1 } },
-      night:  { own: { key:'excellentFeather',  count:2 }, base: { key:'eternalFlame', count:1 } },
-      fire:   { own: { key:'dragonScaleFeather',count:2 }, base: { key:'eternalFlame', count:1 } },
-      moon:   { own: { key:'elfFeather',         count:2 }, base: { key:'eternalFlame', count:1 } }
+      angel:  { shard:{ key:'angelShard',   count:2 }, own:{ key:'phoenixFeather',   count:2 }, base:{ key:'eternalFlame', count:1 } },
+      flower: { shard:{ key:'flowerShard',  count:2 }, own:{ key:'elfFeather',      count:2 }, base:{ key:'eternalFlame', count:1 } },
+      naraku: { shard:{ key:'narakuShard',  count:2 }, own:{ key:'phoenixFeather',   count:2 }, base:{ key:'eternalFlame', count:1 } },
+      night:  { shard:{ key:'nightShard',   count:2 }, own:{ key:'excellentFeather', count:2 }, base:{ key:'eternalFlame', count:1 } },
+      fire:   { shard:{ key:'fireShard',    count:2 }, own:{ key:'dragonScaleFeather', count:2 }, base:{ key:'eternalFlame', count:1 } },
+      moon:   { shard:{ key:'moonShard',    count:2 }, own:{ key:'elfFeather',      count:2 }, base:{ key:'eternalFlame', count:1 } }
     }
   }
 };
@@ -3647,11 +5917,12 @@ function calcBattle() {
   bo.maxHp += gs.hp; bo.patk += gs.patk; bo.pdef += gs.pdef; bo.mdef += gs.mdef;
   const S = { str:s.str+es.str+ws.str+gs.str, agi:s.agi+es.agi+ws.agi+gs.agi, con:s.con+es.con+ws.con+gs.con, int:s.int+es.int+ws.int+gs.int, spi:s.spi+es.spi+ws.spi+gs.spi, luck:s.luck+es.luck+ws.luck+gs.luck };
   const blessed = isBlessed();
-  const hp   = Math.round(base.hp   + S.agi * 0.3 + S.con * 5 + bo.maxHp);
-  let patk = Math.round(base.patk + S.str * 1.3 + S.agi * 0.2 + bo.patk);
+  // 六维归属对齐原版（保留当前键名）：STR→物攻+少量生命；CON(REC)→主生命+物防+魔抗；INT→魔攻；AGI→命中+闪避；SPI→少量魔防；LUC→暴击
+  const hp   = Math.round(base.hp   + S.con * 6 + S.str * 3 + bo.maxHp);
+  let patk = Math.round(base.patk + S.str * 1.0 + bo.patk);
   let pdef = Math.round(base.pdef + S.con * 1 + bo.pdef);
-  const mdef = Math.round(15 + S.spi * 1 + bo.mdef);
-  const matk = Math.round(base.matk + S.int * 1.3 + bo.matk);
+  const mdef = Math.round(base.mdef + S.con * 1 + S.spi * 0.5 + bo.mdef);
+  const matk = Math.round(base.matk + S.int * 1.0 + bo.matk);
   if (blessed) { patk = Math.round(patk * 1.2); pdef = Math.round(pdef * 1.2); }
   let hit = Math.round(c.level * 12 + S.agi * 2.5) + bo.hit;
   let dodge = c.level * 10 + Math.round(S.agi * 1.5) + bo.dodge;
@@ -3671,9 +5942,22 @@ function calcBattle() {
   };
 }
 
-/* 经验公式（升级经验计算.txt）：系数走 CFG.levelExp，后台可调 */
-function expApprox(L) { const e = CFG.levelExp || { quad:190, linear:120, mul:2 }; return Math.floor(L * L * e.quad + L * e.linear); }
-function expNext(L) { const e = CFG.levelExp || { quad:190, linear:120, mul:2 }; return Math.floor(expApprox(L) * e.mul); }
+/* 经验曲线：关键点表对数内插出本级同级普通怪目标只数，再乘同级怪基础经验（与怪物基础经验同口径，不含身份/副本/全局倍率） */
+const DEFAULT_EXP_CURVE = [[1,6],[10,15],[20,40],[30,90],[40,160],[60,300],[80,666]];
+function expMobBase(L) { return L*L + 4*L; }
+function expCurveN(L) {
+  const e = CFG.levelExp || { mul: 1, curve: DEFAULT_EXP_CURVE };
+  const c = (e.curve && e.curve.length) ? e.curve : DEFAULT_EXP_CURVE;
+  if (L <= c[0][0]) return c[0][1];
+  if (L >= c[c.length-1][0]) return c[c.length-1][1];
+  for (let i = 0; i < c.length - 1; i++) {
+    const La = c[i][0], na = c[i][1], Lb = c[i+1][0], nb = c[i+1][1];
+    if (L >= La && L <= Lb) { const t = (L - La) / (Lb - La); return Math.exp(Math.log(na) + (Math.log(nb) - Math.log(na)) * t); }
+  }
+  return c[c.length-1][1];
+}
+function expApprox(L) { return Math.round(expCurveN(L) * expMobBase(L)); }
+function expNext(L) { const e = CFG.levelExp || { mul: 1 }; return Math.floor(expApprox(L) * (e.mul || 1)); }
 
 function gainExp(amount) {
   const c = state.char;
@@ -3816,6 +6100,15 @@ function claimResQuest() {
 function repShopList() {
   return Object.keys(BLUEPRINTS).filter(k => { const b = BLUEPRINTS[k]; return b.repShop && !b.deleted; }).map(k => ({ bp: k }));
 }
+/* 声望商店卡片短用途标签：一行短词，不写长句说明 */
+function repSubLabel(key, b) {
+  if (b.wingExp) return `翅膀经验 +${b.wingExp}`;
+  if (b.wingShard) return '合成碎片';
+  if (b.wingMat === 'base') return '升阶火种';
+  if (b.wingMat) return '专属羽毛';
+  if (key === 'runeFragment' || key === 'sealFragment') return '神符材料';
+  return b.desc || '';
+}
 function repLimitOf(bpKey) {
   const mk = monthKey();
   const lim = (state.repLimit && state.repLimit[mk]) || {};
@@ -3941,6 +6234,10 @@ function ensureDrop(dg) {
     }
     if (dg.epicDrop) { d.equip.epic.armor = true; d.equip.epic.weapon = true; }
     dg.drop = d;
+  } else {
+    /* 旧存档 drop 可能缺后加分组（如 quest 任务物），按默认结构补齐并回写，
+       否则保存时目标分组为空、控件被整组跳过，表现为设置存不住 */
+    dg.drop = getDrop(dg);
   }
   return getDrop(dg);
 }
@@ -4023,7 +6320,8 @@ function genMonster(dg, kind = 'NORMAL', fixedLevel, diff) {
   const hp = Math.round((90 + lv * 20) * (dg.hp || 1) * km.hp * dm.hp);
   const d = ensureDrop(dg);
   const kindMul = kind === 'BOSS' ? 12 : kind === 'ELITE' ? 3 : 1;
-  const expBase = Math.round((30 + lv * 18) * kindMul);
+  // 怪物经验二次增长（lv² + 4·lv），与角色升级需求二次曲线匹配，使各级升级所需怪数趋平
+  const expBase = Math.round((lv * lv + 4 * lv) * kindMul);
   const expSpread = 1 + (Math.random() * 2 - 1) * d.expSpread / 100;
   const expVal = Math.round(expBase * d.expMul * expSpread * CFG.mobExpMul);
   return {
@@ -4097,45 +6395,80 @@ function rollDrops(dg, mob) {
 }
 
 /* ============================================================
- * 7. 战斗引擎：命中 → 暴击 → 伤害 → 元素 → 等级压制
+ * 7. 战斗引擎：命中 → 偏转 → 防御 → 元素 → 增伤 → 减伤 → 暴击 → 吸收
  * ============================================================ */
 const HIT_CFG = {
-  player:  { basePerLv:0.02,  bossPerLv:0.03,  min:0.05, max:0.95, K:{ NORMAL:1, ELITE:1.2, BOSS:0.85 } },
-  monster: { basePerLv:0.025, bossPerLv:0.035, min:0.05, max:0.95 }
+  // 等级因子（乘法）：clamp(1 + 0.06×(攻级−防级), 0.35, 2.5)
+  levelPerLv: 0.06, levelMin: 0.35, levelMax: 2.5,
+  // 物理命中：有效命中 = accMul×命中×等级因子；闪避评级 = dodgeCap×闪避/(闪避+有效命中)
+  // PvE 玩家打怪：怪闪避贡献上限 20%；怪打玩家：玩家闪避贡献上限 65%
+  player:  { accMul: 2.0, dodgeCap: 0.20, min: 0.05, max: 0.95 },
+  monster: { accMul: 1.5, dodgeCap: 0.65, min: 0.05, max: 0.95 },
+  // 偏转（命中后二次判定）：偏转只造成 deflectMul 比例伤害，且不暴击
+  deflect: { cap: 0.40, mul: 0.60 }
 };
-const CRIT_CFG = { min:0, max:0.95, bossMax:0.5, baseMulti:2 };
+const CRIT_CFG = { min:0, max:0.95, bossMax:0.5, anchorBase:60, anchorPerLv:12, critBase:1.6 };
+/* 最终伤害减免上限（原版 enchant 减伤封顶 30%） */
+const DMG_REDUCE_CAP = 0.30;
 
-const RESTRAIN = { water:{fire:1.5}, fire:{earth:1.5}, earth:{wind:1.5}, wind:{water:1.5} };
-const BE_RESTRAIN = { water:{wind:0.75}, fire:{water:0.75}, earth:{fire:0.75}, wind:{earth:0.75} };
-function restrainRate(atkElem, targetElem) {
-  if (!targetElem) return 1;
-  if (RESTRAIN[atkElem]?.[targetElem]) return RESTRAIN[atkElem][targetElem];
-  if (BE_RESTRAIN[atkElem]?.[targetElem]) return BE_RESTRAIN[atkElem][targetElem];
+/* 元素相克循环（神泣原版）：水 → 火 → 风 → 地 → 水
+   克制：攻方克守方 ×1.5；逆克：攻方被守方克 ×0.5；同属性 / 非克制交叉为中性 ×1.0 */
+const ELEM_KEY = { '土属性':'earth', '火属性':'fire', '水属性':'water', '风属性':'wind', earth:'earth', fire:'fire', water:'water', wind:'wind' };
+const RESTRAIN = { water:{fire:1.5}, fire:{wind:1.5}, wind:{earth:1.5}, earth:{water:1.5} };
+const BE_RESTRAIN = { fire:{water:0.5}, wind:{fire:0.5}, earth:{wind:0.5}, water:{earth:0.5} };
+/* 带属性攻击打无属性目标 ×1.20；无属性攻击打有属性目标 ×0.80 */
+const ELEM_BONUS_VS_NONE = 1.20;
+const ELEM_PENALTY_VS_NONE = 0.80;
+/* 元素归一化：兼容中文「火属性」与英文 key，空值返回 null */
+function normElem(e) {
+  if (!e) return null;
+  return ELEM_KEY[e] || null;
+}
+/* 元素系数：只看「攻元素 vs 目标元素」这一对，作为基础伤害之后的乘法倍率 */
+function elemElementRate(atkElem, targetElem) {
+  const a = normElem(atkElem), t = normElem(targetElem);
+  if (!a) return t ? ELEM_PENALTY_VS_NONE : 1;
+  if (!t) return ELEM_BONUS_VS_NONE;
+  if (RESTRAIN[a] && RESTRAIN[a][t]) return RESTRAIN[a][t];
+  if (BE_RESTRAIN[a] && BE_RESTRAIN[a][t]) return BE_RESTRAIN[a][t];
   return 1;
 }
 
-/* 命中判定（MISS 判断规则.txt） */
+/* 等级压制因子（乘法）：clamp(1 + 0.06×攻级−防级, 0.35, 2.5)，供命中与偏转共用 */
+function levelFactor(atk, def) {
+  const diff = (atk.lv || 1) - (def.lv || 1);
+  return clamp(1 + HIT_CFG.levelPerLv * diff, HIT_CFG.levelMin, HIT_CFG.levelMax);
+}
+/* 物理命中判定（Shaiya 原版非对称评级）：有效命中 = accMul×命中×等级因子；
+   闪避评级 = dodgeCap×闪避/(闪避+有效命中)；最终命中 = 1 − 闪避评级 + 命中buff − 闪避debuff */
 function calcHitRate(atk, def, kind, side) {
   const cfg = side === 'player' ? HIT_CFG.player : HIT_CFG.monster;
-  const K = side === 'player' ? (cfg.K[kind] || 1) : 1;
-  const effDodge = def.dodge * K;
-  const base = atk.hit / (atk.hit + effDodge);
-  const diff = atk.lv - def.lv;
-  const perLv = kind === 'BOSS' ? cfg.bossPerLv : cfg.basePerLv;
-  const levelMod = diff * perLv;
-  const raw = base + levelMod + (atk.hitBuff || 0) - (def.dodgeBuff || 0);
+  const lf = levelFactor(atk, def);
+  const effAcc = cfg.accMul * (atk.hit || 0) * lf;
+  const dodge = def.dodge || 0;
+  const ratingDodge = cfg.dodgeCap * dodge / (dodge + Math.max(1, effAcc));
+  const raw = 1 - ratingDodge + (atk.hitBuff || 0) - (def.dodgeBuff || 0);
   return clamp(raw, cfg.min, cfg.max);
 }
+/* 偏转判定（命中后二次 roll）：概率 = 0.40×守方闪避/(守方闪避+攻方攻击+攻方命中)；
+   偏转命中则只造成 60% 伤害且不暴击 */
+function calcDeflect(atk, def) {
+  const pool = Math.max(1, (atk.atk || 0) + (atk.hit || 0));
+  const chance = HIT_CFG.deflect.cap * (def.dodge || 0) / ((def.dodge || 0) + pool);
+  return Math.random() <= chance;
+}
 
-/* 暴击判定（暴击判断规则.txt）：幸运/(幸运+对方攻击力) */
+/* 暴击判定（Shaiya 原版结构，体感参数上调）：锚点 = anchorBase + anchorPerLv×攻击等级；
+   暴击率 = 幸运/(幸运+锚点) − 爆抗；暴击倍率 = critBase + 幸运/(幸运+锚点) − 0.6×防守幸运/(防守幸运+锚点)，再叠加装备暴伤加成 */
 function calcCrit(atk, def, defIsBoss) {
-  const base = atk.critVal / (atk.critVal + def.atkPower);
-  let raw = base + (atk.critBuff || 0) - (def.critResist || 0);
-  if (atk.blessed && !defIsBoss) raw = Math.max(raw, 0.90);
+  const anchor = CRIT_CFG.anchorBase + CRIT_CFG.anchorPerLv * (atk.lv || 1);
+  const lc = atk.critVal || 0;
+  const dlc = def.critVal || 0;
+  let chance = lc / (lc + anchor) - (def.critResist || 0);
   const cap = defIsBoss ? CRIT_CFG.bossMax : CRIT_CFG.max;
-  const rate = clamp(raw, CRIT_CFG.min, cap);
+  const rate = clamp(chance, CRIT_CFG.min, cap);
   const isCrit = Math.random() <= rate;
-  const multi = isCrit ? CRIT_CFG.baseMulti + (atk.critDmgBuff || 0) : 1;
+  const multi = Math.max(1, CRIT_CFG.critBase + lc / (lc + anchor) - 0.6 * (dlc / (dlc + anchor))) + (atk.critDmgBuff || 0);
   return { rate, isCrit, multi };
 }
 
@@ -4143,53 +6476,68 @@ function calcCrit(atk, def, defIsBoss) {
 function attackRoll(atk, def, kind, side) {
   const hitRate = calcHitRate(atk, def, kind, side);
   if (Math.random() > hitRate) return { miss: true, hitRate };
-  const crit = calcCrit(atk, def, kind === 'BOSS');
+  // 命中后先做偏转二次判定；偏转命中则不暴击，伤害按 deflect.mul 折算
+  const deflected = calcDeflect(atk, def);
+  const crit = deflected ? { rate: 0, isCrit: false, multi: 1 } : calcCrit(atk, def, kind === 'BOSS');
 
   const effDef = Math.max(def.def * (1 - (atk.ignoreDef || 0)), 0);
-  const reduceRate = effDef / (effDef + 600);
-  let mainDmg = atk.atk * (1 - reduceRate);
+  // 原版递减：减免 = min(85%, 防御/(防御+攻击力))，防御为正才生效，防御再高也至少保留 15% 攻击
+  const mit = Math.min(0.85, effDef / (effDef + Math.max(1, atk.atk)));
+  // 武器攻击 ±15% 随机浮动；真实伤害为独立附加，不参与浮动
+  const weaponRoll = 1 + (Math.random() * 0.30 - 0.15);
+  let mainDmg = atk.atk * weaponRoll * (1 - mit);
   const trueDmg = atk.atk * (atk.trueDmg || 0);
 
   let elemRate = 1;
-  if (atk.elem) {
-    const coef = Math.max(1 + (atk.hasElemGem ? 0.3 : 0) - (def.hasElemDefGem ? 0.3 : 0), 0.1);
-    elemRate = coef * restrainRate(atk.elem, def.nativeElem);
-  }
+  if (atk.elem || def.nativeElem) elemRate = elemElementRate(atk.elem, def.nativeElem);
   mainDmg *= elemRate;
 
-  let total = (mainDmg + trueDmg) * (1 + (atk.dmgBoost || 0)) * (1 - (def.dmgReduce || 0));
+  // 乘区顺序（对齐原版）：防御 → 元素 → 增伤 → 减伤(上限 30%) → 偏转 → 暴击倍率 → 固定吸收
+  let total = (mainDmg + trueDmg) * (1 + (atk.dmgBoost || 0));
+  const reduce = Math.min(DMG_REDUCE_CAP, def.dmgReduce || 0);
+  total *= (1 - reduce);
+  // 偏转命中：伤害按 60% 折算（偏转不暴击，crit.multi 已为 1）
+  if (deflected) total *= HIT_CFG.deflect.mul;
+  // 暴击倍率结算后，再扣固定吸收（吸收作为最后一层保护，不被暴击放大）
+  total *= crit.multi;
   total = Math.max(total - (def.absorb || 0), 0);
 
-  // 等级差压制：攻高占优、攻低被压；差距越大越极端，+10 级封顶 10 倍，-10 级保底 0.01 倍
-  const diff = atk.lv - def.lv;
-  let levelMult;
-  if (diff > 0) levelMult = Math.min(Math.pow(10, diff / 10), 10);
-  else if (diff < 0) levelMult = Math.max(Math.pow(10, (2 * diff) / 10), 0.01);
-  else levelMult = 1;
-  total *= levelMult;
-
-  const final = Math.max(Math.round(total * crit.multi), 1);
-  return { miss:false, hitRate, crit, dmg:final, elemRate };
+  const final = Math.max(Math.round(total), 1);
+  return { miss:false, hitRate, deflected, crit, dmg:final, elemRate };
 }
 
+/* 取某装备槽位上的元素：装备自带 attribute 优先，其次槽内已镶嵌宝石的元素 */
+function slotEquipElem(slotKey) {
+  const eq = state.char && state.char.equip;
+  const item = eq && eq[slotKey];
+  if (!item) return null;
+  if (item.attribute) return normElem(item.attribute);
+  if (Array.isArray(item.gemSlots)) {
+    const g = item.gemSlots.find(x => x && x.attribute);
+    if (g) return normElem(g.attribute);
+  }
+  return null;
+}
 /* 攻防属性封装 */
 function playerAttacker() {
   const b = calcBattle(), c = state.char;
+  const elem = slotEquipElem('weapon');
   return { lv:c.level, hit:b.hit, dodge:b.dodge, critVal:b.critVal, atk:b.patk, def:b.pdef,
     absorb:b.absorb, ignoreDef:b.ignoreDef, trueDmg:b.trueDmg, dmgBoost:b.dmgBoost, dmgReduce:b.dmgReduce, critDmgBuff:b.critDmgBuff,
-    elem:null, hasElemGem:false, blessed:b.blessed };
+    elem, hasElemGem:!!elem, blessed:b.blessed };
 }
 function playerDefender() {
   const b = calcBattle(), c = state.char;
-  return { lv:c.level, hit:b.hit, dodge:b.dodge, atkPower:b.patk, def:b.pdef, mdef:b.mdef,
-    absorb:b.absorb, dmgReduce:b.dmgReduce, critResist:b.critResist, nativeElem:null, hasElemDefGem:false };
+  const nativeElem = slotEquipElem('chest');
+  return { lv:c.level, hit:b.hit, dodge:b.dodge, critVal:b.critVal, atkPower:b.patk, def:b.pdef, mdef:b.mdef,
+    absorb:b.absorb, dmgReduce:b.dmgReduce, critResist:b.critResist, nativeElem, hasElemDefGem:!!nativeElem };
 }
 function mobAttacker(mob) {
   return { lv:mob.level, hit:mob.hit, dodge:mob.dodge, critVal:mob.level * 2, atk:mob.atk, def:mob.def, absorb:0,
     ignoreDef:0, trueDmg:0, dmgBoost:0, dmgReduce:0, elem:mob.nativeElem, hasElemGem:false };
 }
 function mobDefender(mob) {
-  return { lv:mob.level, hit:mob.hit, dodge:mob.dodge, atkPower:mob.atk, def:mob.def, mdef:mob.mdef, absorb:0,
+  return { lv:mob.level, hit:mob.hit, dodge:mob.dodge, critVal:mob.level * 2, atkPower:mob.atk, def:mob.def, mdef:mob.mdef, absorb:0,
     dmgReduce:0, nativeElem:mob.nativeElem, hasElemDefGem:false };
 }
 
@@ -6151,15 +8499,20 @@ function playerStrike(skillName) {
     battle.mob.hp = Math.max(0, battle.mob.hp - r.dmg);
     battle.dealtDmg = (battle.dealtDmg || 0) + r.dmg;
     battle.maxHit = Math.max(battle.maxHit || 0, r.dmg);
-    addFloater('m', `${r.dmg}`, r.crit.isCrit ? 'float-crit' : 'float-dmg');
+    const pCls = r.crit.isCrit ? 'float-crit' : (r.deflected ? 'float-deflect' : 'float-dmg');
+    addFloater('m', `${r.dmg}`, pCls);
     if (skillName) {
       battle.lastLog = r.crit.isCrit
         ? `使用${skillName}对${mobName}造成${r.dmg}的生命值致命伤害.`
-        : `使用${skillName}对${mobName}造成${r.dmg}的伤害.`;
+        : r.deflected
+          ? `使用${skillName}的攻击被${mobName}偏转，造成${r.dmg}点伤害.`
+          : `使用${skillName}对${mobName}造成${r.dmg}的伤害.`;
     } else {
       battle.lastLog = r.crit.isCrit
         ? `给${mobName}造成了${r.dmg}的致命伤害.`
-        : `给${mobName}造成了${r.dmg}的伤害.`;
+        : r.deflected
+          ? `攻击被${mobName}偏转，造成${r.dmg}点伤害.`
+          : `给${mobName}造成了${r.dmg}的伤害.`;
     }
     pushLog(battle.lastLog, 'log-atk');
     shakeScreen();
@@ -6181,8 +8534,13 @@ function mobStrike() {
     pushLog(battle.lastLog, 'log-atk');
   } else {
     battle.playerHp = Math.max(0, battle.playerHp - r.dmg);
-    addFloater('p', `${r.dmg}`, r.crit.isCrit ? 'float-crit' : 'float-dmg');
-    battle.lastLog = r.crit.isCrit ? `受到${mobName}的${r.dmg}致命伤害.` : `受到${mobName}的${r.dmg}伤害.`;
+    const mCls = r.crit.isCrit ? 'float-crit' : (r.deflected ? 'float-deflect' : 'float-dmg');
+    addFloater('p', `${r.dmg}`, mCls);
+    battle.lastLog = r.crit.isCrit
+      ? `受到${mobName}的${r.dmg}致命伤害.`
+      : r.deflected
+        ? `偏转了${mobName}的攻击，减轻为${r.dmg}点伤害.`
+        : `受到${mobName}的${r.dmg}伤害.`;
     pushLog(battle.lastLog, 'log-hurt');
     shakeScreen();
   }
@@ -6515,11 +8873,27 @@ function addToBag(item) {
   return true;
 }
 
+/* 原版等级差经验/金币分档衰减（Etain 表）：gap = 怪物等级 - 角色等级；同级 100%，高级略加成，低级递减，差 10 级及以上归 0 */
+function levelGapFactor(mobLv, charLv) {
+  const g = mobLv - charLv;
+  if (g >= 10) return 0;
+  if (g >= 5) return 1.50;
+  if (g === 4) return 1.40;
+  if (g === 3) return 1.30;
+  if (g === 2) return 1.20;
+  if (g >= -1) return 1.00;
+  if (g === -2) return 0.80;
+  if (g === -3) return 0.50;
+  if (g === -4) return 0.25;
+  if (g === -5) return 0.10;
+  return 0;
+}
+
 function winBattle() {
   if (!battle) return;
   battle.over = true; clearInterval(battle.timer);
-  const diff = Math.abs(state.char.level - battle.mob.level);
-  const exp = diff > 10 ? 0 : battle.mob.exp;
+  const gapFactor = levelGapFactor(battle.mob.level, state.char.level);
+  const exp = Math.round(battle.mob.exp * gapFactor);
 
   const drops = rollDrops(battle.dg, battle.mob);
   if (battle.dg.id === 'world') {
@@ -6553,7 +8927,7 @@ function winBattle() {
   const dgDrop = ensureDrop(battle.dg);
   const goldMul = battle.mob.kind === 'BOSS' ? 6 : battle.mob.kind === 'ELITE' ? 2 : 1;
   const goldSpread = 1 + (Math.random() * 2 - 1) * dgDrop.goldSpread / 100;
-  const goldGain = Math.round((15 + battle.mob.level * 5) * goldMul * dgDrop.goldMul * goldSpread * CFG.mobGoldMul * (isBlessed() ? 1.2 : 1));
+  const goldGain = Math.round((5 + battle.mob.level * 1) * goldMul * dgDrop.goldMul * goldSpread * CFG.mobGoldMul * gapFactor * (isBlessed() ? 1.2 : 1));
   state.char.gold += goldGain;
 
   if (exp > 0) gainExp(exp);
@@ -7237,6 +9611,30 @@ function shopItemPrice(it, kind) {
 }
 /* 商城卡片：副标题 / 品质分层 / 主推挑选 */
 function shopSub(b) { return b.desc || (b.stat ? `${b.stat} +${b.value}` : ''); }
+/* 甄选横幅：一行属性摘要（六维 + 核心附加词条，· 分隔；比率字段转百分比） */
+const BONUS_SUMMARY = [
+  ['maxHp','生命'], ['maxVitality','活力'], ['patk','物攻'], ['matk','魔攻'],
+  ['pdef','物防'], ['mdef','魔防'], ['absorb','伤害吸收'],
+  ['critDmg','暴伤'], ['critResist','爆抗'], ['ignoreDef','无视防御'],
+  ['trueDmg','真实伤害'], ['dmgBoost','增伤'], ['dmgReduce','减伤'],
+  ['hit','命中'], ['dodge','闪避']
+];
+const BONUS_PCT = new Set(['critDmg','critResist','ignoreDef','trueDmg','dmgBoost','dmgReduce']);
+function shopBannerSummary(b) {
+  const segs = [];
+  const st = b.stats || {};
+  const six = STAT_META.map(([k]) => +st[k] || 0).filter(v => v > 0);
+  if (six.length) {
+    const eq = six.every(v => v === six[0]);
+    segs.push(eq ? `六维各 +${six[0]}` : '六维加成');
+  }
+  const bo = b.bonus || {};
+  BONUS_SUMMARY.forEach(([k, label]) => {
+    const v = +bo[k] || 0;
+    if (v > 0) segs.push(`${label} +${BONUS_PCT.has(k) ? Math.round(v * 100) + '%' : v}`);
+  });
+  return segs.slice(0, 4).join(' · ');
+}
 function qualityCls(o) {
   if (o.glow === 'god') return 'q-god';
   if (o.glow === 'epic') return 'q-epic';
@@ -7351,25 +9749,18 @@ function ticketBannerHtml(list, avail, inTicket) {
       </div>
     </div>`;
   }
-  const { it, i, b, price } = feat;
+  const { b } = feat;
   const q = shopQuality(b);
-  const afford = avail >= price;
-  const sub = shopSub(b);
-  const btnAttr = inTicket ? `data-buy="${i}"` : 'data-go-ticket';
-  const btnCls = `hb-buy is-ticket ${!inTicket ? '' : (afford ? '' : 'is-poor')}`;
+  const sub = shopBannerSummary(b) || shopSub(b);
   return `<div class="hero-banner ${q}">
     <img class="hb-bg" src="logos/world-boss_1.png" alt="">
     <div class="hb-scrim"></div>
     <div class="hb-body">
-      <div class="hb-ico"><img src="${b.img}" alt=""></div>
       <div class="hb-text">
         <div class="hb-tag">神级甄选</div>
         <div class="hb-name">${b.name}</div>
-        <div class="hb-sub">${sub}</div>
+        ${sub ? `<div class="hb-sub">${sub}</div>` : ''}
       </div>
-      <button class="${btnCls}" ${btnAttr}>
-        <img class="hb-coin" src="logos/点卡券.png" alt=""><span>${inTicket ? fmtNum(price) : '前往甄选'}</span>
-      </button>
     </div>
   </div>`;
 }
@@ -7499,7 +9890,7 @@ const GM_TYPES = [
 const GM_SIX = [['str','力量'],['agi','敏捷'],['con','体质'],['int','智力'],['spi','精神'],['luck','幸运']];
 const GM_BONUS = [
   ['patk','攻击力'], ['pdef','物理防御'], ['mdef','魔法防御'], ['matk','魔法攻击'],
-  ['maxHp','最大生命'], ['absorb','伤害吸收'], ['hit','命中'], ['dodge','闪避'],
+  ['maxHp','最大生命'], ['maxVitality','最大活力'], ['absorb','伤害吸收'], ['hit','命中'], ['dodge','闪避'],
   ['critDmg','暴击伤害 %'], ['critResist','爆抗 %'], ['ignoreDef','无视防御 %'],
   ['trueDmg','真实伤害 %'], ['dmgBoost','最终伤害提升 %'], ['dmgReduce','伤害减免 %']
 ];
@@ -7524,16 +9915,16 @@ function gmImgOptions(currentImg){
 }
 
 const GM_FEATURES = [
-  { key:'critRate', name:'暴击率', color:'#caa154', formula:'幸运 /（幸运 + 对方攻击力）+ 装备命中暴击加成 − 对方爆抗',
-    desc:'普通怪上限 95%，世界首领上限 50%；祝福状态下对普通怪保底 90%。暴击判定成功后按暴击倍率结算。' },
-  { key:'critDmg', name:'暴击伤害', color:'#e8c56a', formula:'暴击倍率 = 200% + 装备暴击伤害加成',
-    desc:'在基础 2 倍暴击之上叠加百分比加成；例如 +20% 爆伤时，暴击造成 220% 伤害。' },
+  { key:'critRate', name:'暴击率', color:'#caa154', formula:'幸运 /（幸运 + 60 + 12×攻击等级）− 对方爆抗',
+    desc:'锚点随攻击等级提高；普通怪上限 95%，世界首领上限 50%；无祝福保底暴击。暴击判定成功后按暴击倍率结算。' },
+  { key:'critDmg', name:'暴击伤害', color:'#e8c56a', formula:'暴击倍率 = 1.6 + 幸运/(幸运+锚点) − 0.6×防守幸运/(防守幸运+锚点) + 装备暴伤加成',
+    desc:'基础倍率 1.6 起步，随双方幸运浮动；再叠加百分比暴伤加成，例如 +20% 暴伤即在浮动倍率上再加 0.2。' },
   { key:'critResist', name:'爆抗', color:'#c97be6', formula:'直接抵扣对方暴击率加成（−爆抗数值）',
     desc:'百分比减免被暴击的概率，堆得越高越难被暴击；不减免已暴击的伤害。' },
-  { key:'dmgReduce', name:'最终伤害减免', color:'#37996f', formula:'最终伤害 ×（1 − 伤害减免）',
-    desc:'乘在所有攻防、元素、等级压制之后的最终减伤；对真实伤害同样生效。' },
-  { key:'ignoreDef', name:'无视防御', color:'#d9742b', formula:'目标防御 ×（1 − 无视防御）后再参与减伤',
-    desc:'百分比穿透目标物理防御；防御收益递减公式不变：减伤率 = 防御 /（防御 + 600）。' },
+  { key:'dmgReduce', name:'最终伤害减免', color:'#37996f', formula:'最终伤害 ×（1 − 伤害减免），减免封顶 30%',
+    desc:'乘在攻防、元素、偏转之后的最终减伤，上限 30%；对真实伤害同样生效。' },
+  { key:'ignoreDef', name:'无视防御', color:'#d9742b', formula:'目标防御 ×（1 − 无视防御）后再参与减免',
+    desc:'百分比穿透目标物理防御；减免率 = min(85%, 防御/(防御+攻击力))，穿透后的防御再参与减免。' },
   { key:'trueDmg', name:'真实伤害', color:'#e8c56a', formula:'攻击力 × 真实伤害百分比，无视防御与减免',
     desc:'作为独立真实伤害部分加入最终伤害，不被防御、无视防御抵消，也不吃减免。' },
   { key:'dmgBoost', name:'最终伤害提升', color:'#f0d488', formula:'最终伤害 ×（1 + 最终伤害提升）',
@@ -7926,7 +10317,7 @@ function gmEditorHtml(bp, key) {
         </button>
       </div>
       <label class="gm-field gm-check gm-listed-row">
-        <span class="gm-field-label">上架金币商城</span>
+        <span class="gm-field-label">上架商城</span>
         <input type="checkbox" id="gm-listed" ${bp.listed ? 'checked' : ''}>
       </label>
       <div class="gm-grid-2">
@@ -8696,6 +11087,18 @@ function gmSaveCfg() {
 function repMatKeys() {
   return Object.keys(BLUEPRINTS).filter(k => BLUEPRINTS[k].repShop && !BLUEPRINTS[k].wingExp);
 }
+/* 翅膀专属材料下拉：所有可堆叠材料（声望材料 + 翅膀合成碎片），排除翅膀经验材料 */
+function wingMatKeys() {
+  return Object.keys(BLUEPRINTS).filter(k => { const b = BLUEPRINTS[k]; return b && b.type === 'material' && !b.wingExp && !b.deleted; });
+}
+/* 翅膀碎片清单：带 wingShard 的合成碎片 */
+function shardKeys() {
+  return Object.keys(BLUEPRINTS).filter(k => { const b = BLUEPRINTS[k]; return b && b.wingShard && !b.deleted; });
+}
+/* 专属羽毛清单：声望羽毛类材料（火种 base、经验材料、碎片除外） */
+function featherKeys() {
+  return Object.keys(BLUEPRINTS).filter(k => { const b = BLUEPRINTS[k]; return b && b.type === 'material' && b.wingMat && b.wingMat !== 'base' && !b.wingExp && !b.wingShard && !b.deleted; });
+}
 function wingExpNeed(level) {
   const w = CFG.wing || { expBase: 100, expStep: 80 };
   return Math.max(1, Math.round((w.expBase || 100) + (level || 0) * (w.expStep || 80)));
@@ -8711,19 +11114,33 @@ function wingExpTableHtml() {
 }
 function gmWingPanel() {
   const w = CFG.wing;
-  const matKeys = repMatKeys();
-  const matSel = key => {
-    const cur = w.mats[key] ? w.mats[key].own.key : '';
-    return `<select data-wingmat="${key}">${matKeys.map(k => `<option value="${k}" ${k === cur ? 'selected' : ''}>${BLUEPRINTS[k].name}</option>`).join('')}</select>`;
-  };
+  const shardOpts = shardKeys();
+  const featherOpts = featherKeys();
+  const flameName = BLUEPRINTS.eternalFlame ? BLUEPRINTS.eternalFlame.name : '常燃火种';
+  const opts = (keys, cur) => keys.map(k => `<option value="${k}" ${k === cur ? 'selected' : ''}>${BLUEPRINTS[k].name}</option>`).join('');
   const rows = WINGS.map(def => {
-    const m = w.mats[def.key] || { own: { key: matKeys[0] || '', count: 0 }, base: { key: 'eternalFlame', count: 1 } };
-    return `<div class="gm-wing-row">
-      <div class="gwr-name">${def.name}</div>
-      <div class="gwr-fields">
-        <label class="gm-field-min"><span>专属材料</span>${matSel(def.key)}</label>
-        <label class="gm-field-min"><span>数量</span><input type="number" min="0" data-wingcnt="${def.key}" value="${m.own.count}"></label>
-        <label class="gm-field-min"><span>火种</span><input type="number" min="0" data-wingflame="${def.key}" value="${m.base.count}"></label>
+    const m = w.mats[def.key] || {};
+    const sh = m.shard || { key: '', count: 2 };
+    const ow = m.own || { key: '', count: 2 };
+    const bs = m.base || { key: 'eternalFlame', count: 1 };
+    return `<div class="gm-wing-card">
+      <div class="gwc-head">${def.name}</div>
+      <div class="gwc-grid">
+        <label class="gwc-field">
+          <span>翅膀碎片</span>
+          <select data-wingshard="${def.key}">${opts(shardOpts, sh.key)}</select>
+          <input type="number" min="0" class="gwc-qty" data-wingshardcnt="${def.key}" value="${sh.count}">
+        </label>
+        <label class="gwc-field">
+          <span>专属材料</span>
+          <select data-wingown="${def.key}">${opts(featherOpts, ow.key)}</select>
+          <input type="number" min="0" class="gwc-qty" data-wingowncnt="${def.key}" value="${ow.count}">
+        </label>
+        <label class="gwc-field">
+          <span>常燃火种</span>
+          <span class="gwc-fixed">${flameName}</span>
+          <input type="number" min="0" class="gwc-qty" data-wingflame="${def.key}" value="${bs.count}">
+        </label>
       </div>
     </div>`;
   }).join('');
@@ -8740,7 +11157,7 @@ function gmWingPanel() {
     </div>
     <div class="gm-card">
       <div class="gm-sec">各翅膀升阶材料</div>
-      <div class="gm-note">常燃火种为每只翅膀升阶的必需基础材料；专属材料按翅膀类型配置。保存后即时生效。</div>
+      <div class="gm-note">每只翅膀升阶消耗三种材料：对应翅膀碎片、专属羽毛材料，以及必需的常燃火种；数量可按翅膀类型配置。保存后即时生效。</div>
       ${rows}
     </div>
   </div>`;
@@ -8751,10 +11168,10 @@ function gmSaveWingCfg() {
   const ns = parseFloat(document.getElementById('w-expstep').value);
   w.expBase = Math.max(0, isFinite(nb) ? nb : 100);
   w.expStep = Math.max(0, isFinite(ns) ? ns : 80);
-  document.querySelectorAll('[data-wingmat]').forEach(el => {
-    const m = w.mats[el.dataset.wingmat]; if (m) m.own.key = el.value;
-  });
-  document.querySelectorAll('[data-wingcnt]').forEach(el => { const k = el.dataset.wingcnt; if (w.mats[k]) w.mats[k].own.count = Math.max(0, Math.round(+el.value || 0)); });
+  document.querySelectorAll('[data-wingshard]').forEach(el => { const m = w.mats[el.dataset.wingshard]; if (m) m.shard.key = el.value; });
+  document.querySelectorAll('[data-wingshardcnt]').forEach(el => { const k = el.dataset.wingshardcnt; if (w.mats[k]) w.mats[k].shard.count = Math.max(0, Math.round(+el.value || 0)); });
+  document.querySelectorAll('[data-wingown]').forEach(el => { const m = w.mats[el.dataset.wingown]; if (m) m.own.key = el.value; });
+  document.querySelectorAll('[data-wingowncnt]').forEach(el => { const k = el.dataset.wingowncnt; if (w.mats[k]) w.mats[k].own.count = Math.max(0, Math.round(+el.value || 0)); });
   document.querySelectorAll('[data-wingflame]').forEach(el => { const k = el.dataset.wingflame; if (w.mats[k]) w.mats[k].base.count = Math.max(0, Math.round(+el.value || 0)); });
   save(); renderGm(); toast('翅膀配置已保存，即时生效', 'ok');
 }
@@ -8903,7 +11320,7 @@ function gmInstGlowChip(it){
   return '<span class="badge badge-gray">普通</span>';
 }
 function charExpTableHtml() {
-  const lvList = [1, 10, 30, 50, MAX_LEVEL];
+  const lvList = [1, 10, 20, 30, 40, 60, MAX_LEVEL];
   const rows = lvList.map(lv => {
     const need = expNext(lv);
     let cum = 0; for (let i = 1; i < lv; i++) cum += expNext(i);
@@ -8913,7 +11330,7 @@ function charExpTableHtml() {
 }
 function gmCharPanel() {
   if (!state.char) return '<div class="gm-empty">请先创建角色</div>';
-  const e = CFG.levelExp || { quad: 190, linear: 120, mul: 2 };
+  const e = CFG.levelExp || { mul: 1, curve: DEFAULT_EXP_CURVE };
   const insts = gmCollectInsts();
   const editable = insts.filter(x => GM_GEMSLOT_TYPES.includes(x.item.type));
   const rows = editable.map(x => {
@@ -8954,12 +11371,10 @@ function gmCharPanel() {
     </div>
     <div class="gm-card">
       <div class="gm-sec">升级经验公式</div>
-      <div class="gm-grid-3">
-        <label class="gm-field"><span class="gm-field-label">二次项系数（n² ×）</span><input type="number" min="0" id="gm-exp-quad" value="${e.quad}"></label>
-        <label class="gm-field"><span class="gm-field-label">一次项系数（n ×）</span><input type="number" min="0" id="gm-exp-linear" value="${e.linear}"></label>
-        <label class="gm-field"><span class="gm-field-label">经验倍率（×）</span><input type="number" min="0" step="0.1" id="gm-exp-mul" value="${e.mul}"></label>
+      <div class="gm-grid-4">
+        <label class="gm-field"><span class="gm-field-label">经验全局倍率（×）</span><input type="number" min="0" step="0.1" id="gm-exp-mul" value="${e.mul}"></label>
       </div>
-      <div class="gm-formula">本级经验（Lv n → n+1）= floor( (n² × ${e.quad} + n × ${e.linear}) × ${e.mul} )</div>
+      <div class="gm-formula">本级经验（Lv n → n+1）= 目标只数(分级表内插) × 同级怪基础经验(n²+4n) × ${e.mul}；分级节奏：L1≈6 / L10≈15 / L20≈40 / L30≈90 / L40≈160 / L60≈300 / L80≈666</div>
       <div class="gm-exp-table">${charExpTableHtml()}</div>
       <div class="gm-row-act"><button class="btn btn-primary btn-sm" data-gm="save-char-exp">保存配置</button></div>
     </div>
@@ -9035,13 +11450,10 @@ function gmSaveTicket() {
   save(); renderAll(); toast('点卡已更新，即时生效', 'ok');
 }
 function gmSaveCharExp() {
-  const e = CFG.levelExp || (CFG.levelExp = { quad: 190, linear: 120, mul: 2 });
-  const q = parseFloat(document.getElementById('gm-exp-quad').value);
-  const l = parseFloat(document.getElementById('gm-exp-linear').value);
+  const e = CFG.levelExp || (CFG.levelExp = { mul: 1, curve: DEFAULT_EXP_CURVE });
   const m = parseFloat(document.getElementById('gm-exp-mul').value);
-  e.quad = Math.max(0, isFinite(q) ? q : 190);
-  e.linear = Math.max(0, isFinite(l) ? l : 120);
-  e.mul = Math.max(0, isFinite(m) ? m : 2);
+  e.mul = Math.max(0, isFinite(m) ? m : 1);
+  if (!Array.isArray(e.curve) || !e.curve.length) e.curve = DEFAULT_EXP_CURVE.slice();
   save(); renderGm(); toast('角色升级经验曲线已保存，即时生效', 'ok');
 }
 
