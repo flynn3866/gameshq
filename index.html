@@ -576,6 +576,9 @@ img{display:block;}
   box-shadow:0 6px 14px rgba(124,47,58,.22), inset 0 1px 3px rgba(255,255,255,.75);
 }
 .mc-badge .mc-ico{font-size:25px;font-weight:900;color:var(--brand-deep);line-height:1;text-shadow:0 1px 0 rgba(255,255,255,.6);}
+/* 购买/兑换确认：中性购物袋图标，区别于警告感叹号 */
+.mc-badge--buy{background:radial-gradient(circle at 32% 26%,#ecdcfa 0%,#c9aee8 58%,#a986d6 100%);border-color:rgba(122,92,214,.5);box-shadow:0 6px 14px rgba(106,73,201,.22),inset 0 1px 3px rgba(255,255,255,.75);}
+.mc-badge--buy .mc-svg{width:26px;height:26px;fill:none;stroke:#5b3fa8;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 .modal-confirm .mh-name{font-size:15px;font-weight:800;letter-spacing:.5px;color:var(--ink);}
 .modal-confirm .mh-sub{margin-top:7px;font-size:11px;line-height:1.7;color:var(--ink-2);}
 .modal-confirm .mh-sub .hl{color:var(--brand);font-weight:700;}
@@ -952,17 +955,40 @@ img{display:block;}
 .wg-exp-num{margin-top:5px;font-size:10.5px;font-weight:700;color:var(--ink-2);letter-spacing:.2px;}
 .wg-cost{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;color:var(--ink-2);
   padding:7px 10px;border-radius:9px;background:#f8f9fb;border:1px solid #eceef1;}
-.wg-sub{font-size:9.5px;font-weight:700;color:var(--ink-3);letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.rk-mini{display:flex;align-items:center;gap:7px;padding:3px 2px;}
+.wg-status{display:flex;align-items:center;gap:10px;min-height:30px;padding:0 2px;}
+.wg-pill{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.4px;
+  padding:5px 11px;border-radius:8px;font-variant-numeric:tabular-nums;}
+.pill-level{background:linear-gradient(135deg,#3c414d,#2b2f38);color:#fff;border:1px solid rgba(20,22,28,.18);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.14),0 2px 5px rgba(30,32,38,.22);}
+.pill-rank{background:linear-gradient(135deg,#f6dc96,#d9a847);color:#5a3d12;border:1px solid rgba(201,160,74,.55);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.35),0 2px 6px rgba(201,160,74,.28);}
+.rk-mini{flex:none;display:flex;align-items:center;gap:7px;}
 .rm-dot{width:11px;height:11px;border-radius:50%;border:1.5px solid #d3d7dd;background:#fff;flex:none;}
 .rm-dot.done{background:linear-gradient(135deg,#f2d488,#a9792f);border-color:var(--gold);}
 .rm-dot.cur{background:#fff4dd;border-color:var(--brand);box-shadow:0 0 0 3px rgba(202,161,84,.18);}
-.rm-cap{margin-left:auto;font-size:9.5px;font-weight:700;color:var(--ink-3);white-space:nowrap;}
-.wg-actions{display:flex;gap:10px;margin-top:14px;}
+.wg-status-hint{margin-left:auto;font-size:9.5px;font-weight:700;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.2px;}
+.wg-actions{display:flex;align-items:center;gap:12px;margin-top:auto;}
+.wg-pane{margin-top:12px;min-height:272px;}
 .wg-btn{flex:1;height:40px;padding:0 10px;font-size:13px;font-weight:800;letter-spacing:.3px;}
 .wg-btn-rank{background:rgba(122,92,214,.08);border:1px solid rgba(122,92,214,.42);color:#7a5cd6;}
 .wg-btn-rank:active{background:rgba(122,92,214,.16);}
 .wg-btn:disabled{opacity:.5;}
+/* 翅膀养成 升级/升阶 分段 Tab */
+.wg-tabs{display:flex;gap:8px;padding:3px;border-radius:12px;background:var(--card-2);border:1px solid var(--line);margin-bottom:14px;}
+.wg-tab{flex:1;height:34px;border-radius:9px;background:transparent;color:var(--ink-2);font-size:12.5px;font-weight:700;letter-spacing:.3px;border:1px solid transparent;transition:background .18s,color .18s,box-shadow .18s;}
+.wg-tab.active{background:linear-gradient(135deg,var(--brand),var(--brand-deep));color:#fff;border-color:rgba(124,47,58,.4);box-shadow:0 3px 10px rgba(124,47,58,.28);}
+.wg-pane{display:flex;flex-direction:column;gap:10px;}
+.wg-level-row{display:flex;align-items:center;gap:14px;}
+.wg-sock{position:relative;flex:none;width:56px;height:56px;border-radius:4px;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:radial-gradient(120% 120% at 30% 22%,#ffffff 0%,#eceef1 60%,#e2e5e9 100%);border:1px solid var(--wa,rgba(201,160,74,.22));
+  box-shadow:inset 0 1px 2px rgba(35,37,42,.08),0 2px 6px rgba(0,0,0,.10),0 0 10px var(--wa,rgba(201,160,74,.18));}
+.wg-sock::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(0,0,0,.10) 0%,rgba(0,0,0,0) 70%);}
+.wg-sock img{width:42px;height:42px;object-fit:contain;position:relative;z-index:1;}
+.wg-sock.lack{filter:grayscale(.55);}
+.wg-sock-badge{position:absolute;right:-4px;bottom:-4px;min-width:18px;height:17px;padding:0 4px;border-radius:6px;background:rgba(40,36,42,.72);color:#fff;font-size:10px;font-weight:800;letter-spacing:.2px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.25);z-index:2;}
+.wg-level-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;}
+.wg-level-name{font-size:13px;font-weight:800;color:var(--ink);display:flex;align-items:baseline;gap:8px;}
+.wg-level-exp{font-size:10px;font-weight:700;color:var(--ink-3);}
 /* 翅膀合成面板 */
 .wing-craft .wg-head{margin-bottom:10px;}
 .craft-desc{font-size:11px;color:var(--ink-2);line-height:1.6;margin-bottom:12px;}
@@ -970,8 +996,10 @@ img{display:block;}
 .craft-mat{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid #eceef1;border-radius:10px;background:#f8f9fb;}
 .craft-mat.ok{border-color:rgba(55,153,111,.30);background:rgba(55,153,111,.06);}
 .craft-mat.bad{border-color:rgba(217,72,63,.28);background:rgba(217,72,63,.05);}
-.craft-mat-ico{width:38px;height:38px;flex:none;border-radius:9px;overflow:hidden;background:#fff;border:1px solid #eceef1;display:flex;align-items:center;justify-content:center;}
-.craft-mat-ico img{width:30px;height:30px;object-fit:contain;}
+.craft-mat-ico{width:40px;height:40px;flex:none;border-radius:4px;overflow:hidden;position:relative;
+  background:radial-gradient(120% 120% at 30% 22%,#ffffff 0%,#eceef1 60%,#e2e5e9 100%);border:1px solid var(--line);
+  box-shadow:inset 0 1px 2px rgba(35,37,42,.08),0 2px 6px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;}
+.craft-mat-ico img{width:30px;height:30px;object-fit:contain;position:relative;z-index:1;}
 .craft-mat-empty{font-size:14px;color:var(--ink-3);}
 .craft-mat-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
 .craft-mat-label{font-size:9.5px;font-weight:700;color:var(--ink-3);letter-spacing:.3px;}
@@ -2026,7 +2054,8 @@ body.battle-open .bless-emblem{
 .si-ico img{width:84%;height:84%;object-fit:contain;}
 .si-name{font-size:12.5px;font-weight:700;color:var(--ink);text-align:center;line-height:1.25;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .si-sub{font-size:10.5px;color:var(--ink-3);text-align:center;line-height:1.3;min-height:14px;}
-.si-buy{margin-top:2px;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:32px;border-radius:9px;font-size:12.5px;font-weight:800;color:#fff;}
+.si-buy{margin-top:2px;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:32px;border-radius:9px;font-size:12.5px;font-weight:800;color:#fff;cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;}
+.si-buy:active{transform:scale(.95);filter:brightness(1.05);}
 .si-buy .coin{width:13px;height:13px;border-radius:50%;flex:none;background:linear-gradient(135deg,#f2d488,#a9792f);box-shadow:inset 0 1px 2px rgba(255,255,255,.6);}
 .si-buy.is-gold{background:linear-gradient(135deg,var(--gold-bright),var(--gold));box-shadow:0 4px 10px rgba(169,121,47,.28);}
 .si-buy.is-ticket{background:linear-gradient(135deg,#5b9bd6,#3f6fb0);box-shadow:0 4px 10px rgba(63,111,176,.28);}
@@ -2448,7 +2477,7 @@ body.battle-open .bless-emblem{
 .gm-coin-grid{gap:12px;}
 .gm-coin-card{display:flex;flex-direction:column;gap:10px;background:linear-gradient(180deg,#fcfcfd 0%,#f3f5f8 100%);border:1px solid var(--line);border-radius:var(--r-md);padding:13px 13px 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 3px rgba(34,38,44,.05);}
 .gm-coin-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
-.gm-coin-title{font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:.6px;}
+.gm-coin-title{font-size:12px;font-weight:700;color:var(--ink-2);letter-spacing:.6px;white-space:nowrap;}
 .gm-coin-title::before{content:'';display:inline-block;width:3px;height:11px;border-radius:1px;background:linear-gradient(180deg,var(--brand),var(--gold-bright));margin-right:6px;vertical-align:-1px;}
 .gm-coin-now{font-size:var(--fs-num);font-weight:800;color:var(--gold);letter-spacing:.3px;}
 .gm-coin-foot{display:flex;justify-content:flex-end;}
@@ -4047,9 +4076,9 @@ const BLUEPRINTS = {
     "deleted": false
   },
   "phoenixGiftL": {
-    "name": "凤凰精品[大]",
+    "name": "凤凰精魄[大]",
     "type": "material",
-    "img": "logos/凤凰精品[大].png",
+    "img": "logos/凤凰精魄[大].png",
     "stack": true,
     "maxStack": 255,
     "price": 0,
@@ -4841,7 +4870,7 @@ const ITEM_ICONS = [
   { file:'凤凰之羽.png', desc:'凤凰之羽' },
   { file:'龙鳞之羽.png', desc:'龙鳞之羽' },
   { file:'精灵之羽.png', desc:'精灵之羽' },
-  { file:'凤凰精品[大].png', desc:'凤凰精品[大]' },
+  { file:'凤凰精魄[大].png', desc:'凤凰精魄[大]' },
   { file:'灵魂核心.png', desc:'灵魂核心' },
   /* 翅膀合成碎片 */
   { file:'天使之翼碎片.png', desc:'天使之翼碎片' },
@@ -5024,8 +5053,13 @@ function restoreDB() {
   const d = state.db; if (!d || typeof d !== 'object') return;
   if (d.items) for (const k in d.items) {
     if (REMOVED_BLUEPRINT_KEYS.has(k)) continue;
-    if (BLUEPRINTS[k]) BLUEPRINTS[k] = Object.assign(dbClone(BLUEPRINTS[k]), d.items[k]);
-    else BLUEPRINTS[k] = dbClone(d.items[k]);
+    if (BLUEPRINTS[k]) {
+      const code = dbClone(BLUEPRINTS[k]);
+      BLUEPRINTS[k] = Object.assign(dbClone(BLUEPRINTS[k]), d.items[k]);
+      // 名称与图标属代码固化的展示资源，以代码新蓝本为准，旧存档快照不得复活旧名/旧图
+      BLUEPRINTS[k].name = code.name;
+      BLUEPRINTS[k].img = code.img;
+    } else BLUEPRINTS[k] = dbClone(d.items[k]);
   }
   if (Array.isArray(d.dungeons)) d.dungeons.forEach((sd, i) => { if (DUNGEONS[i] && sd) Object.assign(DUNGEONS[i], sd); });
   if (Array.isArray(d.wings)) d.wings.forEach(sw => { const def = WINGS.find(w => w.key === sw.key); if (def) Object.assign(def, { name: sw.name, base: sw.base, equipLevel: sw.equipLevel || 1, feature: sw.feature }); });
@@ -5044,6 +5078,12 @@ function restoreDB() {
     Object.assign(CFG, d.cfg);
     // 经验曲线属全局平衡参数，以代码新默认为准，不复活旧存档里的历史失衡值
     CFG.levelExp = dbClone(DEFAULT_CFG.levelExp);
+    if (d.cfg.wing) {
+      CFG.wing = Object.assign(dbClone(DEFAULT_CFG.wing), d.cfg.wing);
+      CFG.wing.expBase = DEFAULT_CFG.wing.expBase;
+      CFG.wing.expStep = DEFAULT_CFG.wing.expStep;
+      CFG.wing.expQuad = DEFAULT_CFG.wing.expQuad;
+    }
   }
   /* 翅膀升阶材料迁移：旧两段结构（own 碎片/羽毛 + base 火种）补齐为 碎片 / 专属羽毛 / 火种 三段 */
   const SHARD_BY_WING = { angel:'angelShard', flower:'flowerShard', naraku:'narakuShard', night:'nightShard', fire:'fireShard', moon:'moonShard' };
@@ -5191,9 +5231,6 @@ function wingStats() {
 }
 /* ---------- 翅膀系统页面：总览 + 单翼详情 ---------- */
 function wingDef(key) { return WINGS.find(w => w.key === key) || WINGS[0]; }
-function wingRankLevelReq(rank) { return (rank + 1) * 40; } // 进阶到下一阶所需翅膀等级
-function wingLevelCost(wd) { return { gold: 1000 + (wd.level || 0) * 300, next: (wd.level || 0) + 1 }; }
-function wingRankCost(wd) { return { gold: 20000 + (wd.rank || 0) * 15000, req: wingRankLevelReq(wd.rank || 0), next: (wd.rank || 0) + 1 }; }
 /* 翅膀合成：仅消耗碎片 + 专属羽毛（不扣金币、不扣常燃火种）；火种只用于升阶 */
 function wingCraftMats(key) {
   const m = (CFG.wing.mats && CFG.wing.mats[key]) || {};
@@ -5202,6 +5239,17 @@ function wingCraftMats(key) {
   const shHave = sh.key ? bagMatCount(sh.key) : 0;
   const owHave = ow.key ? bagMatCount(ow.key) : 0;
   return { sh, ow, shHave, owHave, ok: shHave >= sh.count && owHave >= ow.count };
+}
+/* 升阶材料：碎片 + 专属羽毛 + 常燃火种 三段，只扫背包不扣金币 */
+function wingRankMats(key) {
+  const m = (CFG.wing.mats && CFG.wing.mats[key]) || {};
+  const seg = (s) => {
+    const c = s || { key: '', count: 0 };
+    const have = c.key ? bagMatCount(c.key) : 0;
+    return { key: c.key, count: c.count, have, ok: have >= c.count };
+  };
+  const sh = seg(m.shard), ow = seg(m.own), bs = seg(m.base);
+  return { sh, ow, bs, ok: sh.ok && ow.ok && bs.ok };
 }
 function wingCraft() {
   const def = wingDef(wingSel); const wd = state.char.wings[def.key];
@@ -5254,6 +5302,8 @@ function renderWing() {
   page.querySelectorAll('.wdot').forEach(d => d.onclick = () => { wingSel = d.dataset.wtab; wingTab = d.dataset.wtab; renderWing(); });
   const up = page.querySelector('[data-wlevel]'); if (up) up.onclick = wingLevelUp;
   const rk = page.querySelector('[data-wrank]'); if (rk) rk.onclick = wingRankUp;
+  page.querySelectorAll('[data-wgrow]').forEach(b => b.onclick = () => { wingGrowTab = b.dataset.wgrow; renderWing(); });
+  page.querySelectorAll('[data-wauto]').forEach(t => { const cb = t.querySelector('input'); if (cb) cb.onchange = () => { wingAutoFeed = cb.checked; renderWing(); }; });
   const eq = page.querySelector('[data-wequip]'); if (eq) eq.onclick = () => unequipWing(wingSel);
   const cr = page.querySelector('[data-wingcraft]'); if (cr) cr.onclick = wingCraft;
   const rail = page.querySelector('.wing-rail');
@@ -5345,12 +5395,22 @@ function wingDetailHtml() {
       <span class="craft-mat-num">${have}/${m.count}</span>
     </div>`;
   };
-  const lc = wingLevelCost(wd); const rc = wingRankCost(wd);
   const lvMax = wd.level >= WING_MAX_LEVEL;
   const rkMax = wd.rank >= WING_MAX_RANK;
-  const lvGoldOk = state.char.gold >= lc.gold;
-  const rkGoldOk = state.char.gold >= rc.gold;
-  const rkReqOk = wd.level >= rc.req;
+  const phoenix = BLUEPRINTS.phoenixGiftL;
+  const phoenixHave = bagMatCount('phoenixGiftL');
+  const phoenixExp = (phoenix && phoenix.wingExp) || 500;
+  const rankMats = wingRankMats(def.key);
+  const rankMatRow = (m, label) => {
+    const bp = m.key ? BLUEPRINTS[m.key] : null;
+    const ico = bp ? `<img src="${bp.img}" alt="">` : '<span class="craft-mat-empty">—</span>';
+    const name = bp ? bp.name : '未配置';
+    return `<div class="craft-mat ${m.ok ? 'ok' : 'bad'}">
+      <span class="craft-mat-ico">${ico}</span>
+      <span class="craft-mat-info"><span class="craft-mat-label">${label}</span><span class="craft-mat-name">${name}</span></span>
+      <span class="craft-mat-num">${m.have}/${m.count}</span>
+    </div>`;
+  };
   const sixRows = STAT_META.map(([k, label]) => `
     <div class="gu-tile">
       <span class="gs-sock"><img src="${L}${STONE_IMG[k]}.png" alt=""></span>
@@ -5365,8 +5425,8 @@ function wingDetailHtml() {
   }).join('');
   const lvNextTotal = def.base + wd.rank * WING_RANK_STEP + (wd.level + 1) * WING_LEVEL_STAT;
   const rkNextTotal = wd.rank < WING_MAX_RANK ? def.base + (wd.rank + 1) * WING_RANK_STEP + wd.level * WING_LEVEL_STAT : null;
-  const lvBtnText = !owned ? '未获得该翅膀' : (lvMax ? '已满级' : (!lvGoldOk ? '金币不足' : '升级（+1 级）'));
-  const rkBtnText = !owned ? '未获得该翅膀' : (rkMax ? '已满阶' : (!rkReqOk ? `需翅膀 Lv.${rc.req}` : (!rkGoldOk ? '金币不足' : '进阶（+1 阶）')));
+  const lvBtnText = lvMax ? '已满级' : (phoenixHave < 1 ? '材料不足' : (wingAutoFeed ? '一键养成' : '投喂经验'));
+  const rkBtnText = rkMax ? '已满阶' : (!rankMats.ok ? '材料不足' : '升阶（+1 阶）');
   const tImg = def.img;
   const detailImg = def.openImg || tImg;
   const rankChip = owned ? `<span class="ws-rank">${wb.rank} 阶</span>` : '';
@@ -5392,8 +5452,13 @@ function wingDetailHtml() {
     </div>
     <div class="ws-action">${action}</div>
   </div>
-  <div class="card">
+  ${owned ? `
+  <div class="card wing-detail-card">
     <div class="card-title"><h3>附加属性</h3><span class="more">每级六维各 +${WING_LEVEL_STAT}</span></div>
+    <div class="wg-tabs">
+      <button class="wg-tab ${wingGrowTab === 'level' ? 'active' : ''}" data-wgrow="level">⚡ 升级养成</button>
+      <button class="wg-tab ${wingGrowTab === 'rank' ? 'active' : ''}" data-wgrow="rank">✦ 升阶突破</button>
+    </div>
     <div class="ws-feature">${def.feature}</div>
     <div class="rk-summary">
       <span class="rk-chip">初始六维 +${def.base}</span>
@@ -5401,34 +5466,47 @@ function wingDetailHtml() {
       <span class="rk-chip">每阶 +${WING_RANK_STEP}/维</span>
     </div>
     <div class="gu-stats">${sixRows}</div>
-  </div>
-  ${owned ? `
-  <div class="card wing-grow">
-    <div class="wg-grid">
-      <div class="wg-col">
-        <div class="wg-head">
-          <span class="wg-title">等级</span>
-          <span class="wg-val">Lv.${wd.level}<span class="wg-max">/${WING_MAX_LEVEL}</span></span>
-        </div>
-        <div class="gu-exp wg-exp"><div class="gu-exp-track"><div class="gu-exp-fill" style="width:${expPct}%"></div></div></div>
-        <div class="wg-exp-num">${lvMax ? '已满级' : `经验 ${fmtNum(wd.exp || 0)} / ${fmtNum(lvNeed)}`}</div>
-        <div class="wg-cost"><span class="w-cost-left"><span class="coin"></span>升级金币</span><span class="${lvGoldOk ? 'ok' : 'bad'}">${fmtNum(lc.gold)}</span></div>
-        <div class="wg-sub">下级六维 +${WING_LEVEL_STAT}/维 → +${lvNextTotal}</div>
+    ${wingGrowTab === 'level' ? `
+    <div class="wg-pane">
+      <div class="wg-status">
+        <span class="wg-pill pill-level">Lv.${wd.level}</span>
+        <span class="wg-status-hint">${lvMax ? '已满级' : `下级六维 +${WING_LEVEL_STAT}/维 → +${lvNextTotal}`}</span>
       </div>
-      <div class="wg-col wg-col-r">
-        <div class="wg-head">
-          <span class="wg-title">阶级</span>
-          <span class="wg-val">${wd.rank}<span class="wg-max">/${WING_MAX_RANK} 阶</span></span>
+      <div class="wg-level-row">
+        <div class="wg-sock ${phoenixHave < 1 ? 'lack' : ''}">
+          <img src="${phoenix.img}" alt="${phoenix.name}">
+          <span class="wg-sock-badge">${phoenixHave}</span>
         </div>
-        <div class="rk-mini">${rkMini}<span class="rm-cap">${rkNextTotal ? `下一阶 +${rkNextTotal}/维` : '已满阶'}</span></div>
-        <div class="wg-cost"><span class="w-cost-left">进阶条件</span><span class="${rkReqOk ? 'ok' : 'bad'}">翅膀 Lv.${rc.req}</span></div>
-        <div class="wg-cost"><span class="w-cost-left"><span class="coin"></span>进阶金币</span><span class="${rkGoldOk ? 'ok' : 'bad'}">${fmtNum(rc.gold)}</span></div>
+        <div class="wg-level-info">
+          <div class="wg-level-name">${phoenix.name}<span class="wg-level-exp">每个 +${phoenixExp} 经验</span></div>
+          <div class="gu-exp wg-exp"><div class="gu-exp-track"><div class="gu-exp-fill" style="width:${expPct}%"></div></div></div>
+          <div class="wg-exp-num">${lvMax ? '已满级' : `经验 ${fmtNum(wd.exp || 0)} / ${fmtNum(lvNeed)}`}</div>
+        </div>
       </div>
-    </div>
-    <div class="wg-actions">
-      <button class="btn btn-primary wg-btn" data-wlevel ${!owned || lvMax || !lvGoldOk ? 'disabled' : ''}>${lvBtnText}</button>
-      <button class="btn wg-btn wg-btn-rank" data-wrank ${!owned || rkMax || !rkReqOk || !rkGoldOk ? 'disabled' : ''}>${rkBtnText}</button>
-    </div>
+      <div class="wg-actions">
+        <label class="gu-toggle ${wingAutoFeed ? 'on' : ''} ${phoenixHave < 1 ? 'off' : ''}" data-wauto>
+          <input type="checkbox" ${wingAutoFeed ? 'checked' : ''}>
+          <span class="gt-track"><span class="gt-knob"></span></span>
+          <span class="gt-text">一键养成</span>
+        </label>
+        <button class="btn btn-primary wg-btn" data-wlevel ${!owned || lvMax || phoenixHave < 1 ? 'disabled' : ''}>${lvBtnText}</button>
+      </div>
+    </div>` : `
+    <div class="wg-pane">
+      <div class="wg-status">
+        <span class="wg-pill pill-rank">${wd.rank} 阶</span>
+        <span class="rk-mini">${rkMini}</span>
+        <span class="wg-status-hint">${rkNextTotal ? `下一阶 +${rkNextTotal}/维` : '已满阶'}</span>
+      </div>
+      <div class="craft-mats">
+        ${rankMatRow(rankMats.sh, '翅膀碎片')}
+        ${rankMatRow(rankMats.ow, '专属羽毛')}
+        ${rankMatRow(rankMats.bs, '常燃火种')}
+      </div>
+      <div class="wg-actions">
+        <button class="btn wg-btn wg-btn-rank" data-wrank ${!owned || rkMax || !rankMats.ok ? 'disabled' : ''}>${rkBtnText}</button>
+      </div>
+    </div>`}
   </div>` : `
   <div class="card wing-grow wing-craft">
     <div class="wg-head"><span class="wg-title">翅膀合成</span></div>
@@ -5459,19 +5537,25 @@ function wingLevelUp() {
   const def = wingDef(wingSel); const wd = state.char.wings[def.key];
   if (!wd.owned) { toast('尚未获得该翅膀'); return; }
   if (wd.level >= WING_MAX_LEVEL) { toast('已满级'); return; }
-  const c = wingLevelCost(wd);
-  if (state.char.gold < c.gold) { toast('金币不足'); return; }
-  state.char.gold -= c.gold; wd.level++;
-  save(); refreshHp(); renderAll(); toast(`${def.name} 升至 ${wd.level} 级`);
+  const have = bagMatCount('phoenixGiftL');
+  if (have < 1) { toast('凤凰精魄[大]不足'); return; }
+  const expEach = (BLUEPRINTS.phoenixGiftL && BLUEPRINTS.phoenixGiftL.wingExp) || 500;
+  const n = wingAutoFeed ? have : 1;
+  deductMat('phoenixGiftL', n);
+  const leveled = wingExpGain(def.key, n * expEach);
+  save(); refreshHp(); renderAll();
+  toast(leveled ? `${def.name} 升至 ${wd.level} 级` : `${def.name} 经验 +${n * expEach}`);
 }
 function wingRankUp() {
   const def = wingDef(wingSel); const wd = state.char.wings[def.key];
   if (!wd.owned) { toast('尚未获得该翅膀'); return; }
   if (wd.rank >= WING_MAX_RANK) { toast('已满阶'); return; }
-  const c = wingRankCost(wd);
-  if (wd.level < c.req) { toast(`需翅膀等级达到 Lv.${c.req}`); return; }
-  if (state.char.gold < c.gold) { toast('金币不足'); return; }
-  state.char.gold -= c.gold; wd.rank++;
+  const mats = wingRankMats(def.key);
+  if (!mats.ok) { toast('升阶材料不足'); return; }
+  deductMat(mats.sh.key, mats.sh.count);
+  deductMat(mats.ow.key, mats.ow.count);
+  deductMat(mats.bs.key, mats.bs.count);
+  wd.rank++;
   save(); refreshHp(); renderAll(); toast(`${def.name} 进阶至 ${wd.rank} 阶`);
 }
 function unequipWing(key) {
@@ -5654,13 +5738,13 @@ function repShopHtml() {
     const price = b.repPrice || 0;
     const left = repLimitLeft(it.bp, b);
     const afford = rep >= price;
-    const limited = b.repLimitMonth ? `限购 ${b.repLimitMonth} · 剩 ${Math.max(0, left)}` : '';
+    const limitText = b.repLimitMonth ? `限购 ${Math.max(0,left)}/${b.repLimitMonth}` : '';
     const tag = repSubLabel(it.bp, b);
+    const subText = limitText ? `${tag} · ${limitText}` : tag;
     return `<div class="shop-item rep-item q-norm">
       <div class="si-ico"><img src="${b.img}" alt=""></div>
       <div class="si-name">${b.name}</div>
-      <div class="si-sub">${tag}</div>
-      ${limited ? `<div class="si-limit">${limited}</div>` : ''}
+      <div class="si-sub">${subText}</div>
       <button class="si-buy is-rep ${afford ? '' : 'is-poor'}" data-buyrep="${i}">
         <span class="coin rep-coin"></span><span>${fmtNum(price)}</span>
       </button>
@@ -5883,8 +5967,9 @@ const DEFAULT_CFG = {
   },
   /* 翅膀系统：升级经验公式 + 各翅膀升阶材料（常燃火种为每只必需基础材料） */
   wing: {
-    expBase: 100,                     // Lv1 升 Lv2 所需基础经验
-    expStep: 80,                      // 每升一级，所需经验递增值
+    expBase: 100,                     // 经验公式常数项：Lv n → n+1 所需经验 = expBase + expStep·n + expQuad·n²
+    expStep: 20,                      // 经验公式一次项系数
+    expQuad: 13,                      // 经验公式二次项系数（保证 Lv.80 本级所需经验 ≥83000）
     mats: {
       angel:  { shard:{ key:'angelShard',   count:2 }, own:{ key:'phoenixFeather',   count:2 }, base:{ key:'eternalFlame', count:1 } },
       flower: { shard:{ key:'flowerShard',  count:2 }, own:{ key:'elfFeather',      count:2 }, base:{ key:'eternalFlame', count:1 } },
@@ -6091,10 +6176,14 @@ function claimResQuest() {
   if (!q.resAccepted) { toast('请先接受资源任务', 'bad'); return; }
   if (!resQuestDone()) { toast('尚未收集够灵魂核心', 'bad'); return; }
   if (q.resClaimed) { toast('今日资源奖励已领取', 'bad'); return; }
+  const need = QUEST_CONF.resourceTarget;
+  const have = bagMatCount('soulCore');
+  if (have < need) { toast(`灵魂核心不足（${have}/${need}）`, 'bad'); return; }
+  deductMat('soulCore', need);
   q.resClaimed = true;
   state.char.rep = (state.char.rep || 0) + QUEST_CONF.resRepReward;
   save(); refreshTopGold(); renderAll();
-  toast(`资源任务完成，获得 ${QUEST_CONF.resRepReward} 声望`, 'ok');
+  toast(`资源任务完成，消耗 ${need} 灵魂核心，获得 ${QUEST_CONF.resRepReward} 声望`, 'ok');
 }
 /* 声望商店 */
 function repShopList() {
@@ -6124,7 +6213,19 @@ function buyRepItem(i) {
   const price = b.repPrice || 0;
   if ((state.char.rep || 0) < price) { toast('声望不足', 'bad'); return; }
   if (repLimitLeft(it.bp, b) <= 0) { toast('本月限购已达上限', 'bad'); return; }
-  if (!addToBag(makeItem(it.bp))) return;
+  if (buyThrottled()) return;
+  const doBuy = () => commitRepBuy(it, b, price);
+  if (needBuyConfirm('rep', b)) {
+    openBuyConfirm({
+      title: b.name,
+      subHtml: `消耗 <span class="hl">${fmtNum(price)}</span> 声望，当前持有 ${fmtNum(state.char.rep || 0)}。`,
+      confirmText: '确认兑换',
+      onConfirm: doBuy
+    });
+  } else doBuy();
+}
+function commitRepBuy(it, b, price) {
+  if (!addToBag(makeItem(it.bp))) { toast('背包已满', 'bad'); return; }
   state.char.rep -= price;
   if (b.repLimitMonth) {
     const mk = monthKey();
@@ -9233,7 +9334,7 @@ function renderShop() {
 
 /* ==================== 天神系统页面 ==================== */
 let godTab = 'formation', godSelUid = null, godUpUid = null, godAuto = false, godRosterPage = 0, godBagOpen = false;
-let wingTab = 'overview', wingSel = 'angel';
+let wingTab = 'overview', wingSel = 'angel', wingGrowTab = 'level', wingAutoFeed = false;
 let questTab = 'list';
 let forgeTab = 'socket';
 const GOD_ROSTER_PAGE_SIZE = 6;
@@ -9789,18 +9890,55 @@ function shopBuyHtml(kind) {
   const empty = catRows.length ? '' : '<div class="empty-tip">该分类暂无可购买物品</div>';
   return shopCatBar(rows) + `<div class="shop-grid">${cells}</div>${empty}`;
 }
+let lastBuyTs = 0;
+function buyThrottled() { const now = Date.now(); if (now - lastBuyTs < 400) return true; lastBuyTs = now; return false; }
+/* 高价 / 神级史诗 / 限购商品购买前弹确认；普通材料即时成交 */
+function needBuyConfirm(kind, b) {
+  if (kind === 'ticket') return true;
+  if (kind === 'rep') return !!b.repLimitMonth;
+  const q = qualityCls(b);
+  return q === 'q-god' || q === 'q-epic';
+}
+function openBuyConfirm(opts) {
+  openModal(null, `
+    <div class="mc-badge mc-badge--buy"><svg class="mc-svg" viewBox="0 0 24 24"><path d="M4 10l1.5-5h13L20 10M4 10h16v9H4zM9 14h6"/></svg></div>
+    <div class="mh-name">${escapeHtml(opts.title)}</div>
+    <div class="mh-sub">${opts.subHtml || ''}</div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close>取消</button>
+      <button class="btn btn-primary" id="btn-confirm-buy">${escapeHtml(opts.confirmText || '确认购买')}</button>
+    </div>`);
+  modalCard.classList.add('modal-confirm');
+  modalCard.querySelector('#btn-confirm-buy').onclick = () => { closeModal(); opts.onConfirm(); };
+}
 function buyItem(i) {
   const kind = shopTab === 'ticket' ? 'ticket' : 'gold';
   const list = shopList(kind);
   const it = list[i]; if (!it) return;
   const isTicket = kind === 'ticket';
+  const b = BLUEPRINTS[it.bp];
   const price = shopItemPrice(it, kind);
   if (isTicket) { if (state.char.ticket < price) { toast('点卡不足'); return; } }
   else { if (state.char.gold < price) { toast('金币不足'); return; } }
-  let item = makeItem(it.bp);
-  if (!addToBag(item)) return;
+  if (buyThrottled()) return;
+  const doBuy = () => commitShopBuy(kind, it, b, price);
+  if (needBuyConfirm(kind, b)) {
+    const cur = isTicket ? state.char.ticket : state.char.gold;
+    const coinName = isTicket ? '点卡' : '金币';
+    openBuyConfirm({
+      title: b.name,
+      subHtml: `消耗 <span class="hl">${fmtNum(price)}</span> ${coinName}，当前持有 ${fmtNum(cur)}。`,
+      confirmText: '确认购买',
+      onConfirm: doBuy
+    });
+  } else doBuy();
+}
+function commitShopBuy(kind, it, b, price) {
+  const isTicket = kind === 'ticket';
+  const item = makeItem(it.bp);
+  if (!addToBag(item)) { toast('背包已满', 'bad'); return; }
   if (isTicket) state.char.ticket -= price; else state.char.gold -= price;
-  save(); refreshTopGold(); renderShop(); toast(`购买成功：${item.name}`);
+  save(); refreshTopGold(); renderShop(); toast(`购买成功：${item.name}`, 'ok');
 }
 
 function shopSellHtml() {
@@ -11100,11 +11238,12 @@ function featherKeys() {
   return Object.keys(BLUEPRINTS).filter(k => { const b = BLUEPRINTS[k]; return b && b.type === 'material' && b.wingMat && b.wingMat !== 'base' && !b.wingExp && !b.wingShard && !b.deleted; });
 }
 function wingExpNeed(level) {
-  const w = CFG.wing || { expBase: 100, expStep: 80 };
-  return Math.max(1, Math.round((w.expBase || 100) + (level || 0) * (w.expStep || 80)));
+  const w = CFG.wing || { expBase: 100, expStep: 20, expQuad: 13 };
+  const n = level || 0;
+  return Math.max(1, Math.round((w.expBase || 100) + n * (w.expStep || 20) + n * n * (w.expQuad || 13)));
 }
 function wingExpTableHtml() {
-  const lvList = [1, 10, 50, 100, 200];
+  const lvList = [1, 10, 20, 50, 80, 100, 200];
   const rows = lvList.map(lv => {
     const need = wingExpNeed(lv);
     let cum = 0; for (let i = 1; i < lv; i++) cum += wingExpNeed(i);
@@ -11148,10 +11287,11 @@ function gmWingPanel() {
     <div class="gm-card">
       <div class="gm-sec">升级经验公式</div>
       <div class="gm-grid-2">
-        <label class="gm-field"><span>Lv1 基础经验</span><input type="number" min="0" id="w-expbase" value="${w.expBase}"></label>
-        <label class="gm-field"><span>每级递增经验</span><input type="number" min="0" id="w-expstep" value="${w.expStep}"></label>
+        <label class="gm-field"><span>经验常数项</span><input type="number" min="0" id="w-expbase" value="${w.expBase}"></label>
+        <label class="gm-field"><span>一次项系数</span><input type="number" min="0" id="w-expstep" value="${w.expStep}"></label>
+        <label class="gm-field"><span>二次项系数</span><input type="number" min="0" id="w-expquad" value="${w.expQuad}"></label>
       </div>
-      <div class="gm-formula">所需经验（Lv n → n+1）= ${w.expBase} + n × ${w.expStep}</div>
+      <div class="gm-formula">所需经验（Lv n → n+1）= ${w.expBase} + ${w.expStep} × n + ${w.expQuad} × n²</div>
       <div class="gm-exp-table">${wingExpTableHtml()}</div>
       <div class="gm-row-act"><button class="btn btn-primary btn-sm" data-gm="save-wing-cfg">保存配置</button></div>
     </div>
@@ -11166,8 +11306,10 @@ function gmSaveWingCfg() {
   const w = CFG.wing;
   const nb = parseFloat(document.getElementById('w-expbase').value);
   const ns = parseFloat(document.getElementById('w-expstep').value);
+  const nq = parseFloat(document.getElementById('w-expquad').value);
   w.expBase = Math.max(0, isFinite(nb) ? nb : 100);
-  w.expStep = Math.max(0, isFinite(ns) ? ns : 80);
+  w.expStep = Math.max(0, isFinite(ns) ? ns : 20);
+  w.expQuad = Math.max(0, isFinite(nq) ? nq : 13);
   document.querySelectorAll('[data-wingshard]').forEach(el => { const m = w.mats[el.dataset.wingshard]; if (m) m.shard.key = el.value; });
   document.querySelectorAll('[data-wingshardcnt]').forEach(el => { const k = el.dataset.wingshardcnt; if (w.mats[k]) w.mats[k].shard.count = Math.max(0, Math.round(+el.value || 0)); });
   document.querySelectorAll('[data-wingown]').forEach(el => { const m = w.mats[el.dataset.wingown]; if (m) m.own.key = el.value; });
@@ -11367,6 +11509,14 @@ function gmCharPanel() {
           <label class="gm-field"><span class="gm-field-label">设置点卡数量</span><input type="number" id="gm-ticket" value="${state.char.ticket || 0}" min="0"></label>
           <div class="gm-coin-foot"><button class="btn btn-primary btn-sm" data-gm="save-ticket">保存点卡</button></div>
         </div>
+        <div class="gm-coin-card">
+          <div class="gm-coin-head">
+            <span class="gm-coin-title">声望</span>
+            <span class="gm-coin-now">${fmtNum(state.char.rep || 0)}</span>
+          </div>
+          <label class="gm-field"><span class="gm-field-label">设置声望数量</span><input type="number" id="gm-rep" value="${state.char.rep || 0}" min="0"></label>
+          <div class="gm-coin-foot"><button class="btn btn-primary btn-sm" data-gm="save-rep">保存声望</button></div>
+        </div>
       </div>
     </div>
     <div class="gm-card">
@@ -11449,6 +11599,12 @@ function gmSaveTicket() {
   state.char.ticket = Math.max(0, Math.round(isFinite(v) ? v : 0));
   save(); renderAll(); toast('点卡已更新，即时生效', 'ok');
 }
+function gmSaveRep() {
+  if (!state.char) return;
+  const v = parseFloat(document.getElementById('gm-rep').value);
+  state.char.rep = Math.max(0, Math.round(isFinite(v) ? v : 0));
+  save(); renderAll(); toast('声望已更新，即时生效', 'ok');
+}
 function gmSaveCharExp() {
   const e = CFG.levelExp || (CFG.levelExp = { mul: 1, curve: DEFAULT_EXP_CURVE });
   const m = parseFloat(document.getElementById('gm-exp-mul').value);
@@ -11493,6 +11649,7 @@ function gmAction(action, key, btn) {
   else if (action === 'icon-next') { gmIconPage = Math.min(Math.max(1, Math.ceil(ITEM_ICONS.length / 6)), gmIconPage + 1); renderGm(); }
   else if (action === 'save-gold') gmSaveGold();
   else if (action === 'save-ticket') gmSaveTicket();
+  else if (action === 'save-rep') gmSaveRep();
   else if (action === 'save-char-exp') gmSaveCharExp();
   else if (action === 'edit-inst') gmOpenInstEditor(btn.dataset.area, +btn.dataset.tab, +btn.dataset.idx);
   else if (action === 'save-inst') gmSaveInst(btn.dataset.area, +btn.dataset.tab, +btn.dataset.idx);
