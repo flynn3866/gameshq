@@ -487,6 +487,10 @@ img{display:block;}
 .modal-head .mh-name{font-size:var(--fs-card);font-weight:700;}
 .modal-head .mh-sub{font-size:var(--fs-sub);color:var(--ink-3);}
 .modal-body{font-size:var(--fs-body);}
+.mb-reward{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 0 6px;}
+.mb-reward img{width:64px;height:64px;object-fit:contain;}
+.mb-reward-name{font-size:15px;font-weight:700;text-align:center;}
+.mb-reward-count{font-size:12px;color:var(--ink-3);}
 .wxp-list{display:flex;flex-direction:column;gap:10px;}
 .wxp-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-md);background:linear-gradient(180deg,#fff,#f7f8fa);}
 .wxp-ico{flex:none;width:44px;height:44px;border-radius:var(--r-md);background:#0f1218;display:flex;align-items:center;justify-content:center;overflow:hidden;}
@@ -1471,6 +1475,29 @@ img{display:block;}
 .dungeon-row .dg-side{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;}
 .lock-tag{font-size:10px;color:var(--ink-3);}
 
+/* ===== 秘境 · 特色/终极副本立绘卡 ===== */
+.dg-feature-list{display:flex;flex-direction:column;gap:14px;padding:2px 0;}
+.dg-feature{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:14px;border-radius:var(--r-md);background:linear-gradient(160deg,#fff,#f7f8fa);border:1px solid var(--line);box-shadow:0 2px 8px rgba(30,24,38,.07);align-items:start;}
+.dg-feature-col{display:flex;flex-direction:column;gap:8px;min-width:0;}
+.dg-feature-art{border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#171b24,#0e1118);border:1px solid rgba(202,161,84,.35);display:flex;align-items:flex-end;justify-content:center;box-shadow:inset 0 1px 2px rgba(255,255,255,.12);}
+.dg-feature-art img{width:100%;height:auto;object-fit:contain;object-position:bottom center;display:block;}
+.dg-feature-sign{text-align:center;font-size:11.5px;font-weight:700;color:var(--brand);letter-spacing:.2px;}
+.dg-feature-panel{display:flex;flex-direction:column;gap:8px;min-width:0;padding-top:2px;}
+.dg-feature-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;}
+.dg-feature-name{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:.3px;}
+.dg-feature-line{font-size:11.5px;color:var(--ink-2);line-height:1.65;}
+.dg-feature-meta{font-size:11.5px;color:var(--ink-3);line-height:1.6;}
+.dg-feature-actions{margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;}
+.dg-feature-actions .btn{white-space:nowrap;flex:0 0 auto;}
+/* 特色副本：水蓝氛围 */
+.dg-feature--special{border-color:rgba(63,111,176,.28);background:linear-gradient(160deg,#f3f8fd,#f7f9fc);}
+.dg-feature--special .dg-feature-art{border-color:rgba(63,111,176,.35);}
+/* 终极副本：金色史诗氛围 */
+.dg-feature--final{border-color:rgba(202,161,84,.55);background:linear-gradient(160deg,#fbf7ee,#f8f2e4);box-shadow:0 3px 12px rgba(169,121,47,.16),inset 0 1px 0 rgba(255,236,196,.4);}
+.dg-feature--final .dg-feature-art{border-color:rgba(202,161,84,.5);}
+.dg-feature--final .dg-feature-name{background:linear-gradient(120deg,#8a5a1e,#a9792f);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.dg-feature--final .dg-feature-sign{color:var(--gold);}
+
 /* ===== 全局悬浮属性徽记 ===== */
 .stat-fab{
   position:fixed;right:14px;z-index:45;
@@ -2100,6 +2127,8 @@ body.battle-open .bless-emblem{
   .qh-body{max-width:100%;}
   .quest-main{grid-template-columns:104px 1fr;gap:12px;padding:13px;}
   .qh-panel{gap:7px;}
+  .dg-feature{grid-template-columns:100px 1fr;gap:12px;padding:13px;}
+  .dg-feature-panel{gap:7px;}
   .hero-banner{gap:10px;min-height:176px;padding:12px;}
   .hero-banner .hb-body{flex-wrap:nowrap;row-gap:8px;}
   .hero-banner .hb-ico{width:52px;height:52px;}
@@ -2188,28 +2217,33 @@ body.battle-open .bless-emblem{
 .qp-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gold-bright),var(--brand));box-shadow:0 0 8px rgba(202,161,84,.4);transition:width .3s;}
 .quest-actions{margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
 .quest-actions .btn{white-space:nowrap;flex:0 0 auto;}
+.quest-actions.actions-end{justify-content:flex-end;}
+.quest-actions.actions-end .btn,
+.dg-feature-actions .btn{height:34px;padding:0 14px;font-size:12.5px;letter-spacing:.5px;border-radius:8px;}
+.quest-actions.actions-end .btn-primary,
+.dg-feature-actions .btn-primary{box-shadow:0 3px 10px rgba(124,47,58,.30);}
+.quest-actions.actions-end .btn-gold,
+.dg-feature-actions .btn-gold{box-shadow:0 3px 10px rgba(169,121,47,.32);}
+.forge-entry .quest-actions{justify-content:flex-end;}
+.forge-entry .quest-actions .btn{height:34px;padding:0 14px;font-size:12.5px;letter-spacing:.5px;border-radius:8px;}
+.forge-entry .btn-primary{box-shadow:0 3px 10px rgba(124,47,58,.30);}
+.forge-entry .btn-gold{box-shadow:0 3px 10px rgba(169,121,47,.32);}
 .quest-list{display:flex;flex-direction:column;gap:14px;}
 .qh-tag-mini{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.4px;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-deep));vertical-align:middle;}
 .qh-tag-mini.tag-res{background:var(--card-2);color:var(--ink-3);border:1px solid var(--line);}
-/* 三环委托进度链 */
-.chain-card{padding:14px 14px 12px;}
-.chain-title{font-size:13px;font-weight:800;color:var(--ink);margin-bottom:10px;letter-spacing:.4px;}
-.chain-list{display:flex;flex-direction:column;gap:10px;}
-.chain-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--r-md);background:var(--card-2);border:1px solid var(--line);}
-.chain-dot{flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-deep));}
-.chain-info{flex:1;min-width:0;}
-.chain-name{font-size:13px;font-weight:700;color:var(--ink);}
-.chain-meta{font-size:11px;color:var(--ink-3);margin-top:2px;}
-.chain-status{flex:0 0 auto;font-size:10px;font-weight:700;color:var(--ink-3);}
-.chain-item.active{border-color:var(--gold-bright);background:var(--gold-soft);}
-.chain-item.active .chain-dot{background:linear-gradient(135deg,var(--gold-bright),var(--gold));}
-.chain-item.done{background:var(--card-2);}
-.chain-item.done .chain-dot{background:var(--green);}
-.chain-item.done .chain-name,.chain-item.done .chain-meta{color:var(--ink-3);}
-.chain-item.done .chain-status{color:var(--green);}
-.chain-item.locked{opacity:.55;}
-.chain-item.locked .chain-dot{background:var(--line-strong);}
-.chain-item.locked .chain-status{color:var(--ink-3);}
+/* 三环委托进度：主卡内一行符号链（当前金亮 / 完成绿 / 未解锁灰锁） */
+.chain-flow{display:flex;align-items:center;gap:6px;margin:4px 0 2px;}
+.cf-node{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;}
+.cf-dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-deep));box-shadow:inset 0 1px 2px rgba(255,255,255,.18);}
+.cf-label{font-size:10px;color:var(--ink-3);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.cf-arrow{flex:0 0 auto;color:var(--ink-3);font-size:13px;opacity:.65;line-height:1;}
+.cf-node.active .cf-dot{background:linear-gradient(135deg,var(--gold-bright),var(--gold));box-shadow:0 0 0 3px var(--gold-soft),0 2px 8px rgba(169,121,47,.35),inset 0 1px 2px rgba(255,255,255,.25);}
+.cf-node.active .cf-label{color:var(--gold);font-weight:700;}
+.cf-node.done .cf-dot{background:var(--green);}
+.cf-node.done .cf-label{color:var(--green);}
+.cf-node.locked{opacity:.6;}
+.cf-node.locked .cf-dot{background:var(--line-strong);}
+.cf-node.locked .cf-label{color:var(--ink-3);}
 .res-placeholder{display:flex;align-items:center;justify-content:center;}
 .res-placeholder span{font-size:30px;color:var(--gold);opacity:.85;}
 .rep-balance{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;padding:12px 15px;border-radius:var(--r-md);background:linear-gradient(135deg,rgba(122,92,214,.10),rgba(202,161,84,.10));border:1px solid rgba(122,92,214,.22);}
@@ -3038,7 +3072,7 @@ const BLUEPRINTS = {
     "type": "weapon",
     "img": "logos/魔翼.png",
     "category": "武器",
-    "equipLevel": 59,
+    "equipLevel": 30,
     "price": 18888888,
     "glow": "epic",
     "attackSpeed": "最快",
@@ -3056,6 +3090,7 @@ const BLUEPRINTS = {
       "mdef": 0,
       "matk": 0,
       "maxHp": 0,
+      "maxVitality": 0,
       "absorb": 0,
       "hit": 0,
       "dodge": 0,
@@ -3085,7 +3120,7 @@ const BLUEPRINTS = {
     "type": "necklace",
     "img": "logos/项链.png",
     "category": "项链",
-    "equipLevel": 57,
+    "equipLevel": 10,
     "price": 18888888,
     "glow": "epic",
     "stats": {
@@ -3102,6 +3137,7 @@ const BLUEPRINTS = {
       "mdef": 0,
       "matk": 0,
       "maxHp": 0,
+      "maxVitality": 0,
       "absorb": 0,
       "hit": 0,
       "dodge": 0,
@@ -3132,7 +3168,7 @@ const BLUEPRINTS = {
     "type": "ring",
     "img": "logos/戒指.png",
     "category": "戒指",
-    "equipLevel": 58,
+    "equipLevel": 20,
     "price": 16888888,
     "glow": "epic",
     "stats": {
@@ -3149,6 +3185,7 @@ const BLUEPRINTS = {
       "mdef": 0,
       "matk": 0,
       "maxHp": 0,
+      "maxVitality": 0,
       "absorb": 0,
       "hit": 0,
       "dodge": 0,
@@ -3179,7 +3216,7 @@ const BLUEPRINTS = {
     "type": "bracelet",
     "img": "logos/手镯.png",
     "category": "手镯",
-    "equipLevel": 59,
+    "equipLevel": 20,
     "price": 13888888,
     "glow": "epic",
     "stats": {
@@ -3196,6 +3233,7 @@ const BLUEPRINTS = {
       "mdef": 0,
       "matk": 0,
       "maxHp": 0,
+      "maxVitality": 0,
       "absorb": 0,
       "hit": 0,
       "dodge": 0,
@@ -3745,7 +3783,7 @@ const BLUEPRINTS = {
     "glow": "god",
     "attackSpeed": "最快",
     "stats": {
-      "str": 78,
+      "str": 368,
       "agi": 0,
       "con": 0,
       "int": 0,
@@ -3753,11 +3791,12 @@ const BLUEPRINTS = {
       "luck": 0
     },
     "bonus": {
-      "patk": 280,
+      "patk": 880,
       "pdef": 0,
       "mdef": 0,
       "matk": 0,
       "maxHp": 0,
+      "maxVitality": 0,
       "absorb": 0,
       "hit": 0,
       "dodge": 0,
@@ -3786,7 +3825,7 @@ const BLUEPRINTS = {
     "name": "神印-战神的青睐",
     "type": "god_seal",
     "img": "logos/神印-战神的青睐.png",
-    "price": 99999999,
+    "price": 0,
     "full": {
       "str": 130,
       "agi": 126,
@@ -3802,19 +3841,19 @@ const BLUEPRINTS = {
     },
     "category": "神印",
     "equipLevel": 1,
-    "listed": false,
-    "ticketPrice": 0,
+    "listed": true,
+    "ticketPrice": 80000,
     "sellPrice": 10000,
     "glow": "",
-    "stack": true,
-    "maxStack": 99,
+    "stack": false,
+    "maxStack": 1,
     "deleted": false
   },
   "sealAdam": {
     "name": "神印-亚当骸骨",
     "type": "god_seal",
     "img": "logos/神印-亚当骸骨.png",
-    "price": 99999999,
+    "price": 0,
     "full": {
       "str": 226,
       "agi": 76,
@@ -3830,19 +3869,19 @@ const BLUEPRINTS = {
     },
     "category": "神印",
     "equipLevel": 1,
-    "listed": false,
-    "ticketPrice": 0,
+    "listed": true,
+    "ticketPrice": 10000,
     "sellPrice": 10000,
     "glow": "",
-    "stack": true,
-    "maxStack": 99,
+    "stack": false,
+    "maxStack": 1,
     "deleted": false
   },
   "sealRam": {
     "name": "神印-墨丘利公羊",
     "type": "god_seal",
     "img": "logos/神印-墨丘利公羊.png",
-    "price": 99999999,
+    "price": 0,
     "full": {
       "str": 76,
       "agi": 226,
@@ -3858,12 +3897,12 @@ const BLUEPRINTS = {
     },
     "category": "神印",
     "equipLevel": 1,
-    "listed": false,
-    "ticketPrice": 0,
+    "listed": true,
+    "ticketPrice": 20000,
     "sellPrice": 10000,
     "glow": "",
-    "stack": true,
-    "maxStack": 99,
+    "stack": false,
+    "maxStack": 1,
     "deleted": false
   },
   "runePower": {
@@ -3890,15 +3929,15 @@ const BLUEPRINTS = {
     "ticketPrice": 0,
     "sellPrice": 10000,
     "glow": "",
-    "stack": true,
-    "maxStack": 99,
+    "stack": false,
+    "maxStack": 1,
     "deleted": false
   },
   "sealOracle": {
     "name": "神印-全知之神谕",
     "type": "god_seal",
     "img": "logos/神印-全知之神谕.png",
-    "price": 99999999,
+    "price": 0,
     "full": {
       "str": 124,
       "agi": 122,
@@ -3914,19 +3953,19 @@ const BLUEPRINTS = {
     },
     "category": "神印",
     "equipLevel": 1,
-    "listed": false,
-    "ticketPrice": 0,
+    "listed": true,
+    "ticketPrice": 80000,
     "sellPrice": 10000,
     "glow": "",
-    "stack": true,
-    "maxStack": 99,
+    "stack": false,
+    "maxStack": 1,
     "deleted": false
   },
   "sealPraise": {
     "name": "神印-众神的礼赞",
     "type": "god_seal",
     "img": "logos/神印-众神的礼赞.png",
-    "price": 99999999,
+    "price": 0,
     "full": {
       "str": 131,
       "agi": 122,
@@ -3942,12 +3981,12 @@ const BLUEPRINTS = {
     },
     "category": "神印",
     "equipLevel": 1,
-    "listed": false,
-    "ticketPrice": 0,
+    "listed": true,
+    "ticketPrice": 80000,
     "sellPrice": 10000,
     "glow": "",
-    "stack": true,
-    "maxStack": 99,
+    "stack": false,
+    "maxStack": 1,
     "deleted": false
   },
   "runeTrust": {
@@ -3974,8 +4013,8 @@ const BLUEPRINTS = {
     "ticketPrice": 0,
     "sellPrice": 10000,
     "glow": "",
-    "stack": true,
-    "maxStack": 99,
+    "stack": false,
+    "maxStack": 1,
     "deleted": false
   },
   "runeFragment": {
@@ -4326,7 +4365,7 @@ const BLUEPRINTS = {
     "maxStack": 255,
     "glow": "god",
     "price": 0,
-    "ticketPrice": 90000,
+    "ticketPrice": 10000,
     "listed": true,
     "wingShard": "angel",
     "equipLevel": 1,
@@ -4342,7 +4381,7 @@ const BLUEPRINTS = {
     "maxStack": 255,
     "glow": "god",
     "price": 0,
-    "ticketPrice": 90000,
+    "ticketPrice": 50000,
     "listed": true,
     "wingShard": "moon",
     "equipLevel": 1,
@@ -4358,7 +4397,7 @@ const BLUEPRINTS = {
     "maxStack": 255,
     "glow": "god",
     "price": 0,
-    "ticketPrice": 90000,
+    "ticketPrice": 20000,
     "listed": true,
     "wingShard": "naraku",
     "equipLevel": 1,
@@ -4374,7 +4413,7 @@ const BLUEPRINTS = {
     "maxStack": 255,
     "glow": "god",
     "price": 0,
-    "ticketPrice": 90000,
+    "ticketPrice": 30000,
     "listed": true,
     "wingShard": "fire",
     "equipLevel": 1,
@@ -4390,7 +4429,7 @@ const BLUEPRINTS = {
     "maxStack": 255,
     "glow": "god",
     "price": 0,
-    "ticketPrice": 90000,
+    "ticketPrice": 20000,
     "listed": true,
     "wingShard": "flower",
     "equipLevel": 1,
@@ -4406,7 +4445,7 @@ const BLUEPRINTS = {
     "maxStack": 255,
     "glow": "god",
     "price": 0,
-    "ticketPrice": 90000,
+    "ticketPrice": 20000,
     "listed": true,
     "wingShard": "night",
     "equipLevel": 1,
@@ -4451,8 +4490,8 @@ const BLUEPRINTS = {
     "img": "logos/祝福宝石箱.png",
     "stack": true,
     "maxStack": 100,
-    "price": 88000,
-    "listed": true,
+    "price": 0,
+    "listed": false,
     "category": "宝箱",
     "equipLevel": 1,
     "ticketPrice": 0,
@@ -4474,6 +4513,23 @@ const BLUEPRINTS = {
     "sellPrice": 100,
     "glow": "",
     "deleted": false
+  },
+  "mysteryBag": {
+    "name": "神秘袋子",
+    "type": "box",
+    "mystery": true,
+    "img": "logos/神秘袋子.png",
+    "stack": true,
+    "maxStack": 99,
+    "price": 0,
+    "listed": true,
+    "category": "宝箱",
+    "equipLevel": 1,
+    "ticketPrice": 1000,
+    "sellPrice": 100,
+    "glow": "",
+    "deleted": false,
+    "desc": "开启后可随机获得锻造耗材或魔灵统御系列首饰。"
   },
   "sgem_0": {
     "name": "力量之石Lv5",
@@ -5027,6 +5083,36 @@ const BLUEPRINTS = {
     "sellPrice": 1000,
     "glow": "",
     "deleted": false
+  },
+  "amulet": {
+    "name": "安全护符",
+    "type": "amulet",
+    "category": "安全护符",
+    "img": "logos/安全护符.png",
+    "price": 0,
+    "stack": true,
+    "maxStack": 255,
+    "listed": true,
+    "equipLevel": 1,
+    "ticketPrice": 500,
+    "sellPrice": null,
+    "glow": "",
+    "deleted": false
+  },
+  "realmGem": {
+    "name": "界域宝石",
+    "type": "ticket",
+    "category": "副本门票",
+    "img": "logos/神力结晶.png",
+    "price": 0,
+    "sellPrice": 0,
+    "stack": true,
+    "maxStack": 99,
+    "listed": false,
+    "noSell": true,
+    "stats": {},
+    "bonus": {},
+    "desc": "进入副本「迷失界域」的门票，每次进入消耗一枚；无法在商城购买，也不可出售。"
   }
 };
 
@@ -5092,6 +5178,7 @@ const ITEM_ICONS = [
   { file:'全能药水.png', desc:'全能药水' },
   { file:'祝福宝石箱.png', desc:'祝福宝石箱' },
   { file:'传说宝箱.png', desc:'传说宝箱' },
+  { file:'神秘袋子.png', desc:'神秘袋子' },
   /* 属性石 */
   { file:'力量之石.png', desc:'力量之石' },
   { file:'敏捷之石.png', desc:'敏捷之石' },
@@ -6382,22 +6469,17 @@ function questTaskHtml(workday) {
     stateTag = `<span class="qh-tag-mini">可提交</span>`;
   }
 
-  const chainItems = QUEST_CHAIN.map((c, i) => {
+  const chainFlow = QUEST_CHAIN.map((c, i) => {
     const step = i + 1;
     const claimed = q.chainClaimed[i];
     const locked = step > chain;
     const cls = claimed ? 'done' : (locked ? 'locked' : (step === chain ? 'active' : ''));
     const dot = claimed ? '✓' : (locked ? '🔒' : step);
-    const status = claimed ? '已完成' : (locked ? '未解锁' : (q.accepted ? '进行中' : '待接受'));
-    return `<div class="chain-item ${cls}">
-      <div class="chain-dot">${dot}</div>
-      <div class="chain-info">
-        <div class="chain-name">第${step}环 · ${c.name}</div>
-        <div class="chain-meta">击杀 ${c.target} 只 · 声望 +${c.rep}</div>
-      </div>
-      <div class="chain-status">${status}</div>
+    return `<div class="cf-node ${cls}">
+      <div class="cf-dot">${dot}</div>
+      <div class="cf-label">${c.name}</div>
     </div>`;
-  }).join('');
+  }).join('<div class="cf-arrow">→</div>');
 
   return `<div class="card quest-main">
     <div class="qh-npc-col">
@@ -6413,18 +6495,15 @@ function questTaskHtml(workday) {
         委托你前往<span class="hl">${conf.name}</span>讨伐魔物，累计击杀 ${conf.target} 只即可完成本环。任务奖励：声望 <span class="hl">+${conf.rep}</span>。
         <div class="quest-cycle">周期：周一至周五 · 三环全部完成后次日刷新</div>
       </div>
+      <div class="chain-flow">${chainFlow}</div>
       <div class="quest-prog">
         <div class="qp-head"><span>讨伐进度</span><span class="qp-num">${prog}/${conf.target}</span></div>
         <div class="qp-track"><div class="qp-fill" style="width:${pct}%"></div></div>
       </div>
-      <div class="quest-actions">
+      <div class="quest-actions actions-end">
         ${btn}
       </div>
     </div>
-  </div>
-  <div class="card chain-card">
-    <div class="chain-title">三环委托进度</div>
-    <div class="chain-list">${chainItems}</div>
   </div>`;
 }
 function resTaskHtml(resProg, resDone, resClaimed, resAccepted) {
@@ -6459,7 +6538,7 @@ function resTaskHtml(resProg, resDone, resClaimed, resAccepted) {
         <div class="qp-head"><span>灵魂核心</span><span class="qp-num">${resProg}/${QUEST_CONF.resourceTarget}</span></div>
         <div class="qp-track"><div class="qp-fill" style="width:${pct}%"></div></div>
       </div>
-      <div class="quest-actions">
+      <div class="quest-actions actions-end">
         ${btn}
       </div>
     </div>
@@ -7113,6 +7192,17 @@ const DUNGEONS = [
   { id:'lostrealm', name:'迷失界域',   lvMin:80, lvMax:85, desc:'迷失裂隙中的富饶秘境，魔物囤聚大量金币，适合刷金', richGold:true, nativeElem:null, hp:1.25, boss:'墟境主宰', pool:['墟境游魂','迷途石像','裂隙掠夺者','界域守望者'], drop:{ goldMin:10000, goldMax:25000, goldMul:1, goldSpread:10 } },
   { id:'illusion', name:'神之幻境',   lvMin:80, lvMax:85, desc:'超级难关；最终首领掉落史诗奥格顿套装', hard:true, epicDrop:true, nativeElem:null, hp:1.35, boss:'幻境女王·莫古乃', pool:['幻境幻影','幻象武士','镜中暗影','幻境守门人'] }
 ];
+
+/* 秘境三分类：normal 普通练级链 / special 特色玩法本 / final 终极终局本（未列示者默认普通） */
+const DG_TIER = { pirate:'special', lostrealm:'special', illusion:'final' };
+/* 特色/终极副本左侧立绘（竖版立绘，置于人物列完整展示，不作通栏背景） */
+const DG_ART = { pirate:'nsbg2.png', lostrealm:'nsbg3.png', illusion:'nsbg1.png' };
+/* 特色/终极副本语录式短句，提升面板质感 */
+const DG_BLURB = {
+  pirate:'「碧海之上，黑帆蔽日；珍宝与史诗宝石，沉眠于海盗的巢穴。」',
+  lostrealm:'「裂隙深处金光涌动，墟境亡魂看守着堆积如山的财富。」',
+  illusion:'「幻境女王高悬镜面终局，唯有勇者可窥见奥格顿神装的真容。」'
+};
 
 /* ---------- 副本掉落配置（结构化、可在 GM 精细配置） ---------- */
 const ARMOR_TYPES = ['helmet','chest','gloves','leggings','boots'];
@@ -8027,12 +8117,9 @@ function equipElement(item) {
   }
   return null;
 }
-/* 攻击速度：武器 attackSpeed 优先，否则按等级档位 */
+/* 攻击速度：跟随玩家等级档位表（简单版不接敏捷/武器） */
 function attackSpeedLabel() {
-  const w = state.char.equip && state.char.equip.weapon;
-  if (w && w.attackSpeed) return w.attackSpeed;
-  const lv = state.char.level || 1;
-  return lv < 30 ? '普通' : lv <= 60 ? '较快' : '最快';
+  return playerAtkLabel(state.char.level || 1);
 }
 function battlePanelHtml(b) {
   const eq = state.char.equip || {};
@@ -9180,6 +9267,7 @@ function openItemModal(slot, item) {
     if (equipable) btns.push(`<button class="btn btn-primary" data-act="equip">穿戴</button>`);
     if (item.type === 'god_seal' || item.type === 'god_rune') btns.push(`<button class="btn btn-primary" data-act="loadgod">载入天神</button>`);
     if (item.type === 'consumable') btns.push(`<button class="btn btn-gold" data-act="use">使用</button>`);
+    if (item.mystery) btns.push(`<button class="btn btn-gold" data-act="openbag">开启</button>`);
     if (item.wingExp) btns.push(`<button class="btn btn-gold" data-act="usewing">投喂翅膀</button>`);
     btns.push(`<button class="btn btn-ghost" data-act="store">存仓</button>`);
     if (!item.noSell) btns.push(`<button class="btn btn-ghost" data-act="sell">出售</button>`);
@@ -9200,6 +9288,7 @@ function openItemModal(slot, item) {
 
   modalCard.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
     const act = b.dataset.act;
+    if (act === 'openbag') { closeModal(); openMysteryBag(item); return; }
     if (act === 'equip') equipFromBag(meta);
     else if (act === 'unequip') unequipAuto(meta);
     else if (act === 'use') useItem(item);
@@ -9216,6 +9305,48 @@ function useItem(item) {
   if (item.heal) state.char.hp = Math.min(b.maxHp, state.char.hp + item.heal);
   deductBagItem(item.uid);
   save(); toast('使用成功');
+}
+
+/* 神秘袋子开箱奖励表：概率从高到低，最低 5%，合计 100%。
+   价值越低概率越高：耗材 > 低阶锤 > 高阶锤 > 首饰（项链最贵概率最低）。 */
+const MYSTERY_BAG_REWARDS = [
+  { bp: 'potionAll',   chance: 22 }, /* 全能药水 */
+  { bp: 'amulet',      chance: 16 }, /* 安全护符 */
+  { bp: 'xhammer_1',   chance: 13 }, /* 拆卸之锤Lv1 */
+  { bp: 'xhammer_0',   chance: 11 }, /* 拆卸之锤Lv2 */
+  { bp: 'hammer_3',    chance: 10 }, /* 镶嵌之锤Lv4 */
+  { bp: 'hammer_2',    chance: 9  }, /* 镶嵌之锤Lv5 */
+  { bp: 'domBracelet', chance: 8  }, /* 魔灵统御手镯 */
+  { bp: 'domRing',     chance: 6  }, /* 魔灵统御戒指 */
+  { bp: 'domNecklace', chance: 5  }  /* 魔灵统御项链 */
+];
+function rollMysteryBag() {
+  const total = MYSTERY_BAG_REWARDS.reduce((s, r) => s + r.chance, 0);
+  let roll = Math.random() * total;
+  for (const r of MYSTERY_BAG_REWARDS) { roll -= r.chance; if (roll < 0) return r.bp; }
+  return MYSTERY_BAG_REWARDS[MYSTERY_BAG_REWARDS.length - 1].bp;
+}
+function openMysteryBag(item) {
+  const bpKey = rollMysteryBag();
+  const reward = makeItem(bpKey);
+  if (!addToBag(reward)) { toast('背包已满，无法开启', 'bad'); return; }
+  deductBagItem(item.uid);
+  save();
+  const bp = BLUEPRINTS[bpKey] || {};
+  openModal(null, `
+    <div class="modal-head">
+      <span class="mh-icon"><img src="${item.img}"></span>
+      <div><div class="mh-name">神秘袋子</div><div class="mh-sub">开启成功</div></div>
+    </div>
+    <div class="modal-body">
+      <div class="mb-reward">
+        <img src="${reward.img}">
+        <div class="mb-reward-name ${headNameClass(reward)}">${escapeHtml(reward.name)}</div>
+        ${reward.count && reward.count > 1 ? `<div class="mb-reward-count">×${reward.count}</div>` : ''}
+      </div>
+    </div>
+    <div class="modal-actions"><button class="btn btn-gold" data-close>确定</button></div>`);
+  renderAll();
 }
 function openWingExpModal(item) {
   const owned = WINGS.filter(d => state.char.wings[d.key] && state.char.wings[d.key].owned);
@@ -9295,10 +9426,21 @@ function sellItem(meta) {
  * ============================================================ */
 let battle = null;
 
+const DG_TABS = [
+  { key:'normal', label:'普通副本' },
+  { key:'special', label:'特色副本' },
+  { key:'final',  label:'终极副本' }
+];
+
 function renderDungeon() {
   const sy = window.scrollY;
   const page = document.getElementById('page-dungeon');
   if (!state.char) { page.innerHTML = '<div class="empty-tip">请先创建角色</div>'; return; }
+  const list = DUNGEONS.filter(d => (DG_TIER[d.id] || 'normal') === dgTab);
+  const tabsHtml = DG_TABS.map(t => `<button class="qt-btn ${dgTab===t.key?'active':''}" data-dgtab="${t.key}">${t.label}</button>`).join('');
+  const body = (dgTab === 'normal')
+    ? `<div class="quest-list">${list.map(dg => dungeonRow(dg)).join('')}</div>`
+    : `<div class="dg-feature-list">${list.map(dg => featureCard(dg)).join('')}</div>`;
   page.innerHTML = `
     <div class="card">
       <div class="dg-banner">
@@ -9310,8 +9452,10 @@ function renderDungeon() {
           <div class="dg-banner-sub">挑战秘境，赢取神装与丰厚经验</div>
         </div>
       </div>
-      ${DUNGEONS.map(dg => dungeonRow(dg)).join('')}
+      <div class="quest-tabs">${tabsHtml}</div>
+      ${body}
     </div>`;
+  page.querySelectorAll('[data-dgtab]').forEach(b => b.onclick = () => { dgTab = b.dataset.dgtab; renderDungeon(); });
   page.querySelectorAll('[data-dg]').forEach(b => b.onclick = () => enterDungeon(DUNGEONS.find(d => d.id === b.dataset.dg)));
   window.scrollTo(0, sy);
 }
@@ -9322,7 +9466,8 @@ function dgFitState(dg) {
   if (lv > dg.lvMax) return { state:'over', gap: 0 };
   return { state:'fit', gap: 0 };
 }
-function dungeonRow(dg) {
+
+function dgTags(dg) {
   const ps = pirateState();
   const fit = dgFitState(dg);
   let tag = '';
@@ -9333,6 +9478,11 @@ function dungeonRow(dg) {
   let recTag = '';
   if (fit.state === 'fit') recTag = '<span class="badge badge-green">✦ 推荐练级</span>';
   else if (fit.state === 'low') recTag = fit.gap >= 5 ? '<span class="badge badge-red">等级不足</span>' : '<span class="badge badge-orange">等级偏低</span>';
+  return { tag, recTag, fit };
+}
+
+function dungeonRow(dg) {
+  const { tag, recTag, fit } = dgTags(dg);
   return `<div class="dungeon-row${fit.state === 'fit' ? ' recommend' : ''}">
     <div class="dg-ico"><img src="${L}传送点.png" alt="" loading="lazy" onerror="this.remove()">${iconSVG('dungeon')}</div>
     <div class="dg-info">
@@ -9340,6 +9490,27 @@ function dungeonRow(dg) {
       <div class="dg-meta">怪物 Lv.${dg.lvMin}~${dg.lvMax} · ${dg.desc}</div>
     </div>
     <div class="dg-side"><button class="btn btn-sm btn-primary" data-dg="${dg.id}">进入</button></div>
+  </div>`;
+}
+
+function featureCard(dg) {
+  const { tag, recTag } = dgTags(dg);
+  const tier = DG_TIER[dg.id] || 'normal';
+  const art = DG_ART[dg.id];
+  const blurb = DG_BLURB[dg.id] || '';
+  const theme = tier === 'final' ? 'dg-feature--final' : 'dg-feature--special';
+  const cta = tier === 'final' ? 'btn-gold' : 'btn-primary';
+  return `<div class="dg-feature ${theme}">
+    <div class="dg-feature-col">
+      <div class="dg-feature-art"><img src="${L}${art}" alt="${dg.name}" loading="lazy" onerror="this.remove()"></div>
+      <div class="dg-feature-sign">${dg.boss}</div>
+    </div>
+    <div class="dg-feature-panel">
+      <div class="dg-feature-head"><span class="dg-feature-name">${dg.name}</span>${recTag}${tag}</div>
+      <div class="dg-feature-line">${blurb}</div>
+      <div class="dg-feature-meta">怪物 Lv.${dg.lvMin}~${dg.lvMax} · ${dg.desc}</div>
+      <div class="dg-feature-actions"><button class="btn ${cta}" data-dg="${dg.id}">进入副本</button></div>
+    </div>
   </div>`;
 }
 
@@ -9352,8 +9523,39 @@ const VIT_REGEN_RATE = 0.10;
 const POTION_CD_MS = 10000;
 const REALM_TIME_LIMIT = 60 * 60 * 1000;   // 迷失界域单次进入时限：1 小时，到点自动退出
 
-function playerAtkInterval(lv) { return lv < 30 ? 1800 : lv <= 60 ? 1200 : 800; }
-function mobAtkInterval(kind) { return kind === 'BOSS' ? 2200 : kind === 'ELITE' ? 1600 : 1800; }
+/* 攻击速度分档（简单版：玩家只看等级；怪物按身份×难度；间隔对齐 150ms 心跳拍数） */
+const ATK_TICK_MS = 150;
+// 玩家五档：maxLv 为该档等级上限（含），interval 为出手间隔 ms，label 为面板文案
+const PLAYER_ATK_TIERS = [
+  { maxLv: 14,      interval: 1800, label: '慢'   },
+  { maxLv: 29,      interval: 1500, label: '一般' },
+  { maxLv: 49,      interval: 1200, label: '快'   },
+  { maxLv: 69,      interval:  900, label: '快'   },
+  { maxLv: Infinity,interval:  600, label: '最快' }
+];
+const PLAYER_ATK_MIN = 600, PLAYER_ATK_MAX = 1800;
+// 怪物身份基础间隔（普通难度 NORM）
+const MOB_ATK_BASE = { NORMAL: 1800, ELITE: 1650, BOSS: 2100 };
+// 难度对间隔的系数（<1 出手更快）
+const MOB_ATK_DIFF = { EASY: 1.10, NORM: 1.00, HARD: 0.95, NIGHTMARE: 0.88, HELL: 0.82 };
+// 各身份间隔兜底区间 [下限, 上限]
+const MOB_ATK_CAP = { NORMAL: [1350, 1950], ELITE: [1350, 1950], BOSS: [1650, 2250] };
+
+function playerAtkTier(lv) {
+  return PLAYER_ATK_TIERS.find(t => lv <= t.maxLv) || PLAYER_ATK_TIERS[PLAYER_ATK_TIERS.length - 1];
+}
+function playerAtkInterval(lv) {
+  const iv = playerAtkTier(lv).interval;
+  return Math.min(PLAYER_ATK_MAX, Math.max(PLAYER_ATK_MIN, iv));
+}
+function playerAtkLabel(lv) { return playerAtkTier(lv).label; }
+function mobAtkInterval(kind, diff) {
+  const base = MOB_ATK_BASE[kind] || MOB_ATK_BASE.NORMAL;
+  const mul = MOB_ATK_DIFF[diff] || MOB_ATK_DIFF.NORM;
+  let iv = Math.round(base * mul / ATK_TICK_MS) * ATK_TICK_MS;
+  const cap = MOB_ATK_CAP[kind] || MOB_ATK_CAP.NORMAL;
+  return Math.min(cap[1], Math.max(cap[0], iv));
+}
 
 function initBattle(dg, mob, chain) {
   const now = Date.now();
@@ -9585,7 +9787,7 @@ function battleTick() {
   }
   if (now >= battle.nextMAtk) {
     mobStrike();
-    if (battle) battle.nextMAtk = Date.now() + mobAtkInterval(battle.mob.kind);
+    if (battle) battle.nextMAtk = Date.now() + mobAtkInterval(battle.mob.kind, battle.mob.diff);
   }
   const b = calcBattle();
   if (now >= battle.vitRegenAt) {
@@ -10384,6 +10586,7 @@ let godTab = 'formation', godSelUid = null, godUpUid = null, godAuto = false, go
 let wingTab = 'overview', wingSel = 'angel', wingGrowTab = 'level', wingAutoFeed = false;
 let questTab = 'list';
 let forgeTab = 'socket';
+let dgTab = 'normal';
 /* 锻造 · 宝石镶嵌/拆卸 面板状态 */
 let forgeMode = 'socket';            // socket 镶嵌 / extract 拆卸
 let forgeEquip = null;                // 选中装备元数据 {area:'bag',tab,idx} | {area:'equip',key}
