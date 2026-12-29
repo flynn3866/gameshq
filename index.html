@@ -1607,14 +1607,14 @@ body.battle-open .stat-fab{display:none;}
 .battle-card.settled.shake{animation:bsShake .28s ease;}
 /* 战斗开打后隐藏主页导航条，只保留女神祝福横条，把导航条高度让给战斗舞台 */
 body.battle-open .tabbar{display:none;}
-/* 横幅贴住屏幕最底部（与导航条同一起始位置），保持正常高度，不被安全区拉长 */
+/* 横幅抬离屏幕底部安全区（避让 Home 指示条），保持正常高度，不被安全区拉长 */
 body.battle-open .bless-bar{
-  bottom:0;z-index:62;
+  bottom:var(--safe-bottom, 0px);z-index:62;
   height:var(--bless-h);
 }
 /* 战斗卡背景一直铺到物理屏幕底部（横幅浮在其上层），底部操作区内边距避让横幅高度+安全区，按钮贴到横幅上沿 */
 body.battle-open .battle-card{bottom:0;}
-body.battle-open .battle-card .bs-bottom{padding-bottom:calc(var(--bless-h) + 10px);}
+body.battle-open .battle-card .bs-bottom{padding-bottom:calc(var(--bless-h) + var(--safe-bottom, 0px) + 10px);}
 /* 战斗沉浸底色：卡片四周与底部安全区不再透出浅色主页，避免底部空荡荡的浅色缺口 */
 body.battle-open, body.battle-open #app{background:#161319;}
 /* 战斗全程锁定背景滚动：隐藏的主页仍撑高文档，若解锁会冒出外层滚动条并连带弹层尺寸抖动 */
@@ -2665,6 +2665,8 @@ body.battle-open .bless-emblem{
 .fg-mode-tab.active{background:linear-gradient(135deg,var(--brand),var(--brand-deep));color:#fff;border-color:rgba(124,47,58,.4);box-shadow:0 3px 10px rgba(124,47,58,.3);}
 .fg-main{display:flex;flex-direction:column;align-items:center;gap:9px;padding:4px 0 2px;}
 .fg-sec-title{font-size:11px;font-weight:800;letter-spacing:1px;color:#e8cf9a;text-align:center;}
+.fg-sec-tip{font-size:10px;color:#b9a886;text-align:center;line-height:1.5;letter-spacing:.3px;}
+.fg-slot.dim{opacity:.45;}
 .fg-main-slot{position:relative;width:100%;max-width:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:12px 12px;border-radius:8px;color:#f2e4c2;
   background:linear-gradient(180deg,#151117 0%,#1c1820 40%,#231e26 65%,#252029 82%,#1a161d 100%);
   border:1px solid rgba(214,178,102,.30);
@@ -2720,6 +2722,7 @@ body.battle-open .bless-emblem{
 .fg-amulet-n{font-size:13px;font-weight:800;color:#f2d488;flex:none;}
 .fg-act{display:block;width:100%;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#fff;font-size:14px;font-weight:800;letter-spacing:2px;text-align:center;box-shadow:0 6px 16px rgba(169,121,47,.32);}
 .fg-act:active{transform:scale(.98);}
+.fg-act:disabled{opacity:.4;cursor:not-allowed;box-shadow:none;}
 .fe-list{display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow-y:auto;}
 .fe-pick{display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(202,161,84,.18);cursor:pointer;}
 .fe-pick:active{background:rgba(255,255,255,.09);}
@@ -5382,6 +5385,9 @@ function restoreDB() {
       def.drop = def.drop || {};
       ['expMul','expSpread','goldMul','goldSpread','goldMin','goldMax'].forEach(k => { if (code.drop[k] != null) def.drop[k] = code.drop[k]; });
     }
+    // 任务物品掉落概率属代码基准参数：旧档旧开关/旧概率不回灌，以代码基准为准
+    const qb = questBase(def);
+    if (qb) { def.drop = def.drop || {}; def.drop.quest = Object.assign({}, qb); }
   });
   if (Array.isArray(d.wings)) d.wings.forEach(sw => { const def = WINGS.find(w => w.key === sw.key); if (def) Object.assign(def, { name: sw.name, base: sw.base, equipLevel: sw.equipLevel || 1, feature: sw.feature }); });
   if (Array.isArray(d.icons) && d.icons.length) {
@@ -5409,6 +5415,8 @@ function restoreDB() {
       CFG.wing.expQuad = DEFAULT_CFG.wing.expQuad;
     }
     if (d.cfg.forge) CFG.forge = Object.assign(dbClone(DEFAULT_CFG.forge), d.cfg.forge);
+    // 拆卸基础成功率属本次重定价参数，以代码新默认为准，不复活旧存档历史值
+    CFG.forge.extractBase = DEFAULT_CFG.forge.extractBase;
   }
   /* 翅膀升阶材料迁移：旧两段结构（own 碎片/羽毛 + base 火种）补齐为 碎片 / 专属羽毛 / 火种 三段 */
   const SHARD_BY_WING = { angel:'angelShard', flower:'flowerShard', naraku:'narakuShard', night:'nightShard', fire:'fireShard', moon:'moonShard' };
@@ -5969,10 +5977,24 @@ function forgeGemLevelFactor(gem) {
   if (lv === 5) return 1;
   return 0.8;
 }
-function forgeSocketCost(gem) { return Math.round((CFG.forge.socketGold || 10000) * forgeGemLevelFactor(gem)); }
+function forgeSocketCost(gem) {
+  if (!gem) return 0;
+  // 海伦高阶宝石：与 6 级宝石同档，15 万/次
+  if (gem.level === '海伦') return 150000;
+  // 混沌神石：20 万/次
+  if (Number(gem.level) === 8) return 200000;
+  // 元素宝石：10 万/次
+  if (gem.type === 'attr_gem') return 100000;
+  const absorb = gem.stat === '伤害吸收'; // 专注宝石
+  if (absorb && Number(gem.level) === 5) return 100000;  // 5 级专注宝石 10 万
+  if (absorb && Number(gem.level) === 6) return 150000;  // 6 级专注宝石 15 万
+  if (Number(gem.level) === 5) return 60000;             // 普通 5 级属性石 6 万
+  if (Number(gem.level) === 6) return 150000;            // 普通 6 级属性石 15 万
+  return Math.round((CFG.forge.socketGold || 10000) * 0.8);
+}
 function forgeRate() {
   const f = CFG.forge, h = forgeHammerItem();
-  let base = forgeMode === 'extract' ? (f.extractBase || 0.35) : (f.socketBase || 0.4);
+  let base = forgeMode === 'extract' ? (f.extractBase || 0.10) : (f.socketBase || 0.4);
   if (h && h.successRateBonus) base = Math.min(f.hammerCap || 0.5, base * h.successRateBonus);
   return clamp(base, 0, 0.95);
 }
@@ -6066,7 +6088,7 @@ function forgeInfoHtml() {
   const eq = forgeEquipItem();
   const pend = forgeFirstPending();
   const rate = forgeRate();
-  const cost = forgeMode === 'extract' ? (CFG.forge.extractGold || 8000) : (pend ? forgeSocketCost(pend) : (CFG.forge.socketGold || 10000));
+  const cost = forgeMode === 'extract' ? 100000 : (pend ? forgeSocketCost(pend) : (CFG.forge.socketGold || 10000));
   const fragile = !!(pend && fragileGem(pend));
   const amuletN = forgeAmuletCount();
   const ratePct = Math.round(rate * 100);
@@ -6112,17 +6134,22 @@ function forgeSocketPanelHtml() {
 
 function forgeExtractSlotsHtml() {
   const eq = forgeEquipItem();
+  const useHammer = !!forgeHammerItem();
   const slots = Array.isArray(eq && eq.gemSlots) ? eq.gemSlots.slice(0, 6) : [];
   while (slots.length < 6) slots.push(null);
   return slots.map((g, i) => {
     if (!g) return `<div class="fg-slot empty"></div>`;
     const sel = forgeExtractSel === i;
-    return `<div class="fg-slot ${sel ? 'sel-extract' : 'set'}" data-fg="extract-gem" data-i="${i}">
+    const cls = useHammer ? (sel ? 'sel-extract' : 'set') : 'set dim';
+    return `<div class="fg-slot ${cls}" data-fg="extract-gem" data-i="${i}">
       <img src="${g.img}" alt=""><span class="fg-badge">${forgeSlotBadge(g)}</span></div>`;
   }).join('');
 }
 
 function forgeExtractPanelHtml() {
+  const useHammer = !!forgeHammerItem();
+  const extractRate = Math.round(forgeRate() * 100);
+  const tip = useHammer ? `已选用拆卸之锤：拆卸选定的单个宝石，成功率 ${extractRate}%` : `未使用锤子：一次性拆卸全部已镶嵌宝石，成功率 ${extractRate}%`;
   return `
     <div class="fg-mode-tabs">
       <button class="fg-mode-tab ${forgeMode==='socket'?'active':''}" data-fg="mode" data-mode="socket">宝石镶嵌</button>
@@ -6135,6 +6162,7 @@ function forgeExtractPanelHtml() {
     <div class="fg-section">
       <div class="fg-sec-head"><div class="fg-sec-title">已镶嵌的宝石</div></div>
       <div class="fg-row">${forgeExtractSlotsHtml()}</div>
+      <div class="fg-sec-tip">${tip}</div>
     </div>
     <div class="fg-section fg-section-placeholder">
       <div class="fg-sec-head"><div class="fg-sec-title">可使用的宝石</div>
@@ -6147,7 +6175,7 @@ function forgeExtractPanelHtml() {
       ${forgeHammerRowHtml()}
     </div>
     ${forgeInfoHtml()}
-    <button class="fg-act" data-fg="action" data-act="extract">开始拆卸</button>`;
+    <button class="fg-act" data-fg="action" data-act="extract">${useHammer ? '拆卸选定宝石' : '徒手拆卸全部'}</button>`;
 }
 
 function renderForge() {
@@ -6257,7 +6285,7 @@ function forgeDispatch(el) {
   if (act === 'gem') { forgeAddPending(el.dataset.uid); return; }
   if (act === 'pending') { forgePending = forgePending.filter(u => u !== el.dataset.uid); refreshForgeStage(); return; }
   if (act === 'hammer') { forgeHammer = forgeHammer === el.dataset.uid ? null : el.dataset.uid; refreshForgeStage(); return; }
-  if (act === 'extract-gem') { forgeExtractSel = +el.dataset.i; refreshForgeStage(); return; }
+  if (act === 'extract-gem') { if (!forgeHammerItem()) { return; } forgeExtractSel = +el.dataset.i; refreshForgeStage(); return; }
   if (act === 'page') { forgePage(+el.dataset.dir, el.dataset.kind); return; }
   if (act === 'action') { el.dataset.act === 'extract' ? doForgeExtract() : doForgeSocket(); }
 }
@@ -6342,7 +6370,7 @@ function doForgeSocket() {
   const emptyIdx = eq.gemSlots.findIndex(g => !g);
   if (emptyIdx < 0) { toast('该装备凹槽已满'); return; }
   const cost = forgeSocketCost(gem);
-  if (state.char.gold < cost) { toast('金币不足'); return; }
+  if (state.char.gold < cost) { toast(`金币不足：镶嵌需 ${fmtNum(cost)} 金币，当前持有 ${fmtNum(state.char.gold)}`, 'bad'); return; }
   let hammer = forgeHammerItem();
   if (forgeHammer && !hammer) { forgeHammer = null; hammer = null; }
   const fragile = fragileGem(gem);
@@ -6381,25 +6409,70 @@ function doForgeSocket() {
 function doForgeExtract() {
   const eq = forgeEquipItem();
   if (!eq) { toast('请先选择装备'); return; }
-  if (forgeExtractSel == null || !Array.isArray(eq.gemSlots) || !eq.gemSlots[forgeExtractSel]) { toast('请先选择要拆卸的宝石'); return; }
-  const gem = eq.gemSlots[forgeExtractSel];
-  const cost = CFG.forge.extractGold || 8000;
-  if (state.char.gold < cost) { toast('金币不足'); return; }
+  if (!Array.isArray(eq.gemSlots) || !eq.gemSlots.some(g => g)) { toast('该装备暂无可拆卸宝石'); return; }
   let hammer = forgeHammerItem();
   if (forgeHammer && !hammer) { forgeHammer = null; hammer = null; }
+  const useHammer = !!hammer; // 点选了拆卸锤子：拆单个；否则徒手全拆
+  const slots = eq.gemSlots;
+  if (useHammer && (forgeExtractSel == null || !slots[forgeExtractSel])) { toast('请先选择要拆卸的宝石'); return; }
+  const cost = 100000;
+  if (state.char.gold < cost) { toast(`金币不足：拆卸需 ${fmtNum(cost)} 金币，当前持有 ${fmtNum(state.char.gold)}`, 'bad'); return; }
   const success = Math.random() < forgeRate();
   state.char.gold -= cost;
+
   if (success) {
-    const copy = dbClone(gem); copy.count = 1;
-    if (gem.stack) { copy.stack = true; copy.maxStack = 99; }
-    addToBag(copy);
-    eq.gemSlots[forgeExtractSel] = null;
-    if (hammer) deductBagItem(hammer.uid);
-    toast(`拆卸成功，${gem.name} 已收回背包`, 'ok');
+    if (useHammer) {
+      const gem = slots[forgeExtractSel];
+      const copy = dbClone(gem); copy.count = 1;
+      if (gem.stack) { copy.stack = true; copy.maxStack = 99; }
+      addToBag(copy);
+      slots[forgeExtractSel] = null;
+      deductBagItem(hammer.uid);
+      toast(`拆卸成功，${gem.name} 已收回背包`, 'ok');
+    } else {
+      slots.forEach(g => { if (g) { const copy = dbClone(g); copy.count = 1; if (g.stack) { copy.stack = true; copy.maxStack = 99; } addToBag(copy); } });
+      slots.forEach((g, i) => { slots[i] = null; });
+      toast('徒手拆卸成功，全部宝石已收回背包', 'ok');
+    }
   } else {
-    eq.gemSlots[forgeExtractSel] = null; // 宝石破碎损毁
-    if (hammer) deductBagItem(hammer.uid);
-    toast('拆卸失败，宝石已损毁', 'bad');
+    if (useHammer) {
+      const gem = slots[forgeExtractSel];
+      slots[forgeExtractSel] = null; // 宝石损毁
+      deductBagItem(hammer.uid);
+      if (fragileGem(gem)) {
+        const amuletCost = CFG.forge.amuletCost || 1;
+        if (forgeAmuletCount() >= amuletCost) {
+          spendAmulet(amuletCost);
+          toast('拆卸失败，安全护符护住了装备，宝石已损毁', 'bad');
+        } else {
+          removeForgeEquip();
+          toast('拆卸失败，装备与所有宝石一同破碎', 'bad');
+          save(); refreshForgeStage();
+          return;
+        }
+      } else {
+        toast('拆卸失败，宝石已损毁', 'bad');
+      }
+    } else {
+      // 徒手失败：含专注宝石时按专注失败规则处理，否则全部宝石损毁、装备保留
+      const hasFragile = slots.some(g => g && fragileGem(g));
+      if (hasFragile) {
+        const amuletCost = CFG.forge.amuletCost || 1;
+        if (forgeAmuletCount() >= amuletCost) {
+          spendAmulet(amuletCost);
+          slots.forEach((g, i) => { slots[i] = null; });
+          toast('徒手拆卸失败，安全护符护住了装备，全部宝石已损毁', 'bad');
+        } else {
+          removeForgeEquip();
+          toast('徒手拆卸失败，装备与所有宝石一同破碎', 'bad');
+          save(); refreshForgeStage();
+          return;
+        }
+      } else {
+        slots.forEach((g, i) => { slots[i] = null; });
+        toast('徒手拆卸失败，全部宝石已损毁', 'bad');
+      }
+    }
   }
   forgeExtractSel = null;
   save(); refreshForgeStage();
@@ -6814,8 +6887,8 @@ const DEFAULT_CFG = {
   forge: {
     socketBase: 0.40,          // 镶嵌基础成功率（未使用锤子）
     socketGold: 10000,         // 镶嵌金币花费基数（按宝石等级系数放大）
-    extractBase: 0.35,         // 拆卸基础成功率（未使用拆卸锤）
-    extractGold: 8000,          // 拆卸金币花费
+    extractBase: 0.10,         // 拆卸基础成功率（未使用拆卸锤），使用锤子后按锤倍率放大
+    extractGold: 100000,        // 拆卸金币花费（固定 10 万/次）
     hammerCap: 0.50,           // 锤子加成后成功率上限
     amuletCost: 1              // 开启安全护符时每次镶嵌消耗的护符数量
   },
@@ -7193,6 +7266,18 @@ const DUNGEONS = [
   { id:'illusion', name:'神之幻境',   lvMin:80, lvMax:85, desc:'超级难关；最终首领掉落史诗奥格顿套装', hard:true, epicDrop:true, nativeElem:null, hp:1.35, boss:'幻境女王·莫古乃', pool:['幻境幻影','幻象武士','镜中暗影','幻境守门人'] }
 ];
 
+/* 任务物品（灵魂核心）基准掉落：普通练级链按难度 1%→8% 逐环递增，终极本神之幻境 10%；
+   命中后掉 1 个，普通/精英/首领均可掉落；特色本（海盗岛/迷失界域）基准不掉。
+   此表为代码原始基准值，运行时 drop.quest 与旧存档恢复均以这里为准。 */
+const DG_QUEST_DROP = {
+  fantasy:1, water:2, ruins:3, karamo:4, abyss:5, zodiac:6, desert:7, theodore:8,
+  illusion:10
+};
+function questBase(dg) {
+  const rate = DG_QUEST_DROP[dg && dg.id];
+  return rate == null ? null : { on:true, bossOnly:false, rate:rate, min:1, max:1 };
+}
+
 /* 秘境三分类：normal 普通练级链 / special 特色玩法本 / final 终极终局本（未列示者默认普通） */
 const DG_TIER = { pirate:'special', lostrealm:'special', illusion:'final' };
 /* 特色/终极副本左侧立绘（竖版立绘，置于人物列完整展示，不作通栏背景） */
@@ -7261,7 +7346,12 @@ function ensureDrop(dg) {
        否则保存时目标分组为空、控件被整组跳过，表现为设置存不住 */
     dg.drop = getDrop(dg);
   }
-  return getDrop(dg);
+  const d = getDrop(dg);
+  /* 任务物品（灵魂核心）：代码基准 on/概率/数量回灌；旧档关闭态或旧概率不得覆盖基准 */
+  const qb = questBase(dg);
+  if (qb) Object.assign(d.quest, qb);
+  dg.drop = d;
+  return d;
 }
 /* 按分组从蓝图动态归类可掉池（已删除蓝图不产出） */
 function dropPool(group) {
@@ -12530,7 +12620,7 @@ function gmCfgPanel() {
       <div class="gm-sec">锻造 · 宝石镶嵌 / 拆卸</div>
       <div class="gm-grid-2">
         <label class="gm-field"><span>镶嵌基础成功率（%）</span><input type="number" step="1" min="0" max="95" id="fg-socket-base" value="${Math.round((CFG.forge.socketBase || 0.4) * 100)}"></label>
-        <label class="gm-field"><span>拆卸基础成功率（%）</span><input type="number" step="1" min="0" max="95" id="fg-extract-base" value="${Math.round((CFG.forge.extractBase || 0.35) * 100)}"></label>
+        <label class="gm-field"><span>拆卸基础成功率（%）</span><input type="number" step="1" min="0" max="95" id="fg-extract-base" value="${Math.round((CFG.forge.extractBase || 0.10) * 100)}"></label>
         <label class="gm-field"><span>镶嵌金币基数</span><input type="number" step="1000" min="0" id="fg-socket-gold" value="${CFG.forge.socketGold || 10000}"></label>
         <label class="gm-field"><span>拆卸金币花费</span><input type="number" step="1000" min="0" id="fg-extract-gold" value="${CFG.forge.extractGold || 8000}"></label>
         <label class="gm-field"><span>锤子加成成功率上限（%）</span><input type="number" step="1" min="0" max="95" id="fg-hammer-cap" value="${Math.round((CFG.forge.hammerCap || 0.5) * 100)}"></label>
