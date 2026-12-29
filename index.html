@@ -1612,17 +1612,20 @@ body.battle-open .bless-bar{
   bottom:var(--safe-bottom, 0px);z-index:62;
   height:var(--bless-h);
 }
-/* 战斗卡背景一直铺到物理屏幕底部（横幅浮在其上层），底部操作区内边距避让横幅高度+安全区，按钮贴到横幅上沿 */
-body.battle-open .battle-card{bottom:0;}
-body.battle-open .battle-card .bs-bottom{padding-bottom:calc(var(--bless-h) + var(--safe-bottom, 0px) + 10px);}
+/* 战斗卡底边停在女神横幅上沿上方约 10px：不再铺到物理屏底，卡片下边界清晰可见；
+   底部操作区只保留紧凑内边距，避让横幅高度的工作交给卡片 bottom 预留，不再靠内边距把按钮上推 */
+body.battle-open .battle-card{bottom:calc(var(--bless-h, 54px) + var(--safe-bottom, 0px) + 10px);}
+body.battle-open .battle-card .bs-bottom{padding-bottom:12px;}
 /* 战斗沉浸底色：卡片四周与底部安全区不再透出浅色主页，避免底部空荡荡的浅色缺口 */
 body.battle-open, body.battle-open #app{background:#161319;}
 /* 战斗全程锁定背景滚动：隐藏的主页仍撑高文档，若解锁会冒出外层滚动条并连带弹层尺寸抖动 */
 body.battle-open{overflow:hidden;}
 body.battle-open #app{overflow:hidden;}
-/* 熄屏主页主体与顶部横幅（仅隐藏绘制，不卸载数据），杜绝浅色秘境卡片从舞台四周/女神条下方漏底 */
+/* 熄屏主页主体与顶部横幅（仅隐藏绘制，不卸载数据），杜绝浅色秘境卡片从舞台四周/女神条下方漏底。
+   战斗态把两者脱流：它们本就只占位不绘制，脱流后 #app 高度收回一屏，避免隐藏内容撑高文档、
+   在真机视口冒出纵向滚动条；不改动 body/#app 的 overflow 锁定，规避 sticky 失效与开层跳顶。 */
 body.battle-open .pages,
-body.battle-open .topbar{visibility:hidden;}
+body.battle-open .topbar{position:absolute;left:0;right:0;top:0;visibility:hidden;}
 /* 战斗专用不透明深色底板：在主页之上、遮罩与战斗卡之间，带极淡径向暗角衬托舞台圆角 */
 body.battle-open #modal-mask{
   background:radial-gradient(130% 100% at 50% 22%, #1c1620 0%, #141016 55%, #0d0b10 100%);
