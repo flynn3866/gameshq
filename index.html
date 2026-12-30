@@ -1797,6 +1797,7 @@ body.battle-open .bless-emblem{
 .bs-li.log-heal{color:#7ed3a6;}
 .bs-li.log-gold{color:#8080C0;}
 .bs-li.log-exp{color:#CCFF33;}
+.bs-li.log-rep{color:#C9A7FF;}
 .bs-li.log-drop{color:#8080C0;}
 .bs-li.log-sys{color:#FF0000;}
 .bs-li.hide{display:none;}
@@ -1877,6 +1878,7 @@ body.battle-open .bless-emblem{
 @keyframes lvupPulse{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
 .float-exp{color:#8fc7ff;font-size:14px;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.7);}
 .float-drop{color:#c9a8ff;font-size:13px;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.7);}
+.float-rep{color:#C9A7FF;font-size:14px;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.7),0 0 10px rgba(155,107,216,.4);}
 @keyframes floatUp{0%{opacity:0;transform:translateX(-50%) translateY(10px) scale(.8)}18%{opacity:1;transform:translateX(-50%) translateY(0) scale(1.1)}32%{transform:translateX(-50%) translateY(-6px) scale(1)}75%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-70px) scale(1)}}
 
 /* 底部指令区 */
@@ -4493,6 +4495,7 @@ const BLUEPRINTS = {
   "gemBox": {
     "name": "祝福宝石箱",
     "type": "box",
+    "open": "gemBox",
     "img": "logos/祝福宝石箱.png",
     "stack": true,
     "maxStack": 100,
@@ -5320,7 +5323,7 @@ function defaultState() {
     bag: emptyBag(),
     storage: emptyStorage(),
     dropLog: [],
-    boss: { illusionDefeat: 0, pirateDefeat: 0, worldBossDefeat: 0,
+    boss: { illusionDefeat: 0, pirateDefeat: 0, worldBossDefeat: 0, borderDefeat: 0,
             worldBossKills: 0, worldBossFirstKill: 0, worldBossFastest: 0, worldBossMaxHit: 0 },
     goddess: { phase:'charge', start: Date.now() },
     stats: { kills: 0, bossKills: 0, battles: 0 },
@@ -5382,7 +5385,7 @@ function restoreDB() {
     const code = dbClone(def);
     Object.assign(def, sd);
     // 名称/描述/怪物池/首领/元素/血量/等级区间/定位标签属代码蓝本，以代码为准，旧档快照不得错位覆盖
-    ['name','desc','pool','boss','nativeElem','hp','lvMin','lvMax','richExp','gemDrop','epicDrop','weekendOnly','hard','richGold'].forEach(k => { def[k] = code[k]; });
+    ['name','desc','pool','boss','nativeElem','hp','lvMin','lvMax','richExp','gemDrop','epicDrop','weekendOnly','hard','richGold','bossBox'].forEach(k => { def[k] = code[k]; });
     // 掉落平衡倍率 / 金币区间属代码基准参数，旧档历史值不得回灌（掉落开关类配置仍保留存档）
     if (code.drop) {
       def.drop = def.drop || {};
@@ -5487,7 +5490,7 @@ function load() {
       if (state.exchange.date !== questDayKey()) { state.exchange.date = questDayKey(); state.exchange.used = 0; }
       if (state.exchange.used == null) state.exchange.used = 0;
       if (state.boss) {
-        ['worldBossKills','worldBossFirstKill','worldBossFastest','worldBossMaxHit'].forEach(k => { if (state.boss[k] == null) state.boss[k] = 0; });
+        ['borderDefeat','illusionDefeat','pirateDefeat','worldBossDefeat','worldBossKills','worldBossFirstKill','worldBossFastest','worldBossMaxHit'].forEach(k => { if (state.boss[k] == null) state.boss[k] = 0; });
       }
       repairIconPaths();
       if (state.char && state.char.wings) {
@@ -7264,9 +7267,10 @@ const DUNGEONS = [
   { id:'zodiac',    name:'雕俱星座',   lvMin:50, lvMax:60, desc:'星辉笼罩的星盘圣域',           nativeElem:'wind',   hp:1.1,  boss:'迪奥斯·艾希尔', pool:['星座守卫','星辉灵鹿','天枢星灵','星盘裁决者'] },
   { id:'desert',   name:'沙漠之渊',   lvMin:60, lvMax:70, desc:'黄沙之下埋藏着古老沙族',       nativeElem:'earth',  hp:1.15, boss:'沙海帝皇·塞斯', pool:['沙蝎王','荒漠游骑','沙暴木乃伊','深渊沙虫'] },
   { id:'theodore', name:'狄奥多雷斯', lvMin:70, lvMax:80, desc:'经验超级丰厚的修炼圣地',       nativeElem:null,     hp:1.2,  richExp:true, boss:'圣殿至尊·狄奥多雷斯', pool:['圣殿骑士','圣域执行官','神殿大祭司','狄奥多雷斯守卫'] },
-  { id:'pirate',   name:'海盗岛',     lvMin:80, lvMax:85, desc:'仅周六、周日开放；怪物体质浑厚，掉落 Lv6 宝石', weekendOnly:true, gemDrop:true, nativeElem:'water', hp:1.5, boss:'黑帆王·摩根', pool:['海盗水手','海盗枪手','大副','海盗船长'] },
-  { id:'lostrealm', name:'迷失界域',   lvMin:80, lvMax:85, desc:'迷失裂隙中的富饶秘境，魔物囤聚大量金币，适合刷金', richGold:true, nativeElem:null, hp:1.25, boss:'墟境主宰', pool:['墟境游魂','迷途石像','裂隙掠夺者','界域守望者'], drop:{ goldMin:10000, goldMax:25000, goldMul:1, goldSpread:10 } },
-  { id:'illusion', name:'神之幻境',   lvMin:80, lvMax:85, desc:'超级难关；最终首领掉落史诗奥格顿套装', hard:true, epicDrop:true, nativeElem:null, hp:1.35, boss:'幻境女王·莫古乃', pool:['幻境幻影','幻象武士','镜中暗影','幻境守门人'] }
+  { id:'pirate',   name:'海盗岛',     lvMin:80, lvMax:85, desc:'仅周六、周日开放；怪物体质浑厚，掉落 Lv6 宝石', weekendOnly:true, gemDrop:true, nativeElem:'water', hp:1.5, boss:'蓝发女王・弗勒尼', pool:['海盗水手','海盗枪手','大副','海盗船长'] },
+  { id:'lostrealm', name:'迷失界域',   lvMin:80, lvMax:85, desc:'迷失裂隙中的富饶秘境，魔物囤聚大量金币，适合刷金', richGold:true, nativeElem:null, hp:5, boss:'伊丝莉', pool:['墟境游魂','迷途石像','裂隙掠夺者','界域守望者'], drop:{ goldMin:10000, goldMax:25000, goldMul:1, goldSpread:10 } },
+  { id:'illusion', name:'神之幻境',   lvMin:80, lvMax:85, desc:'超级难关；最终首领掉落史诗奥格顿套装', hard:true, epicDrop:true, nativeElem:null, hp:1.35, boss:'幻境女王・艾弗琳', pool:['幻境幻影','幻象武士','镜中暗影','幻境守门人'] },
+  { id:'border', name:'丽水边境',   lvMin:80, lvMax:85, desc:'边境霜风凛冽，幻影首领盘踞；讨伐可得祝福宝石箱与声望', hard:true, nativeElem:null, hp:1.35, boss:'弗利泽迈格幻影', pool:['边境游骑','霜岩哨兵','荒渡幻影','界边守望者'], bossBox:{ bp:'gemBox', rate:20 } }
 ];
 
 /* 任务物品（灵魂核心）基准掉落：普通练级链按难度 1%→8% 逐环递增，终极本神之幻境 10%；
@@ -7282,14 +7286,22 @@ function questBase(dg) {
 }
 
 /* 秘境三分类：normal 普通练级链 / special 特色玩法本 / final 终极终局本（未列示者默认普通） */
-const DG_TIER = { pirate:'special', lostrealm:'special', illusion:'final' };
+const DG_TIER = { pirate:'special', lostrealm:'special', illusion:'final', border:'final' };
 /* 特色/终极副本左侧立绘（竖版立绘，置于人物列完整展示，不作通栏背景） */
-const DG_ART = { pirate:'nsbg2.png', lostrealm:'nsbg3.png', illusion:'nsbg1.png' };
+const DG_ART = { pirate:'nsbg3.png', lostrealm:'nsbg2.png', illusion:'nsbg1.png', border:'nszf_1.png' };
 /* 特色/终极副本语录式短句，提升面板质感 */
 const DG_BLURB = {
   pirate:'「碧海之上，黑帆蔽日；珍宝与史诗宝石，沉眠于海盗的巢穴。」',
   lostrealm:'「裂隙深处金光涌动，墟境亡魂看守着堆积如山的财富。」',
-  illusion:'「幻境女王高悬镜面终局，唯有勇者可窥见奥格顿神装的真容。」'
+  illusion:'「幻境女王高悬镜面终局，唯有勇者可窥见奥格顿神装的真容。」',
+  border:'「丽水之畔幻影徘徊，击破幻影首领，可得封存元素之力的祝福宝石箱。」'
+};
+
+/* 怪物击杀声望掉落基准（代码原始基准，旧存档不回灌）：身份越高概率略升，单次 1~5 点，属日常碎片收入，远低于任务大额声望奖励 */
+const REP_DROP = {
+  NORMAL: { rate: 2, min: 1, max: 5 },
+  ELITE:  { rate: 5, min: 1, max: 5 },
+  BOSS:   { rate: 8, min: 1, max: 5 }
 };
 
 /* ---------- 副本掉落配置（结构化、可在 GM 精细配置） ---------- */
@@ -7402,12 +7414,13 @@ const MOB_DIFF_MUL = {
   HELL:      { label:'地狱', hp:20,   atk:25,   def:28,   dodge:2.30, hit:1.60, badge:'red'    }
 };
 const DIFF_ORDER = ['EASY','NORM','HARD','NIGHTMARE','HELL'];
-/* 副本默认难度：世界首领固定地狱；幻境首领噩梦、杂兵困难；迷失界域首领/杂兵均噩梦；其余按等级区间梯度，首领较杂兵高一档（封顶噩梦） */
+/* 副本默认难度：世界首领固定地狱；幻境/边境/迷失界域首领噩梦、杂兵困难；其余按等级区间梯度，首领较杂兵高一档（封顶噩梦） */
 function defaultDiff(dg, kind) {
   if (dg.id === 'world') return 'HELL';
   if (dg.diff) return dg.diff;
   if (dg.id === 'illusion') return kind === 'BOSS' ? 'NIGHTMARE' : 'HARD';
-  if (dg.id === 'lostrealm') return 'NIGHTMARE';
+  if (dg.id === 'border') return kind === 'BOSS' ? 'NIGHTMARE' : 'HARD';
+  if (dg.id === 'lostrealm') return kind === 'BOSS' ? 'NIGHTMARE' : 'HARD';
   const lo = dg.lvMin || 1;
   let d = lo < 15 ? 'EASY' : lo < 30 ? 'NORM' : lo < 70 ? 'HARD' : 'NIGHTMARE';
   if (kind === 'BOSS') d = DIFF_ORDER[Math.min(DIFF_ORDER.indexOf(d) + 1, 3)];
@@ -7497,6 +7510,10 @@ function rollDrops(dg, mob) {
       rollPool(poolKey, ac.min, ac.max);
     }
   });
+  // 首领专属宝箱（如丽水边境的祝福宝石箱）：仅首领按配置概率掉落
+  if (isBoss && dg.bossBox && !bpDeleted(dg.bossBox.bp) && Math.random() * 100 < cfgNum(dg.bossBox.rate, 0)) {
+    out.push(makeItem(dg.bossBox.bp));
+  }
   // 任务物品（灵魂核心）：仅在资源任务已接受且未提交时才掉落；未接任务 / 已提交后，即使配置开启也不产出
   const qc = d.quest;
   if (qc.on && !(qc.bossOnly && !isBoss) && Math.random() * 100 < cfgNum(qc.rate, 0)) {
@@ -7698,6 +7715,12 @@ function pirateState() {
   const defeat = state.boss.pirateDefeat || 0;
   const alive = open && (defeat === 0 || Date.now() - defeat >= 10 * 3600000);
   return { open, alive, defeat };
+}
+/* 丽水边境：每周日 20:00 刷新一只；未被击杀则持续存在，被杀后须等到下个周日 20:00 锚点才重刷，不可无限刷新 */
+function borderState() {
+  const anchor = lastSpawnAnchor([0], 20);
+  const defeated = state.boss.borderDefeat || 0;
+  return { alive: defeated < anchor, anchor };
 }
 
 /* ============================================================
@@ -9361,6 +9384,7 @@ function openItemModal(slot, item) {
     if (item.type === 'god_seal' || item.type === 'god_rune') btns.push(`<button class="btn btn-primary" data-act="loadgod">载入天神</button>`);
     if (item.type === 'consumable') btns.push(`<button class="btn btn-gold" data-act="use">使用</button>`);
     if (item.mystery) btns.push(`<button class="btn btn-gold" data-act="openbag">开启</button>`);
+    if (item.open === 'gemBox') btns.push(`<button class="btn btn-gold" data-act="opengem">开启</button>`);
     if (item.wingExp) btns.push(`<button class="btn btn-gold" data-act="usewing">投喂翅膀</button>`);
     btns.push(`<button class="btn btn-ghost" data-act="store">存仓</button>`);
     if (!item.noSell) btns.push(`<button class="btn btn-ghost" data-act="sell">出售</button>`);
@@ -9382,6 +9406,7 @@ function openItemModal(slot, item) {
   modalCard.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
     const act = b.dataset.act;
     if (act === 'openbag') { closeModal(); openMysteryBag(item); return; }
+    if (act === 'opengem') { closeModal(); openGemBox(item); return; }
     if (act === 'equip') equipFromBag(meta);
     else if (act === 'unequip') unequipAuto(meta);
     else if (act === 'use') useItem(item);
@@ -9430,6 +9455,29 @@ function openMysteryBag(item) {
     <div class="modal-head">
       <span class="mh-icon"><img src="${item.img}"></span>
       <div><div class="mh-name">神秘袋子</div><div class="mh-sub">开启成功</div></div>
+    </div>
+    <div class="modal-body">
+      <div class="mb-reward">
+        <img src="${reward.img}">
+        <div class="mb-reward-name ${headNameClass(reward)}">${escapeHtml(reward.name)}</div>
+        ${reward.count && reward.count > 1 ? `<div class="mb-reward-count">×${reward.count}</div>` : ''}
+      </div>
+    </div>
+    <div class="modal-actions"><button class="btn btn-gold" data-close>确定</button></div>`);
+  renderAll();
+}
+/* 祝福宝石箱：开启后从全部元素宝石（4 祝福宝石 + 4 元素结晶）中随机获得一个 */
+function openGemBox(item) {
+  const pool = dropPool('gem:elem').filter(k => !bpDeleted(k));
+  if (!pool.length) { toast('奖励池暂不可用', 'bad'); return; }
+  const reward = makeItem(pool[randInt(0, pool.length - 1)]);
+  if (!addToBag(reward)) { toast('背包已满，无法开启', 'bad'); return; }
+  deductBagItem(item.uid);
+  save();
+  openModal(null, `
+    <div class="modal-head">
+      <span class="mh-icon"><img src="${item.img}"></span>
+      <div><div class="mh-name">祝福宝石箱</div><div class="mh-sub">开启成功</div></div>
     </div>
     <div class="modal-body">
       <div class="mb-reward">
@@ -9565,7 +9613,7 @@ function dgTags(dg) {
   const fit = dgFitState(dg);
   let tag = '';
   if (dg.weekendOnly) tag = ps.open ? '<span class="badge badge-gold">开放中</span>' : '<span class="badge badge-gray">仅周末</span>';
-  else if (dg.epicDrop) tag = '<span class="badge badge-final">✦ 终极挑战</span>';
+  else if (dg.epicDrop || dg.hard) tag = '<span class="badge badge-final">✦ 终极挑战</span>';
   else if (dg.richExp) tag = '<span class="badge badge-brand">高经验</span>';
   else if (dg.richGold) tag = '<span class="badge badge-gold">💰 刷金</span>';
   let recTag = '';
@@ -9689,10 +9737,11 @@ function enterDungeon(dg) {
   setTimeout(ensureFloatLayer, 380);
   battle.timer = setInterval(battleTick, 150);
 }
-/* 当前副本是否有存活可讨伐的首领（幻境 / 海盗岛） */
+/* 当前副本是否有存活可讨伐的首领（幻境 / 海盗岛 / 丽水边境） */
 function bossAliveIn(dg) {
   if (dg.id === 'illusion') return illusionState().alive;
   if (dg.id === 'pirate') return pirateState().alive;
+  if (dg.id === 'border') return borderState().alive;
   return false;
 }
 /* 首领存活时，从日常小怪战直接切到首领战 */
@@ -9802,7 +9851,7 @@ function addFloater(side, text, cls, dy = 0) {
 const BATTLE_LOG_CAP = 100;
 function pushLog(text, cls = 'log-sys', cat) {
   if (!battle) return;
-  cat = cat || (['log-gold', 'log-exp', 'log-drop'].includes(cls) ? 'loot' : 'combat');
+  cat = cat || (['log-gold', 'log-exp', 'log-drop', 'log-rep'].includes(cls) ? 'loot' : 'combat');
   battle.logs.push({ text, cls, cat });
   if (battle.logs.length > BATTLE_LOG_CAP) battle.logs.shift();
   const list = document.getElementById('bs-log-list');
@@ -10210,7 +10259,7 @@ function renderBattle() {
           <div class="rs-panel">
             <div class="rs-title">${r.title}</div>
             <div class="rs-sub">${escapeHtml(battle.dg.name)}</div>
-            <div class="rs-reward">经验 <b>${fmtNum(r.exp)}</b> · 金币 <b>${fmtNum(r.gold)}</b></div>
+            <div class="rs-reward">经验 <b>${fmtNum(r.exp)}</b> · 金币 <b>${fmtNum(r.gold)}</b>${r.rep ? ` · 声望 <b>${r.rep}</b>` : ''}</div>
             ${dropsHtml}
             <div class="rs-btns">
               <button class="btn btn-ghost" data-act="leave">离开</button>
@@ -10356,6 +10405,7 @@ function winBattle() {
   if (battle.mob.kind === 'BOSS') {
     if (battle.dg.id === 'pirate') state.boss.pirateDefeat = Date.now();
     if (battle.dg.id === 'illusion') state.boss.illusionDefeat = Date.now();
+    if (battle.dg.id === 'border') state.boss.borderDefeat = Date.now();
   }
   drops.forEach(it => addToBag(it));
   drops.forEach(it => state.dropLog.push({ name: it.name, img: it.img, src: battle.dg.name, time: Date.now() }));
@@ -10370,6 +10420,12 @@ function winBattle() {
   const goldGain = Math.round(baseGold * goldMul * dgDrop.goldMul * goldSpread * CFG.mobGoldMul * gapFactor * (isBlessed() ? 1.2 : 1));
   state.char.gold += goldGain;
 
+  // 击杀声望掉落：仅丽水边境产出，按身份概率命中，单次 1~5 点，日常碎片收入，远低于任务大额声望奖励
+  const repConf = REP_DROP[battle.mob.kind] || REP_DROP.NORMAL;
+  let repGain = 0;
+  if (battle.dg.id === 'border' && Math.random() * 100 < cfgNum(repConf.rate, 0)) repGain = randInt(repConf.min, repConf.max);
+  if (repGain > 0) state.char.rep = (state.char.rep || 0) + repGain;
+
   if (exp > 0) gainExp(exp);
   state.char.hp = calcBattle().maxHp; save();
 
@@ -10378,12 +10434,14 @@ function winBattle() {
     /* 即时掉落：飘字反馈，不弹整框；1s 后自动刷新下一只 */
     addFloater('p', `+${fmtNum(goldGain)} 金币`, 'float-gold', 0);
     if (exp > 0) addFloater('p', `+${fmtNum(exp)} 经验`, 'float-exp', -3);
-    if (drops.length) addFloater('p', `获得 ${drops[0].name}`, 'float-drop', -6);
+    if (repGain > 0) addFloater('p', `+${repGain} 声望`, 'float-rep', -6);
+    if (drops.length) addFloater('p', `获得 ${drops[0].name}`, 'float-drop', -9);
     const mobShort = battle.mob.name.replace(/·(首领|精英)$/, '');
     pushLog(`${mobShort}已死亡.`, 'log-atk');
     battle.lastLog = `击杀 ${mobShort}`;
     if (goldGain > 0) pushLog(`获得了${fmtNum(goldGain)}G.`, 'log-gold');
     if (exp > 0) pushLog(`获得${fmtNum(exp)}的经验值.`, 'log-exp');
+    if (repGain > 0) pushLog(`获得了${repGain}点声望.`, 'log-rep');
     drops.forEach(d => pushLog(`获得了${d.name}.`, 'log-drop'));
     battle.result = null;
     renderBattle();
@@ -10393,9 +10451,10 @@ function winBattle() {
     pushLog(`${bossShort}已死亡.`, 'log-atk');
     if (goldGain > 0) pushLog(`获得了${fmtNum(goldGain)}G.`, 'log-gold');
     if (exp > 0) pushLog(`获得${fmtNum(exp)}的经验值.`, 'log-exp');
+    if (repGain > 0) pushLog(`获得了${repGain}点声望.`, 'log-rep');
     drops.forEach(d => pushLog(`获得了${d.name}.`, 'log-drop'));
     pushLog(`讨伐成功 ${bossShort}.`, 'log-sys');
-    battle.result = { title: '战斗胜利', exp, gold: goldGain, drops, chainNext: false };
+    battle.result = { title: '战斗胜利', exp, gold: goldGain, drops, chainNext: false, rep: repGain };
     renderBattle();
   }
 }
