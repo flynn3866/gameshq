@@ -1943,6 +1943,30 @@ body.battle-open .bless-emblem{
 .float-rep{color:#C9A7FF;font-size:14px;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.7),0 0 10px rgba(155,107,216,.4);}
 @keyframes floatUp{0%{opacity:0;transform:translateX(-50%) translateY(10px) scale(.8)}18%{opacity:1;transform:translateX(-50%) translateY(0) scale(1.1)}32%{transform:translateX(-50%) translateY(-6px) scale(1)}75%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-70px) scale(1)}}
 
+/* ===== 强化成功特效：翡翠绿局部爆发（辉光 + 双环 + 星芒 + 上浮绿屑 + 飘字） ===== */
+#enh-fx{position:fixed;inset:0;z-index:210;pointer-events:none;overflow:hidden;}
+.ef-glow{position:absolute;width:168px;height:168px;margin:-84px 0 0 -84px;border-radius:50%;
+  background:radial-gradient(circle,rgba(234,255,243,.96) 0%,rgba(70,232,146,.55) 34%,rgba(31,174,102,.18) 62%,rgba(31,174,102,0) 72%);
+  filter:blur(2px);animation:efGlow 1.5s ease-out forwards;}
+.ef-rays{position:absolute;width:132px;height:132px;margin:-66px 0 0 -66px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(120,255,190,.34) 0deg 7deg,rgba(70,232,146,0) 7deg 24deg);
+  -webkit-mask:radial-gradient(circle,#000 0%,transparent 66%);mask:radial-gradient(circle,#000 0%,transparent 66%);
+  animation:efRays 1.5s ease-out forwards, efRaysSpin 5s linear infinite;}
+.ef-ring{position:absolute;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;
+  border:2px solid rgba(96,240,166,.85);box-shadow:0 0 22px rgba(70,232,146,.5),inset 0 0 16px rgba(70,232,146,.3);
+  animation:efRing 1.4s ease-out forwards;}
+.ef-ring.r2{width:124px;height:124px;margin:-62px 0 0 -62px;border-color:rgba(70,232,146,.5);box-shadow:0 0 26px rgba(70,232,146,.35),inset 0 0 18px rgba(70,232,146,.22);}
+.ef-p{position:absolute;border-radius:50%;background:radial-gradient(circle,#eafff3,#46e892);box-shadow:0 0 6px rgba(70,232,146,.8);animation:efParticle 1.5s ease-out forwards;}
+.ef-cap{position:absolute;transform:translate(-50%,-100%);font-size:13px;font-weight:800;letter-spacing:1.5px;color:#eafff3;white-space:nowrap;
+  text-shadow:0 1px 4px rgba(10,60,35,.85),0 0 12px rgba(70,232,146,.6);animation:efCaption 1.7s cubic-bezier(.2,.9,.3,1.2) forwards;}
+.fg-main-slot .fg-ms-icon.ef-pop{animation:acPop .32s ease;}
+@keyframes efGlow{0%{opacity:0;transform:scale(.4);}18%{opacity:1;transform:scale(1.12);}100%{opacity:0;transform:scale(1.55);}}
+@keyframes efRing{0%{transform:scale(.3);opacity:.95;}100%{transform:scale(1.7);opacity:0;}}
+@keyframes efRays{0%{opacity:0;}18%{opacity:1;}100%{opacity:0;}}
+@keyframes efRaysSpin{to{transform:rotate(360deg);}}
+@keyframes efParticle{0%{opacity:0;transform:translate(0,0) scale(.6);}15%{opacity:1;}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1);}}
+@keyframes efCaption{0%{opacity:0;transform:translate(-50%,10px) scale(.7);filter:blur(3px);}18%{opacity:1;filter:blur(0);transform:translate(-50%,0) scale(1.08);}30%{transform:translate(-50%,-4px) scale(1);}75%{opacity:1;}100%{opacity:0;transform:translate(-50%,-14px) scale(.96);}}
+
 /* 底部指令区 */
 .bs-bottom{position:relative;z-index:3;flex:0 0 auto;min-height:0;padding:0 14px 12px;display:flex;flex-direction:column;gap:8px;}
 .bs-buffs{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;}
@@ -6989,7 +7013,7 @@ function enhanceCanDo() {
   const stoneKey = enhanceStoneKey(kind);
   const stoneHave = bagMatCount(stoneKey);
   if (stoneHave < 1) return { ok:false, reason:`缺少${BLUEPRINTS[stoneKey].name}` };
-  const gold = enhanceGoldCost(lv);
+  const gold = enhGoldCost(lv);
   if ((state.char.gold || 0) < gold) return { ok:false, reason:`金币不足：强化需 ${fmtNum(gold)} 金币，当前持有 ${fmtNum(state.char.gold)}` };
   return { ok:true, kind, stoneKey, lv, gold, stoneHave, ratePct: enhanceRatePct(kind, lv) };
 }
@@ -7002,7 +7026,7 @@ function enhanceStageHtml() {
   const stoneHave = stoneKey ? bagMatCount(stoneKey) : 0;
   const chk = enhanceCanDo();
   const maxed = eq && lv >= enhMaxLevel();
-  const gold = eq ? enhanceGoldCost(lv) : 0;
+  const gold = eq ? enhGoldCost(lv) : 0;
   const ratePct = enhanceRatePct(kind, lv);
   const amuletN = forgeAmuletCount();
   const rateCls = ratePct == null ? 'low' : (ratePct >= 40 ? 'ok' : ratePct >= 25 ? 'mid' : 'low');
@@ -7178,7 +7202,7 @@ function enhanceOnce() {
   if (success) { eq.enhance = Math.min(enhMaxLevel(), chk.lv + 1); outcome = 'success'; }
   else if (useAmulet) { spendAmulet(amuletCost); outcome = 'amulet'; }
   else { eq.enhance = Math.max(0, chk.lv - 1); outcome = 'drop'; }
-  if (outcome === 'success') playSfx('socket_ok'); else playSfx('enhance_fail');
+  if (outcome === 'success') { playSfx('socket_ok'); enhanceSuccessFx(eq.enhance); } else playSfx('enhance_fail');
   save();
   return { ok:true, outcome, maxed: eq.enhance >= enhMaxLevel() };
 }
@@ -9002,6 +9026,42 @@ function levelUpFx(level, mainStatName) {
   }
   if (sp) sp.classList.add('lvup-pulse');
   setTimeout(() => { fx.remove(); if (sp) sp.classList.remove('lvup-pulse'); }, 3000);
+}
+
+/* 强化成功：翡翠绿局部爆发（锚定主凹槽，坐标快照独立挂载，不受刷新重绘影响） */
+function enhanceSuccessFx(newLv) {
+  const old = document.getElementById('enh-fx'); if (old) old.remove();
+  const slot = document.querySelector('.fg-main-slot[data-fg="enhance-pick"]');
+  const icon = slot && slot.querySelector('.fg-ms-icon');
+  let ax = window.innerWidth / 2, ay = window.innerHeight / 2, half = 60;
+  /* 辉光/星芒/扩散环/粒子圆心优先锚定装备图标本体；图标缺失时退回整行凹槽卡片中心 */
+  const anchor = icon || slot;
+  if (anchor) { const r = anchor.getBoundingClientRect(); ax = r.left + r.width / 2; ay = r.top + r.height / 2; half = Math.max(r.width, r.height) / 2; }
+  /* 飘字水平方向仍居中于整行凹槽卡片，不随图标偏左 */
+  let cx = ax;
+  if (slot) { const sr = slot.getBoundingClientRect(); cx = sr.left + sr.width / 2; }
+  const fx = document.createElement('div');
+  fx.id = 'enh-fx';
+  fx.innerHTML = `
+    <div class="ef-glow" style="left:${ax}px;top:${ay}px;"></div>
+    <div class="ef-rays" style="left:${ax}px;top:${ay}px;"></div>
+    <div class="ef-ring" style="left:${ax}px;top:${ay}px;"></div>
+    <div class="ef-ring r2" style="left:${ax}px;top:${ay}px;"></div>
+    <div class="ef-cap" style="left:${cx}px;top:${ay - half - 12}px;">强化成功 +${newLv}</div>`;
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('i');
+    p.className = 'ef-p';
+    const size = 3 + Math.random() * 5;
+    const ang = Math.random() * Math.PI * 2;
+    const dist = 34 + Math.random() * 40;
+    const dx = Math.cos(ang) * dist;
+    const dy = Math.sin(ang) * dist - 26;
+    p.style.cssText = `left:${ax}px;top:${ay}px;width:${size}px;height:${size}px;--dx:${dx}px;--dy:${dy}px;animation-delay:${Math.random() * .25}s;animation-duration:${1.2 + Math.random() * .5}s;`;
+    fx.appendChild(p);
+  }
+  document.body.appendChild(fx);
+  if (icon) { icon.classList.add('ef-pop'); setTimeout(() => icon.classList.remove('ef-pop'), 340); }
+  setTimeout(() => fx.remove(), 1900);
 }
 
 function iconSVG(kind) {
