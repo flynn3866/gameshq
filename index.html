@@ -141,12 +141,15 @@ img{display:block;}
 
 /* ---------- 迷你角色条（横幅底座延伸，投影统一由外壳承担） ---------- */
 .mini-bar{
-  display:flex;align-items:center;gap:10px;
-  height:44px;padding:0 16px;
+  display:flex;flex-direction:column;align-items:stretch;gap:6px;
+  min-height:44px;padding:8px 16px;
   background:linear-gradient(180deg,#221e2e 0%,#181522 100%);
   border-bottom:1px solid rgba(202,161,84,.28);
   box-shadow:inset 0 1px 0 rgba(255,238,205,.10);
 }
+.mini-bar .mb-main{display:flex;align-items:center;gap:10px;}
+.mini-bar .mb-buffs{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.mini-bar .mb-buffs:empty{display:none;}
 .mini-bar .mb-avatar{
   width:34px;height:34px;flex:none;border-radius:10px;
   border:1px solid rgba(202,161,84,.45);
@@ -1701,7 +1704,7 @@ body.battle-open .quick-rail{display:none;}
 .modal-peek{background:linear-gradient(180deg,#fff 0%,#fdfbfb 100%);border:1px solid #e8e4e6;
   width:min(336px,92vw);padding:16px;}
 .modal-peek,.gm-modal{display:flex;flex-direction:column;overflow:hidden;max-height:calc(100vh - var(--safe-top,0px) - var(--safe-bottom,0px) - 20px);}
-.modal-peek .modal-scroll,.gm-modal .modal-scroll{flex:1;min-height:0;overflow-y:auto;
+.modal-peek .modal-scroll,.gm-modal .modal-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;
   scrollbar-width:thin;scrollbar-color:rgba(124,47,58,.25) transparent;}
 .modal-peek .modal-scroll::-webkit-scrollbar,.gm-modal .modal-scroll::-webkit-scrollbar{width:4px;}
 .modal-peek .modal-scroll::-webkit-scrollbar-thumb,.gm-modal .modal-scroll::-webkit-scrollbar-thumb{background:rgba(124,47,58,.25);border-radius:99px;}
@@ -1727,6 +1730,15 @@ body.battle-open .quick-rail{display:none;}
 .modal-peek .pk-section-title{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.8px;color:var(--gold);}
 .modal-peek .pk-section-title::before{content:'';width:3px;height:9px;border-radius:2px;background:var(--gold-bright);margin:0;}
 .modal-peek .pk-section + .pk-section{border-top:1px solid #f0f1f4;padding-top:12px;}
+/* 概览弹窗：宝箱内含分组折叠条，默认收起 */
+.dg-guide-toggle{width:100%;min-width:0;background:none;border:none;padding:0;cursor:pointer;font:inherit;color:inherit;display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.dg-guide-toggle .pk-section-title{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.dg-guide-side{display:inline-flex;align-items:center;gap:6px;flex:none;min-width:max-content;}
+.dg-guide-count{font-size:10px;font-weight:600;color:rgba(230,224,214,.55);}
+.dg-guide-arrow{font-size:10px;color:var(--gold);transition:transform .15s ease;}
+.dg-guide-box .dg-guide-body{margin-top:10px;display:flex;flex-direction:column;gap:10px;}
+.dg-guide-box.collapsed .dg-guide-body{display:none;}
+.dg-guide-box.collapsed .dg-guide-arrow{transform:rotate(-90deg);}
 .modal-peek .attr-cell .ac-v{font-size:18px;margin-top:8px;}
 .modal-peek .attr-grid{gap:9px;}
 .modal-peek .attr-cell{gap:5px;padding:11px 8px;}
@@ -1950,6 +1962,9 @@ body.battle-open .bless-emblem{
 .qm-item{display:flex;flex-direction:column;gap:1px;line-height:1.2;}
 .qm-name{font-size:9.5px;font-weight:700;color:#e8ddcb;letter-spacing:.3px;white-space:nowrap;}
 .qm-prog{font-size:10px;font-weight:800;color:#f2d488;font-variant-numeric:tabular-nums;letter-spacing:.2;}
+.qm-item.is-done .qm-name{color:#5fc79a;}
+.qm-item.is-done .qm-prog{color:#5fc79a;}
+.qm-check{margin-right:3px;font-weight:800;}
 .meta-right{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end;}
 .bs-boss-callout{flex:none;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.4px;color:#ffe9b0;background:linear-gradient(135deg,rgba(150,52,44,.72),rgba(96,30,28,.72));border:1px solid rgba(232,197,106,.55);box-shadow:inset 0 1px 0 rgba(255,236,196,.18),0 2px 8px rgba(0,0,0,.35),0 0 10px rgba(232,197,106,.18);cursor:pointer;transition:filter .12s ease,transform .12s ease;}
 .bs-boss-callout:active{transform:translateY(1px) scale(.97);filter:brightness(1.08);}
@@ -2160,6 +2175,17 @@ body.battle-open .bless-emblem{
 .enemy-tags{justify-content:flex-end;}
 .bs-ev-sub{display:flex;justify-content:flex-end;}
 .buff-chip{display:inline-flex;align-items:center;height:20px;font-size:9px;font-weight:700;color:#f2d488;background:rgba(202,161,84,.16);border:1px solid rgba(202,161,84,.4);border-radius:6px;padding:0 7px;letter-spacing:.3px;white-space:nowrap;}
+/* 神恩增幅 chip：与女神祝福同行，普通暖金 / 稀有紫晶 */
+.boost-chip{display:inline-flex;align-items:center;gap:5px;height:20px;border-radius:6px;padding:0 7px;
+  font-size:9px;font-weight:700;letter-spacing:.2px;white-space:nowrap;}
+.boost-chip .bc-ico{display:inline-flex;align-items:center;justify-content:center;width:12px;height:12px;border-radius:4px;font-size:8px;line-height:1;flex:none;}
+.boost-chip .bc-name{max-width:72px;overflow:hidden;text-overflow:ellipsis;}
+.boost-chip .bc-time{font-variant-numeric:tabular-nums;opacity:.94;}
+.boost-chip.normal{color:#f2d488;background:rgba(202,161,84,.16);border:1px solid rgba(202,161,84,.4);}
+.boost-chip.normal .bc-ico{color:#f2d488;background:rgba(202,161,84,.22);}
+.boost-chip.rare{color:#d9c6f5;background:rgba(128,86,190,.20);border:1px solid rgba(150,110,220,.45);}
+.boost-chip.rare .bc-ico{color:#c9aef0;background:rgba(128,86,190,.28);}
+.boost-chip.rare .bc-time{color:#e6d6ff;}
 /* 底部快捷凹槽栏：装备组 4 列×2 行，快捷组 2 列×2 行 */
 .bs-slotbar{display:flex;flex-direction:column;gap:8px;}
 .bs-autorow{display:flex;align-items:center;justify-content:space-between;gap:10px;height:32px;flex:none;padding:0 10px;
@@ -2397,6 +2423,38 @@ body.battle-open .bless-emblem{
 .br-r-name{font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .br-r-time{font-size:10.5px;color:var(--ink-3);}
 .br-empty{font-size:12px;color:var(--ink-3);padding:14px 4px;text-align:center;}
+
+/* 世界首领 · 掉落一览入口圆形钮 + 战利品弹窗 */
+.wb-guide-btn{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;
+  color:var(--gold-bright);background:linear-gradient(150deg,rgba(202,161,84,.16),rgba(122,92,214,.14));
+  border:1px solid rgba(202,161,84,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 6px rgba(40,30,60,.16);
+  cursor:pointer;transition:transform .16s,box-shadow .16s,border-color .16s;}
+.wb-guide-btn:hover{transform:translateY(-1px);border-color:var(--gold-bright);box-shadow:0 4px 10px rgba(202,161,84,.28);}
+.wb-guide-btn svg{width:16px;height:16px;}
+.wbg-row{display:flex;align-items:center;gap:11px;padding:11px 10px;border-radius:var(--r-sm);
+  background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(122,92,214,.06));border:1px solid rgba(255,255,255,.09);}
+.wbg-row + .wbg-row{margin-top:9px;}
+.wbg-ico{width:44px;height:44px;border-radius:var(--r-sm);flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:radial-gradient(120% 120% at 30% 22%,#fff 0%,#ece7f8 60%,#e2dbf2 100%);border:1px solid #ddd3f5;}
+.wbg-ico img{width:100%;height:100%;object-fit:contain;}
+.wbg-ico.wbg-rep{background:linear-gradient(135deg,#c9a7ff,#8a5cc9);border-color:rgba(155,107,216,.5);color:#fff;font-size:18px;}
+.wbg-ico.wbg-exp{background:linear-gradient(135deg,#8fc7ff,#4a7fc9);border-color:rgba(90,140,210,.5);color:#fff;font-size:18px;}
+.wbg-ico.wbg-rank{background:linear-gradient(135deg,#f2d488,#b97f2f);border-color:rgba(196,142,60,.5);color:#fff;font-size:18px;}
+.wbg-main{flex:1;min-width:0;}
+.wbg-name{font-size:13px;font-weight:700;color:#f0ebe3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.wbg-note{font-size:10.5px;color:rgba(230,224,214,.6);margin-top:2px;}
+.wbg-scope{display:inline-flex;align-items:center;margin-left:6px;padding:0 6px;border-radius:5px;font-size:10px;line-height:1.5;white-space:nowrap;vertical-align:middle;color:rgba(230,224,214,.55);border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);}
+.wbg-scope.is-boss{color:#f3d9a0;border-color:rgba(202,161,84,.3);background:rgba(202,161,84,.12);}
+.wbg-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none;}
+.wbg-rate{font-size:12px;font-weight:800;color:#f3d9a0;font-variant-numeric:tabular-nums;}
+.wbg-rate.is-guarantee{color:#5fc79a;}
+.wbg-count{font-size:10.5px;color:rgba(230,224,214,.6);font-variant-numeric:tabular-nums;}
+.wbg-rank-row{gap:10px;}
+.wbg-rank-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;}
+.wbg-rank-top .wbg-name{flex:0 1 auto;min-width:0;}
+.wbg-rank-box{flex:none;font-size:10px;color:#f3d9a0;background:rgba(202,161,84,.14);border:1px solid rgba(202,161,84,.3);padding:1px 7px;border-radius:6px;white-space:nowrap;}
+.wbg-rank-detail{font-size:10.5px;color:rgba(230,224,214,.6);margin-top:3px;font-variant-numeric:tabular-nums;}
+.wbg-foot{margin-top:12px;padding-top:11px;border-top:1px solid rgba(255,255,255,.08);font-size:10.5px;color:rgba(230,224,214,.6);line-height:1.6;}
 @media (max-width:480px){
   .br-body{grid-template-columns:1fr;gap:16px;}
   .br-col + .br-col{border-left:none;padding-left:0;}
@@ -2581,6 +2639,14 @@ body.battle-open .bless-emblem{
 .job-card .jc-desc{font-size:var(--fs-sub);color:var(--ink-2);margin-top:4px;}
 .name-input{width:100%;height:44px;border:1px solid var(--line-strong);border-radius:var(--r-md);padding:0 14px;font-size:var(--fs-body);background:var(--card-2);outline:none;}
 .name-input:focus{border-color:var(--brand);background:#fff;}
+.cdiag-box{margin-top:14px;background:#f4f6f8;border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 13px;}
+.cdiag-title{font-size:var(--fs-sub);font-weight:700;color:var(--ink-2);margin-bottom:8px;}
+.cdiag-list{display:flex;flex-direction:column;gap:8px;}
+.cdiag-item{background:#fff;border:1px solid var(--line);border-radius:var(--r-md,8px);padding:8px 10px;}
+.cdiag-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px;}
+.cdiag-phase{font-size:var(--fs-sub);font-weight:700;color:var(--ink-2);}
+.cdiag-time{margin-left:auto;font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums;}
+.cdiag-detail{font-size:var(--fs-sub);color:var(--ink-3);line-height:1.5;word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
 .intro-hero{position:relative;overflow:hidden;border-radius:var(--r-lg);margin-bottom:14px;aspect-ratio:927/800;box-shadow:var(--shadow-card), inset 0 0 0 1px rgba(255,255,255,.12);}
 .intro-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;}
 .intro-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,18,26,.10) 0%,rgba(30,18,26,.18) 42%,rgba(28,16,24,.78) 100%);}
@@ -2681,6 +2747,16 @@ body.battle-open .bless-emblem{
 .gm-card{background:linear-gradient(180deg,#ffffff 0%,#f7f8fa 100%);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;box-shadow:var(--shadow-card), inset 0 1px 0 rgba(255,255,255,.85);}
 .gm-sec{font-size:var(--fs-card);font-weight:700;color:var(--brand);letter-spacing:.5px;margin:4px 0 10px;display:flex;align-items:center;gap:7px;}
 .gm-sec::before{content:'';width:3px;height:12px;border-radius:1px;background:linear-gradient(180deg,var(--brand),var(--gold-bright));}
+.gm-diag-list{display:flex;flex-direction:column;gap:8px;margin-top:4px;}
+.gm-diag-item{background:#f4f6f8;border:1px solid var(--line);border-radius:var(--r-md,8px);padding:9px 11px;}
+.gm-diag-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;}
+.gm-diag-tag{font-size:11px;font-weight:700;padding:1px 8px;border-radius:10px;line-height:1.6;}
+.gm-diag-tag.save{background:#fdecea;color:#c0392b;}
+.gm-diag-tag.load{background:#eaf1fb;color:#2b6cb0;}
+.gm-diag-phase{font-size:var(--fs-sub);font-weight:700;color:var(--ink-2);}
+.gm-diag-time{margin-left:auto;font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums;}
+.gm-diag-detail{font-size:var(--fs-sub);color:var(--ink-3);line-height:1.55;word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}
+.gm-diag-empty{font-size:var(--fs-sub);color:var(--ink-3);padding:8px 2px;}
 .gm-dg-head{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
 .gm-dg-head::before{content:'';width:3px;height:14px;border-radius:1px;background:linear-gradient(180deg,var(--brand),var(--gold-bright));}
 .gm-dg-head .gm-row-name{margin:0;}
@@ -3155,17 +3231,20 @@ body.battle-open .bless-emblem{
       </div>
     </header>
     <div class="mini-bar" id="mini-bar">
-      <div class="mb-avatar"><img src="logos/职业徽章.png" alt="角色徽章"></div>
-      <div class="mb-info">
-        <div class="mb-name-row">
-          <span class="mb-name" id="mb-name"></span>
-          <span class="mb-lv" id="mb-lv"></span>
-        </div>
-        <div class="mb-hp">
-          <div class="mb-hp-track"><i id="mb-hp-fill"></i></div>
-          <span class="mb-hp-num" id="mb-hp-num"></span>
+      <div class="mb-main">
+        <div class="mb-avatar"><img src="logos/职业徽章.png" alt="角色徽章"></div>
+        <div class="mb-info">
+          <div class="mb-name-row">
+            <span class="mb-name" id="mb-name"></span>
+            <span class="mb-lv" id="mb-lv"></span>
+          </div>
+          <div class="mb-hp">
+            <div class="mb-hp-track"><i id="mb-hp-fill"></i></div>
+            <span class="mb-hp-num" id="mb-hp-num"></span>
+          </div>
         </div>
       </div>
+      <div class="mb-buffs" id="mb-buffs"></div>
     </div>
   </div>
 
@@ -3231,6 +3310,9 @@ body.battle-open .bless-emblem{
  * 0. 全局常量与配置（调参统一在此，逻辑不散落）
  * ============================================================ */
 const SAVE_KEY = 'shenqi_save_v1';
+const DIAG_KEY = 'shenqi_diag_v1';
+const DIAG_MAX = 20;
+const DIAG_TTL = 60 * 60 * 1000; // 只保留最近一小时的诊断记录
 const MAX_LEVEL = 80;
 const BAG_TABS = 5;
 const BAG_COLS = 6, BAG_ROWS = 4;
@@ -5911,9 +5993,49 @@ function defaultState() {
   };
 }
 
+/* ---------- 存档读写诊断（独立 localStorage 键，主档损坏/读失败时仍可回看） ---------- */
+function diagRead() {
+  try {
+    const a = JSON.parse(localStorage.getItem(DIAG_KEY));
+    if (!Array.isArray(a)) return [];
+    const now = Date.now();
+    return a.filter(x => x && (now - x.t) < DIAG_TTL);
+  }
+  catch (e) { return []; }
+}
+function diagPush(kind, phase, detail) {
+  try {
+    const list = diagRead(); // 已剔除一小时外记录
+    list.push({ t: Date.now(), kind: String(kind), phase: String(phase || ''), detail: String(detail == null ? '' : detail) });
+    while (list.length > DIAG_MAX) list.shift();
+    localStorage.setItem(DIAG_KEY, JSON.stringify(list));
+  } catch (e) { /* 诊断自身失败不得影响主流程 */ }
+}
+function diagClear() { try { localStorage.removeItem(DIAG_KEY); } catch (e) {} }
+function diagTime(t) {
+  const d = new Date(t);
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+}
 function save() {
   if (!state || !state.char) return; // 未创建角色/读档重建中不写盘，避免空状态覆盖已有存档
-  try { persistDB(); localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) { console.error('[神泣] 存档失败：', e); }
+  let snap = '';
+  try {
+    snap = JSON.stringify({
+      keys: Object.keys(state),
+      hasChar: !!state.char,
+      charKeys: state.char ? Object.keys(state.char) : [],
+      bagIsArray: Array.isArray(state.bag),
+      bagTabs: Array.isArray(state.bag) ? state.bag.length : null,
+      hasBoost: !!state.boost,
+      hasChallenge: !!state.challenge
+    });
+  } catch (e) { snap = '快照生成失败: ' + (e && e.message); }
+  try { persistDB(); localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }
+  catch (e) {
+    diagPush('save', '写入存档', (e && e.name || 'Error') + ': ' + (e && e.message) + ' | 状态快照=' + snap);
+    console.error('[神泣] 存档失败：', e);
+  }
 }
 /* ============================================================
  * 4. 统一数据源（单一全局源：物品蓝图 / 副本 / 怪物倍率 / 配置）
@@ -5985,6 +6107,8 @@ function restoreDB() {
     if (qb) { def.drop = def.drop || {}; def.drop.quest = Object.assign({}, qb); def.drop.quest2 = Object.assign({}, qb); }
     // 强化石掉落属代码基准参数：旧档旧开关/旧概率不回灌，以代码基准为准
     if (code.drop && code.drop.enhStone) { def.drop = def.drop || {}; def.drop.enhStone = Object.assign({}, code.drop.enhStone); }
+    // 装备掉落（史诗/神级 武器/防具 开关/概率/数量）属代码基准参数：旧档历史快照不回灌
+    if (code.drop && code.drop.equip) { def.drop = def.drop || {}; def.drop.equip = Object.assign({}, code.drop.equip); }
     // 海盗岛宝石矩阵属代码基准参数：旧档旧默认（旧二元宝石组/旧概率）不回灌，以代码分档基准为准
     if (def.id === 'pirate') {
       def.drop = def.drop || {}; def.drop.gems = def.drop.gems || {};
@@ -6009,6 +6133,8 @@ function restoreDB() {
     Object.assign(CFG, d.cfg);
     // 经验曲线属全局平衡参数，以代码新默认为准，不复活旧存档里的历史失衡值
     CFG.levelExp = dbClone(DEFAULT_CFG.levelExp);
+    // 魔潮猎场评级奖励（金币/声望/宝箱）属代码基准参数，旧档历史快照不回灌
+    CFG.challenge = dbClone(DEFAULT_CFG.challenge);
     // 点卡兑换档位/上限以代码默认为准，不复活旧存档里的历史值
     CFG.ticketExchange = dbClone(DEFAULT_CFG.ticketExchange);
     if (d.cfg.worldBoss) {
@@ -6093,67 +6219,94 @@ function repairIconPaths() {
   if (state.char && state.char.equip && typeof state.char.equip === 'object') Object.values(state.char.equip).forEach(fix);
 }
 function load() {
+  let curPhase = '读取原始存档';
   try {
     const raw = localStorage.getItem(SAVE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && parsed.char && parsed.char.stats && Array.isArray(parsed.bag)) {
-      state = Object.assign(defaultState(), parsed);
-      if (state.char && state.char.ticket == null) state.char.ticket = 0;
-      if (state.char && state.char.rep == null) state.char.rep = 0;
-      if (state.char) {
-        if (state.char.vit == null) { const _b = calcBattle(); state.char.vit = _b.maxVit; }
-        if (state.char.hp == null) { const _b2 = calcBattle(); state.char.hp = _b2.maxHp; }
-      }
-      if (state.char) normalizeAutoAlloc();
-      if (!state.quest || typeof state.quest !== 'object') state.quest = { date: questDayKey(), lastDay: questDayKey(), chain: 1, accepted: false, kills: 0, chainClaimed: [false, false, false], resSoul: 0, resAccepted: false, resClaimed: false, huntMap: 0, huntAccepted: false, huntClaimed: false, truthKills: 0, truthAccepted: false, truthClaimed: false };
-      const qd = state.quest;
-      if (!Array.isArray(qd.chainClaimed) || qd.chainClaimed.length !== 3) {
-        // 旧档（单环模型）迁移：三环模型整体重置，旧 illusionKills / claimed 不回灌
-        qd.chainClaimed = [false, false, false];
-        qd.chain = 1; qd.accepted = false; qd.kills = 0;
-      }
-      if (qd.chain == null || qd.chain < 1 || qd.chain > 3) qd.chain = 1;
-      if (qd.accepted == null) qd.accepted = false;
-      if (qd.kills == null) qd.kills = 0;
-      if (qd.resSoul == null) qd.resSoul = 0;
-      if (qd.resAccepted == null) qd.resAccepted = false;
-      if (qd.resClaimed == null) qd.resClaimed = false;
-      if (qd.huntMap == null) qd.huntMap = 0;
-      if (qd.huntAccepted == null) qd.huntAccepted = false;
-      if (qd.huntClaimed == null) qd.huntClaimed = false;
-      if (qd.truthKills == null) qd.truthKills = 0;
-      if (qd.truthAccepted == null) qd.truthAccepted = false;
-      if (qd.truthClaimed == null) qd.truthClaimed = false;
-      if (qd.lastDay == null) qd.lastDay = questDayKey();
-      if (!state.repLimit || typeof state.repLimit !== 'object') state.repLimit = {};
-      if (!state.exchange || typeof state.exchange !== 'object') state.exchange = { date: questDayKey(), used: 0 };
-      if (state.exchange.date !== questDayKey()) { state.exchange.date = questDayKey(); state.exchange.used = 0; }
-      if (state.exchange.used == null) state.exchange.used = 0;
-      if (!state.challenge || typeof state.challenge !== 'object') state.challenge = { date: questDayKey(), runsLeft: 3, bestRank: '' };
-      if (state.challenge.date !== questDayKey()) { state.challenge.date = questDayKey(); state.challenge.runsLeft = cfgNum(CFG.challenge.dailyRuns, 3); }
-      if (state.challenge.runsLeft == null) state.challenge.runsLeft = cfgNum(CFG.challenge.dailyRuns, 3);
-      if (state.challenge.bestRank == null) state.challenge.bestRank = '';
-      if (!state.boost || typeof state.boost !== 'object') state.boost = { date: questDayKey(), freeLeft: cfgNum(CFG.boost.freeDaily, 3), paidUsed: 0, slots: [] };
-      if (state.boost.date !== questDayKey()) { state.boost.date = questDayKey(); state.boost.freeLeft = cfgNum(CFG.boost.freeDaily, 3); state.boost.paidUsed = 0; }
-      if (state.boost.freeLeft == null) state.boost.freeLeft = cfgNum(CFG.boost.freeDaily, 3);
-      if (state.boost.paidUsed == null) state.boost.paidUsed = 0;
-      if (!Array.isArray(state.boost.slots)) state.boost.slots = [];
-      if (state.boss) {
-        ['borderDefeat','illusionDefeat','pirateDefeat','worldBossDefeat','worldBossKills','worldBossFirstKill','worldBossFastest','worldBossMaxHit'].forEach(k => { if (state.boss[k] == null) state.boss[k] = 0; });
-        if (state.boss.firstGold == null) state.boss.firstGold = {};
-        if (state.boss.ragnarok == null) state.boss.ragnarok = null;
-      }
-      repairIconPaths();
-      if (state.char && state.char.wings) {
-        WINGS.forEach(def => { const old = state.char.wings[def.key]; if (old && old.owned === undefined) old.owned = true; });
-        ensureWings(); migrateWingsToBag();
-      }
-      restoreDB();
-      return true;
+    if (!raw) {
+      diagPush('load', '无原始存档', 'localStorage 中未找到存档键 ' + SAVE_KEY);
+      state = defaultState(); return false;
     }
+    let parsed;
+    curPhase = '解析原始存档';
+    try { parsed = JSON.parse(raw); }
+    catch (e) {
+      diagPush('load', '解析原始存档', (e && e.name || 'Error') + ': ' + (e && e.message) + ' | 原始串长度=' + (raw && raw.length));
+      state = defaultState(); return false;
     }
-  } catch (e) { console.error('[神泣] 读档异常，已重建新角色：', e); }
+    const missing = [];
+    if (!parsed) missing.push('parsed 为空');
+    if (parsed && !parsed.char) missing.push('char(角色)');
+    if (parsed && parsed.char && !parsed.char.stats) missing.push('char.stats(六维)');
+    if (parsed && !Array.isArray(parsed.bag)) missing.push('bag(背包非数组)');
+    if (missing.length) {
+      diagPush('load', '校验不通过', '缺失/异常字段: ' + missing.join('、') + ' | 顶层键=' + (parsed && Object.keys(parsed).join(',')));
+      state = defaultState(); return false;
+    }
+
+    state = Object.assign(defaultState(), parsed);
+    curPhase = '活力/生命补全';
+    if (state.char && state.char.ticket == null) state.char.ticket = 0;
+    if (state.char && state.char.rep == null) state.char.rep = 0;
+    if (state.char) {
+      if (state.char.vit == null) { const _b = calcBattle(); state.char.vit = _b.maxVit; }
+      if (state.char.hp == null) { const _b2 = calcBattle(); state.char.hp = _b2.maxHp; }
+    }
+    if (state.char) normalizeAutoAlloc();
+    curPhase = '任务状态归一';
+    if (!state.quest || typeof state.quest !== 'object') state.quest = { date: questDayKey(), lastDay: questDayKey(), chain: 1, accepted: false, kills: 0, chainClaimed: [false, false, false], resSoul: 0, resAccepted: false, resClaimed: false, huntMap: 0, huntAccepted: false, huntClaimed: false, truthKills: 0, truthAccepted: false, truthClaimed: false };
+    const qd = state.quest;
+    if (!Array.isArray(qd.chainClaimed) || qd.chainClaimed.length !== 3) {
+      // 旧档（单环模型）迁移：三环模型整体重置，旧 illusionKills / claimed 不回灌
+      qd.chainClaimed = [false, false, false];
+      qd.chain = 1; qd.accepted = false; qd.kills = 0;
+    }
+    if (qd.chain == null || qd.chain < 1 || qd.chain > 3) qd.chain = 1;
+    if (qd.accepted == null) qd.accepted = false;
+    if (qd.kills == null) qd.kills = 0;
+    if (qd.resSoul == null) qd.resSoul = 0;
+    if (qd.resAccepted == null) qd.resAccepted = false;
+    if (qd.resClaimed == null) qd.resClaimed = false;
+    if (qd.huntMap == null) qd.huntMap = 0;
+    if (qd.huntAccepted == null) qd.huntAccepted = false;
+    if (qd.huntClaimed == null) qd.huntClaimed = false;
+    if (qd.truthKills == null) qd.truthKills = 0;
+    if (qd.truthAccepted == null) qd.truthAccepted = false;
+    if (qd.truthClaimed == null) qd.truthClaimed = false;
+    if (qd.lastDay == null) qd.lastDay = questDayKey();
+    if (!state.repLimit || typeof state.repLimit !== 'object') state.repLimit = {};
+    if (!state.exchange || typeof state.exchange !== 'object') state.exchange = { date: questDayKey(), used: 0 };
+    if (state.exchange.date !== questDayKey()) { state.exchange.date = questDayKey(); state.exchange.used = 0; }
+    if (state.exchange.used == null) state.exchange.used = 0;
+    curPhase = '副本/挑战/增幅归一';
+    if (!state.challenge || typeof state.challenge !== 'object') state.challenge = { date: questDayKey(), runsLeft: 3, bestRank: '' };
+    if (state.challenge.date !== questDayKey()) { state.challenge.date = questDayKey(); state.challenge.runsLeft = cfgNum(CFG.challenge.dailyRuns, 3); }
+    if (state.challenge.runsLeft == null) state.challenge.runsLeft = cfgNum(CFG.challenge.dailyRuns, 3);
+    if (state.challenge.bestRank == null) state.challenge.bestRank = '';
+    if (!state.boost || typeof state.boost !== 'object') state.boost = { date: questDayKey(), freeLeft: cfgNum(CFG.boost.freeDaily, 3), paidUsed: 0, slots: [] };
+    if (state.boost.date !== questDayKey()) { state.boost.date = questDayKey(); state.boost.freeLeft = cfgNum(CFG.boost.freeDaily, 3); state.boost.paidUsed = 0; }
+    if (state.boost.freeLeft == null) state.boost.freeLeft = cfgNum(CFG.boost.freeDaily, 3);
+    if (state.boost.paidUsed == null) state.boost.paidUsed = 0;
+    if (!Array.isArray(state.boost.slots)) state.boost.slots = [];
+    curPhase = '首领记录归一';
+    if (state.boss) {
+      ['borderDefeat','illusionDefeat','pirateDefeat','worldBossDefeat','worldBossKills','worldBossFirstKill','worldBossFastest','worldBossMaxHit'].forEach(k => { if (state.boss[k] == null) state.boss[k] = 0; });
+      if (state.boss.firstGold == null) state.boss.firstGold = {};
+      if (state.boss.ragnarok == null) state.boss.ragnarok = null;
+    }
+    curPhase = '图标路径修复';
+    repairIconPaths();
+    curPhase = '翅膀迁移';
+    if (state.char && state.char.wings) {
+      WINGS.forEach(def => { const old = state.char.wings[def.key]; if (old && old.owned === undefined) old.owned = true; });
+      ensureWings(); migrateWingsToBag();
+    }
+    curPhase = '蓝本合并(restoreDB)';
+    restoreDB();
+    return true;
+  } catch (e) {
+    diagPush('load', '读档异常·' + curPhase, (e && e.name || 'Error') + ': ' + (e && e.message));
+    console.error('[神泣] 读档异常，已重建新角色：', e);
+  }
   state = defaultState();
   return false;
 }
@@ -8668,6 +8821,8 @@ function refreshMiniBar() {
   const pct = b.maxHp > 0 ? Math.round(hp / b.maxHp * 100) : 0;
   if (fill) fill.style.width = pct + '%';
   if (num) num.textContent = fmtNum(hp) + '/' + fmtNum(b.maxHp);
+  const mbBuffs = document.getElementById('mb-buffs');
+  if (mbBuffs) mbBuffs.innerHTML = boostChipsHtml(Date.now());
 }
 
 /* 女神祝福：充能 / 爆发时长与战斗奖励倍率集中在可编辑配置（GM 可改，实时生效） */
@@ -8827,10 +8982,10 @@ const DEFAULT_CFG = {
     ],
     /* 各档位奖励：金币/声望区间按等级段缩放；box 为掉落宝箱蓝本（无则不掉） */
     reward: {
-      normal:    { gold:[2000,4000],   rep:[20,40]  },
-      excellent: { gold:[5000,8000],   rep:[60,100] },
-      perfect:   { gold:[10000,15000], rep:[120,180], box:'challengeBox' },
-      godlike:   { gold:[20000,28000], rep:[220,300], box:'legendBox' }
+      normal:    { gold:[1000000,3000000],  rep:[2000,5000] },
+      excellent: { gold:[5000000,20000000], rep:[12000,20000] },
+      perfect:   { gold:[30000000,50000000], rep:[30000,50000], box:'challengeBox' },
+      godlike:   { gold:[50000000,100000000], rep:[50000,100000], box:'legendBox' }
     }
   },
   /* 神恩增幅：副本外每日随机限时增益，三槽并存，死亡/换本不清空，到期自然消失 */
@@ -8862,19 +9017,44 @@ function isBlessed() { return !!(state && state.goddess && goddessState().active
 
 /* ===== 神恩增幅：副本外随机限时增益，三槽并存；死亡/换本不清空，到期自然消失 ===== */
 const BOOST_POOL = [
-  { key:'gold',    tier:'normal', name:'点金之力', desc:'金币收益 +200%', icon:'coin', goldMul:3 },
-  { key:'exp',     tier:'normal', name:'悟道之心', desc:'经验收益 +200%', icon:'exp',  expMul:3 },
-  { key:'hp',      tier:'normal', name:'坚韧体魄', desc:'生命上限 +100%', icon:'hp',   hpMul:2 },
-  { key:'reduce',  tier:'normal', name:'石肤屏障', desc:'伤害减免 +30%', icon:'def',  dmgReduce:0.30 },
-  { key:'rep',     tier:'normal', name:'名望荣光', desc:'声望收益 +200%', icon:'rep',  repMul:3 },
-  { key:'dodge',   tier:'normal', name:'风影身法', desc:'闪避 +30%',     icon:'dodge', dodgeMul:1.30 },
-  { key:'drop',    tier:'normal', name:'寻宝慧眼', desc:'掉落率 +200%',   icon:'drop',  dropMul:3 },
-  { key:'atk',     tier:'rare',   name:'征伐之锋', desc:'攻击 +300%',     icon:'atk',  atkMul:4 },
-  { key:'critDmg', tier:'rare',   name:'屠魔暴击', desc:'暴击伤害 +100%', icon:'crit', critDmg:1.0 },
-  { key:'speed',   tier:'rare',   name:'疾风连击', desc:'攻击速度 +100%', icon:'spd',  speedMul:2 },
-  { key:'luck',    tier:'rare',   name:'幸运眷顾', desc:'暴击幸运 ×3',     icon:'luck', luckMul:3 }
+  { key:'gold',    tier:'normal', name:'点金之力', short:'金币', desc:'金币收益 +200%', icon:'coin', goldMul:3 },
+  { key:'exp',     tier:'normal', name:'悟道之心', short:'经验', desc:'经验收益 +200%', icon:'exp',  expMul:3 },
+  { key:'hp',      tier:'normal', name:'坚韧体魄', short:'生命', desc:'生命上限 +100%', icon:'hp',   hpMul:2 },
+  { key:'reduce',  tier:'normal', name:'石肤屏障', short:'伤减', desc:'伤害减免 +30%', icon:'def',  dmgReduce:0.30 },
+  { key:'rep',     tier:'normal', name:'名望荣光', short:'声望', desc:'声望收益 +200%', icon:'rep',  repMul:3 },
+  { key:'dodge',   tier:'normal', name:'风影身法', short:'闪避', desc:'闪避 +30%',     icon:'dodge', dodgeMul:1.30 },
+  { key:'drop',    tier:'normal', name:'寻宝慧眼', short:'掉落', desc:'掉落率 +200%',   icon:'drop',  dropMul:3 },
+  { key:'atk',     tier:'rare',   name:'征伐之锋', short:'攻击', desc:'攻击 +300%',     icon:'atk',  atkMul:4 },
+  { key:'critDmg', tier:'rare',   name:'屠魔暴击', short:'暴击', desc:'暴击伤害 +100%', icon:'crit', critDmg:1.0 },
+  { key:'speed',   tier:'rare',   name:'疾风连击', short:'攻速', desc:'攻击速度 +100%', icon:'spd',  speedMul:2 },
+  { key:'luck',    tier:'rare',   name:'幸运眷顾', short:'幸运', desc:'暴击幸运 ×3',     icon:'luck', luckMul:3 },
+  { key:'all',     tier:'rare',   name:'万象归元', short:'全属', desc:'全属性 +300%',   icon:'atk',  allMul:4 }
 ];
 const boostPoolByKey = (k) => BOOST_POOL.find(p => p.key === k);
+
+function boostChipHtml(s, now) {
+  const p = boostPoolByKey(s.key); if (!p) return '';
+  const rare = p.tier === 'rare';
+  return `<span class="boost-chip ${rare ? 'rare' : 'normal'}" title="${escapeHtml(p.name)} · ${escapeHtml(p.desc)}">`
+    + `<span class="bc-ico">✦</span><span class="bc-name">${escapeHtml(p.short || p.name)}</span>`
+    + `<span class="bc-time">${boostFmtRemain(s.endAt - now)}</span></span>`;
+}
+function boostChipsHtml(now) {
+  const b = boostState(); if (!b.slots.length) return '';
+  return b.slots.map(s => boostChipHtml(s, now)).join('');
+}
+/* 背景 GM 角色数据卡片：增幅抽取/替换后回填只读字段，避免停留在 GM 页时显示旧快照 */
+function refreshBoostGmCard() {
+  const b = boostState();
+  document.querySelectorAll('.gm-card .gm-field').forEach(f => {
+    const lab = f.querySelector('.gm-field-label'), inp = f.querySelector('input');
+    if (!lab || !inp) return;
+    const t = lab.textContent;
+    if (t === '今日免费剩余次数') inp.value = b.freeLeft;
+    else if (t === '今日已购次数') inp.value = b.paidUsed;
+    else if (t === '增幅槽位') inp.value = b.slots.length;
+  });
+}
 
 function boostState() {
   if (!state.boost || typeof state.boost !== 'object') state.boost = { date: questDayKey(), freeLeft: cfgNum(CFG.boost.freeDaily, 3), paidUsed: 0, slots: [] };
@@ -8889,7 +9069,7 @@ function boostState() {
 /* 聚合当前生效增益到各乘区；同条目去重后每类至多一条，系数累乘兜底 */
 function boostAgg() {
   const b = boostState();
-  const agg = { goldMul:1, expMul:1, repMul:1, hpMul:1, dmgReduce:0, atkMul:1, critDmg:0, speedMul:1, luckMul:1, dodgeMul:1, dropMul:1 };
+  const agg = { goldMul:1, expMul:1, repMul:1, hpMul:1, dmgReduce:0, atkMul:1, critDmg:0, speedMul:1, luckMul:1, dodgeMul:1, dropMul:1, allMul:1 };
   b.slots.forEach(s => {
     const p = boostPoolByKey(s.key); if (!p) return;
     if (p.goldMul) agg.goldMul *= p.goldMul;
@@ -8903,6 +9083,7 @@ function boostAgg() {
     if (p.luckMul) agg.luckMul *= p.luckMul;
     if (p.dodgeMul) agg.dodgeMul *= p.dodgeMul;
     if (p.dropMul)  agg.dropMul  *= p.dropMul;
+    if (p.allMul)  agg.allMul  *= p.allMul;
   });
   return agg;
 }
@@ -8947,7 +9128,8 @@ function calcBattle() {
   const gs = godConvertedStats();
   bo.maxHp += gs.hp; bo.patk += gs.patk; bo.pdef += gs.pdef; bo.mdef += gs.mdef; bo.vit = gs.vit || 0;
   const agg = boostAgg();
-  const S = { str:s.str+es.str+ws.str+gs.str, agi:s.agi+es.agi+ws.agi+gs.agi, con:s.con+es.con+ws.con+gs.con, int:s.int+es.int+ws.int+gs.int, spi:s.spi+es.spi+ws.spi+gs.spi, luck:Math.round((s.luck+es.luck+ws.luck+gs.luck)*agg.luckMul) };
+  const am = agg.allMul || 1;
+  const S = { str:Math.round((s.str+es.str+ws.str+gs.str)*am), agi:Math.round((s.agi+es.agi+ws.agi+gs.agi)*am), con:Math.round((s.con+es.con+ws.con+gs.con)*am), int:Math.round((s.int+es.int+ws.int+gs.int)*am), spi:Math.round((s.spi+es.spi+ws.spi+gs.spi)*am), luck:Math.round((s.luck+es.luck+ws.luck+gs.luck)*agg.luckMul*am) };
   bo.dmgReduce = (bo.dmgReduce || 0) + agg.dmgReduce;
   bo.critDmg = (bo.critDmg || 0) + agg.critDmg;
   const blessed = isBlessed();
@@ -9377,8 +9559,8 @@ const DUNGEONS = [
   { id:'theodore', name:'狄奥多雷斯', lvMin:70, lvMax:80, desc:'经验超级丰厚的修炼圣地',       nativeElem:null,     hp:1.2,  richExp:true, boss:'圣殿至尊·狄奥多雷斯', pool:['圣殿骑士','圣域执行官','神殿大祭司','狄奥多雷斯守卫'], drop:{ goldMin:4800, goldMax:7600, goldMul:1, goldSpread:10, enhStone:{ on:true, rate:10, min:1, max:1 } } },
   { id:'pirate',   name:'海盗岛',     lvMin:80, lvMax:85, desc:'仅周六、周日开放；怪物体质浑厚，掉落 Lv6 宝石', weekendOnly:true, gemDrop:true, nativeElem:'water', hp:1.5, boss:'蓝发女王・弗勒尼', bgm:'pirate', pool:['海盗水手','海盗枪手','大副','海盗船长'],
     drop: pirateGemBase() },
-  { id:'lostrealm', name:'迷失界域',   lvMin:80, lvMax:85, desc:'迷失裂隙中的富饶秘境，魔物囤聚大量金币，适合刷金', richGold:true, nativeElem:null, hp:5, boss:'伊丝莉', pool:['墟境游魂','迷途石像','裂隙掠夺者','界域守望者'], drop:{ goldMin:10000, goldMax:25000, goldMul:1, goldSpread:10 } },
-  { id:'illusion', name:'神之幻境',   lvMin:80, lvMax:85, desc:'超级难关；最终首领掉落史诗奥格顿套装', hard:true, epicDrop:true, nativeElem:null, hp:1.35, boss:'幻境女王・艾弗琳', pool:['幻境幻影','幻象武士','镜中暗影','幻境守门人'], drop:{ goldMin:7000, goldMax:11000, goldMul:1, goldSpread:10, enhStone:{ on:true, rate:10, min:1, max:1 } } },
+  { id:'lostrealm', name:'迷失界域',   lvMin:80, lvMax:85, desc:'迷失裂隙中的富饶秘境，魔物囤聚大量金币，适合刷金', richGold:true, nativeElem:null, hp:5, boss:'伊丝莉', pool:['墟境游魂','迷途石像','裂隙掠夺者','界域守望者'], drop:{ goldMin:50000, goldMax:80000, goldMul:1, goldSpread:10 } },
+  { id:'illusion', name:'神之幻境',   lvMin:80, lvMax:85, desc:'超级难关；最终首领掉落史诗奥格顿套装', hard:true, epicDrop:true, nativeElem:null, hp:1.35, boss:'幻境女王・艾弗琳', pool:['幻境幻影','幻象武士','镜中暗影','幻境守门人'], drop:{ goldMin:7000, goldMax:11000, goldMul:1, goldSpread:10, enhStone:{ on:true, rate:10, min:1, max:1 }, equip:{ epic:{ armor:true, weapon:false, bossOnly:true, rate:10, min:1, max:1 } } } },
   { id:'border', name:'丽水边境',   lvMin:80, lvMax:85, desc:'边境霜风凛冽，幻影首领盘踞；讨伐可得祝福宝石箱与声望', hard:true, nativeElem:null, hp:1.35, boss:'弗利泽迈格幻影', pool:['边境游骑','霜岩哨兵','荒渡幻影','界边守望者'], bossBox:{ bp:'gemBox', rate:20 }, drop:{ goldMin:7000, goldMax:11000, goldMul:1, goldSpread:10, enhStone:{ on:true, rate:10, min:1, max:1 } } },
   { id:'ragnarok', name:'诸神黄昏', lvMin:80, lvMax:85, desc:'噩梦精英囤聚重金；按 80 级玩家成长生成的模拟对手在此现身，分困难 / 噩梦 / 地狱三档', hard:true, richGold:true, nativeElem:null, hp:1.35, boss:'黄昏对决者', pool:['黄昏游骑','碎星斗士','裂隙猎手','终焉守望者'], drop:{ goldMin:12000, goldMax:22000, goldMul:1, goldSpread:10 } },
   { id:'challenge', name:'魔潮猎场', lvMin:10, lvMax:85, desc:'限时围猎魔潮，按击杀战绩评定普通 / 优秀 / 完美 / 超神，时限到或倒地后统一结算奖励', challenge:true, nativeElem:null, hp:1, boss:'魔潮主宰', pool:['荒潮猎手','裂骨蛮兵','幽潮游魂','噬魔先锋'], drop:{ goldMin:0, goldMax:0, goldMul:1, goldSpread:10 } }
@@ -10904,6 +11086,19 @@ function bindCodexTabs() {
 }
 
 /* ---------- 创建角色 ---------- */
+function diagCreateHtml() {
+  const list = diagRead().slice().reverse().slice(0, 3);
+  if (!list.length) return '';
+  const rows = list.map(d => `
+    <div class="cdiag-item">
+      <div class="cdiag-head"><span class="gm-diag-tag ${escapeHtml(d.kind)}">${d.kind === 'save' ? '保存' : '读档'}</span><span class="cdiag-phase">${escapeHtml(d.phase)}</span><span class="cdiag-time">${diagTime(d.t)}</span></div>
+      <div class="cdiag-detail">${escapeHtml(d.detail)}</div>
+    </div>`).join('');
+  return `<div class="cdiag-box">
+    <div class="cdiag-title">近一小时存档诊断（只读）</div>
+    <div class="cdiag-list">${rows}</div>
+  </div>`;
+}
 function createView() {
   const jobs = Object.values(JOBS).map(j => `
     <button class="job-card ${selectedJob === j.key ? 'active' : ''}" data-job="${j.key}">
@@ -10927,7 +11122,8 @@ function createView() {
       <div class="section-label" style="margin-top:14px;">角色名</div>
       <input class="name-input" id="char-name" maxlength="12" placeholder="输入角色名">
     </div>
-    <button class="btn btn-primary btn-block" id="btn-create">踏入神泣大陆</button>`;
+    <button class="btn btn-primary btn-block" id="btn-create">踏入神泣大陆</button>
+    ${diagCreateHtml()}`;
 }
 function bindCreate() {
   const page = document.getElementById('page-home');
@@ -11613,33 +11809,33 @@ function addBoostSlot(b, item) {
   const now = Date.now();
   b.slots.push({ key: item.key, startAt: now, endAt: now + cfgNum(CFG.boost.durationMs, 600000) });
 }
+function boostSlotHtml(s, now) {
+  if (s) {
+    const p = boostPoolByKey(s.key);
+    return `<div class="bslot ${p.tier}"><span class="bslot-ico">✦</span><div class="bslot-info"><div class="bslot-name">${escapeHtml(p.name)}</div><div class="bslot-sub">${escapeHtml(p.desc)}</div></div><span class="bslot-time">${boostFmtRemain(s.endAt - now)}</span></div>`;
+  }
+  return `<div class="bslot empty"><span class="bslot-ico">·</span><div class="bslot-info"><div class="bslot-name">空槽位</div><div class="bslot-sub">抽取增幅后填入</div></div></div>`;
+}
+function boostDrawBtnHtml(b) {
+  const paidMax = cfgNum(CFG.boost.paidMax, 20), paidLeft = paidMax - b.paidUsed;
+  const canFree = b.freeLeft > 0, canPaid = !canFree && paidLeft > 0;
+  const price = boostPaidGold(b.paidUsed);
+  if (canFree) return `<button class="btn btn-primary boost-draw" data-draw>免费抽取（剩 ${b.freeLeft} 次）</button>`;
+  if (canPaid) return `<button class="btn btn-primary boost-draw" data-draw>金币抽取 · ${fmtNum(price)}（剩 ${paidLeft} 次）</button>`;
+  return `<button class="btn" disabled>今日次数已用完</button>`;
+}
 function boostPanelHtml() {
   const b = boostState(), now = Date.now();
   const slotsCap = cfgNum(CFG.boost.slots, 3);
-  const free = b.freeLeft, paidMax = cfgNum(CFG.boost.paidMax, 20), paidLeft = paidMax - b.paidUsed;
-  const canFree = free > 0, canPaid = !canFree && paidLeft > 0;
-  const price = boostPaidGold(b.paidUsed);
   const slots = [];
-  for (let i = 0; i < slotsCap; i++) {
-    const s = b.slots[i];
-    if (s) {
-      const p = boostPoolByKey(s.key);
-      slots.push(`<div class="bslot ${p.tier}"><span class="bslot-ico">✦</span><div class="bslot-info"><div class="bslot-name">${escapeHtml(p.name)}</div><div class="bslot-sub">${escapeHtml(p.desc)}</div></div><span class="bslot-time">${boostFmtRemain(s.endAt - now)}</span></div>`);
-    } else {
-      slots.push(`<div class="bslot empty"><span class="bslot-ico">·</span><div class="bslot-info"><div class="bslot-name">空槽位</div><div class="bslot-sub">抽取增幅后填入</div></div></div>`);
-    }
-  }
-  let btn;
-  if (canFree) btn = `<button class="btn btn-primary boost-draw" data-draw>免费抽取（剩 ${free} 次）</button>`;
-  else if (canPaid) btn = `<button class="btn btn-primary boost-draw" data-draw>金币抽取 · ${fmtNum(price)}（剩 ${paidLeft} 次）</button>`;
-  else btn = `<button class="btn" disabled>今日次数已用完</button>`;
+  for (let i = 0; i < slotsCap; i++) slots.push(boostSlotHtml(b.slots[i], now));
   return `<div class="peek-topbar"></div>
   <div class="peek-head"><span class="peek-badge">✦</span><div class="peek-head-text"><div class="ph-name">神恩增幅</div><div class="ph-sub">副本外限时增益 · 死亡与换本不消失 · 10 分钟到期</div></div><button class="peek-close" data-close aria-label="关闭">×</button></div>
   <div class="modal-scroll">
     <div class="pk-section"><div class="pk-section-title">当前增幅（${b.slots.length}/${slotsCap}）</div><div class="bslot-grid">${slots.join('')}</div></div>
-    <div class="pk-section boost-pool-note">普通：金币 / 经验 / 生命 / 减伤 / 声望 / 闪避 / 掉落　·　稀有：攻击 / 暴伤 / 攻速 / 幸运</div>
+    <div class="pk-section boost-pool-note">普通：金币 / 经验 / 生命 / 减伤 / 声望 / 闪避 / 掉落　·　稀有：攻击 / 暴伤 / 攻速 / 幸运 / 全属</div>
   </div>
-  <div class="boost-foot">${btn}</div>`;
+  <div class="boost-foot">${boostDrawBtnHtml(b)}</div>`;
 }
 function openBoostPanel() {
   if (!state.char) return;
@@ -11653,7 +11849,18 @@ function bindBoostPanel() {
   const d = modalCard.querySelector('[data-draw]');
   if (d) d.onclick = () => cmdBoostDraw();
 }
-function refreshBoostPanel() { if (modalCard && modalCard.querySelector('.boost-foot')) openBoostPanel(); }
+function refreshBoostPanel() {
+  // 现有增幅面板仍在：只局部刷新槽位 / 计数 / 底部按钮，不重建卡片，避免重放入场动画造成闪烁
+  if (!modalCard || !modalCard.querySelector('.boost-foot')) { openBoostPanel(); return; }
+  const b = boostState(), now = Date.now(), slotsCap = cfgNum(CFG.boost.slots, 3);
+  const grid = modalCard.querySelector('.bslot-grid');
+  if (grid) grid.innerHTML = Array.from({ length: slotsCap }, (_, i) => boostSlotHtml(b.slots[i], now)).join('');
+  const title = modalCard.querySelector('.pk-section-title');
+  if (title) title.textContent = `当前增幅（${b.slots.length}/${slotsCap}）`;
+  const foot = modalCard.querySelector('.boost-foot');
+  if (foot) foot.innerHTML = boostDrawBtnHtml(b);
+  bindBoostPanel();
+}
 function cmdBoostDraw() {
   if (!state.char) return;
   const b = boostState(), slotsCap = cfgNum(CFG.boost.slots, 3);
@@ -11667,11 +11874,13 @@ function cmdBoostDraw() {
     state.char.gold -= price; b.paidUsed++;
   }
   const items = boostRollItems(boostRollCount());
-  if (!items.length) { save(); return; }
+  if (!items.length) { save(); refreshBoostGmCard(); return; }
   const pending = [];
   items.forEach(it => { if (b.slots.length < slotsCap) addBoostSlot(b, it); else pending.push(it); });
   boostPendingItems = pending;
   save();
+  refreshMiniBar();
+  refreshBoostGmCard();
   if (items.length >= 2) {
     showGodBreak('天降鸿运', `连中 ${items.length} 条增幅！`);
     toast(`天降鸿运 · 连中 ${items.length} 条增幅！`, 'god');
@@ -11706,14 +11915,17 @@ function onBoostReplace(idx) {
   const b = boostState(), now = Date.now();
   b.slots[idx] = { key: item.key, startAt: now, endAt: now + cfgNum(CFG.boost.durationMs, 600000) };
   save();
+  refreshMiniBar();
+  refreshBoostGmCard();
   if (boostPendingItems.length) openBoostReplace();
   else { closeModal(); openBoostPanel(); }
 }
 function boostTick() {
   if (!state || !state.char) return;
-  boostState();
+  const b = boostState(), now = Date.now();
+  const mbBuffs = document.getElementById('mb-buffs');
+  if (mbBuffs) mbBuffs.innerHTML = boostChipsHtml(now);
   if (modalCard && modalCard.querySelector('.bslot-time')) {
-    const b = boostState(), now = Date.now();
     modalCard.querySelectorAll('.bslot').forEach((el, i) => {
       const s = b.slots[i]; if (!s) return;
       const t = el.querySelector('.bslot-time'); if (t) t.textContent = boostFmtRemain(s.endAt - now);
@@ -12349,6 +12561,7 @@ function renderDungeon() {
     </div>`;
   page.querySelectorAll('[data-dgtab]').forEach(b => b.onclick = () => { dgTab = b.dataset.dgtab; renderDungeon(); });
   page.querySelectorAll('[data-dg]').forEach(b => b.onclick = () => enterDungeon(DUNGEONS.find(d => d.id === b.dataset.dg)));
+  page.querySelectorAll('[data-dgguide]').forEach(b => b.onclick = () => openDgGuide(DUNGEONS.find(d => d.id === b.dataset.dgguide)));
   window.scrollTo(0, sy);
 }
 
@@ -12412,7 +12625,7 @@ function featureCard(dg) {
       <div class="dg-feature-head"><span class="dg-feature-name">${dg.name}</span>${headTag}${tag}</div>
       <div class="dg-feature-line">${blurb}</div>
       <div class="dg-feature-meta">${meta}</div>
-      <div class="dg-feature-actions">${btn}</div>
+      <div class="dg-feature-actions"><button class="btn btn-ghost btn-sm" data-dgguide="${dg.id}">${iconSVG('dungeon')} 掉落一览</button>${btn}</div>
     </div>
   </div>`;
 }
@@ -12958,23 +13171,25 @@ function renderBattle() {
   const dead = !!(battle.result && battle.result.revive);
   const buffs = [];
   if (b.blessed) buffs.push('<span class="buff-chip">女神祝福</span>');
+  const bBoost = boostState();
+  if (bBoost.slots.length) buffs.push(...bBoost.slots.map(s => boostChipHtml(s, now)));
 
   const questMetaItems = [];
   if (questActive()) {
     const cc = curChainConf();
-    questMetaItems.push({ name: `${cc.name}讨伐`, prog: `${questProgress()}/${cc.target}` });
+    questMetaItems.push({ name: `${cc.name}讨伐`, prog: `${questProgress()}/${cc.target}`, done: questDone() });
   }
   if (resQuestActive()) {
-    questMetaItems.push({ name: '灵魂核心', prog: `${resQuestProgress()}/${QUEST_CONF.resourceTarget}` });
+    questMetaItems.push({ name: '灵魂核心', prog: `${resQuestProgress()}/${QUEST_CONF.resourceTarget}`, done: resQuestDone() });
   }
   if (huntQuestActive()) {
-    questMetaItems.push({ name: '藏宝图', prog: `${huntQuestProgress()}/${QUEST_CONF.huntTarget}` });
+    questMetaItems.push({ name: '藏宝图', prog: `${huntQuestProgress()}/${QUEST_CONF.huntTarget}`, done: huntQuestDone() });
   }
   if (truthQuestActive()) {
-    questMetaItems.push({ name: '丽水边境讨伐', prog: `${truthQuestProgress()}/${QUEST_CONF.truthTarget}` });
+    questMetaItems.push({ name: '丽水边境讨伐', prog: `${truthQuestProgress()}/${QUEST_CONF.truthTarget}`, done: truthQuestDone() });
   }
   const questMetaHtml = questMetaItems.length
-    ? `<div class="bs-quest-meta">${questMetaItems.map(it=>`<div class="qm-item"><span class="qm-name">${it.name}</span><span class="qm-prog">${it.prog}</span></div>`).join('')}</div>`
+    ? `<div class="bs-quest-meta">${questMetaItems.map(it=>`<div class="qm-item${it.done?' is-done':''}"><span class="qm-name">${it.done?'<span class="qm-check">✓</span>':''}${it.name}</span><span class="qm-prog">${it.prog}</span></div>`).join('')}</div>`
     : '';
 
   // 魔潮猎场：局内战绩条（剩余时间 / 波次 / 积分 / 实时预计评级），仅特色本显示
@@ -13672,7 +13887,7 @@ function renderBoss() {
   const MOOD_TAG = { alive:'降临中', seal:'封印中', omen:'苏醒在即', slumber:'已讨伐' };
   page.innerHTML = `
     <div class="card">
-      <div class="card-title"><h3>论道 · 世界首领</h3><span class="badge badge-purple">神级奥格顿</span></div>
+      <div class="card-title"><h3>论道 · 世界首领</h3><span class="title-right"><button class="wb-guide-btn" id="btn-wb-guide" title="查看首领掉落一览" aria-label="掉落一览">${iconSVG('dungeon')}</button><span class="badge badge-purple">神级奥格顿</span></span></div>
       <div class="boss-hero mood-${mood}">
         <img class="bh-bg" src="${L}${moodRes.bg}" alt="首领领域">
         <div class="bh-beam"></div>
@@ -13736,6 +13951,8 @@ function renderBoss() {
       </div>
     </div>`;
   if (wb.alive) document.getElementById('btn-boss-fight').onclick = fightWorldBoss;
+  const guideBtn = document.getElementById('btn-wb-guide');
+  if (guideBtn) guideBtn.onclick = openWbGuide;
   if (!wb.alive) {
     const anchor = wb.anchor, nextAnchor = wb.nextAnchor;
     const tickCd = () => {
@@ -13760,6 +13977,200 @@ function bossCdText(ms) {
   const d = Math.floor(ms / 86400000), h = Math.floor(ms % 86400000 / 3600000), m = Math.floor(ms % 3600000 / 60000), s = Math.floor(ms % 60000 / 1000);
   const p = n => String(n).padStart(2, '0');
   return d > 0 ? `${d}天 ${p(h)}:${p(m)}:${p(s)}` : `${p(h)}:${p(m)}:${p(s)}`;
+}
+function openWbGuide() {
+  openModal(null, wbGuideHtml());
+  if (modalCard) modalCard.classList.add('modal-peek', 'dark');
+  modalCard.querySelectorAll('[data-close]').forEach(x => x.onclick = closeModal);
+}
+function wbGuideHtml() {
+  const wb = CFG.worldBoss;
+  const bpImg = k => { const b = BLUEPRINTS[k]; if (!b) return ''; return b.img.startsWith('logos/') ? b.img : L + b.img; };
+  const rateTxt = r => (cfgNum(r, 0) >= 100
+    ? { t: '必得', cls: 'is-guarantee' }
+    : { t: cfgNum(r, 0) + '%', cls: '' });
+  const rows = [
+    { img: L + '史诗 奥格顿胸甲.png', name: '神级装备', note: '武器 / 防具随机 1 件', rate: wb.rate, mn: wb.min, mx: wb.max, unit: '件' },
+    { img: bpImg('sgem_18'), name: '混沌神石', note: '所有属性 +168 宝石', rate: wb.chaosRate, mn: wb.chaosMin, mx: wb.chaosMax, unit: '颗' },
+    { img: bpImg('godAccShard'), name: '天神首饰碎片', note: '合成天神首饰材料', rate: wb.accShardRate, mn: wb.accShardMin, mx: wb.accShardMax, unit: '个' },
+    { img: bpImg('angelShard'), name: '翅膀碎片（随机）', note: '六翼合成碎片之一', rate: wb.wingShardRate, mn: wb.wingShardMin, mx: wb.wingShardMax, unit: '片' },
+    { img: bpImg('wholeForgeGem'), name: '完整的强化石', note: '装备强化材料', rate: wb.forgeGemRate, mn: wb.forgeGemMin, mx: wb.forgeGemMax, unit: '个' },
+    { img: bpImg('wholeAttrGem'), name: '完整的属性卷轴', note: '装备洗炼材料', rate: wb.attrGemRate, mn: wb.attrGemMin, mx: wb.attrGemMax, unit: '个' },
+    { rep: true, name: '声望奖励', note: '周更大额声望', rate: wb.repRate, mn: wb.repMin, mx: wb.repMax, unit: '点' }
+  ];
+  const list = rows.map(r => {
+    const rt = rateTxt(r.rate);
+    const ico = r.rep
+      ? '<span class="wbg-ico wbg-rep">✦</span>'
+      : `<span class="wbg-ico"><img src="${r.img}" alt="" onerror="this.remove()"></span>`;
+    return `<div class="wbg-row">${ico}<div class="wbg-main"><div class="wbg-name">${escapeHtml(r.name)}</div><div class="wbg-note">${escapeHtml(r.note)}</div></div>
+      <div class="wbg-side"><span class="wbg-rate ${rt.cls}">${rt.t}</span><span class="wbg-count">${cfgNum(r.mn, 1)}~${cfgNum(r.mx, 1)} ${r.unit}</span></div></div>`;
+  }).join('');
+  return `<div class="peek-topbar"></div>
+  <div class="peek-head"><span class="peek-badge"><img src="${L}world-boss.png" alt="世界首领" onerror="this.style.visibility='hidden'"></span><div class="peek-head-text"><div class="ph-name">首领战利品一览</div><div class="ph-sub">论道 · 世界首领 · 每击杀一次的概率与数量区间</div></div><button class="peek-close" data-close aria-label="关闭">×</button></div>
+  <div class="modal-scroll">
+    <div class="pk-section">${list}</div>
+    <div class="wbg-foot">此外每次讨伐必得金币（基础 ×${cfgNum(wb.goldMul, 6)}，浮动 ±${cfgNum(wb.goldSpread, 10)}%）与经验（×${cfgNum(wb.expMul, 3)}，浮动 ±${cfgNum(wb.expSpread, 10)}%）。以上概率与数量随当前世界首领配置生成。</div>
+  </div>`;
+}
+function dgGuideBpImg(k) { const b = BLUEPRINTS[k]; if (!b) return ''; return b.img.startsWith('logos/') ? b.img : L + b.img; }
+/* 概览宝石条目展示用固定图标（仅标识，不影响掉落池与蓝本）：属性石统一力量之石，专注宝石统一专注宝石 */
+const GEM_GUIDE_ICO = { lvl5:'力量之石', lvl6:'力量之石', focus5:'专注宝石', focus6:'专注宝石' };
+function dgGuidePoolIcon(group) {
+  const pool = dropPool(group).filter(k => !bpDeleted(k));
+  return pool.length ? dgGuideBpImg(pool[0]) : '';
+}
+function dgGuideRateTxt(rate) {
+  return cfgNum(rate, 0) >= 100 ? { t: '必得', cls: 'is-guarantee' } : { t: cfgNum(rate, 0) + '%', cls: '' };
+}
+/* 汇总副本实际掉落，全部同源读配置：装备/宝石/首饰/强化石/首领宝箱/任务物/金币/经验/声望，
+   外加诸神黄昏披风碎片、魔潮猎场评级奖励等引擎外专属产出，保证概览不遗漏 */
+function dgGuideGroups(dg) {
+  const d = ensureDrop(dg);
+  const equipRows = [], gemRows = [], boxRows = [], questRows = [], gainRows = [];
+  // 装备（史诗 / 神级 × 武器 / 防具）
+  ['epic', 'god'].forEach(q => {
+    const eq = d.equip[q];
+    const parts = [];
+    if (eq.weapon) parts.push('武器');
+    if (eq.armor) parts.push('防具');
+    if (!parts.length) return;
+    const icon = dgGuidePoolIcon('equip:' + q + ':weapon') || dgGuidePoolIcon('equip:' + q + ':armor');
+    equipRows.push({ icon, name: q === 'epic' ? '史诗装备' : '神级装备', note: parts.join('/'), scope: eq.bossOnly ? 'boss' : 'all', rate: cfgNum(eq.rate, 0), count: `${cfgNum(eq.min, 1)}~${cfgNum(eq.max, 1)} 件` });
+  });
+  // 宝石（概率以首领档为准，备注身份分档）
+  GEM_GROUPS.filter(g => !g.hidden && d.gems[g.key].on).forEach(gk => {
+    const g = d.gems[gk.key];
+    const guideIco = GEM_GUIDE_ICO[gk.key];
+    gemRows.push({ icon: guideIco ? L + guideIco + '.png' : dgGuidePoolIcon('gem:' + gk.key), name: gk.label, note: '', scope: g.bossOnly ? 'boss' : 'all', rate: gemEffectiveRate(g, 'BOSS'), count: `${cfgNum(g.min, 1)}~${cfgNum(g.max, 1)}` });
+  });
+  // 首饰（当前无基准产出，结构保留，开启后自动列出）
+  [['epic', 'acc:epic', '史诗首饰'], ['god', 'acc:god', '神级首饰']].forEach(([q, poolKey, label]) => {
+    const ac = d.accessory[q];
+    if (ac && ac.on) {
+      boxRows.push({ icon: dgGuidePoolIcon(poolKey), name: label, note: '', scope: ac.bossOnly ? 'boss' : 'all', rate: cfgNum(ac.rate, 0), count: `${cfgNum(ac.min, 1)}~${cfgNum(ac.max, 1)} 件` });
+    }
+  });
+  // 强化石（武器 / 防具随机其一）
+  if (d.enhStone.on) {
+    boxRows.push({ icon: dgGuideBpImg('weaponEnhStone'), name: '强化石', note: '', scope: d.enhStone.bossOnly ? 'boss' : 'all', rate: cfgNum(d.enhStone.rate, 0), count: `${cfgNum(d.enhStone.min, 1)}~${cfgNum(d.enhStone.max, 1)} 个` });
+  }
+  // 首领专属宝箱（如边境祝福宝石箱）
+  if (dg.bossBox && BLUEPRINTS[dg.bossBox.bp] && !bpDeleted(dg.bossBox.bp)) {
+    const bb = BLUEPRINTS[dg.bossBox.bp];
+    const openNote = dg.bossBox.bp === 'gemBox' ? ' · 开启后随机元素宝石' : '';
+    boxRows.push({ icon: dgGuideBpImg(dg.bossBox.bp), name: bb.name, note: openNote.replace(/^ · /,''), scope: 'boss', rate: cfgNum(dg.bossBox.rate, 0), count: '固定 1 个' });
+  }
+  // 任务物品（需接取对应任务）
+  if (d.quest.on) questRows.push({ icon: dgGuideBpImg('soulCore'), name: '灵魂核心', note: '', scope: 'all', rate: questKindRoll(d.quest, 'BOSS').rate, count: '首领 1~2 个' });
+  if (d.quest2.on) questRows.push({ icon: dgGuideBpImg('treasureMap'), name: '藏宝图', note: '', scope: 'all', rate: questKindRoll(d.quest2, 'BOSS').rate, count: '首领 1~2 个' });
+  // 金币 / 经验 / 声望
+  if (cfgNum(d.goldMax, 0) > 0) gainRows.push({ gold: true, name: '金币', note: cfgNum(d.goldMul, 1) > 1 ? `基础 ×${cfgNum(d.goldMul, 1)}` : '', scope: 'all', count: `${fmtNum(cfgNum(d.goldMin, 0))}~${fmtNum(cfgNum(d.goldMax, 0))}` });
+  if (cfgNum(d.expMul, 1) > 1) gainRows.push({ exp: true, name: '经验', note: '修炼收益加成', scope: 'all', count: `×${cfgNum(d.expMul, 1)}` });
+  if (REP_DROP_DG.includes(dg.id)) {
+    gainRows.push({ rep: true, name: '声望', note: `首领 ${REP_DROP.BOSS.rate}% · 精英 ${REP_DROP.ELITE.rate}% · 普通 ${REP_DROP.NORMAL.rate}%`, count: `${REP_DROP.NORMAL.min}~${REP_DROP.NORMAL.max} 点` });
+  }
+  // 诸神黄昏专属：神圣披风碎片（按难度递增）
+  if (dg.id === 'ragnarok') {
+    const fr = RAGNAROK.frag;
+    boxRows.push({ icon: dgGuideBpImg('cloakFragment'), name: '神圣披风碎片', note: '按难度递增', scope: 'boss', rate: cfgNum(fr.rate, 50), count: `困难 ${fr.byDiff.HARD[0]}~${fr.byDiff.HARD[1]} · 噩梦 ${fr.byDiff.NIGHTMARE[0]}~${fr.byDiff.NIGHTMARE[1]} · 地狱 ${fr.byDiff.HELL[0]}~${fr.byDiff.HELL[1]}` });
+  }
+  // 首杀一次性金币
+  if (GOLD_FIRST_KILL[dg.id]) gainRows.push({ gold: true, name: '首领首杀金币', note: '一次性 · 仅首次讨伐该首领', scope: 'boss', count: fmtNum(GOLD_FIRST_KILL[dg.id]) });
+
+  const groups = [];
+  if (equipRows.length) groups.push({ title: '装备', rows: equipRows });
+  if (gemRows.length) groups.push({ title: '宝石', rows: gemRows });
+  if (boxRows.length) groups.push({ title: '宝箱与材料', rows: boxRows });
+  if (questRows.length) groups.push({ title: '任务物品', rows: questRows });
+  if (gainRows.length) groups.push({ title: '讨伐收益', rows: gainRows });
+  return groups;
+}
+/* 解析宝箱奖励表为概览条目（同源读 CFG.lootBoxes），覆盖 item / pool / gem6 / gold */
+function lootBoxGuideRows(boxKey) {
+  return getBoxRewards(boxKey).map(r => {
+    if (r.kind === 'gold') return { gold: true, name: '金币', note: '随机档位', rate: r.chance, count: fmtNum(r.amount) };
+    if (r.kind === 'gem6') return { icon: dgGuidePoolIcon('gem:lvl6'), name: 'Lv6 属性宝石随机', note: '元素属性随机', rate: r.chance };
+    if (r.kind === 'pool') {
+      const alive = r.pool.filter(k => BLUEPRINTS[k] && !bpDeleted(k));
+      const first = alive[0];
+      const names = alive.map(k => BLUEPRINTS[k].name);
+      const base = names[0] ? names[0].replace(/碎片/g, '') : '材料';
+      return { icon: dgGuideBpImg(first), name: base + '等随机', note: `${names.length} 件材料随机其一` + (r.shardOnly ? ' · 需 Lv.60' : ''), rate: r.chance };
+    }
+    const b = BLUEPRINTS[r.bp];
+    return { icon: dgGuideBpImg(r.bp), name: b ? b.name : r.bp, note: r.shardOnly ? '需 Lv.60 解锁' : '', rate: r.chance, count: Array.isArray(r.count) ? `${r.count[0]}~${r.count[1]}` : (r.count ? `×${r.count}` : '') };
+  });
+}
+/* 概览掉落范围标签：boss=仅首领，all=普通/精英/首领均可 */
+const SCOPE_TXT = { boss:'仅首领', all:'普通/精英/首领均可' };
+function dgGuideRowHtml(r) {
+  const rt = dgGuideRateTxt(r.rate);
+  let ico;
+  if (r.gold) ico = '<span class="wbg-ico"><img src="' + L + '金币.png" alt="" onerror="this.remove()"></span>';
+  else if (r.rep) ico = '<span class="wbg-ico wbg-rep">✦</span>';
+  else if (r.exp) ico = '<span class="wbg-ico wbg-exp">✦</span>';
+  else if (r.rank) ico = '<span class="wbg-ico wbg-rank">✦</span>';
+  else ico = `<span class="wbg-ico">${r.icon ? `<img src="${r.icon}" alt="" onerror="this.remove()">` : ''}</span>`;
+  const rateHtml = r.rate == null ? '' : `<span class="wbg-rate ${rt.cls}">${rt.t}</span>`;
+  const countHtml = r.count ? `<span class="wbg-count">${r.count}</span>` : '';
+  const scopeHtml = r.scope ? `<span class="wbg-scope ${r.scope === 'boss' ? 'is-boss' : ''}">${SCOPE_TXT[r.scope]}</span>` : '';
+  const noteInner = (r.note ? escapeHtml(r.note) : '') + (scopeHtml ? (r.note ? ' ' : '') + scopeHtml : '');
+  const noteHtml = noteInner ? `<div class="wbg-note">${noteInner}</div>` : '';
+  // 评级结算行：上下两层——主行 图标+评级名+宝箱徽标，明细行 金币/声望区间，避免单行过长挤压溢出
+  if (r.rank) {
+    const boxTag = r.note ? `<span class="wbg-rank-box">${escapeHtml(r.note)}</span>` : '';
+    const detail = r.count ? `<div class="wbg-rank-detail">${escapeHtml(r.count)}</div>` : '';
+    return `<div class="wbg-row wbg-rank-row">${ico}<div class="wbg-main"><div class="wbg-rank-top"><span class="wbg-name">${escapeHtml(r.name)}</span>${boxTag}</div>${detail}</div></div>`;
+  }
+  return `<div class="wbg-row">${ico}<div class="wbg-main"><div class="wbg-name">${escapeHtml(r.name)}</div>${noteHtml}</div>
+    <div class="wbg-side">${rateHtml}${countHtml}</div></div>`;
+}
+function openDgGuide(dg) {
+  if (!dg) return;
+  // 魔潮猎场：局内不掉落，奖励按评级结算，单独展示评级档位
+  let groups;
+  let headSub = `Lv.${dg.lvMin}~${dg.lvMax} · 掉落概率与数量随当前配置生成`;
+  if (isChallengeDg(dg)) {
+    const cc = CFG.challenge;
+    const rows = Object.entries(cc.reward).map(([k, rw]) => {
+      const rank = cc.ranks.find(x => x.key === k);
+      const box = rw.box && BLUEPRINTS[rw.box] ? BLUEPRINTS[rw.box].name : '';
+      return { rank: true, name: (rank ? rank.name : k) + '评级', note: box, count: `金币 ${fmtNum(rw.gold[0])}~${fmtNum(rw.gold[1])} · 声望 ${rw.rep[0]}~${rw.rep[1]}` };
+    });
+    groups = [{ title: '评级结算奖励', rows }];
+    // 宝箱内含物：同源展开挑战 / 传说宝箱，默认折叠收起避免弹窗过长
+    ['challengeBox', 'legendBox'].forEach(bk => {
+      if (!BLUEPRINTS[bk]) return;
+      const boxRows = lootBoxGuideRows(bk);
+      if (boxRows.length) groups.push({ title: BLUEPRINTS[bk].name + ' 内含', rows: boxRows, collapsible: true });
+    });
+    headSub = `限时 ${Math.round(cc.timeLimitMs / 60000)} 分钟 · 每日 ${cc.dailyRuns} 次 · 按战绩评级发奖`;
+  } else {
+    groups = dgGuideGroups(dg);
+  }
+  const art = DG_ART[dg.id];
+  const badge = art ? `<img src="${L}${art}" alt="" onerror="this.style.visibility='hidden'">` : '✦';
+  const groupHtml = g => {
+    const rowsHtml = g.rows.map(dgGuideRowHtml).join('');
+    if (!g.collapsible) return `<div class="pk-section"><div class="pk-section-title">${g.title}</div>${rowsHtml}</div>`;
+    return `<div class="pk-section dg-guide-box collapsed">
+      <button type="button" class="dg-guide-toggle" data-dg-guide-toggle>
+        <span class="pk-section-title">${g.title}</span>
+        <span class="dg-guide-side"><span class="dg-guide-count">${g.rows.length} 项</span><span class="dg-guide-arrow">▾</span></span>
+      </button>
+      <div class="dg-guide-body">${rowsHtml}</div>
+    </div>`;
+  };
+  const list = groups.map(groupHtml).join('');
+  openModal(null, `<div class="peek-topbar"></div>
+  <div class="peek-head"><span class="peek-badge">${badge}</span><div class="peek-head-text"><div class="ph-name">${escapeHtml(dg.name)} · 掉落一览</div><div class="ph-sub">${headSub}</div></div><button class="peek-close" data-close aria-label="关闭">×</button></div>
+  <div class="modal-scroll">${list}
+    <div class="wbg-foot">概率为对应击杀 / 开箱的命中概率；数量为命中后实际获得件数；任务物品需接取对应任务后才会产出。</div>
+  </div>`);
+  if (modalCard) modalCard.classList.add('modal-peek', 'dark');
+  modalCard.querySelectorAll('[data-close]').forEach(x => x.onclick = closeModal);
+  modalCard.querySelectorAll('[data-dg-guide-toggle]').forEach(x => x.onclick = () => x.closest('.dg-guide-box').classList.toggle('collapsed'));
 }
 function fightWorldBoss() {
   if (!worldBossState().alive) { toast('首领已被讨伐，静待下次苏醒', 'bad'); return; }
@@ -16079,6 +16490,22 @@ function gmSaveDiff(dk) {
 }
 
 /* ---------- 配置面板 ---------- */
+function gmDiagCardHtml() {
+  const list = diagRead().slice().reverse();
+  const items = list.length ? list.map(d => {
+    const tag = d.kind === 'save' ? '保存' : '读档';
+    return `<div class="gm-diag-item">
+      <div class="gm-diag-head"><span class="gm-diag-tag ${escapeHtml(d.kind)}">${tag}</span><span class="gm-diag-phase">${escapeHtml(d.phase)}</span><span class="gm-diag-time">${diagTime(d.t)}</span></div>
+      <div class="gm-diag-detail">${escapeHtml(d.detail)}</div>
+    </div>`;
+  }).join('') : `<div class="gm-diag-empty">暂无读写异常记录</div>`;
+  return `<div class="gm-card">
+    <div class="gm-sec">存档读写诊断</div>
+    <div class="gm-note">记录最近 20 条保存 / 读档异常；若偶发进入新建角色页，先在此查看缺失字段或异常步骤。</div>
+    <div class="gm-diag-list">${items}</div>
+    <div class="gm-row-act"><button class="btn btn-ghost btn-sm" data-gm="diag-clear">清空诊断记录</button></div>
+  </div>`;
+}
 function gmCfgPanel() {
   const min = ms => Math.round(ms / 60000);
   return `<div class="gm-list">
@@ -16115,6 +16542,7 @@ function gmCfgPanel() {
       </div>
       <div class="gm-row-act"><button class="btn btn-primary btn-sm" data-gm="save-cfg">保存配置</button></div>
     </div>
+    ${gmDiagCardHtml()}
     <div class="gm-note">以上配置保存后即时生效：下一次爆发 / 下一只怪物 / 下一次掉落即按新数值计算，无需重开页面。</div>
   </div>`;
 }
@@ -16498,7 +16926,7 @@ function gmCharPanel() {
       <div class="gm-grid-3">
         <label class="gm-field"><span class="gm-field-label">今日免费剩余次数</span><input type="number" value="${bs.freeLeft}" min="0" readonly></label>
         <label class="gm-field"><span class="gm-field-label">今日已购次数</span><input type="number" value="${bs.paidUsed}" min="0" readonly></label>
-        <label class="gm-field"><span class="gm-field-label">生效增幅槽位（上限 ${cfgNum(CFG.boost.slots, 3)}）</span><input type="number" value="${bs.slots.length}" min="0" readonly></label>
+        <label class="gm-field"><span class="gm-field-label">增幅槽位</span><input type="number" value="${bs.slots.length}" min="0" readonly></label>
       </div>
       <div class="gm-note">重置后：清空当前全部增幅槽位、免费次数恢复满额、已购次数归零，不改动金币、声望、装备等其他角色数据。</div>
       <div class="gm-row-act"><button class="btn btn-primary btn-sm" data-gm="reset-boost">重置增幅状态（免费）</button></div>
@@ -16645,6 +17073,7 @@ function gmAction(action, key, btn) {
   else if (action === 'save-rep') gmSaveRep();
   else if (action === 'reset-boost') gmResetBoost();
   else if (action === 'save-char-exp') gmSaveCharExp();
+  else if (action === 'diag-clear') { diagClear(); renderGm(); }
   else if (action === 'edit-inst') gmOpenInstEditor(btn.dataset.area, +btn.dataset.tab, +btn.dataset.idx);
   else if (action === 'save-inst') gmSaveInst(btn.dataset.area, +btn.dataset.tab, +btn.dataset.idx);
 }
