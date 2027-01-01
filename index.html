@@ -711,6 +711,9 @@ img{display:block;}
 #toast.bad{border-color:rgba(217,72,63,.42);background:linear-gradient(180deg,rgba(52,30,30,.95),rgba(36,22,22,.95));}
 #toast.bad .toast-dot{background:linear-gradient(135deg,#ef8a82,#d9483f);box-shadow:0 0 7px rgba(217,72,63,.85);}
 #toast.bad .toast-msg{color:#f7c6c2;}
+#toast.god{border-color:rgba(150,110,220,.5);background:linear-gradient(180deg,rgba(44,32,66,.96),rgba(32,24,50,.96));}
+#toast.god .toast-dot{background:linear-gradient(135deg,#c9a8f2,#7a4fc0);box-shadow:0 0 8px rgba(122,79,192,.9);}
+#toast.god .toast-msg{color:#e7d8f7;}
 
 /* 天神突破中央弹层 */
 #god-break{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;}
@@ -1731,6 +1734,35 @@ body.battle-open .quick-rail{display:none;}
 .modal-peek .ac-id{flex:1;min-width:0;gap:5px;}
 .modal-peek .ac-sock{width:24px;height:24px;}
 .modal-peek .ac-plus{width:18px;height:18px;font-size:14px;flex:none;}
+
+/* ===== 神恩增幅面板 ===== */
+.boost-foot{flex:none;padding-top:12px;border-top:1px solid #eee7ea;margin-top:12px;}
+.boost-foot .btn{width:100%;height:40px;font-size:13px;font-weight:800;letter-spacing:.5px;}
+.boost-pool-note{font-size:10px;color:var(--ink-3);line-height:1.6;}
+.bslot-grid{display:flex;flex-direction:column;gap:9px;}
+.bslot{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;
+  background:linear-gradient(180deg,#fdf6ee 0%,#faf0e6 100%);border:1px solid rgba(169,121,47,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7);}
+.bslot .bslot-ico{width:32px;height:32px;border-radius:9px;flex:none;display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:800;color:#8a5a1c;background:rgba(169,121,47,.16);border:1px solid rgba(169,121,47,.3);}
+.bslot-info{flex:1;min-width:0;}
+.bslot-name{font-size:12px;font-weight:800;color:var(--ink);}
+.bslot-sub{font-size:10px;color:var(--ink-3);margin-top:1px;}
+.bslot-time{font-size:11px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;flex:none;}
+.bslot.rare{background:linear-gradient(180deg,#f3eefc 0%,#ece4f8 100%);border-color:rgba(128,86,190,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 0 0 1px rgba(150,110,220,.12);}
+.bslot.rare .bslot-ico{color:#5b3fa0;background:rgba(128,86,190,.16);border-color:rgba(128,86,190,.34);}
+.bslot.rare .bslot-time{color:#7a4fc0;}
+.bslot.empty{background:rgba(240,241,244,.6);border-style:dashed;border-color:rgba(120,120,120,.3);}
+.bslot.empty .bslot-ico{color:#9aa0a6;background:rgba(150,150,150,.12);border-color:rgba(150,150,150,.25);}
+.bslot.empty .bslot-name{color:#9aa0a6;}
+.bslot-rep{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;text-align:left;
+  padding:12px 13px;border-radius:12px;background:#fdfbfb;border:1px solid var(--line-strong);
+  cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.7);}
+.bslot-rep:active{transform:scale(.98);}
+.bslot-rep .bslot-sub{font-size:10px;}
+.bslot-grid + .bslot-rep, .bslot-rep + .bslot-rep{margin-top:9px;}
+
 .modal-peek .ac-v{margin-top:1px;line-height:1.08;}
 .modal-peek .pk-section{margin-bottom:10px;}
 .modal-peek .pk-section + .pk-section{padding-top:10px;}
@@ -1935,6 +1967,11 @@ body.battle-open .bless-emblem{
 
 /* 战场 */
 .bs-arena{position:relative;flex:1 1 0;min-height:130px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 14px 34px;z-index:2;}
+/* BOSS 阶段台词横幅：舞台中上部居中，金边深棕磨砂，淡入上移后淡出 */
+.boss-line{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:90%;z-index:6;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:5px;animation:bossLineShow 2.4s ease forwards;}
+.boss-line-tag{font-size:9px;font-weight:800;letter-spacing:1.6px;color:#e8c56a;text-shadow:0 1px 3px rgba(0,0,0,.8);}
+.boss-line-text{font-size:13px;font-weight:700;color:#f6eccf;letter-spacing:.6px;line-height:1.5;text-align:center;padding:8px 14px;border-radius:12px;max-width:100%;background:linear-gradient(135deg,rgba(58,42,46,.86),rgba(34,26,34,.86));border:1px solid rgba(232,197,106,.42);box-shadow:0 6px 18px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,236,196,.14);}
+@keyframes bossLineShow{0%{opacity:0;transform:translateX(-50%) translateY(10px)}12%{opacity:1;transform:translateX(-50%) translateY(0)}80%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-6px)}}
 .bs-side{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;width:42%;}
 .bs-stage{position:relative;width:100%;height:128px;display:flex;align-items:center;justify-content:center;}
 .bs-pet{position:absolute;left:50%;bottom:20px;width:104px;margin-left:-52px;z-index:3;display:flex;align-items:flex-end;justify-content:center;animation:petBob 2.4s ease-in-out infinite;pointer-events:none;}
@@ -1989,6 +2026,7 @@ body.battle-open .bless-emblem{
 .bs-log-list::-webkit-scrollbar-thumb{background:rgba(202,161,84,.3);border-radius:99px;}
 .bs-li{flex:none;font-size:10.5px;line-height:1.45;letter-spacing:.2px;color:#d8d2e0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:1px 2px;}
 .bs-li.log-atk{color:#FF8040;}
+.bs-li.log-boss{color:#e8c56a;font-weight:700;}
 .bs-li.log-hurt{color:#FF0000;}
 .bs-li.log-heal{color:#7ed3a6;}
 .bs-li.log-gold{color:#8080C0;}
@@ -3169,6 +3207,10 @@ body.battle-open .bless-emblem{
       <button class="sd-item stat-fab" id="stat-fab" data-peek="1" aria-label="角色属性">
         <span class="sd-tag">属性</span>
         <span class="sd-ico"><span class="sf-plate"><img class="sf-badge" src="logos/职业徽章.png" alt=""></span></span>
+      </button>
+      <button class="sd-item" id="boost-fab" data-boost="1" aria-label="神恩增幅">
+        <span class="sd-tag">增幅</span>
+        <span class="sd-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.1 6.2L20 10l-5.9 1.8L12 18l-2.1-6.2L4 10l5.9-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span>
       </button>
     </div>
     <button class="sd-main" id="sd-main" aria-label="快捷菜单">
@@ -5863,6 +5905,7 @@ function defaultState() {
     quest: { date: questDayKey(), lastDay: questDayKey(), chain: 1, accepted: false, kills: 0, chainClaimed: [false, false, false], resSoul: 0, resAccepted: false, resClaimed: false, huntMap: 0, huntAccepted: false, huntClaimed: false, truthKills: 0, truthAccepted: false, truthClaimed: false },
     exchange: { date: questDayKey(), used: 0 },
     challenge: { date: questDayKey(), runsLeft: 3, bestRank: '' },
+    boost: { date: questDayKey(), freeLeft: 3, paidUsed: 0, slots: [] },
     repLimit: {},
     db: null
   };
@@ -6091,6 +6134,11 @@ function load() {
       if (state.challenge.date !== questDayKey()) { state.challenge.date = questDayKey(); state.challenge.runsLeft = cfgNum(CFG.challenge.dailyRuns, 3); }
       if (state.challenge.runsLeft == null) state.challenge.runsLeft = cfgNum(CFG.challenge.dailyRuns, 3);
       if (state.challenge.bestRank == null) state.challenge.bestRank = '';
+      if (!state.boost || typeof state.boost !== 'object') state.boost = { date: questDayKey(), freeLeft: cfgNum(CFG.boost.freeDaily, 3), paidUsed: 0, slots: [] };
+      if (state.boost.date !== questDayKey()) { state.boost.date = questDayKey(); state.boost.freeLeft = cfgNum(CFG.boost.freeDaily, 3); state.boost.paidUsed = 0; }
+      if (state.boost.freeLeft == null) state.boost.freeLeft = cfgNum(CFG.boost.freeDaily, 3);
+      if (state.boost.paidUsed == null) state.boost.paidUsed = 0;
+      if (!Array.isArray(state.boost.slots)) state.boost.slots = [];
       if (state.boss) {
         ['borderDefeat','illusionDefeat','pirateDefeat','worldBossDefeat','worldBossKills','worldBossFirstKill','worldBossFastest','worldBossMaxHit'].forEach(k => { if (state.boss[k] == null) state.boss[k] = 0; });
         if (state.boss.firstGold == null) state.boss.firstGold = {};
@@ -8784,6 +8832,17 @@ const DEFAULT_CFG = {
       perfect:   { gold:[10000,15000], rep:[120,180], box:'challengeBox' },
       godlike:   { gold:[20000,28000], rep:[220,300], box:'legendBox' }
     }
+  },
+  /* 神恩增幅：副本外每日随机限时增益，三槽并存，死亡/换本不清空，到期自然消失 */
+  boost: {
+    durationMs: 10 * 60 * 1000,     // 每条增益持续 10 分钟（真实时间戳到期）
+    freeDaily: 3,                  // 每日免费抽取次数（6 点日界重置）
+    paidMax: 20,                   // 每日金币续购上限
+    paidBaseGold: 100000,           // 第 1 次续购 10 万
+    paidStepMul: 2,                // 每次续购价格翻倍：10万 → 20万 → 40万 …
+    slots: 3,                      // 同时并存槽位上限
+    /* 连中中奖概率：单条 / 连中两条 / 连中三条（大奖） */
+    rollChance: { one: 0.90, two: 0.08, three: 0.02 }
   }
 };
 let CFG = JSON.parse(JSON.stringify(DEFAULT_CFG));
@@ -8800,6 +8859,60 @@ function goddessState() {
   return { phase:'charge', progress, remainMs:0, active:false };
 }
 function isBlessed() { return !!(state && state.goddess && goddessState().active); }
+
+/* ===== 神恩增幅：副本外随机限时增益，三槽并存；死亡/换本不清空，到期自然消失 ===== */
+const BOOST_POOL = [
+  { key:'gold',    tier:'normal', name:'点金之力', desc:'金币收益 +200%', icon:'coin', goldMul:3 },
+  { key:'exp',     tier:'normal', name:'悟道之心', desc:'经验收益 +200%', icon:'exp',  expMul:3 },
+  { key:'hp',      tier:'normal', name:'坚韧体魄', desc:'生命上限 +100%', icon:'hp',   hpMul:2 },
+  { key:'reduce',  tier:'normal', name:'石肤屏障', desc:'伤害减免 +30%', icon:'def',  dmgReduce:0.30 },
+  { key:'rep',     tier:'normal', name:'名望荣光', desc:'声望收益 +200%', icon:'rep',  repMul:3 },
+  { key:'dodge',   tier:'normal', name:'风影身法', desc:'闪避 +30%',     icon:'dodge', dodgeMul:1.30 },
+  { key:'drop',    tier:'normal', name:'寻宝慧眼', desc:'掉落率 +200%',   icon:'drop',  dropMul:3 },
+  { key:'atk',     tier:'rare',   name:'征伐之锋', desc:'攻击 +300%',     icon:'atk',  atkMul:4 },
+  { key:'critDmg', tier:'rare',   name:'屠魔暴击', desc:'暴击伤害 +100%', icon:'crit', critDmg:1.0 },
+  { key:'speed',   tier:'rare',   name:'疾风连击', desc:'攻击速度 +100%', icon:'spd',  speedMul:2 },
+  { key:'luck',    tier:'rare',   name:'幸运眷顾', desc:'暴击幸运 ×3',     icon:'luck', luckMul:3 }
+];
+const boostPoolByKey = (k) => BOOST_POOL.find(p => p.key === k);
+
+function boostState() {
+  if (!state.boost || typeof state.boost !== 'object') state.boost = { date: questDayKey(), freeLeft: cfgNum(CFG.boost.freeDaily, 3), paidUsed: 0, slots: [] };
+  const b = state.boost, now = Date.now();
+  if (b.date !== questDayKey()) { b.date = questDayKey(); b.freeLeft = cfgNum(CFG.boost.freeDaily, 3); b.paidUsed = 0; }
+  if (b.freeLeft == null) b.freeLeft = cfgNum(CFG.boost.freeDaily, 3);
+  if (b.paidUsed == null) b.paidUsed = 0;
+  if (!Array.isArray(b.slots)) b.slots = [];
+  b.slots = b.slots.filter(s => s && s.endAt > now);   // 到期清理，死亡/退本不触碰
+  return b;
+}
+/* 聚合当前生效增益到各乘区；同条目去重后每类至多一条，系数累乘兜底 */
+function boostAgg() {
+  const b = boostState();
+  const agg = { goldMul:1, expMul:1, repMul:1, hpMul:1, dmgReduce:0, atkMul:1, critDmg:0, speedMul:1, luckMul:1, dodgeMul:1, dropMul:1 };
+  b.slots.forEach(s => {
+    const p = boostPoolByKey(s.key); if (!p) return;
+    if (p.goldMul) agg.goldMul *= p.goldMul;
+    if (p.expMul)  agg.expMul  *= p.expMul;
+    if (p.repMul)  agg.repMul  *= p.repMul;
+    if (p.hpMul)   agg.hpMul   *= p.hpMul;
+    if (p.dmgReduce) agg.dmgReduce += p.dmgReduce;
+    if (p.atkMul)  agg.atkMul  *= p.atkMul;
+    if (p.critDmg) agg.critDmg += p.critDmg;
+    if (p.speedMul) agg.speedMul *= p.speedMul;
+    if (p.luckMul) agg.luckMul *= p.luckMul;
+    if (p.dodgeMul) agg.dodgeMul *= p.dodgeMul;
+    if (p.dropMul)  agg.dropMul  *= p.dropMul;
+  });
+  return agg;
+}
+/* 第 paidUsed 次续购价格：基数按倍数递增（10万 → 20万 → 40万 …） */
+function boostPaidGold(paidUsed) {
+  const base = cfgNum(CFG.boost.paidBaseGold, 100000);
+  const step = cfgNum(CFG.boost.paidStepMul, 2);
+  return Math.round(base * Math.pow(step, paidUsed));
+}
+
 
 /* 六维 → 战斗属性（规则见 六维属性转化战斗属性.txt） */
 /* 面板转化纯函数：给定等级、六维 S、附加 bo，按与角色完全一致的归属公式推导最终面板；
@@ -8833,9 +8946,18 @@ function calcBattle() {
   const c = state.char, s = c.stats, bo = equipBonus(), es = equipStats(), ws = wingStats();
   const gs = godConvertedStats();
   bo.maxHp += gs.hp; bo.patk += gs.patk; bo.pdef += gs.pdef; bo.mdef += gs.mdef; bo.vit = gs.vit || 0;
-  const S = { str:s.str+es.str+ws.str+gs.str, agi:s.agi+es.agi+ws.agi+gs.agi, con:s.con+es.con+ws.con+gs.con, int:s.int+es.int+ws.int+gs.int, spi:s.spi+es.spi+ws.spi+gs.spi, luck:s.luck+es.luck+ws.luck+gs.luck };
+  const agg = boostAgg();
+  const S = { str:s.str+es.str+ws.str+gs.str, agi:s.agi+es.agi+ws.agi+gs.agi, con:s.con+es.con+ws.con+gs.con, int:s.int+es.int+ws.int+gs.int, spi:s.spi+es.spi+ws.spi+gs.spi, luck:Math.round((s.luck+es.luck+ws.luck+gs.luck)*agg.luckMul) };
+  bo.dmgReduce = (bo.dmgReduce || 0) + agg.dmgReduce;
+  bo.critDmg = (bo.critDmg || 0) + agg.critDmg;
   const blessed = isBlessed();
-  return deriveBattlePanel(c.level, S, bo, blessed);
+  const panel = deriveBattlePanel(c.level, S, bo, blessed);
+  panel.patk = Math.round(panel.patk * agg.atkMul);
+  panel.shootAtk = Math.round(panel.patk * 0.6);
+  panel.maxHp = Math.round(panel.maxHp * agg.hpMul);
+  panel.dodge = Math.round(panel.dodge * agg.dodgeMul);
+  panel.hp = panel.maxHp;
+  return panel;
 }
 
 /* 角色本级所需经验：关键点表对数内插（与怪物单只基础经验脱钩） */
@@ -8882,6 +9004,7 @@ function gainExp(amount) {
   const c = state.char;
   if (!c || c.level >= MAX_LEVEL) return;
   if (isBlessed()) amount = Math.floor(amount * 1.2);
+  amount = Math.floor(amount * boostAgg().expMul);
   c.exp += Math.floor(amount);
   let leveled = 0;
   let mainStat = null;
@@ -9282,6 +9405,39 @@ function questKindRoll(conf, kind) {
 
 /* 秘境三分类：normal 普通练级链 / special 特色玩法本 / final 终极终局本（未列示者默认普通） */
 const DG_TIER = { pirate:'special', lostrealm:'special', challenge:'special', illusion:'final', border:'final', ragnarok:'final' };
+
+/* ===== BOSS 阶段化（仅终极副本首领 + 世界首领）：三阶段按血量跨阈值强化攻防，配登场/转阶段/残血台词演出 ===== */
+const BOSS_STAGE_DGS = { illusion:1, border:1, ragnarok:1, world:1 };
+/* P2 血量比例阈值、P3 血量比例阈值；对应阶段攻防强化倍率（在派生层乘算，不改怪物原始基准） */
+const BOSS_STAGE_THRESH = [0.70, 0.35];
+const BOSS_STAGE_MUL = [1.00, 1.12, 1.25];
+const BOSS_LINES = {
+  illusion: {
+    opening: '此心幻梦为牢，何人敢破镜而入？',
+    mid: '镜影碎裂之时，方见女王真容。',
+    low: '虚妄终将吞噬一切——以吾之名！'
+  },
+  border: {
+    opening: '霜风已封冻前路，你是最后的访客。',
+    mid: '极寒之下，幻影亦藏锋刃。',
+    low: '寒狱将临，都归于冻土长眠！'
+  },
+  ragnarok: {
+    opening: '终局将至，你我只可一人成行。',
+    mid: '黄昏余烬，会淬炼胜者的锋刃。',
+    low: '即便直面终焉，我亦不退半步！'
+  },
+  world: {
+    opening: '凡人，竟敢直面神明的领域。',
+    mid: '神威之下，如雨露落于旷野。',
+    low: '神怒将倾——还不俯首！'
+  },
+  __default: {
+    opening: '蝼蚁，也敢踏足我的领地？',
+    mid: '哼，你比我预想的要顽强。',
+    low: '我还未曾倒下……!'
+  }
+};
 /* 特色/终极副本左侧立绘（竖版立绘，置于人物列完整展示，不作通栏背景） */
 const DG_ART = { pirate:'nsbg3.png', lostrealm:'nsbg2.png', challenge:'world-boss_1.png', illusion:'nsbg1.png', border:'nszf_1.png', ragnarok:'nsbg3.png' };
 /* 特色/终极副本语录式短句，提升面板质感 */
@@ -9605,6 +9761,7 @@ function rollDrops(dg, mob) {
   if (dg.id === 'world') return out; // 世界首领奖励走 winBattle 专属配置
   const d = ensureDrop(dg);
   const isBoss = mob.kind === 'BOSS';
+  const dropMul = boostAgg().dropMul; // 玩家自身「寻宝慧眼」掉率增益；怪物侧不读
   const rollPool = (group, min, max) => {
     const pool = dropPool(group).filter(k => !bpDeleted(k));
     if (!pool.length) return;
@@ -9616,7 +9773,7 @@ function rollDrops(dg, mob) {
   GEM_GROUPS.forEach(gk => {
     const g = d.gems[gk.key];
     if (!g.on || (g.bossOnly && !isBoss)) return;
-    if (Math.random() * 100 >= gemEffectiveRate(g, mob.kind)) return;
+    if (Math.random() * 100 >= Math.min(100, gemEffectiveRate(g, mob.kind) * dropMul)) return;
     rollPool('gem:' + gk.key, g.min, g.max);
   });
   // 装备（史诗 / 神级 × 武器 / 防具）
@@ -9626,7 +9783,7 @@ function rollDrops(dg, mob) {
     if (eq.weapon) parts.push('equip:' + q + ':weapon');
     if (eq.armor)  parts.push('equip:' + q + ':armor');
     if (!parts.length || (eq.bossOnly && !isBoss)) return;
-    if (Math.random() * 100 >= cfgNum(eq.rate, 0)) return;
+    if (Math.random() * 100 >= Math.min(100, cfgNum(eq.rate, 0) * dropMul)) return;
     let pool = [];
     parts.forEach(p => pool = pool.concat(dropPool(p)));
     pool = [...new Set(pool)].filter(k => !bpDeleted(k));
@@ -9637,12 +9794,12 @@ function rollDrops(dg, mob) {
   // 首饰（史诗 / 神级）
   [['epic','acc:epic'],['god','acc:god']].forEach(([q, poolKey]) => {
     const ac = d.accessory[q];
-    if (ac.on && !(ac.bossOnly && !isBoss) && Math.random() * 100 < cfgNum(ac.rate, 0)) {
+    if (ac.on && !(ac.bossOnly && !isBoss) && Math.random() * 100 < Math.min(100, cfgNum(ac.rate, 0) * dropMul)) {
       rollPool(poolKey, ac.min, ac.max);
     }
   });
   // 首领专属宝箱（如丽水边境的祝福宝石箱）：仅首领按配置概率掉落
-  if (isBoss && dg.bossBox && !bpDeleted(dg.bossBox.bp) && Math.random() * 100 < cfgNum(dg.bossBox.rate, 0)) {
+  if (isBoss && dg.bossBox && !bpDeleted(dg.bossBox.bp) && Math.random() * 100 < Math.min(100, cfgNum(dg.bossBox.rate, 0) * dropMul)) {
     out.push(makeItem(dg.bossBox.bp));
   }
   // 任务物品（灵魂核心）：仅在资源任务已接受且未提交时才掉落；未接任务 / 已提交后，即使配置开启也不产出
@@ -9842,12 +9999,14 @@ function playerDefender() {
     absorb:b.absorb, dmgReduce:b.dmgReduce, critResist:b.critResist, nativeElem, hasElemDefGem:!!nativeElem };
 }
 function mobAttacker(mob) {
-  return { lv:mob.level, hit:mob.hit, dodge:mob.dodge, critVal:mob.playerLike ? (mob.critVal || 0) : mob.level * 2, atk:mob.atk, def:mob.def,
+  const sm = mob.stageMul || 1;
+  return { lv:mob.level, hit:mob.hit, dodge:mob.dodge, critVal:mob.playerLike ? (mob.critVal || 0) : mob.level * 2, atk:Math.round(mob.atk * sm), def:Math.round(mob.def * sm),
     ignoreDef:mob.ignoreDef || 0, trueDmg:mob.trueDmg || 0, dmgBoost:mob.dmgBoost || 0, critDmgBuff:mob.critDmgBuff || 0,
     elem:mob.atkElem || mob.nativeElem, hasElemGem:false };
 }
 function mobDefender(mob) {
-  return { lv:mob.level, hit:mob.hit, dodge:mob.dodge, critVal:mob.playerLike ? (mob.critVal || 0) : mob.level * 2, atkPower:mob.atk, def:mob.def, mdef:mob.mdef,
+  const sm = mob.stageMul || 1;
+  return { lv:mob.level, hit:mob.hit, dodge:mob.dodge, critVal:mob.playerLike ? (mob.critVal || 0) : mob.level * 2, atkPower:mob.atk, def:Math.round(mob.def * sm), mdef:Math.round(mob.mdef * sm),
     absorb:mob.absorb || 0, dmgReduce:mob.dmgReduce || 0, critResist:mob.critResist || 0, critDmgReduce:mob.critDmgReduce || 0,
     nativeElem:mob.defElem || mob.nativeElem, hasElemDefGem:false };
 }
@@ -9940,7 +10099,7 @@ let toastTimer = null;
 function toast(msg, type) {
   const t = document.getElementById('toast');
   t.classList.remove('ok', 'bad');
-  if (type === 'ok') t.classList.add('ok'); else if (type === 'bad') t.classList.add('bad');
+  if (type === 'ok') t.classList.add('ok'); else if (type === 'bad') t.classList.add('bad'); else if (type === 'god') t.classList.add('god');
   t.innerHTML = `<span class="toast-dot"></span><span class="toast-msg">${escapeHtml(msg)}</span>`;
   t.classList.add('show');
   clearTimeout(toastTimer);
@@ -11430,6 +11589,138 @@ function bindPeek() {
       v.addEventListener('animationend', () => v.classList.remove('pop'), { once: true }); }
   });
 }
+
+/* ===== 神恩增幅面板：三槽并存 + 连中中奖 + 满槽手选替换 ===== */
+let boostPendingItems = [];
+function boostFmtRemain(ms) {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+function boostRollCount() {
+  const ch = CFG.boost.rollChance, r = Math.random();
+  if (r < cfgNum(ch.three, 0.02)) return 3;
+  if (r < cfgNum(ch.two, 0.08) + cfgNum(ch.three, 0.02)) return 2;
+  return 1;
+}
+function boostRollItems(n) {
+  const used = new Set(boostState().slots.map(s => s.key));
+  const bag = BOOST_POOL.filter(p => !used.has(p.key));
+  const out = [];
+  for (let i = 0; i < n && bag.length; i++) out.push(bag.splice(randInt(0, bag.length - 1), 1)[0]);
+  return out;
+}
+function addBoostSlot(b, item) {
+  const now = Date.now();
+  b.slots.push({ key: item.key, startAt: now, endAt: now + cfgNum(CFG.boost.durationMs, 600000) });
+}
+function boostPanelHtml() {
+  const b = boostState(), now = Date.now();
+  const slotsCap = cfgNum(CFG.boost.slots, 3);
+  const free = b.freeLeft, paidMax = cfgNum(CFG.boost.paidMax, 20), paidLeft = paidMax - b.paidUsed;
+  const canFree = free > 0, canPaid = !canFree && paidLeft > 0;
+  const price = boostPaidGold(b.paidUsed);
+  const slots = [];
+  for (let i = 0; i < slotsCap; i++) {
+    const s = b.slots[i];
+    if (s) {
+      const p = boostPoolByKey(s.key);
+      slots.push(`<div class="bslot ${p.tier}"><span class="bslot-ico">✦</span><div class="bslot-info"><div class="bslot-name">${escapeHtml(p.name)}</div><div class="bslot-sub">${escapeHtml(p.desc)}</div></div><span class="bslot-time">${boostFmtRemain(s.endAt - now)}</span></div>`);
+    } else {
+      slots.push(`<div class="bslot empty"><span class="bslot-ico">·</span><div class="bslot-info"><div class="bslot-name">空槽位</div><div class="bslot-sub">抽取增幅后填入</div></div></div>`);
+    }
+  }
+  let btn;
+  if (canFree) btn = `<button class="btn btn-primary boost-draw" data-draw>免费抽取（剩 ${free} 次）</button>`;
+  else if (canPaid) btn = `<button class="btn btn-primary boost-draw" data-draw>金币抽取 · ${fmtNum(price)}（剩 ${paidLeft} 次）</button>`;
+  else btn = `<button class="btn" disabled>今日次数已用完</button>`;
+  return `<div class="peek-topbar"></div>
+  <div class="peek-head"><span class="peek-badge">✦</span><div class="peek-head-text"><div class="ph-name">神恩增幅</div><div class="ph-sub">副本外限时增益 · 死亡与换本不消失 · 10 分钟到期</div></div><button class="peek-close" data-close aria-label="关闭">×</button></div>
+  <div class="modal-scroll">
+    <div class="pk-section"><div class="pk-section-title">当前增幅（${b.slots.length}/${slotsCap}）</div><div class="bslot-grid">${slots.join('')}</div></div>
+    <div class="pk-section boost-pool-note">普通：金币 / 经验 / 生命 / 减伤 / 声望 / 闪避 / 掉落　·　稀有：攻击 / 暴伤 / 攻速 / 幸运</div>
+  </div>
+  <div class="boost-foot">${btn}</div>`;
+}
+function openBoostPanel() {
+  if (!state.char) return;
+  openModal(null, boostPanelHtml());
+  if (modalCard) modalCard.classList.add('modal-peek');
+  bindBoostPanel();
+}
+function bindBoostPanel() {
+  if (!modalCard) return;
+  modalCard.querySelectorAll('[data-close]').forEach(x => x.onclick = closeModal);
+  const d = modalCard.querySelector('[data-draw]');
+  if (d) d.onclick = () => cmdBoostDraw();
+}
+function refreshBoostPanel() { if (modalCard && modalCard.querySelector('.boost-foot')) openBoostPanel(); }
+function cmdBoostDraw() {
+  if (!state.char) return;
+  const b = boostState(), slotsCap = cfgNum(CFG.boost.slots, 3);
+  let price = 0;
+  if (b.freeLeft > 0) { b.freeLeft--; }
+  else {
+    const paidMax = cfgNum(CFG.boost.paidMax, 20);
+    if (b.paidUsed >= paidMax) { toast('今日增幅次数已用完，明日再来', 'bad'); return; }
+    price = boostPaidGold(b.paidUsed);
+    if ((state.char.gold || 0) < price) { toast(`金币不足：需要 ${fmtNum(price)} 金币`, 'bad'); return; }
+    state.char.gold -= price; b.paidUsed++;
+  }
+  const items = boostRollItems(boostRollCount());
+  if (!items.length) { save(); return; }
+  const pending = [];
+  items.forEach(it => { if (b.slots.length < slotsCap) addBoostSlot(b, it); else pending.push(it); });
+  boostPendingItems = pending;
+  save();
+  if (items.length >= 2) {
+    showGodBreak('天降鸿运', `连中 ${items.length} 条增幅！`);
+    toast(`天降鸿运 · 连中 ${items.length} 条增幅！`, 'god');
+  }
+  if (pending.length) openBoostReplace(); else refreshBoostPanel();
+}
+function boostReplaceHtml(item) {
+  const b = boostState(), p = boostPoolByKey(item.key);
+  const rows = b.slots.map((s, idx) => {
+    const op = boostPoolByKey(s.key);
+    return `<button class="bslot-rep" data-idx="${idx}"><span class="bslot-name">${escapeHtml(op.name)}</span><span class="bslot-sub">${escapeHtml(op.desc)} · 剩 ${boostFmtRemain(s.endAt - Date.now())}</span></button>`;
+  }).join('');
+  return `<div class="peek-topbar"></div>
+  <div class="peek-head"><div class="peek-head-text"><div class="ph-name">选择要替换的增幅</div><div class="ph-sub">新获得：${escapeHtml(p.name)} · ${escapeHtml(p.desc)}</div></div><button class="peek-close" data-close aria-label="关闭">×</button></div>
+  <div class="modal-scroll"><div class="pk-section">${rows}</div></div>`;
+}
+function openBoostReplace() {
+  const item = boostPendingItems[0];
+  if (!item) { closeModal(); return; }
+  openModal(null, boostReplaceHtml(item));
+  if (modalCard) modalCard.classList.add('modal-peek');
+  bindBoostReplace();
+}
+function bindBoostReplace() {
+  if (!modalCard) return;
+  modalCard.querySelectorAll('[data-close]').forEach(x => x.onclick = () => { boostPendingItems = []; closeModal(); openBoostPanel(); });
+  modalCard.querySelectorAll('.bslot-rep').forEach(btn => btn.onclick = () => onBoostReplace(Number(btn.dataset.idx)));
+}
+function onBoostReplace(idx) {
+  const item = boostPendingItems.shift();
+  if (!item) return;
+  const b = boostState(), now = Date.now();
+  b.slots[idx] = { key: item.key, startAt: now, endAt: now + cfgNum(CFG.boost.durationMs, 600000) };
+  save();
+  if (boostPendingItems.length) openBoostReplace();
+  else { closeModal(); openBoostPanel(); }
+}
+function boostTick() {
+  if (!state || !state.char) return;
+  boostState();
+  if (modalCard && modalCard.querySelector('.bslot-time')) {
+    const b = boostState(), now = Date.now();
+    modalCard.querySelectorAll('.bslot').forEach((el, i) => {
+      const s = b.slots[i]; if (!s) return;
+      const t = el.querySelector('.bslot-time'); if (t) t.textContent = boostFmtRemain(s.endAt - now);
+    });
+  }
+}
+
 function refreshPeek() {
   if (!modalCard) return;
   const dark = modalCard.classList.contains('dark');
@@ -12163,7 +12454,8 @@ function playerAtkTier(lv) {
   return PLAYER_ATK_TIERS.find(t => lv <= t.maxLv) || PLAYER_ATK_TIERS[PLAYER_ATK_TIERS.length - 1];
 }
 function playerAtkInterval(lv) {
-  const iv = playerAtkTier(lv).interval;
+  const agg = boostAgg();
+  const iv = playerAtkTier(lv).interval / (agg.speedMul || 1);
   return Math.min(PLAYER_ATK_MAX, Math.max(PLAYER_ATK_MIN, iv));
 }
 function playerAtkLabel(lv) { return playerAtkTier(lv).label; }
@@ -12204,8 +12496,11 @@ function initBattle(dg, mob, chain) {
     respawnTimer: null,
     reviveClock: null, reviveAt: 0, reviveLeft: 10,
     logs: [{ text: '战斗开始.', cls: 'log-sys' }],
-    anim:null, lastLog:'战斗开始，自动攻击进行中'
+    anim:null, lastLog:'战斗开始，自动攻击进行中',
+    openingShown:false
   };
+  if (bossStageEnabled(dg, mob)) { mob.stage = 1; mob.stageMul = BOSS_STAGE_MUL[0]; }
+  else { mob.stage = 0; mob.stageMul = 1; }
 }
 
 function ensureChallengeDaily() {
@@ -12315,6 +12610,41 @@ function shakeScreen() {
   void card.offsetWidth;
   card.classList.add('shake');
   card.onanimationend = (e) => { if (e.animationName === 'bsShake') card.classList.remove('shake'); };
+}
+
+/* ===== BOSS 阶段化：判定启用、按血量跨阈值升阶段、播台词演出 ===== */
+function bossStageEnabled(dg, mob) {
+  return !!(dg && BOSS_STAGE_DGS[dg.id] && mob && mob.kind === 'BOSS');
+}
+function bossStageCheck() {
+  if (!battle || !bossStageEnabled(battle.dg, battle.mob)) return;
+  const mob = battle.mob;
+  const ratio = mob.maxHp > 0 ? mob.hp / mob.maxHp : 1;
+  let target = 1;
+  if (ratio <= BOSS_STAGE_THRESH[1]) target = 3;
+  else if (ratio <= BOSS_STAGE_THRESH[0]) target = 2;
+  if (target > mob.stage) {
+    mob.stage = target;
+    mob.stageMul = BOSS_STAGE_MUL[target - 1];
+    pushLog(target === 2 ? `${mob.name} 进入了第二阶段，气势愈发凌厉.` : `${mob.name} 濒临溃灭，仍在拼死反扑.`, 'log-boss');
+    showBossLine(target === 2 ? 'mid' : 'low');
+  }
+}
+function showBossLine(kind) {
+  if (!battle || !battleShell) return;
+  const dg = battle.dg, mob = battle.mob;
+  const lines = (BOSS_LINES[dg.id] || BOSS_LINES.__default);
+  const text = lines[kind];
+  if (!text) return;
+  const old = battleShell.querySelector('.boss-line');
+  if (old) old.remove();
+  const stageTag = kind === 'opening' ? '首领降临' : kind === 'mid' ? '阶段转换' : '濒临溃灭';
+  const wrap = document.createElement('div');
+  wrap.className = 'boss-line';
+  wrap.innerHTML = `<span class="boss-line-tag">${escapeHtml(mob.name)} · ${stageTag}</span><span class="boss-line-text">${escapeHtml(text)}</span>`;
+  const arena = battleShell.querySelector('.bs-arena') || battleShell;
+  arena.appendChild(wrap);
+  wrap.addEventListener('animationend', () => wrap.remove());
 }
 
 function addFloater(side, text, cls, dy = 0) {
@@ -12489,6 +12819,7 @@ function playerStrike(skillName) {
     shakeScreen();
   }
   if (battle.mob.hp <= 0) { battle.anim = null; syncSpriteAnim(); winBattle(); return; }
+  bossStageCheck();
   setTimeout(() => { if (battle) { battle.anim = null; syncSpriteAnim(); } }, 380);
 }
 
@@ -12853,6 +13184,10 @@ function renderBattle() {
   ensureFloatLayer();
   hydrateLogList();
   syncSpriteAnim();
+  if (bossStageEnabled(battle.dg, battle.mob) && !battle.openingShown) {
+    battle.openingShown = true;
+    showBossLine('opening');
+  }
   battleShell.classList.add('battle-card');
   battleShell.classList.toggle('battle-dead', !!(battle.result && battle.result.revive));
   battleShell.querySelectorAll('[data-act]').forEach(btn => btn.onclick = () => {
@@ -13046,7 +13381,7 @@ function winBattle() {
   const goldMul = battle.mob.kind === 'BOSS' ? 6 : battle.mob.kind === 'ELITE' ? 2 : 1;
   const goldSpread = 1 + (Math.random() * 2 - 1) * dgDrop.goldSpread / 100;
   const baseGold = (dgDrop.goldMin > 0 && dgDrop.goldMax > 0) ? randInt(dgDrop.goldMin, dgDrop.goldMax) : Math.round(goldMobBase(battle.mob.level));
-  const goldGain = Math.round(baseGold * goldMul * dgDrop.goldMul * goldSpread * CFG.mobGoldMul * gapFactor * (isBlessed() ? 1.2 : 1));
+  const goldGain = Math.round(baseGold * goldMul * dgDrop.goldMul * goldSpread * CFG.mobGoldMul * gapFactor * (isBlessed() ? 1.2 : 1) * boostAgg().goldMul);
   state.char.gold += goldGain;
 
   // 击杀声望掉落：仅在边境/神之幻境/狄奥多雷斯/沙漠之渊按身份概率命中，单次 3~8 点（日常碎片）；世界首领 100% 必得 30000~50000（周更大额奖励）
@@ -13057,7 +13392,7 @@ function winBattle() {
     const wbRep = CFG.worldBoss;
     if (Math.random() * 100 < cfgNum(wbRep.repRate, 100)) repGain = randInt(cfgNum(wbRep.repMin, 30000), cfgNum(wbRep.repMax, 50000));
   }
-  if (repGain > 0) state.char.rep = (state.char.rep || 0) + repGain;
+  if (repGain > 0) { repGain = Math.round(repGain * boostAgg().repMul); state.char.rep = (state.char.rep || 0) + repGain; }
 
   if (exp > 0) gainExp(exp);
   syncBattleToChar(); save();
@@ -13294,6 +13629,7 @@ function outCombatRegenTick() {
   if (hp >= b.maxHp && vit >= b.maxVit) return;
   state.char.hp = Math.min(b.maxHp, hp + Math.max(1, Math.ceil(b.maxHp * OUT_COMBAT_HP_RATE)));
   state.char.vit = Math.min(b.maxVit, vit + Math.max(1, Math.ceil(b.maxVit * OUT_COMBAT_VIT_RATE)));
+  refreshMiniBar();
   if (currentTab === 'home') renderHome();
 }
 
@@ -16110,6 +16446,7 @@ function charExpTableHtml() {
 function gmCharPanel() {
   if (!state.char) return '<div class="gm-empty">请先创建角色</div>';
   const e = CFG.levelExp || { mul: 1, curve: DEFAULT_EXP_CURVE };
+  const bs = boostState();
   const insts = gmCollectInsts();
   const editable = insts.filter(x => GM_GEMSLOT_TYPES.includes(x.item.type));
   const rows = editable.map(x => {
@@ -16155,6 +16492,16 @@ function gmCharPanel() {
           <div class="gm-coin-foot"><button class="btn btn-primary btn-sm" data-gm="save-rep">保存声望</button></div>
         </div>
       </div>
+    </div>
+    <div class="gm-card">
+      <div class="gm-sec">神恩增幅状态</div>
+      <div class="gm-grid-3">
+        <label class="gm-field"><span class="gm-field-label">今日免费剩余次数</span><input type="number" value="${bs.freeLeft}" min="0" readonly></label>
+        <label class="gm-field"><span class="gm-field-label">今日已购次数</span><input type="number" value="${bs.paidUsed}" min="0" readonly></label>
+        <label class="gm-field"><span class="gm-field-label">生效增幅槽位（上限 ${cfgNum(CFG.boost.slots, 3)}）</span><input type="number" value="${bs.slots.length}" min="0" readonly></label>
+      </div>
+      <div class="gm-note">重置后：清空当前全部增幅槽位、免费次数恢复满额、已购次数归零，不改动金币、声望、装备等其他角色数据。</div>
+      <div class="gm-row-act"><button class="btn btn-primary btn-sm" data-gm="reset-boost">重置增幅状态（免费）</button></div>
     </div>
     <div class="gm-card">
       <div class="gm-sec">升级经验公式</div>
@@ -16242,6 +16589,11 @@ function gmSaveRep() {
   state.char.rep = Math.max(0, Math.round(isFinite(v) ? v : 0));
   save(); renderAll(); toast('声望已更新，即时生效', 'ok');
 }
+function gmResetBoost() {
+  if (!state.char) return;
+  state.boost = { date: questDayKey(), freeLeft: cfgNum(CFG.boost.freeDaily, 3), paidUsed: 0, slots: [] };
+  save(); renderAll(); toast('增幅状态已重置：槽位清空、免费次数满额、已购归零', 'ok');
+}
 function gmSaveCharExp() {
   const e = CFG.levelExp || (CFG.levelExp = { mul: 1, curve: DEFAULT_EXP_CURVE });
   const m = parseFloat(document.getElementById('gm-exp-mul').value);
@@ -16291,6 +16643,7 @@ function gmAction(action, key, btn) {
   else if (action === 'save-gold') gmSaveGold();
   else if (action === 'save-ticket') gmSaveTicket();
   else if (action === 'save-rep') gmSaveRep();
+  else if (action === 'reset-boost') gmResetBoost();
   else if (action === 'save-char-exp') gmSaveCharExp();
   else if (action === 'edit-inst') gmOpenInstEditor(btn.dataset.area, +btn.dataset.tab, +btn.dataset.idx);
   else if (action === 'save-inst') gmSaveInst(btn.dataset.area, +btn.dataset.tab, +btn.dataset.idx);
@@ -16367,10 +16720,12 @@ function init() {
   quickRail.querySelectorAll('.sd-item').forEach(b => b.onclick = () => {
     if (b.dataset.goto) { switchTab(b.dataset.goto); closeSpeedDial(); }
     if (b.dataset.peek) { openStatPeek(); closeSpeedDial(); }
+    if (b.dataset.boost) { openBoostPanel(); closeSpeedDial(); }
   });
   window.scrollTo(0, 0);
   goddessState();
   setInterval(goddessTick, 1000);
+  setInterval(boostTick, 1000);
   setInterval(save, 5000);
   setInterval(outCombatRegenTick, OUT_COMBAT_TICK_MS);
   // 移动端自动播放限制：首次手势后解锁并预热音效 / BGM 实例，之后点击才能出声
