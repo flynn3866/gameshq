@@ -87,14 +87,18 @@ img{display:block;}
   box-shadow:0 0 40px rgba(30,35,45,.10);
 }
 
-/* ---------- 顶部头图横幅（吸顶） ---------- */
-.topbar{
+/* ---------- 顶部头图横幅 + 迷你角色条（整体吸顶，整块浮于页面） ---------- */
+.top-sticky{
   position:sticky;top:0;z-index:30;
+  box-shadow:0 2px 6px rgba(20,16,30,.16), 0 10px 24px rgba(20,16,30,.18);
+}
+.topbar{
+  position:relative;
   display:flex;align-items:center;gap:12px;
   padding:max(47px, calc(var(--safe-top, 0px) + 16px)) 18px 14px;
   min-height:calc(var(--safe-top, 0px) + 128px);
   background:#1c1d2e;
-  border-bottom:1px solid rgba(255,255,255,.10);
+  border-bottom:1px solid rgba(255,255,255,.06);
   overflow:hidden;
 }
 /* 横幅图片从安全区下方开始，状态栏区域留纯色底，不被图片穿透 */
@@ -134,6 +138,42 @@ img{display:block;}
   box-shadow:inset 0 1px 2px rgba(255,255,255,.6),0 1px 3px rgba(63,111,176,.4);}
 .topbar .coin-ticket{background:linear-gradient(135deg,#9fd0ff,#3f6fb0);
   box-shadow:inset 0 1px 2px rgba(255,255,255,.6),0 1px 3px rgba(63,111,176,.4);}
+
+/* ---------- 迷你角色条（横幅底座延伸，投影统一由外壳承担） ---------- */
+.mini-bar{
+  display:flex;align-items:center;gap:10px;
+  height:44px;padding:0 16px;
+  background:linear-gradient(180deg,#221e2e 0%,#181522 100%);
+  border-bottom:1px solid rgba(202,161,84,.28);
+  box-shadow:inset 0 1px 0 rgba(255,238,205,.10);
+}
+.mini-bar .mb-avatar{
+  width:34px;height:34px;flex:none;border-radius:10px;
+  border:1px solid rgba(202,161,84,.45);
+  background:rgba(255,255,255,.06);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.12),0 2px 6px rgba(0,0,0,.3);
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+}
+.mini-bar .mb-avatar img{width:28px;height:28px;object-fit:contain;}
+.mini-bar .mb-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.mini-bar .mb-name-row{display:flex;align-items:center;gap:7px;min-width:0;}
+.mini-bar .mb-name{
+  font-size:13px;font-weight:700;letter-spacing:.3px;color:#f2eee3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+.mini-bar .mb-lv{
+  flex:none;font-size:10px;font-weight:700;letter-spacing:.4px;line-height:1;
+  color:#f2d488;background:rgba(128,92,32,.34);border:1px solid rgba(232,197,106,.34);
+  border-radius:6px;padding:2px 6px;}
+.mini-bar .mb-hp{display:flex;align-items:center;gap:8px;}
+.mini-bar .mb-hp-track{
+  position:relative;flex:1;min-width:0;height:8px;border-radius:999px;
+  background:rgba(255,255,255,.16);overflow:hidden;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.3);}
+.mini-bar .mb-hp-track i{
+  display:block;height:100%;border-radius:999px;transition:width .35s ease;
+  background:linear-gradient(180deg,#8fdcb4 0%,#57c083 38%,#2f8f57 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4), inset 0 -1px 2px rgba(20,80,45,.35);}
+.mini-bar .mb-hp-num{flex:none;font-size:10px;font-weight:600;color:rgba(255,255,255,.82);letter-spacing:.2px;}
 
 /* ---------- 页面容器 ---------- */
 .pages{padding:16px 16px calc(var(--tabbar-h) + var(--bless-h) + var(--safe-bottom, 0px) + 30px);}
@@ -484,13 +524,37 @@ img{display:block;}
 .modal-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
 .modal-head .mh-icon{width:46px;height:46px;border-radius:4px;background:var(--card-2);display:flex;align-items:center;justify-content:center;}
 .modal-head .mh-icon img{width:calc(100% - 2px);height:calc(100% - 2px);object-fit:contain;}
-.modal-head .mh-name{font-size:var(--fs-card);font-weight:700;}
+.modal-head .mh-name{font-size:var(--fs-card);font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0;}
+.modal-head .mh-name .mh-name-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.modal-head .mh-enh{flex:none;display:inline-flex;align-items:center;font-size:12px;font-weight:800;letter-spacing:.5px;line-height:1;}
+.modal-head .mh-enh--t1{color:#f2d488;text-shadow:0 0 6px rgba(242,212,136,.55),0 1px 1px rgba(0,0,0,.6);}
+.modal-head .mh-enh--t2{color:#fff4d6;text-shadow:0 0 7px rgba(255,240,200,.65),0 1px 1px rgba(0,0,0,.6);}
+.modal-head .mh-enh--t3{font-size:13px;color:#ff8a4c;text-shadow:0 0 8px rgba(255,138,76,.65),0 1px 1px rgba(0,0,0,.6);}
+.modal-head .mh-enh--t4{font-size:14px;color:#e76bff;text-shadow:0 0 8px rgba(231,107,255,.65),0 1px 1px rgba(0,0,0,.6);}
+.modal-head .mh-enh--t5{font-size:14px;color:#ffd24d;text-shadow:0 0 9px rgba(255,210,77,.85),0 0 16px rgba(255,90,60,.45),0 1px 1px rgba(0,0,0,.6);}
 .modal-head .mh-sub{font-size:var(--fs-sub);color:var(--ink-3);}
 .modal-body{font-size:var(--fs-body);}
 .mb-reward{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 0 6px;}
 .mb-reward img{width:64px;height:64px;object-fit:contain;}
 .mb-reward-name{font-size:15px;font-weight:700;text-align:center;}
 .mb-reward-count{font-size:12px;color:var(--ink-3);}
+/* 魔潮猎场结算面板 */
+.challenge-result .cr-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 12px;}
+.cr-stat{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border-radius:10px;background:rgba(255,255,255,.05);}
+.cr-stat b{font-size:16px;font-weight:800;color:#f2e4c2;font-variant-numeric:tabular-nums;}
+.cr-stat span{font-size:10px;color:#b7ac97;}
+.cr-rewards{display:flex;flex-direction:column;gap:8px;}
+.cr-reward{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);}
+.cr-reward-ico{flex:none;width:30px;height:30px;display:flex;align-items:center;justify-content:center;}
+.cr-reward-ico img{width:30px;height:30px;object-fit:contain;}
+.cr-rep-coin{width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,#c9a7ff,#8a5cc9);box-shadow:0 0 8px rgba(155,107,216,.5);}
+.cr-reward-name{flex:1;font-size:13px;color:#e8ddcb;}
+.cr-reward-num{font-size:13px;font-weight:800;color:#f2d488;font-variant-numeric:tabular-nums;}
+.cr-rank{letter-spacing:2px;}
+.cr-normal{color:#b7ac97;}
+.cr-excellent{color:#6fc98f;}
+.cr-perfect{color:#c77bff;text-shadow:0 0 10px rgba(199,123,255,.45);}
+.cr-godlike{color:#ffd24d;text-shadow:0 0 12px rgba(255,210,77,.55);}
 .wxp-list{display:flex;flex-direction:column;gap:10px;}
 .wxp-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-md);background:linear-gradient(180deg,#fff,#f7f8fa);}
 .wxp-ico{flex:none;width:44px;height:44px;border-radius:var(--r-md);background:#0f1218;display:flex;align-items:center;justify-content:center;overflow:hidden;}
@@ -508,9 +572,9 @@ img{display:block;}
 .modal-card.theme-item{
   width:min(320px,86vw);
   background:rgba(0,0,0,.95);
-  border:1px solid rgb(51,49,49);
+  border:1px solid rgba(202,161,84,.35);
   border-radius:8px;
-  box-shadow:0 18px 48px rgba(0,0,0,.55);
+  box-shadow:0 18px 48px rgba(0,0,0,.55), 0 0 14px rgba(202,161,84,.14), inset 0 1px 1px rgba(255,246,214,.25);
   padding:14px 14px 12px;
 }
 .theme-item .modal-head{
@@ -564,6 +628,33 @@ img{display:block;}
 .tt-line{display:flex;gap:6px;font-size:var(--fs-sub);flex-wrap:nowrap;}
 .tt-line .tt-label{color:#4fc3f7;}
 .tt-line .tt-val{color:#ffffff;}
+/* 属性来源分区：底子/强化/宝石合计主行 + 宝石明细卡片 */
+.tt-subcard{background:rgba(255,255,255,.045);border:1px solid rgba(196,162,108,.22);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:5px;}
+.tt-subcard + .tt-subcard{margin-top:9px;}
+.tt-sec{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.5px;color:#f2d488;margin:1px 0 2px;}
+.tt-sec::before{content:'';width:3px;height:12px;border-radius:999px;background:linear-gradient(180deg,var(--brand),var(--brand-2));}
+.tt-sec .tt-sec-n{margin-left:auto;font-weight:400;color:#a99c88;font-size:10px;}
+.tt-gem-row{display:flex;align-items:center;gap:6px;font-size:var(--fs-sub);line-height:1.4;}
+.tt-gem-row img{width:15px;height:15px;object-fit:contain;flex:none;}
+.tt-gem-row .tt-gem-name{color:#e8ddcb;}
+.tt-gem-row .tt-gem-val{margin-left:auto;color:rgb(244,243,1);text-align:right;}
+.tt-src{font-size:10px;color:#a99c88;font-weight:400;}
+/* 属性行：左标签 / 右数值两列对齐 */
+.tt-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;line-height:1.55;}
+.tt-row .tt-row-k{color:#b7ac97;flex:none;}
+.tt-row .tt-row-v{font-weight:600;text-align:right;}
+.tt-row.tt-yellow .tt-row-v{color:rgb(244,243,1);}
+.tt-row.tt-orange .tt-row-v{color:rgb(255,128,0);}
+.tt-row.tt-white .tt-row-v{color:#ffffff;}
+.tt-row.tt-green .tt-row-v{color:rgb(1,230,58);}
+.tt-row.tt-purple .tt-row-v{color:rgb(231,2,231);}
+.tt-row.tt-blue .tt-row-v{color:#4fc3f7;}
+.tt-trade{font-size:11px;color:#8a8172;margin-top:2px;}
+/* 图标品质描边 */
+.theme-item .mh-icon--seal{border-color:rgba(153,51,255,.6);box-shadow:0 0 10px rgba(153,51,255,.28), inset 0 2px 5px rgba(0,0,0,.5), inset 0 -1px 2px rgba(255,255,255,.06);}
+.theme-item .mh-icon--rune{border-color:rgba(244,243,1,.55);box-shadow:0 0 10px rgba(244,243,1,.24), inset 0 2px 5px rgba(0,0,0,.5), inset 0 -1px 2px rgba(255,255,255,.06);}
+.theme-item .mh-icon--god{border-color:rgba(231,107,255,.55);box-shadow:0 0 10px rgba(231,107,255,.26), inset 0 2px 5px rgba(0,0,0,.5), inset 0 -1px 2px rgba(255,255,255,.06);}
+.theme-item .mh-icon--epic{border-color:rgba(255,128,0,.55);box-shadow:0 0 10px rgba(255,128,0,.24), inset 0 2px 5px rgba(0,0,0,.5), inset 0 -1px 2px rgba(255,255,255,.06);}
 .modal-actions{display:flex;gap:10px;margin-top:14px;}
 .modal-actions .btn{flex:1;}
 /* 确认警告框：居中警示徽章 + 紧凑双按钮 */
@@ -1712,7 +1803,7 @@ body.battle-open #app{overflow:hidden;}
    战斗态把两者脱流：它们本就只占位不绘制，脱流后 #app 高度收回一屏，避免隐藏内容撑高文档、
    在真机视口冒出纵向滚动条；不改动 body/#app 的 overflow 锁定，规避 sticky 失效与开层跳顶。 */
 body.battle-open .pages,
-body.battle-open .topbar{position:absolute;left:0;right:0;top:0;visibility:hidden;}
+body.battle-open .top-sticky{position:absolute;left:0;right:0;top:0;visibility:hidden;}
 /* 战斗专用不透明深色底板：在主页之上、遮罩与战斗卡之间，带极淡径向暗角衬托舞台圆角 */
 body.battle-open #modal-mask{
   background:radial-gradient(130% 100% at 50% 22%, #1c1620 0%, #141016 55%, #0d0b10 100%);
@@ -1739,11 +1830,12 @@ body.battle-open .bless-emblem{
 /* 顶部双方信息条 */
 .bs-top{position:relative;z-index:3;padding:14px 16px 8px;}
 .bs-hud{display:flex;justify-content:space-between;gap:10px;}
-.bs-hud-side{flex:1;min-width:0;display:flex;align-items:center;gap:7px;}
+.bs-hud-side{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.bs-hud-main{display:flex;align-items:center;gap:7px;min-width:0;height:48px;}
 .bs-avatar{flex:none;width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:10px;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,255,255,.12),0 4px 10px rgba(0,0,0,.3);}
 .bs-avatar img{width:40px;height:40px;object-fit:contain;border-radius:6px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5));}
 .bs-av-boss{border:1.5px solid rgba(217,72,63,.65);box-shadow:0 0 16px rgba(217,72,63,.3);}
-.bs-av-boss img{object-fit:cover;}
+.bs-av-boss img{object-fit:contain;}
 .bs-av-elite{border:1.5px solid rgba(168,123,216,.6);box-shadow:0 0 12px rgba(168,123,216,.28);}
 .bs-av-normal{border:1.5px solid rgba(148,158,170,.4);}
 .bs-av-self{position:relative;border:1.5px solid rgba(202,161,84,.55);cursor:pointer;
@@ -1754,8 +1846,9 @@ body.battle-open .bless-emblem{
   background:linear-gradient(135deg,#caa154,#a9792f);color:#fff;font-size:9px;font-weight:800;line-height:1;
   display:flex;align-items:center;justify-content:center;
   box-shadow:0 2px 5px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.35);}
-.bs-ev{flex:1;min-width:0;}
-.bs-ev-name{display:flex;align-items:center;gap:4px;color:#fff;font-weight:700;font-size:13px;letter-spacing:.3px;}
+.bs-ev{flex:1;min-width:0;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;}
+.bs-ev.enemy-ev .bs-hp{margin-top:0;}
+.bs-ev-name{display:flex;align-items:center;gap:4px;color:#fff;font-weight:700;font-size:13px;line-height:16px;letter-spacing:.3px;}
 .bs-ev-name .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .bs-hud-side.self .nm{background:linear-gradient(180deg,#ffffff,#f2e3cc);-webkit-background-clip:text;background-clip:text;color:transparent;}
 .bs-hud-side.enemy .nm{background:linear-gradient(180deg,#ffd9d3,#ee9b94);-webkit-background-clip:text;background-clip:text;color:transparent;}
@@ -1769,20 +1862,20 @@ body.battle-open .bless-emblem{
 .bs-hud-side.enemy .nm.nm-boss{background:linear-gradient(180deg,#ffe9b0,#e6b968);-webkit-background-clip:text;background-clip:text;color:transparent;}
 .bs-hud-side.enemy .bs-ev-name{justify-content:flex-end;}
 .bs-hud-side.enemy .nm{text-align:right;}
-.kind-badge{flex:none;font-size:9px;font-weight:700;letter-spacing:.5px;border-radius:6px;padding:2px 6px;}
+.kind-badge{flex:none;display:inline-flex;align-items:center;height:20px;font-size:9px;font-weight:700;letter-spacing:.3px;border-radius:6px;padding:0 5px;white-space:nowrap;}
 .kind-badge.BOSS{color:#fff;background:linear-gradient(135deg,#b23a32,#7c201c);border:1px solid rgba(242,212,136,.5);}
 .kind-badge.ELITE{color:#f1e4ff;background:rgba(120,72,160,.4);border:1px solid rgba(168,123,216,.45);}
 .kind-badge.NORMAL{color:#c9d1da;background:rgba(255,255,255,.08);border:1px solid rgba(148,158,170,.3);}
-.diff-badge{flex:none;font-size:9px;font-weight:700;letter-spacing:.5px;border-radius:6px;padding:2px 6px;margin-left:4px;}
+.diff-badge{flex:none;display:inline-flex;align-items:center;height:20px;font-size:9px;font-weight:700;letter-spacing:.3px;border-radius:6px;padding:0 5px;white-space:nowrap;}
 .diff-badge.diff-EASY{color:#e6ebf0;background:rgba(148,158,170,.22);border:1px solid rgba(148,158,170,.4);}
 .diff-badge.diff-NORM{color:#f3d9dc;background:rgba(124,47,58,.45);border:1px solid rgba(214,150,158,.5);}
 .diff-badge.diff-HARD{color:#ffe7d6;background:rgba(217,116,43,.35);border:1px solid rgba(246,180,132,.5);}
 .diff-badge.diff-NIGHTMARE{color:#ece2ff;background:rgba(122,92,214,.4);border:1px solid rgba(168,123,216,.5);}
 .diff-badge.diff-HELL{color:#fff;background:linear-gradient(135deg,#e0483f,#8e1f1a);border:1px solid rgba(255,180,170,.55);}
-.lv-badge{flex:none;font-size:9px;font-weight:700;letter-spacing:.4px;border-radius:6px;padding:2px 6px;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 3px rgba(0,0,0,.25);}
+.lv-badge{flex:none;font-size:9px;font-weight:700;line-height:12px;letter-spacing:.4px;border-radius:6px;padding:2px 6px;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 3px rgba(0,0,0,.25);}
 .bs-hud-side.self .lv-badge{color:#f3f8ff;background:linear-gradient(180deg,#6397dc 0%,#3a68ad 55%,#2c5290 100%);border:1px solid rgba(176,208,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(20,40,80,.25),0 1px 4px rgba(40,80,140,.45);}
 .bs-hud-side.enemy .lv-badge{color:#fff0ee;background:linear-gradient(180deg,#e26a5e 0%,#b84238 55%,#932c27 100%);border:1px solid rgba(244,158,148,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(80,15,12,.25),0 1px 4px rgba(150,45,40,.42);}
-.bs-hp{margin-top:7px;}
+.bs-hp{margin-top:0;}
 .bs-hp .hp-bar{position:relative;height:14px;border-radius:999px;
   background:linear-gradient(180deg,rgba(10,8,14,.5),rgba(20,16,26,.28));
   border:1px solid rgba(0,0,0,.30);
@@ -1794,7 +1887,7 @@ body.battle-open .bless-emblem{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 2px rgba(80,15,12,.35), 0 0 6px rgba(208,80,70,.3);
 }
 .hp-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;letter-spacing:.2px;text-shadow:0 1px 2px rgba(0,0,0,.65);font-variant-numeric:tabular-nums;}
-.bs-vit{margin-top:4px;}
+.bs-vit{margin-top:0;}
 .bs-vit .vit-bar{position:relative;height:10px;border-radius:999px;
   background:linear-gradient(180deg,rgba(10,8,14,.5),rgba(20,16,26,.28));
   border:1px solid rgba(0,0,0,.30);
@@ -1805,6 +1898,14 @@ body.battle-open .bless-emblem{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 2px rgba(90,55,10,.35), 0 0 6px rgba(233,185,75,.35);
   transition:width .35s ease;}
 .vit-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:#fff;letter-spacing:.2px;text-shadow:0 1px 2px rgba(0,0,0,.65);font-variant-numeric:tabular-nums;}
+/* 怪物元素副槽：轨道槽与活力条同构，填充元素色；无元素时为空暗槽 */
+.bs-elembar{margin-top:0;}
+.bs-elembar .elem-bar{position:relative;height:10px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(120,124,134,.32),rgba(70,72,82,.22));
+  border:1px solid rgba(0,0,0,.30);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.45), inset 0 -1px 1px rgba(255,255,255,.06);overflow:hidden;}
+.bs-elembar .elem-bar::before{content:'';position:absolute;left:1px;right:1px;top:1px;height:42%;border-radius:999px 999px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0));pointer-events:none;}
+.bs-elembar .elem-bar i{display:block;height:100%;border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 2px rgba(0,0,0,.35);}
 .bs-watermark{position:absolute;left:50%;top:6%;transform:translateX(-50%);z-index:0;pointer-events:none;text-align:center;white-space:nowrap;}
 .wm-name{display:block;font-size:22px;font-weight:800;letter-spacing:4px;background:linear-gradient(180deg,#ffedc8,#e8c56a);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.38;
   text-shadow:0 1px 0 rgba(255,242,208,.3),0 -1px 1px rgba(28,16,8,.42),0 2px 5px rgba(0,0,0,.35);
@@ -1817,12 +1918,20 @@ body.battle-open .bless-emblem{
 .qm-item{display:flex;flex-direction:column;gap:1px;line-height:1.2;}
 .qm-name{font-size:9.5px;font-weight:700;color:#e8ddcb;letter-spacing:.3px;white-space:nowrap;}
 .qm-prog{font-size:10px;font-weight:800;color:#f2d488;font-variant-numeric:tabular-nums;letter-spacing:.2;}
-.meta-right{display:inline-flex;align-items:center;gap:5px;}
+.meta-right{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end;}
 .bs-boss-callout{flex:none;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.4px;color:#ffe9b0;background:linear-gradient(135deg,rgba(150,52,44,.72),rgba(96,30,28,.72));border:1px solid rgba(232,197,106,.55);box-shadow:inset 0 1px 0 rgba(255,236,196,.18),0 2px 8px rgba(0,0,0,.35),0 0 10px rgba(232,197,106,.18);cursor:pointer;transition:filter .12s ease,transform .12s ease;}
 .bs-boss-callout:active{transform:translateY(1px) scale(.97);filter:brightness(1.08);}
 .bc-dot{width:6px;height:6px;border-radius:50%;background:#ffd97a;box-shadow:0 0 6px #ffd97a;animation:bcPulse 1.4s ease-in-out infinite;}
 @keyframes bcPulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.45;transform:scale(.78);}}
 .bs-wave-tag{color:#f2d488;font-weight:700;letter-spacing:.5px;}
+/* 魔潮猎场局内战绩条：剩余时间 / 波次 / 积分 / 实时评级 */
+.bs-cha{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end;}
+.bs-cha-chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.3px;color:#e8ddcb;background:linear-gradient(180deg,rgba(20,16,26,.55),rgba(14,11,18,.45));border:1px solid rgba(202,161,84,.22);box-shadow:inset 0 1px 0 rgba(255,238,205,.08);font-variant-numeric:tabular-nums;white-space:nowrap;}
+.bs-cha-time{color:#f2d488;}
+.bs-cha-rank{font-weight:800;letter-spacing:1px;border-color:rgba(202,161,84,.35);}
+.elem-chip{display:inline-flex;align-items:center;gap:2px;height:20px;padding:0 4px;border-radius:6px;font-size:10px;font-weight:700;letter-spacing:.3px;color:#e8ddcb;background:linear-gradient(180deg,rgba(20,16,26,.55),rgba(14,11,18,.45));border:1px solid rgba(202,161,84,.22);box-shadow:inset 0 1px 0 rgba(255,238,205,.08);white-space:nowrap;}
+.elem-chip img{width:12px;height:12px;border-radius:50%;box-shadow:0 0 4px rgba(0,0,0,.35);}
+.elem-chip i{font-style:normal;font-variant-numeric:tabular-nums;}
 
 /* 战场 */
 .bs-arena{position:relative;flex:1 1 0;min-height:130px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 14px 34px;z-index:2;}
@@ -2007,8 +2116,12 @@ body.battle-open .bless-emblem{
 
 /* 底部指令区 */
 .bs-bottom{position:relative;z-index:3;flex:0 0 auto;min-height:0;padding:0 14px 12px;display:flex;flex-direction:column;gap:8px;}
-.bs-buffs{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;}
-.buff-chip{font-size:9px;font-weight:700;color:#f2d488;background:rgba(202,161,84,.16);border:1px solid rgba(202,161,84,.4);border-radius:6px;padding:1px 7px;letter-spacing:.3px;}
+/* 双方标签槽：头像主层下方独立成行，左侧祝福 / 右侧身份·难度·元素 */
+.bs-ev-tags{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-height:20px;}
+.self-tags{justify-content:flex-start;}
+.enemy-tags{justify-content:flex-end;}
+.bs-ev-sub{display:flex;justify-content:flex-end;}
+.buff-chip{display:inline-flex;align-items:center;height:20px;font-size:9px;font-weight:700;color:#f2d488;background:rgba(202,161,84,.16);border:1px solid rgba(202,161,84,.4);border-radius:6px;padding:0 7px;letter-spacing:.3px;white-space:nowrap;}
 /* 底部快捷凹槽栏：装备组 4 列×2 行，快捷组 2 列×2 行 */
 .bs-slotbar{display:flex;flex-direction:column;gap:8px;}
 .bs-autorow{display:flex;align-items:center;justify-content:space-between;gap:10px;height:32px;flex:none;padding:0 10px;
@@ -2452,6 +2565,13 @@ body.battle-open .bless-emblem{
   .si-ico{width:52px;height:52px;}
   .shop-cat{padding:6px 10px;font-size:11.5px;}
 }
+/* 窄屏战斗 HUD：头像与标签芯片再收紧，保证身份/难度/攻/防四枚一行 */
+@media (max-width:428px){
+  .bs-hud-side{gap:4px;}
+  .kind-badge,.diff-badge{height:19px;font-size:8.5px;padding:0 4px;letter-spacing:.2px;}
+  .elem-chip{height:19px;padding:0 3px;gap:2px;font-size:9px;}
+  .elem-chip img{width:11px;height:11px;}
+}
 @media (max-width:480px){
   .wing-grid{grid-template-columns:repeat(2,1fr);gap:10px;}
   .wing-cell{gap:8px;padding:10px 9px;}
@@ -2669,6 +2789,11 @@ body.battle-open .bless-emblem{
 .rag-block{background:#fcfcfd;border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;}
 .rag-block + .rag-block{margin-top:10px;}
 .rag-block .gm-sec{margin:0 0 8px;}
+.wb-reward-card{background:#fcfcfd;border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;}
+.wb-reward-card + .wb-reward-card{margin-top:10px;}
+.wb-reward-name{font-size:12.5px;font-weight:700;color:var(--ink);letter-spacing:.3px;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.wb-reward-name::before{content:'';flex:none;width:3px;height:11px;border-radius:1px;background:linear-gradient(180deg,var(--brand),var(--gold-bright));}
+.wb-reward-body{display:flex;flex-direction:column;gap:8px;}
 /* 副本弹窗：掉落项开关主导 + 参数折叠 */
 .dg-drop-group{margin-top:12px;}
 .dg-drop-group:first-child{margin-top:0;}
@@ -2970,7 +3095,6 @@ body.battle-open .bless-emblem{
 .enh-bonus-block{display:flex;flex-wrap:wrap;gap:6px 10px;justify-content:flex-start;align-content:center;align-items:center;width:100%;min-height:40px;padding:7px 11px;border-radius:12px;background:rgba(202,161,84,.06);border:1px solid rgba(202,161,84,.20);box-shadow:inset 0 1px 0 rgba(255,246,214,.05);}
 .enh-bonus-line{flex:1 1 0;min-width:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start;align-items:center;}
 .enh-bonus-tag{font-size:10.5px;font-weight:700;color:#f2e4c2;padding:3px 9px;border-radius:8px;border:1px solid rgba(202,161,84,.28);background:rgba(202,161,84,.10);}
-.tt-enh-line{font-size:11px;font-weight:800;color:#f2d488;letter-spacing:.5px;margin-bottom:4px;}
 .tt-enh{font-size:10.5px;font-weight:800;color:#f2d488;}
 @media (max-width:400px){
   .gm-coin-grid{grid-template-columns:1fr;}
@@ -2979,18 +3103,33 @@ body.battle-open .bless-emblem{
 </head>
 <body>
 <div id="app">
-  <header class="topbar">
-    <img class="tb-photo is-base" src="logos/header-banner.jpg" alt="">
-    <img class="tb-photo tb-bg" src="logos/bannder_1.jpg" alt="">
-    <div class="tb-id">
-      <div class="tb-eyebrow">SHAIYA · 晓夜之歌</div>
-      <div class="tb-title">神泣</div>
+  <div class="top-sticky">
+    <header class="topbar">
+      <img class="tb-photo is-base" src="logos/header-banner.jpg" alt="">
+      <img class="tb-photo tb-bg" src="logos/bannder_1.jpg" alt="">
+      <div class="tb-id">
+        <div class="tb-eyebrow">SHAIYA · 晓夜之歌</div>
+        <div class="tb-title">神泣</div>
+      </div>
+      <div class="tb-wallet">
+        <span class="tb-money gold"><img class="coin-ico" src="logos/金币.png" alt=""><span class="tb-label">金币</span><span id="top-gold">0</span></span>
+        <span class="tb-money ticket"><img class="coin-ico" src="logos/点卡券.png" alt=""><span class="tb-label">点卡</span><span id="top-ticket">0</span></span>
+      </div>
+    </header>
+    <div class="mini-bar" id="mini-bar">
+      <div class="mb-avatar"><img src="logos/职业徽章.png" alt="角色徽章"></div>
+      <div class="mb-info">
+        <div class="mb-name-row">
+          <span class="mb-name" id="mb-name"></span>
+          <span class="mb-lv" id="mb-lv"></span>
+        </div>
+        <div class="mb-hp">
+          <div class="mb-hp-track"><i id="mb-hp-fill"></i></div>
+          <span class="mb-hp-num" id="mb-hp-num"></span>
+        </div>
+      </div>
     </div>
-    <div class="tb-wallet">
-      <span class="tb-money gold"><img class="coin-ico" src="logos/金币.png" alt=""><span class="tb-label">金币</span><span id="top-gold">0</span></span>
-      <span class="tb-money ticket"><img class="coin-ico" src="logos/点卡券.png" alt=""><span class="tb-label">点卡</span><span id="top-ticket">0</span></span>
-    </div>
-  </header>
+  </div>
 
   <main class="pages">
     <!-- 神泣 · 主页 -->
@@ -4668,7 +4807,7 @@ const BLUEPRINTS = {
     "maxStack": 255,
     "price": 0,
     "repShop": true,
-    "repPrice": 1000,
+    "repPrice": 10000,
     "wingExp": 500,
     "category": "材料",
     "equipLevel": 1,
@@ -4857,6 +4996,7 @@ const BLUEPRINTS = {
   "legendBox": {
     "name": "传说宝箱",
     "type": "box",
+    "open": "legendBox",
     "img": "logos/传说宝箱.png",
     "stack": true,
     "maxStack": 100,
@@ -4866,8 +5006,26 @@ const BLUEPRINTS = {
     "equipLevel": 1,
     "ticketPrice": 0,
     "sellPrice": 100,
-    "glow": "",
-    "deleted": false
+    "glow": "god",
+    "deleted": false,
+    "desc": "魔潮猎场超神评级奖励，开启可得翅膀碎片、披风碎片、强化石、属性卷轴或天神首饰碎片。"
+  },
+  "challengeBox": {
+    "name": "猎场宝箱",
+    "type": "box",
+    "open": "challengeBox",
+    "img": "logos/猎场宝箱.png",
+    "stack": true,
+    "maxStack": 100,
+    "price": 0,
+    "listed": false,
+    "category": "宝箱",
+    "equipLevel": 1,
+    "ticketPrice": 0,
+    "sellPrice": 100,
+    "glow": "epic",
+    "deleted": false,
+    "desc": "魔潮猎场完美评级奖励，开启可得安全护符、镶嵌之锤、凤凰精魄、魔灵首饰或 Lv6 属性宝石。"
   },
   "mysteryBag": {
     "name": "神秘袋子",
@@ -5704,6 +5862,7 @@ function defaultState() {
     stats: { kills: 0, bossKills: 0, battles: 0 },
     quest: { date: questDayKey(), lastDay: questDayKey(), chain: 1, accepted: false, kills: 0, chainClaimed: [false, false, false], resSoul: 0, resAccepted: false, resClaimed: false, huntMap: 0, huntAccepted: false, huntClaimed: false, truthKills: 0, truthAccepted: false, truthClaimed: false },
     exchange: { date: questDayKey(), used: 0 },
+    challenge: { date: questDayKey(), runsLeft: 3, bestRank: '' },
     repLimit: {},
     db: null
   };
@@ -5753,6 +5912,8 @@ function restoreDB() {
       BLUEPRINTS[k].img = code.img;
       // 穿戴等级属代码基准配置，旧档历史快照不得回灌覆盖新基准
       BLUEPRINTS[k].equipLevel = code.equipLevel;
+      // 品质档位（god/epic/…）属代码基准，旧档历史空值/旧值不得回灌覆盖神级/史诗描边
+      if (code.glow !== undefined) BLUEPRINTS[k].glow = code.glow;
       // 内置宠物的六维/附加属性属代码基准，旧档历史快照不得回灌覆盖新基准
       if (k === 'petLinyin') { BLUEPRINTS[k].stats = code.stats; BLUEPRINTS[k].bonus = code.bonus; }
       // 声望商店上架标记与售价属本次重定价基准：旧档历史价格不回灌
@@ -5770,7 +5931,7 @@ function restoreDB() {
     const code = dbClone(def);
     Object.assign(def, sd);
     // 名称/描述/怪物池/首领/元素/血量/等级区间/定位标签属代码蓝本，以代码为准，旧档快照不得错位覆盖
-    ['name','desc','pool','boss','nativeElem','hp','lvMin','lvMax','richExp','gemDrop','epicDrop','weekendOnly','hard','richGold','bossBox'].forEach(k => { def[k] = code[k]; });
+    ['name','desc','pool','boss','nativeElem','hp','lvMin','lvMax','richExp','gemDrop','epicDrop','weekendOnly','hard','richGold','bossBox','challenge'].forEach(k => { def[k] = code[k]; });
     // 掉落平衡倍率 / 金币区间属代码基准参数，旧档历史值不得回灌（掉落开关类配置仍保留存档）
     if (code.drop) {
       def.drop = def.drop || {};
@@ -5926,6 +6087,10 @@ function load() {
       if (!state.exchange || typeof state.exchange !== 'object') state.exchange = { date: questDayKey(), used: 0 };
       if (state.exchange.date !== questDayKey()) { state.exchange.date = questDayKey(); state.exchange.used = 0; }
       if (state.exchange.used == null) state.exchange.used = 0;
+      if (!state.challenge || typeof state.challenge !== 'object') state.challenge = { date: questDayKey(), runsLeft: 3, bestRank: '' };
+      if (state.challenge.date !== questDayKey()) { state.challenge.date = questDayKey(); state.challenge.runsLeft = cfgNum(CFG.challenge.dailyRuns, 3); }
+      if (state.challenge.runsLeft == null) state.challenge.runsLeft = cfgNum(CFG.challenge.dailyRuns, 3);
+      if (state.challenge.bestRank == null) state.challenge.bestRank = '';
       if (state.boss) {
         ['borderDefeat','illusionDefeat','pirateDefeat','worldBossDefeat','worldBossKills','worldBossFirstKill','worldBossFastest','worldBossMaxHit'].forEach(k => { if (state.boss[k] == null) state.boss[k] = 0; });
         if (state.boss.firstGold == null) state.boss.firstGold = {};
@@ -6411,6 +6576,15 @@ function enhanceKindOf(item) {
 }
 function enhanceStoneKey(kind) { return kind === 'weapon' ? 'weaponEnhStone' : 'armorEnhStone'; }
 function enhanceLevelOf(item) { return Math.max(0, Math.min(enhMaxLevel(), +(item.enhance || 0))); }
+/* 强化档位：1~6 金 / 7~10 亮白金 / 11~14 橙红 / 15~17 紫晶 / ≥18 炽金（顶配档按 ≥18 判定，随上限自动覆盖） */
+function enhTierOf(item) {
+  const lv = enhanceLevelOf(item);
+  if (lv >= 18) return 5;
+  if (lv >= 15) return 4;
+  if (lv >= 11) return 3;
+  if (lv >= 7) return 2;
+  return 1;
+}
 /* 当前等级 lv（0..max-1）对应下一档概率；已满级返回 null。高等级成功率触底保底最后一档。 */
 function enhanceRatePct(kind, lv) {
   if (!kind || lv >= enhMaxLevel()) return null;
@@ -8415,6 +8589,7 @@ function refreshHp() {
   state.char.hp = Math.min(state.char.hp == null ? b.maxHp : state.char.hp, b.maxHp);
   if (state.char.vit == null) state.char.vit = b.maxVit;
   state.char.vit = Math.min(state.char.vit, b.maxVit);
+  refreshMiniBar();
 }
 function refreshTopGold() {
   const tg = document.getElementById('top-gold');
@@ -8426,6 +8601,25 @@ function refreshTopGold() {
   }
   const tt = document.getElementById('top-ticket');
   if (tt && state.char) tt.textContent = fmtNum(state.char.ticket || 0);
+}
+
+/* 顶部迷你角色条：名字 / 等级 / 生命细条，随顶部刷新一并同步 */
+function refreshMiniBar() {
+  const bar = document.getElementById('mini-bar');
+  if (!bar) return;
+  if (!state.char) { bar.style.display = 'none'; return; }
+  bar.style.display = '';
+  const b = calcBattle(), c = state.char;
+  const hp = Math.min(c.hp == null ? b.maxHp : c.hp, b.maxHp);
+  const name = document.getElementById('mb-name');
+  const lv = document.getElementById('mb-lv');
+  const fill = document.getElementById('mb-hp-fill');
+  const num = document.getElementById('mb-hp-num');
+  if (name) name.textContent = escapeHtml(c.name);
+  if (lv) lv.textContent = 'Lv.' + c.level;
+  const pct = b.maxHp > 0 ? Math.round(hp / b.maxHp * 100) : 0;
+  if (fill) fill.style.width = pct + '%';
+  if (num) num.textContent = fmtNum(hp) + '/' + fmtNum(b.maxHp);
 }
 
 /* 女神祝福：充能 / 爆发时长与战斗奖励倍率集中在可编辑配置（GM 可改，实时生效） */
@@ -8544,6 +8738,51 @@ const DEFAULT_CFG = {
         { kind:'gold', amount: 12000, chance: 35 },  /* 中额金币 */
         { kind:'gold', amount: 25000, chance: 20 }  /* 大额金币 */
       ]
+    },
+    /* 猎场宝箱（完美评级）：锻造耗材 / 魔灵首饰 / Lv6 属性宝石 */
+    challengeBox: {
+      rewards: [
+        { kind:'item', bp:'amulet',        chance: 22 },            /* 安全护符 */
+        { kind:'item', bp:'hammer_2',      chance: 18 },            /* 镶嵌之锤Lv5 */
+        { kind:'item', bp:'hammer_1',      chance: 12 },            /* 镶嵌之锤Lv6 */
+        { kind:'item', bp:'phoenixGiftL',  chance: 18, count: 5 }, /* 凤凰精魄[大] ×5 */
+        { kind:'pool', pool:['domBracelet','domRing','domNecklace'], chance: 10 }, /* 魔灵统御首饰随机 */
+        { kind:'gem6', chance: 20 }                                  /* Lv6 属性宝石随机 */
+      ]
+    },
+    /* 传说宝箱（超神评级）：翅膀碎片 / 披风碎片 / 强化石 / 属性卷轴 / 天神首饰碎片（等级门槛） */
+    legendBox: {
+      rewards: [
+        { kind:'pool', pool:['angelShard','flowerShard','narakuShard','nightShard','fireShard','moonShard'], chance: 22 }, /* 翅膀碎片随机 */
+        { kind:'item', bp:'cloakFragment',  chance: 18, count:[1,2] },            /* 神圣披风碎片 */
+        { kind:'item', bp:'wholeForgeGem',  chance: 22, count:[3,6] },            /* 完整的强化石 */
+        { kind:'item', bp:'wholeAttrGem',    chance: 22, count:[3,6] },            /* 完整的属性卷轴 */
+        { kind:'item', bp:'godAccShard',    chance: 16, shardOnly: true }          /* 天神首饰碎片（需 Lv.60） */
+      ]
+    }
+  },
+  /* 魔潮猎场（限时战绩评级副本）：次数 / 时限 / 积分权重 / 波次递进 / 评级阈值 / 档位奖励，全部配置化可调 */
+  challenge: {
+    dailyRuns: 3,                 // 每日可进入次数（6 点日界重置）
+    timeLimitMs: 8 * 60 * 1000,   // 单局时限：8 分钟
+    enterLevel: 10,               // 准入等级
+    shardLevel: 60,               // 天神首饰碎片（终局材料）掉落等级门槛
+    score: { NORMAL: 1, ELITE: 5, BOSS: 15 },   // 各身份单只积分权重
+    eliteFrom: 0.30,              // 进度达到该比例后混入精英
+    bossFrom: 0.72,              // 进度达到该比例后刷新首领级高分目标
+    /* 评级从高到低匹配：score 积分门槛，elite/boss 为额外击杀要求（0 为不要求） */
+    ranks: [
+      { key:'godlike',   name:'超神', score: 220, elite: 10, boss: 2 },
+      { key:'perfect',   name:'完美', score: 120, elite: 6,  boss: 1 },
+      { key:'excellent', name:'优秀', score: 60,  elite: 3,  boss: 0 },
+      { key:'normal',    name:'普通', score: 0,   elite: 0,  boss: 0 }
+    ],
+    /* 各档位奖励：金币/声望区间按等级段缩放；box 为掉落宝箱蓝本（无则不掉） */
+    reward: {
+      normal:    { gold:[2000,4000],   rep:[20,40]  },
+      excellent: { gold:[5000,8000],   rep:[60,100] },
+      perfect:   { gold:[10000,15000], rep:[120,180], box:'challengeBox' },
+      godlike:   { gold:[20000,28000], rep:[220,300], box:'legendBox' }
     }
   }
 };
@@ -9018,7 +9257,8 @@ const DUNGEONS = [
   { id:'lostrealm', name:'迷失界域',   lvMin:80, lvMax:85, desc:'迷失裂隙中的富饶秘境，魔物囤聚大量金币，适合刷金', richGold:true, nativeElem:null, hp:5, boss:'伊丝莉', pool:['墟境游魂','迷途石像','裂隙掠夺者','界域守望者'], drop:{ goldMin:10000, goldMax:25000, goldMul:1, goldSpread:10 } },
   { id:'illusion', name:'神之幻境',   lvMin:80, lvMax:85, desc:'超级难关；最终首领掉落史诗奥格顿套装', hard:true, epicDrop:true, nativeElem:null, hp:1.35, boss:'幻境女王・艾弗琳', pool:['幻境幻影','幻象武士','镜中暗影','幻境守门人'], drop:{ goldMin:7000, goldMax:11000, goldMul:1, goldSpread:10, enhStone:{ on:true, rate:10, min:1, max:1 } } },
   { id:'border', name:'丽水边境',   lvMin:80, lvMax:85, desc:'边境霜风凛冽，幻影首领盘踞；讨伐可得祝福宝石箱与声望', hard:true, nativeElem:null, hp:1.35, boss:'弗利泽迈格幻影', pool:['边境游骑','霜岩哨兵','荒渡幻影','界边守望者'], bossBox:{ bp:'gemBox', rate:20 }, drop:{ goldMin:7000, goldMax:11000, goldMul:1, goldSpread:10, enhStone:{ on:true, rate:10, min:1, max:1 } } },
-  { id:'ragnarok', name:'诸神黄昏', lvMin:80, lvMax:85, desc:'噩梦精英囤聚重金；按 80 级玩家成长生成的模拟对手在此现身，分困难 / 噩梦 / 地狱三档', hard:true, richGold:true, nativeElem:null, hp:1.35, boss:'黄昏对决者', pool:['黄昏游骑','碎星斗士','裂隙猎手','终焉守望者'], drop:{ goldMin:12000, goldMax:22000, goldMul:1, goldSpread:10 } }
+  { id:'ragnarok', name:'诸神黄昏', lvMin:80, lvMax:85, desc:'噩梦精英囤聚重金；按 80 级玩家成长生成的模拟对手在此现身，分困难 / 噩梦 / 地狱三档', hard:true, richGold:true, nativeElem:null, hp:1.35, boss:'黄昏对决者', pool:['黄昏游骑','碎星斗士','裂隙猎手','终焉守望者'], drop:{ goldMin:12000, goldMax:22000, goldMul:1, goldSpread:10 } },
+  { id:'challenge', name:'魔潮猎场', lvMin:10, lvMax:85, desc:'限时围猎魔潮，按击杀战绩评定普通 / 优秀 / 完美 / 超神，时限到或倒地后统一结算奖励', challenge:true, nativeElem:null, hp:1, boss:'魔潮主宰', pool:['荒潮猎手','裂骨蛮兵','幽潮游魂','噬魔先锋'], drop:{ goldMin:0, goldMax:0, goldMul:1, goldSpread:10 } }
 ];
 
 /* 任务物品（灵魂核心 / 藏宝图）基准掉落：普通怪基准概率按练级链 15%→22% 递增，终局本神之幻境 28%；
@@ -9041,13 +9281,14 @@ function questKindRoll(conf, kind) {
 }
 
 /* 秘境三分类：normal 普通练级链 / special 特色玩法本 / final 终极终局本（未列示者默认普通） */
-const DG_TIER = { pirate:'special', lostrealm:'special', illusion:'final', border:'final', ragnarok:'final' };
+const DG_TIER = { pirate:'special', lostrealm:'special', challenge:'special', illusion:'final', border:'final', ragnarok:'final' };
 /* 特色/终极副本左侧立绘（竖版立绘，置于人物列完整展示，不作通栏背景） */
-const DG_ART = { pirate:'nsbg3.png', lostrealm:'nsbg2.png', illusion:'nsbg1.png', border:'nszf_1.png', ragnarok:'nsbg3.png' };
+const DG_ART = { pirate:'nsbg3.png', lostrealm:'nsbg2.png', challenge:'world-boss_1.png', illusion:'nsbg1.png', border:'nszf_1.png', ragnarok:'nsbg3.png' };
 /* 特色/终极副本语录式短句，提升面板质感 */
 const DG_BLURB = {
   pirate:'「碧海之上，黑帆蔽日；珍宝与史诗宝石，沉眠于海盗的巢穴。」',
   lostrealm:'「裂隙深处金光涌动，墟境亡魂看守着堆积如山的财富。」',
+  challenge:'「魔潮汹涌而至，在时限内尽可能猎杀强敌；战绩越高，评级越荣耀，奖赏越丰厚。」',
   illusion:'「幻境女王高悬镜面终局，唯有勇者可窥见奥格顿神装的真容。」',
   border:'「丽水之畔幻影徘徊，击破幻影首领，可得封存元素之力的祝福宝石箱。」',
   ragnarok:'「诸神黄昏，终局对决；以顶配之姿降临的模拟强者，静待挑战者。」'
@@ -9149,6 +9390,10 @@ function genRagnarokOpponent(diffKey) {
     hp: panel.maxHp, maxHp: panel.maxHp,
     atk: panel.patk, def: panel.pdef, mdef: panel.mdef,
     dodge: panel.dodge, hit: panel.hit, critVal: panel.critVal,
+    // 同源面板附加词条一并入 mob：防御侧吸收/减伤/抗暴/暴伤减免，攻击侧增伤/暴伤/无视防御/真实伤害
+    absorb: panel.absorb, dmgReduce: panel.dmgReduce, critResist: panel.critResist, critDmgReduce: panel.critDmgReduce,
+    dmgBoost: panel.dmgBoost, critDmgBuff: panel.critDmgBuff, ignoreDef: panel.ignoreDef, trueDmg: panel.trueDmg,
+    atkElem: randElem(), defElem: randElem(),
     playerLike: true,
     nativeElem: null, img: L + 'nsbg3.png', exp
   };
@@ -9299,7 +9544,7 @@ function defaultDiff(dg, kind) {
   if (kind === 'BOSS') d = DIFF_ORDER[Math.min(DIFF_ORDER.indexOf(d) + 1, 3)];
   return d;
 }
-function genMonster(dg, kind = 'NORMAL', fixedLevel, diff) {
+function genMonster(dg, kind = 'NORMAL', fixedLevel, diff, forceElem) {
   let lv;
   const lo = dg.lvMin, hi = dg.lvMax;
   const pLv = state.char ? state.char.level : lo;
@@ -9326,6 +9571,10 @@ function genMonster(dg, kind = 'NORMAL', fixedLevel, diff) {
   const expBase = Math.round(expMobBase(lv) * kindMul);
   const expSpread = 1 + (Math.random() * 2 - 1) * d.expSpread / 100;
   const expVal = Math.round(expBase * d.expMul * expSpread * CFG.mobExpMul);
+  // 范围内副本随机攻防元素；forceElem 供魔潮后段等按分段强制开启。其余副本保持中性/原有 nativeElem
+  const randomElem = !!(forceElem || ELEM_RANDOM_DGS[dg.id]);
+  const atkElem = randomElem ? randElem() : null;
+  const defElem = randomElem ? randElem() : null;
   return {
     uid: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
     name: ((kind === 'BOSS' && dg.boss) ? dg.boss : dg.pool[randInt(0, dg.pool.length - 1)]) + suffix,
@@ -9337,6 +9586,7 @@ function genMonster(dg, kind = 'NORMAL', fixedLevel, diff) {
     dodge: Math.round((25 + lv * 4.5) * km.dodge * dm.dodge),
     hit: Math.round((40 + lv * 6.5) * km.hit * dm.hit),
     nativeElem: dg.nativeElem,
+    atkElem, defElem,
     img: L + '目标头像.png',
     exp: expVal
   };
@@ -9459,6 +9709,29 @@ function normElem(e) {
   if (!e) return null;
   return ELEM_KEY[e] || null;
 }
+/* 四系元数据：中文名 / 攻方宝石图（武器向祝福宝石）/ 守方结晶图（胸甲向灵结晶）/ 主题色 */
+const ELEM_META = {
+  fire:  { label:'火', atkImg:'火焰祝福宝石.png', defImg:'火灵结晶.png', color:'#e26a5e' },
+  water: { label:'水', atkImg:'流水祝福宝石.png', defImg:'水灵结晶.png', color:'#5aa7e8' },
+  wind:  { label:'风', atkImg:'清风祝福宝石.png', defImg:'风灵结晶.png', color:'#bdb7a8' },
+  earth: { label:'土', atkImg:'大地祝福宝石.png', defImg:'土灵结晶.png', color:'#c9a25e' }
+};
+const ELEM_POOL = ['fire', 'water', 'wind', 'earth'];
+function randElem() { return ELEM_POOL[randInt(0, ELEM_POOL.length - 1)]; }
+/* 怪物随机攻防元素的副本范围（迷失界域、海盗岛等不在内，保持中性或原有配置元素） */
+const ELEM_RANDOM_DGS = { illusion:1, border:1, ragnarok:1, world:1 };
+/* 战斗 HUD 怪物元素徽标：攻元素用祝福宝石图、防元素用灵结晶图；仅随机字段非空时显示，旧副本回退 nativeElem 不在此展示 */
+function mobElemBadges(mob) {
+  if (!mob.atkElem && !mob.defElem) return '';
+  const chip = (side, el) => {
+    const meta = ELEM_META[el];
+    if (!meta) return '';
+    const img = side === 'atk' ? meta.atkImg : meta.defImg;
+    const tag = side === 'atk' ? '攻' : '防';
+    return `<span class="elem-chip" title="${meta.label}属性"><img src="${L}${img}" alt=""><i>${tag}</i></span>`;
+  };
+  return chip('atk', mob.atkElem) + chip('def', mob.defElem);
+}
 /* 元素系数：只看「攻元素 vs 目标元素」这一对，作为基础伤害之后的乘法倍率 */
 function elemElementRate(atkElem, targetElem) {
   const a = normElem(atkElem), t = normElem(targetElem);
@@ -9537,8 +9810,8 @@ function attackRoll(atk, def, kind, side) {
   // 暴击倍率结算后，再扣固定吸收（吸收作为最后一层保护，不被暴击放大）
   total *= crit.multi;
   total = Math.max(total - (def.absorb || 0), 0);
-
-  const final = Math.max(Math.round(total), 1);
+  // 被吸收完全抵消时允许显示 0；其余情形命中保底 1 点
+  const final = total === 0 ? 0 : Math.max(Math.round(total), 1);
   return { miss:false, hitRate, deflected, crit, dmg:final, elemRate };
 }
 
@@ -9569,12 +9842,14 @@ function playerDefender() {
     absorb:b.absorb, dmgReduce:b.dmgReduce, critResist:b.critResist, nativeElem, hasElemDefGem:!!nativeElem };
 }
 function mobAttacker(mob) {
-  return { lv:mob.level, hit:mob.hit, dodge:mob.dodge, critVal:mob.playerLike ? (mob.critVal || 0) : mob.level * 2, atk:mob.atk, def:mob.def, absorb:0,
-    ignoreDef:0, trueDmg:0, dmgBoost:0, dmgReduce:0, elem:mob.nativeElem, hasElemGem:false };
+  return { lv:mob.level, hit:mob.hit, dodge:mob.dodge, critVal:mob.playerLike ? (mob.critVal || 0) : mob.level * 2, atk:mob.atk, def:mob.def,
+    ignoreDef:mob.ignoreDef || 0, trueDmg:mob.trueDmg || 0, dmgBoost:mob.dmgBoost || 0, critDmgBuff:mob.critDmgBuff || 0,
+    elem:mob.atkElem || mob.nativeElem, hasElemGem:false };
 }
 function mobDefender(mob) {
-  return { lv:mob.level, hit:mob.hit, dodge:mob.dodge, critVal:mob.playerLike ? (mob.critVal || 0) : mob.level * 2, atkPower:mob.atk, def:mob.def, mdef:mob.mdef, absorb:0,
-    dmgReduce:0, nativeElem:mob.nativeElem, hasElemDefGem:false };
+  return { lv:mob.level, hit:mob.hit, dodge:mob.dodge, critVal:mob.playerLike ? (mob.critVal || 0) : mob.level * 2, atkPower:mob.atk, def:mob.def, mdef:mob.mdef,
+    absorb:mob.absorb || 0, dmgReduce:mob.dmgReduce || 0, critResist:mob.critResist || 0, critDmgReduce:mob.critDmgReduce || 0,
+    nativeElem:mob.defElem || mob.nativeElem, hasElemDefGem:false };
 }
 
 /* ============================================================
@@ -9848,6 +10123,7 @@ function switchTab(id) { if (modalCard && !modalCard.classList.contains('battle-
 
 /* ---------- 女神祝福横幅 ---------- */
 let goddessPrevPhase = null;
+let blessPrevLevel = null;
 function renderBlessBar() {
   const bar = document.getElementById('bless-bar');
   if (!bar) return;
@@ -9876,9 +10152,21 @@ function renderBlessBar() {
     expRail = bar.querySelector('.bless-rail.exp');
     godRail = bar.querySelector('.bless-rail.god');
     emblem = bar.querySelector('.bless-emblem');
+    blessPrevLevel = state.char.level;
   }
-  expRail.querySelector('i').style.width = expPct + '%';
+  // 升级帧：等级已升高时跳过宽度回缩过渡，直接落到新等级进度，避免经验条从 100% 缩回 0% 的掉级观感
+  const expI = expRail.querySelector('i');
+  const leveledUp = blessPrevLevel != null && state.char.level > blessPrevLevel;
+  if (leveledUp) {
+    expI.style.transition = 'none';
+    expI.style.width = expPct + '%';
+    void expI.offsetWidth;
+    expI.style.transition = '';
+  } else {
+    expI.style.width = expPct + '%';
+  }
   expRail.querySelector('.bless-pct').textContent = expPct + '%';
+  blessPrevLevel = state.char.level;
   godRail.querySelector('i').style.width = godFill + '%';
 }
 function goddessTick() {
@@ -9937,6 +10225,7 @@ function renderAll() {
   renderBlessBar();
   ({ home:renderHome, bag:renderBag, dungeon:renderDungeon, boss:renderBoss, shop:renderShop, god:renderGod, wing:renderWing, quest:renderQuest, forge:renderForge, gm:renderGm })[currentTab]();
   refreshTopGold();
+  refreshMiniBar();
   // 重渲染后保持原滚动位置，并移除可能抢占焦点、引发滚动的元素
   window.scrollTo(0, sy);
   if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
@@ -11214,76 +11503,137 @@ function headNameClass(item) {
   if (item.glow === 'epic') return 'tt-orange';
   return gemNameClass(item);
 }
+/* 图标品质描边档位：神印紫 / 神符金 / 神级·翅膀·宠物紫 / 史诗橙 / 默认无框 */
+function iconFrameClass(item) {
+  if (item.type === 'god_seal') return 'mh-icon--seal';
+  if (item.type === 'god_rune') return 'mh-icon--rune';
+  if (item.glow === 'god' || item.type === 'wing' || item.type === 'pet') return 'mh-icon--god';
+  if (item.glow === 'epic') return 'mh-icon--epic';
+  return '';
+}
 function renderItemTooltip(item) {
   const bo = item.bonus || {}, st = item.stats || {}, full = item.full || {};
   const armor = ['helmet','chest','gloves','leggings','boots'].includes(item.type);
   const jewelry = ['necklace','ring','bracelet'].includes(item.type);
   const weapon = item.type === 'weapon';
   const equipable = ['weapon','helmet','chest','gloves','leggings','boots','necklace','ring','bracelet','cloak','pet'].includes(item.type);
-  const eb = enhanceBonusOf(item), enhLv = enhanceLevelOf(item);
+  const eb = enhanceBonusOf(item);
+  // 聚合已镶嵌宝石的六维 / 附加 / 元素（与 equipStats、equipBonus 同源映射）
+  const gemStats = { str:0, agi:0, con:0, int:0, spi:0, luck:0 };
+  const gemBonus = { maxHp:0, maxVitality:0, patk:0, pdef:0, mdef:0, matk:0, absorb:0 };
+  const gemList = Array.isArray(item.gemSlots) ? item.gemSlots.filter(Boolean) : [];
+  let gemElem = null;
+  gemList.forEach(g => {
+    const gb = gemToStatBonus(g);
+    for (const k in gemStats) gemStats[k] += gb.stats[k] || 0;
+    for (const k in gemBonus) gemBonus[k] += gb.bonus[k] || 0;
+    if (g.attribute) gemElem = g.attribute;
+  });
+  // 跨来源溯源小字：仅列出有贡献的来源，如（强化 80 · 专注宝石 40）
+  const srcTag = (parts) => {
+    const s = parts.filter(p => (p[1] || 0) > 0).map(p => `${p[0]} ${p[1]}`);
+    return s.length ? ` <span class="tt-src">（${s.join(' · ')}）</span>` : '';
+  };
+  // 单颗已镶宝石的明细行：图标 + 名称 + 该项加成（元素石显示元素属性）
+  const gemRowHtml = (g) => {
+    const gb = gemToStatBonus(g);
+    if (g.attribute) {
+      return `<div class="tt-gem-row">${g.img ? `<img src="${escapeHtml(g.img)}" alt="">` : ''}<span class="tt-gem-name">${escapeHtml(g.name || '宝石')}</span><span class="tt-gem-val">${escapeHtml(g.attribute)} I</span></div>`;
+    }
+    const sixVals = STAT_META.map(([k]) => gb.stats[k]);
+    const allSix = sixVals.every(v => v > 0) && sixVals.every(v => v === sixVals[0]);
+    const parts = [];
+    if (allSix) parts.push(`全属性 +${sixVals[0]}`);
+    else STAT_META.forEach(([k, label]) => { if (gb.stats[k] > 0) parts.push(`${label} +${gb.stats[k]}`); });
+    const bMap = [['maxHp','最大生命'],['patk','物理攻击'],['matk','魔法攻击'],['pdef','物理防御'],['mdef','魔法防御'],['absorb','伤害吸收']];
+    bMap.forEach(([k, label]) => { if (gb.bonus[k] > 0) parts.push(`${label} +${gb.bonus[k]}`); });
+    const txt = parts.length ? parts.join(' · ') : (g.stat ? `${g.stat} +${g.value || 0}` : '');
+    return `<div class="tt-gem-row">${g.img ? `<img src="${escapeHtml(g.img)}" alt="">` : ''}<span class="tt-gem-name">${escapeHtml(g.name || '宝石')}</span><span class="tt-gem-val">${escapeHtml(txt)}</span></div>`;
+  };
   let h = '<div class="tt-body">';
-  if (enhLv > 0) h += `<div class="tt-enh-line">强化 +${enhLv}</div>`;
 
-  const sixStats = STAT_META.map(([k, label]) => ({ label, v: st[k] })).filter(x => x.v && x.v > 0);
   const line = (label, val) => `<div class="tt-line"><span class="tt-label">${label}</span><span class="tt-val">${escapeHtml(val)}</span></div>`;
+  // 左右两列对齐的属性行：标签在左、数值（含溯源小字）在右
+  const row = (cls, label, val) => `<div class="tt-row ${cls}"><span class="tt-row-k">${label}</span><span class="tt-row-v">${val}</span></div>`;
 
   if (equipable) {
-    // 武器：攻击力（黄）/ 攻击速度（白）
+    // 武器：攻击力（黄，底子 + 强化 + 攻击宝石）/ 攻击速度（白）
     if (weapon) {
       h += '<div class="tt-gap"></div>';
-      const wPatk = (bo.patk || 0) + eb.patk;
-      if (wPatk) h += `<div class="tt-yellow">攻击力 ${wPatk}</div>`;
-      if (item.attackSpeed) h += `<div class="tt-white">攻击速度${escapeHtml(item.attackSpeed)}</div>`;
+      const wPatk = (bo.patk || 0) + eb.patk + gemBonus.patk;
+      if (wPatk) h += row('tt-yellow', '攻击力', `${wPatk}${srcTag([['强化', eb.patk], ['攻击宝石', gemBonus.patk]])}`);
+      if (item.attackSpeed) h += row('tt-white', '攻击速度', escapeHtml(item.attackSpeed));
     }
-    // 防具：伤害吸收（橙）/ 防御（白）/ 抵抗（白）
+    // 防具：伤害吸收（橙，底子 + 强化 + 专注宝石）/ 防御（白）/ 抵抗（白）
     if (armor) {
-      const aAbsorb = (bo.absorb || 0) + eb.absorb;
-      if (aAbsorb > 0) h += `<div class="tt-orange">伤害吸收 + ${aAbsorb}</div>`;
+      const aAbsorb = (bo.absorb || 0) + eb.absorb + gemBonus.absorb;
+      if (aAbsorb > 0) h += row('tt-orange', '伤害吸收', `+ ${aAbsorb}${srcTag([['强化', eb.absorb], ['专注宝石', gemBonus.absorb]])}`);
       else h += '<div class="tt-gap"></div>';
-      if (bo.pdef) h += `<div class="tt-white">防御力 ${bo.pdef}</div>`;
-      if (bo.mdef) h += `<div class="tt-white">抵抗力 ${bo.mdef}</div>`;
+      const pdef = (bo.pdef || 0) + gemBonus.pdef;
+      const mdef = (bo.mdef || 0) + gemBonus.mdef;
+      if (pdef) h += row('tt-white', '防御力', pdef);
+      if (mdef) h += row('tt-white', '抵抗力', mdef);
     }
-    // 武器 / 胸甲额外属性（黄）
-    if ((weapon || item.type === 'chest') && item.attribute) h += `<div class="tt-yellow">${escapeHtml(item.attribute)} I</div>`;
-    if (bo.maxHp) h += `<div class="tt-yellow">最大生命值 + ${bo.maxHp}</div>`;
-    if (bo.maxVitality) h += `<div class="tt-yellow">最大活力值 + ${bo.maxVitality}</div>`;
-    sixStats.forEach(x => { h += `<div class="tt-yellow">${x.label} + ${x.v}</div>`; });
-    if (bo.critDmg) h += `<div class="tt-yellow">暴击伤害 + ${Math.round(bo.critDmg * 100)}%</div>`;
-    if (bo.critResist) h += `<div class="tt-purple">爆抗 + ${Math.round(bo.critResist * 100)}%</div>`;
-    if (bo.ignoreDef) h += `<div class="tt-orange">无视防御 + ${Math.round(bo.ignoreDef * 100)}%</div>`;
-    if (bo.trueDmg) h += `<div class="tt-yellow">真实伤害 + ${Math.round(bo.trueDmg * 100)}%</div>`;
-    if (bo.dmgBoost) h += `<div class="tt-yellow">最终伤害提升 + ${Math.round(bo.dmgBoost * 100)}%</div>`;
-    if (bo.dmgReduce) h += `<div class="tt-green">最终伤害减免 + ${Math.round(bo.dmgReduce * 100)}%</div>`;
-    if (eb.critResist > 0) h += `<div class="tt-purple">抗暴率 +${Math.round(eb.critResist * 100)}%</div>`;
-    if (eb.critDmgReduce > 0) h += `<div class="tt-purple">暴伤减免 +${Math.round(eb.critDmgReduce * 100)}%</div>`;
-    if (eb.dmgReduce > 0) h += `<div class="tt-green">最终伤害减免 +${Math.round(eb.dmgReduce * 100)}%</div>`;
-    if (armor && bo.gemAbsorb && bo.gemAbsorb > 0) h += `<div class="tt-yellow">伤害吸收 + ${bo.gemAbsorb}</div>`;
-    if (item.equipLevel) h += `<div class="tt-white">等级：${item.equipLevel}</div>`;
+    // 魔法攻击（底子 + 宝石，有值才显示）
+    const matk = (bo.matk || 0) + gemBonus.matk;
+    if (matk) h += row('tt-yellow', '魔法攻击', matk);
+    // 武器 / 胸甲额外元素（底子元素优先，其次元素宝石）：武器为攻击属性，胸甲为防御属性
+    const elemTxt = item.attribute || gemElem;
+    if ((weapon || item.type === 'chest') && elemTxt) {
+      const elemLabel = weapon ? '攻击属性' : '防御属性';
+      h += row('tt-yellow', elemLabel, `${escapeHtml(elemTxt)} I`);
+    }
+    const maxHp = (bo.maxHp || 0) + gemBonus.maxHp;
+    const maxVit = (bo.maxVitality || 0) + gemBonus.maxVitality;
+    if (maxHp) h += row('tt-yellow', '最大生命值', `+ ${maxHp}`);
+    if (maxVit) h += row('tt-yellow', '最大活力值', `+ ${maxVit}`);
+    STAT_META.forEach(([k, label]) => {
+      const v = (st[k] || 0) + gemStats[k];
+      if (v > 0) h += row('tt-yellow', label, `+ ${v}`);
+    });
+    if (bo.critDmg) h += row('tt-yellow', '暴击伤害', `+ ${Math.round(bo.critDmg * 100)}%`);
+    if (bo.critResist) h += row('tt-purple', '爆抗', `+ ${Math.round(bo.critResist * 100)}%`);
+    if (bo.ignoreDef) h += row('tt-orange', '无视防御', `+ ${Math.round(bo.ignoreDef * 100)}%`);
+    if (bo.trueDmg) h += row('tt-yellow', '真实伤害', `+ ${Math.round(bo.trueDmg * 100)}%`);
+    if (bo.dmgBoost) h += row('tt-yellow', '最终伤害提升', `+ ${Math.round(bo.dmgBoost * 100)}%`);
+    if (bo.dmgReduce) h += row('tt-green', '最终伤害减免', `+ ${Math.round(bo.dmgReduce * 100)}%`);
+    if (eb.critResist > 0) h += row('tt-purple', '抗暴率', `+ ${Math.round(eb.critResist * 100)}%`);
+    if (eb.critDmgReduce > 0) h += row('tt-purple', '暴伤减免', `+ ${Math.round(eb.critDmgReduce * 100)}%`);
+    if (eb.dmgReduce > 0) h += row('tt-green', '最终伤害减免', `+ ${Math.round(eb.dmgReduce * 100)}%`);
 
     h += '<div class="tt-gap"></div>';
-    if (item.ticketPrice != null && item.ticketPrice > 0) h += `<div class="tt-white">点卡购买价：${item.ticketPrice.toLocaleString()} 点卡</div>`;
-    else if (item.price != null && item.price > 0) h += `<div class="tt-white">商店售价：${item.price.toLocaleString()}</div>`;
-    if (sellValue(item) > 0) h += `<div class="tt-white">回收价：${sellValue(item).toLocaleString()}</div>`;
-    if (item.durability) h += `<div class="tt-white">持久度：${item.durability}</div>`;
+    if (item.ticketPrice != null && item.ticketPrice > 0) h += row('tt-white', '点卡购买价', `${item.ticketPrice.toLocaleString()} 点卡`);
+    else if (item.price != null && item.price > 0) h += row('tt-white', '商店售价', item.price.toLocaleString());
+    if (sellValue(item) > 0) h += row('tt-white', '回收价', sellValue(item).toLocaleString());
+    if (item.durability) h += row('tt-white', '持久度', item.durability);
     h += '<div class="tt-gap"></div>';
 
     if (item.category && !jewelry) {
-      h += line('种类：', weapon ? `双手类${item.category}` : item.category);
+      h += row('tt-white', '种类', weapon ? `双手类${item.category}` : item.category);
     }
     if (jewelry) {
       h += `<div class="tt-white">进阶合成的特殊${escapeHtml(item.category)}，只有被承认的王者才有资格穿戴。</div>`;
     } else if (item.type === 'pet') {
       h += `<div class="tt-white">跟随主人出战的宠物，穿戴后将在战斗场景中随行护佑。</div>`;
     } else {
-      h += line('职业：', '斗士、护卫');
+      h += row('tt-white', '职业', '斗士、护卫');
     }
-    h += line('道具状态：', '允许交易');
-    if (Array.isArray(item.gemSlots) && item.gemSlots.length) {
-      h += '<div class="tt-gem-slots">';
-      item.gemSlots.forEach(gem => {
-        const filled = gem && gem.img;
-        h += `<div class="tt-gem-slot${filled ? ' filled' : ''}">${filled ? `<img src="${gem.img}" alt="">` : ''}</div>`;
-      });
+    h += '<div class="tt-trade">可交易</div>';
+    if (gemList.length) {
+      h += '<div class="tt-subcard">';
+      h += `<div class="tt-sec">镶嵌宝石<span class="tt-sec-n">${gemList.length} 颗</span></div>`;
+      gemList.forEach(g => { h += gemRowHtml(g); });
+      h += '</div>';
+    }
+    // 洗炼属性（预留：系统开放并写入 refineStats / refineBonus 后自动展示，当前无数据不渲染）
+    const rf = item.refineStats || {}, rfb = item.refineBonus || {};
+    const rfSix = STAT_META.filter(([k]) => (rf[k] || 0) > 0);
+    const rfBonusEntries = Object.entries(rfb).filter(([, v]) => (v || 0) > 0);
+    if (rfSix.length || rfBonusEntries.length) {
+      h += '<div class="tt-subcard">';
+      h += '<div class="tt-sec">洗炼属性</div>';
+      rfSix.forEach(([k, label]) => { h += row('tt-blue', label, `+ ${rf[k]}`); });
+      rfBonusEntries.forEach(([k, v]) => { h += row('tt-blue', escapeHtml(k), `+ ${v}`); });
       h += '</div>';
     }
   } else if (item.type === 'god_seal' || item.type === 'god_rune') {
@@ -11292,7 +11642,7 @@ function renderItemTooltip(item) {
     h += '<div class="tt-gap"></div>';
     h += line('种类：', seal ? '紫色品质天神' : '金色品质天神');
     h += '<div class="tt-gap"></div>';
-    h += line('道具状态：', '允许交易');
+    h += '<div class="tt-trade">可交易</div>';
   } else if (item.type === 'attr_gem') {
     // 元素宝石
     let attrTxt = item.attribute || '属性';
@@ -11302,14 +11652,16 @@ function renderItemTooltip(item) {
     const fitLabels = gemFitLabels(item).length ? gemFitLabels(item) : ['武器类'];
     h += `<div class="tt-white">可装备道具</div>`;
     fitLabels.forEach(t => h += `<div class="tt-white">${escapeHtml(t)}</div>`);
-    h += `<div class="tt-yellow">${escapeHtml(attrTxt)} I</div>`;
+    const fitArr = Array.isArray(item.gemFit) ? item.gemFit : [];
+    const gemElemLabel = fitArr.includes('chest') ? '防御属性' : (fitArr.includes('weapon') ? '攻击属性' : '元素属性');
+    h += row('tt-yellow', gemElemLabel, `${escapeHtml(attrTxt)} I`);
     h += '<div class="tt-gap"></div>';
     h += line('限制：', '16级以上');
     h += `<div class="tt-white">镶嵌在装备上可以赋予${escapeHtml(attrTxt)}的元素宝石。</div>`;
     h += `<div class="tt-yellow">不可与其他种类元素宝石一同镶嵌在装备上，否则会变为无属性装备</div>`;
     h += `<div class="tt-white">(时间限制掉落道具)</div>`;
     h += '<div class="tt-gap"></div>';
-    h += line('道具状态：', '允许交易');
+    h += '<div class="tt-trade">可交易</div>';
   } else if (item.type === 'hammer' || item.type === 'extract_hammer') {
     // 镶嵌锤 / 拆卸锤（名称已在头部）
     h += '<div class="tt-gap"></div>';
@@ -11319,7 +11671,7 @@ function renderItemTooltip(item) {
     } else {
       h += `<div class="tt-white">拆卸宝石时使用的话，按照较低的几率取出自已选择的宝石。</div>`;
     }
-    h += '<div class="tt-line"><span class="tt-label">道具状态：</span><span class="tt-val">允许交易</span></div>';
+    h += '<div class="tt-trade">可交易</div>';
   } else {
     // 属性石（普通石头 / 海伦石 / 神石）与材料、消耗品
     const n = item.name || '';
@@ -11331,12 +11683,12 @@ function renderItemTooltip(item) {
       const helenFit = gemFitLabels(item).length ? gemFitLabels(item) : ['头盔类'];
       h += `<div class="tt-white">可装备道具</div>`;
       helenFit.forEach(t => h += `<div class="tt-white">${escapeHtml(t)}</div>`);
-      h += `<div class="tt-yellow">${escapeHtml(item.stat)} +${item.value || 0}</div>`;
+      h += row('tt-yellow', escapeHtml(item.stat), `+${item.value || 0}`);
       h += '<div class="tt-gap"></div>';
       h += line('限制：', '16级以上');
       h += `<div class="tt-white">镶嵌在装备上可以提升<span class="tt-yellow">${escapeHtml(item.stat)}(+${item.value || 0})</span>的特殊宝石.</div>`;
       h += '<div class="tt-gap"></div>';
-      h += line('道具状态：', '允许交易');
+      h += '<div class="tt-trade">可交易</div>';
     } else {
       // 名称已在头部按品质着色
       h += '<div class="tt-gap"></div>';
@@ -11350,11 +11702,11 @@ function renderItemTooltip(item) {
       if (isGodStone) {
         let godStatShown = false;
         STAT_META.forEach(([k, label]) => {
-          if (full[k] || st[k]) { h += `<div class="tt-yellow">${label} + ${full[k] || st[k]}</div>`; godStatShown = true; }
+          if (full[k] || st[k]) { h += row('tt-yellow', label, `+ ${full[k] || st[k]}`); godStatShown = true; }
         });
-        if (!godStatShown && item.value) h += `<div class="tt-yellow">${escapeHtml(item.stat)} +${item.value}</div>`;
+        if (!godStatShown && item.value) h += row('tt-yellow', escapeHtml(item.stat), `+${item.value}`);
       } else if (item.value && item.value > 0) {
-        h += `<div class="tt-yellow">${escapeHtml(item.stat)} +${item.value}</div>`;
+        h += row('tt-yellow', escapeHtml(item.stat), `+${item.value}`);
       }
 
       if (equipList) {
@@ -11385,7 +11737,7 @@ function renderItemTooltip(item) {
       if (!equipList && item.desc) item.desc.split(/\n/).forEach(d => h += `<div class="tt-white">${escapeHtml(d)}</div>`);
       if (item.successRateBonus) h += `<div class="tt-white">镶嵌成功率提升 ${item.successRateBonus} 倍（上限 50%）</div>`;
       h += '<div class="tt-gap"></div>';
-      h += line('道具状态：', '允许交易');
+      h += '<div class="tt-trade">可交易</div>';
     }
   }
 
@@ -11406,6 +11758,7 @@ function openItemModal(slot, item) {
     if (item.mystery) btns.push(`<button class="btn btn-gold" data-act="openbag">开启</button>`);
     if (item.open === 'gemBox') btns.push(`<button class="btn btn-gold" data-act="opengem">开启</button>`);
     if (item.open === 'mysteryBox') btns.push(`<button class="btn btn-gold" data-act="openbox">开启</button>`);
+    if (item.open === 'challengeBox' || item.open === 'legendBox') btns.push(`<button class="btn btn-gold" data-act="openchallenge">开启</button>`);
     if (item.wingExp) btns.push(`<button class="btn btn-gold" data-act="usewing">投喂翅膀</button>`);
     btns.push(`<button class="btn btn-ghost" data-act="store">存仓</button>`);
     if (!item.noSell) btns.push(`<button class="btn btn-ghost" data-act="sell">出售</button>`);
@@ -11416,8 +11769,8 @@ function openItemModal(slot, item) {
 
   openModal(slot, `
     <div class="modal-head">
-      <span class="mh-icon"><img src="${item.img}"></span>
-      <div><div class="mh-name ${headNameClass(item)}">${escapeHtml(item.name)}</div>
+      <span class="mh-icon ${iconFrameClass(item)}"><img src="${item.img}"></span>
+      <div><div class="mh-name ${headNameClass(item)}"><span class="mh-name-txt">${escapeHtml(item.name)}</span>${enhanceLevelOf(item) > 0 ? `<span class="mh-enh mh-enh--t${enhTierOf(item)}">+${enhanceLevelOf(item)}</span>` : ''}</div>
       <div class="mh-sub">${subLabel}${item.equipLevel ? ` · 需要 Lv.${item.equipLevel}` : ''}</div></div>
     </div>
     <div class="modal-body">${renderItemTooltip(item)}</div>
@@ -11429,6 +11782,7 @@ function openItemModal(slot, item) {
     if (act === 'openbag') { closeModal(); openMysteryBag(item); return; }
     if (act === 'opengem') { closeModal(); openGemBox(item); return; }
     if (act === 'openbox') { closeModal(); openMysteryBox(item); return; }
+    if (act === 'openchallenge') { closeModal(); openChallengeBox(item); return; }
     if (act === 'equip') equipFromBag(meta);
     else if (act === 'unequip') unequipAuto(meta);
     else if (act === 'use') useItem(item);
@@ -11527,6 +11881,63 @@ function openMysteryBox(item) {
     <div class="modal-head">
       <span class="mh-icon"><img src="${item.img}"></span>
       <div><div class="mh-name">神秘宝箱</div><div class="mh-sub">开启成功</div></div>
+    </div>
+    <div class="modal-body">
+      <div class="mb-reward">
+        <img src="${rewardImg}">
+        <div class="mb-reward-name ${nameCls}">${escapeHtml(rewardName)}</div>
+        ${rewardCount ? `<div class="mb-reward-count">×${fmtNum(rewardCount)}</div>` : ''}
+      </div>
+    </div>
+    <div class="modal-actions"><button class="btn btn-gold" data-close>确定</button></div>`);
+  renderAll();
+}
+function resolveBoxRewardBp(r) {
+  if (r.kind === 'item') return r.bp;
+  if (r.kind === 'pool') {
+    const pool = (r.pool || []).filter(k => BLUEPRINTS[k] && !bpDeleted(k));
+    return pool.length ? pool[randInt(0, pool.length - 1)] : null;
+  }
+  if (r.kind === 'gem6') {
+    /* 属性宝石蓝本 level 为字符串 "6"，需 Number() 归一后再比较，避免严格等号匹配不到导致空池兜底 */
+    const pool = Object.keys(BLUEPRINTS).filter(k => {
+      const b = BLUEPRINTS[k];
+      return b && b.type === 'stat_gem' && Number(b.level) === 6 && !bpDeleted(k);
+    });
+    return pool.length ? pool[randInt(0, pool.length - 1)] : null;
+  }
+  return null;
+}
+function resolveBoxCount(r) {
+  if (r.count == null) return null;
+  if (Array.isArray(r.count)) return randInt(Math.max(1, r.count[0]), Math.max(1, r.count[1]));
+  return Math.max(1, r.count);
+}
+function openChallengeBox(item) {
+  const rewards = getBoxRewards(item.open);
+  if (!rewards.length) { toast('奖励池暂不可用', 'bad'); return; }
+  const r = rollLoot(rewards);
+  let rewardImg, rewardName, rewardCount = null, nameCls = '';
+  if (r.kind === 'gold') {
+    state.char.gold += r.amount;
+    rewardImg = L + '金币.png'; rewardName = '金币'; rewardCount = r.amount;
+  } else {
+    let bp = resolveBoxRewardBp(r);
+    // 终局材料等级门槛：不足时兜底为完整的强化石
+    if (r.shardOnly && state.char.level < cfgNum(CFG.challenge.shardLevel, 60)) bp = 'wholeForgeGem';
+    if (!bp || !BLUEPRINTS[bp] || bpDeleted(bp)) bp = 'wholeForgeGem';
+    const count = resolveBoxCount(r);
+    const reward = makeItem(bp, count ? { count } : {});
+    if (!addToBag(reward)) { toast('背包已满，无法开启', 'bad'); return; }
+    rewardImg = reward.img; rewardName = reward.name; rewardCount = reward.count > 1 ? reward.count : null;
+    nameCls = headNameClass(reward);
+  }
+  deductBagItem(item.uid);
+  save();
+  openModal(null, `
+    <div class="modal-head">
+      <span class="mh-icon"><img src="${item.img}"></span>
+      <div><div class="mh-name">${escapeHtml(item.name)}</div><div class="mh-sub">开启成功</div></div>
     </div>
     <div class="modal-body">
       <div class="mb-reward">
@@ -11690,16 +12101,27 @@ function featureCard(dg) {
   const blurb = DG_BLURB[dg.id] || '';
   const theme = tier === 'final' ? 'dg-feature--final' : 'dg-feature--special';
   const cta = tier === 'final' ? 'btn-gold' : 'btn-primary';
+  let meta = `怪物 Lv.${dg.lvMin}~${dg.lvMax} · ${dg.desc}`;
+  let headTag = recTag;
+  let btn = `<button class="btn ${cta}" data-dg="${dg.id}">进入副本</button>`;
+  if (isChallengeDg(dg)) {
+    ensureChallengeDaily();
+    const left = state.challenge.runsLeft;
+    const mins = Math.round(CFG.challenge.timeLimitMs / 60000);
+    meta = `限时 ${mins} 分钟 · 每日 ${CFG.challenge.dailyRuns} 次`;
+    headTag = left > 0 ? `<span class="badge badge-green">剩余 ${left} 次</span>` : '<span class="badge badge-gray">次数已用完</span>';
+    if (left <= 0) btn = `<button class="btn btn-ghost" disabled>今日次数已用完</button>`;
+  }
   return `<div class="dg-feature ${theme}">
     <div class="dg-feature-col">
       <div class="dg-feature-art"><img src="${L}${art}" alt="${dg.name}" loading="lazy" onerror="this.remove()"></div>
       <div class="dg-feature-sign">${dg.boss}</div>
     </div>
     <div class="dg-feature-panel">
-      <div class="dg-feature-head"><span class="dg-feature-name">${dg.name}</span>${recTag}${tag}</div>
+      <div class="dg-feature-head"><span class="dg-feature-name">${dg.name}</span>${headTag}${tag}</div>
       <div class="dg-feature-line">${blurb}</div>
-      <div class="dg-feature-meta">怪物 Lv.${dg.lvMin}~${dg.lvMax} · ${dg.desc}</div>
-      <div class="dg-feature-actions"><button class="btn ${cta}" data-dg="${dg.id}">进入副本</button></div>
+      <div class="dg-feature-meta">${meta}</div>
+      <div class="dg-feature-actions">${btn}</div>
     </div>
   </div>`;
 }
@@ -11771,6 +12193,7 @@ function initBattle(dg, mob, chain) {
     dgEnterAt: (battle && battle.dgEnterAt) || Date.now(),
     timer:null,
     wave:1, chain, auto:true,
+    cha: isChallengeDg(dg) ? { kills:0, elite:0, boss:0, score:0, startedAt: Date.now() } : null,
     filter:{combat:true, loot:true},
     nextPAtk: now + 500, nextMAtk: now + 1200,
     vitRegenAt: now + VIT_REGEN_MS,
@@ -11785,6 +12208,13 @@ function initBattle(dg, mob, chain) {
   };
 }
 
+function ensureChallengeDaily() {
+  if (!state.challenge || typeof state.challenge !== 'object') state.challenge = { date: questDayKey(), runsLeft: 3, bestRank: '' };
+  if (state.challenge.date !== questDayKey()) { state.challenge.date = questDayKey(); state.challenge.runsLeft = cfgNum(CFG.challenge.dailyRuns, 3); }
+  if (state.challenge.runsLeft == null) state.challenge.runsLeft = cfgNum(CFG.challenge.dailyRuns, 3);
+}
+function isChallengeDg(dg) { return !!(dg && dg.id === 'challenge'); }
+
 function enterDungeon(dg) {
   if (dg.weekendOnly && !pirateState().open) { toast('海盗岛仅周六、周日开放'); return; }
   if (dg.id === 'lostrealm') {
@@ -11792,9 +12222,18 @@ function enterDungeon(dg) {
     if (bagCountByName(ticketName) <= 0) { toast(`进入「${dg.name}」需要一枚${ticketName}`, 'bad'); return; }
     deductOneByName(ticketName); save();
   }
+  if (isChallengeDg(dg)) {
+    const cc = CFG.challenge;
+    if (state.char.level < cc.enterLevel) { toast(`魔潮猎场需要 Lv.${cc.enterLevel} 进入`, 'bad'); return; }
+    ensureChallengeDaily();
+    if (state.challenge.runsLeft <= 0) { toast('今日猎场次数已用完，明日再来', 'bad'); return; }
+    state.challenge.runsLeft -= 1; save();
+  }
   const isRag = dg.id === 'ragnarok';
   let kind = isRag ? 'ELITE' : (Math.random() < 0.15 ? 'ELITE' : 'NORMAL');
-  const mob = isRag ? genMonster(dg, 'ELITE', null, 'NIGHTMARE') : genMonster(dg, kind);
+  const mob = isRag ? genMonster(dg, 'ELITE', null, 'NIGHTMARE')
+            : isChallengeDg(dg) ? genMonster(dg, 'NORMAL', Math.max(dg.lvMin, Math.min(dg.lvMax, state.char.level + randInt(-1, 2))), 'NORM')
+            : genMonster(dg, kind);
   initBattle(dg, mob, true);
   playFixedBgm(dg.bgm || null);
   renderBattle();
@@ -11982,6 +12421,10 @@ function battleTick() {
     endBattle();
     return;
   }
+  if (isChallengeDg(battle.dg) && battle.cha && now - battle.cha.startedAt >= CFG.challenge.timeLimitMs) {
+    settleChallenge('time');
+    return;
+  }
   if (battle.auto && now >= battle.nextPAtk) {
     let acted = false;
     if (battle.autoSkill) {
@@ -12004,10 +12447,11 @@ function battleTick() {
     battle.playerVit = Math.min(b.maxVit, battle.playerVit + regen);
   }
   if (battle.autoPotion) usePotion(true);
+  const chaSig = battle.cha ? `${battle.cha.score}:${battle.cha.elite}:${battle.cha.boss}:${Math.ceil((CFG.challenge.timeLimitMs - (now - battle.cha.startedAt)) / 1000)}` : '';
   const sig = [battle.playerHp, battle.playerVit, battle.mob.hp, battle.lastLog, battle.auto, battle.wave,
     state.char.level, battle.autoSkill ? 1 : 0, battle.autoPotion ? 1 : 0,
     Math.ceil((battle.strikeCdUntil - now) / 1000), Math.ceil((battle.stormCdUntil - now) / 1000), Math.ceil((battle.potionCdUntil - now) / 1000),
-    b.blessed, battle.result ? 1 : 0].join('|');
+    b.blessed, battle.result ? 1 : 0, chaSig].join('|');
   if (sig !== battle.sig) { battle.sig = sig; renderBattle(); }
 }
 
@@ -12202,6 +12646,30 @@ function renderBattle() {
     ? `<div class="bs-quest-meta">${questMetaItems.map(it=>`<div class="qm-item"><span class="qm-name">${it.name}</span><span class="qm-prog">${it.prog}</span></div>`).join('')}</div>`
     : '';
 
+  // 魔潮猎场：局内战绩条（剩余时间 / 波次 / 积分 / 实时预计评级），仅特色本显示
+  let chaHtml = '';
+  if (isChallengeDg(battle.dg) && battle.cha) {
+    const cha = battle.cha;
+    const remainMs = Math.max(0, CFG.challenge.timeLimitMs - (Date.now() - cha.startedAt));
+    const remainSec = Math.ceil(remainMs / 1000);
+    const mm = String(Math.floor(remainSec / 60)).padStart(2, '0');
+    const ss = String(remainSec % 60).padStart(2, '0');
+    const rk = challengeRank(cha);
+    chaHtml = `<span class="bs-cha">
+      <span class="bs-cha-chip bs-cha-time">⏱ ${mm}:${ss}</span>
+      <span class="bs-cha-chip">第 ${battle.wave} 波</span>
+      <span class="bs-cha-chip">积分 ${cha.score}</span>
+      <span class="bs-cha-chip bs-cha-rank cr-rank cr-${rk.key}">${rk.name}</span>
+    </span>`;
+  }
+
+  const enemyTags = `${kindTag}${diffTag}${mobElemBadges(m)}`;
+  /* 怪物第三行副槽：展示攻击元素色条；无元素则保留暗银灰空轨道槽，与玩家活力条结构对齐 */
+  const elemMeta = m.atkElem ? ELEM_META[m.atkElem] : null;
+  const elemFill = elemMeta
+    ? `<i style="background:linear-gradient(180deg,${elemMeta.color} 0%,${elemMeta.color} 100%)"></i>`
+    : `<i class="elem-neutral" style="background:linear-gradient(180deg,#606773 0%,#41474f 100%)"></i>`;
+  const elemBarHtml = `<div class="bs-elembar"><div class="elem-bar" title="${elemMeta ? `${elemMeta.label}攻击属性` : '无元素属性'}">${elemFill}</div></div>`;
   const frameHtml = `
     <img class="bs-bg" src="${L}shaiya_logo1.jpg" alt="">
     <div class="bs-scrim"></div>`;
@@ -12210,23 +12678,30 @@ function renderBattle() {
     <div class="bs-top">
       <div class="bs-hud">
         <div class="bs-hud-side self">
-          <div class="bs-avatar bs-av-self" data-peek="self" role="button" aria-label="查看角色属性"><img src="${L}hero-warrior.png"><span class="av-peek-hint">✦</span></div>
-          <div class="bs-ev">
-            <div class="bs-ev-name"><span class="nm">${escapeHtml(state.char.name)}</span><span class="lv-badge">Lv.${state.char.level}</span></div>
-            <div class="bs-hp"><div class="hp-bar"><i style="width:${pPct}%"></i><span class="hp-num">${fmtNum(battle.playerHp)}/${fmtNum(b.maxHp)}</span></div></div>
-            <div class="bs-vit"><div class="vit-bar"><i style="width:${vPct}%"></i><span class="vit-num">${fmtNum(battle.playerVit)}/${fmtNum(b.maxVit)}</span></div></div>
-            ${buffs.length ? `<div class="bs-buffs">${buffs.join('')}</div>` : ''}
+          <div class="bs-hud-main">
+            <div class="bs-avatar bs-av-self" data-peek="self" role="button" aria-label="查看角色属性"><img src="${L}hero-warrior.png"><span class="av-peek-hint">✦</span></div>
+            <div class="bs-ev">
+              <div class="bs-ev-name"><span class="nm">${escapeHtml(state.char.name)}</span><span class="lv-badge">Lv.${state.char.level}</span></div>
+              <div class="bs-hp"><div class="hp-bar"><i style="width:${pPct}%"></i><span class="hp-num">${fmtNum(battle.playerHp)}/${fmtNum(b.maxHp)}</span></div></div>
+              <div class="bs-vit"><div class="vit-bar"><i style="width:${vPct}%"></i><span class="vit-num">${fmtNum(battle.playerVit)}/${fmtNum(b.maxVit)}</span></div></div>
+            </div>
           </div>
+          ${buffs.length ? `<div class="bs-ev-tags self-tags">${buffs.join('')}</div>` : ''}
         </div>
         <div class="bs-hud-side enemy">
-          <div class="bs-ev">
-            <div class="bs-ev-name"><span class="nm ${nmCls}">${escapeHtml(mobClean)}</span><span class="lv-badge">Lv.${m.level}</span></div>
-            <div class="bs-hp"><div class="hp-bar"><i style="width:${mPct}%"></i><span class="hp-num">${fmtNum(m.hp)}/${fmtNum(m.maxHp)}</span></div></div>
+          <div class="bs-hud-main">
+            <div class="bs-ev enemy-ev">
+              <div class="bs-ev-name"><span class="nm ${nmCls}">${escapeHtml(mobClean)}</span><span class="lv-badge">Lv.${m.level}</span></div>
+              <div class="bs-hp"><div class="hp-bar"><i style="width:${mPct}%"></i><span class="hp-num">${fmtNum(m.hp)}/${fmtNum(m.maxHp)}</span></div></div>
+              ${elemBarHtml}
+            </div>
+            <div class="bs-avatar bs-av-${kindLc}"><img src="${m.img}"></div>
           </div>
-          <div class="bs-avatar bs-av-${kindLc}"><img src="${m.img}"></div>
+          <div class="bs-ev-tags enemy-tags">${enemyTags}</div>
+          ${bossCallout ? `<div class="bs-ev-sub">${bossCallout}</div>` : ''}
         </div>
       </div>
-      <div class="bs-top-meta">${questMetaHtml}<span class="meta-right">${bossCallout}${kindTag}${diffTag}</span></div>
+      <div class="bs-top-meta">${questMetaHtml}<span class="meta-right">${chaHtml}</span></div>
     </div>`;
 
   const arenaHtml = `
@@ -12311,7 +12786,26 @@ function renderBattle() {
   let resultHtml = '';
   if (battle.result) {
     const r = battle.result;
-    if (r.revive) {
+    if (r.challenge) {
+      const reasonText = { time:'时限已到', defeat:'奋战倒地', leave:'主动撤离' }[r.reason] || '猎场结束';
+      resultHtml = `
+        <div class="bs-result">
+          <div class="rs-panel challenge-result">
+            <div class="rs-title cr-rank cr-${r.rank.key}">${r.rank.name}</div>
+            <div class="rs-sub">魔潮猎场 · ${reasonText}</div>
+            <div class="cr-stats">
+              <div class="cr-stat"><b>${r.cha.kills}</b><span>猎杀总数</span></div>
+              <div class="cr-stat"><b>${r.cha.elite}</b><span>精英</span></div>
+              <div class="cr-stat"><b>${r.cha.boss}</b><span>高分目标</span></div>
+              <div class="cr-stat"><b>${r.cha.score}</b><span>战绩积分</span></div>
+            </div>
+            <div class="cr-rewards">${challengeRewardHtml(r.rewards)}</div>
+            <div class="rs-btns">
+              <button class="btn btn-ghost" data-act="leave">离开</button>
+            </div>
+          </div>
+        </div>`;
+    } else if (r.revive) {
       const revivePct = Math.max(0, battle.reviveLeft / 10 * 100);
       resultHtml = `
         <div class="bs-defeat">
@@ -12450,8 +12944,32 @@ function levelGapFactor(mobLv, charLv) {
   return 0;
 }
 
+/* 魔潮猎场：局内不掉落、不即时发奖，只累计战绩；时限到/倒地后由 settleChallenge 统一结算 */
+function challengeProgress() {
+  const cc = CFG.challenge, cha = battle && battle.cha;
+  if (!cha) return 0;
+  return Math.min(1, Math.max(0, (Date.now() - cha.startedAt) / cc.timeLimitMs));
+}
+function challengeOnKill() {
+  const cc = CFG.challenge;
+  const mob = battle.mob;
+  const cha = battle.cha || (battle.cha = { kills:0, elite:0, boss:0, score:0, startedAt: Date.now() });
+  cha.kills += 1;
+  if (mob.kind === 'ELITE') cha.elite += 1;
+  if (mob.kind === 'BOSS') cha.boss += 1;
+  cha.score += cfgNum(cc.score[mob.kind], 1);
+  state.stats.kills++;
+  const mobShort = mob.name.replace(/·(首领|精英)$/, '');
+  battle.lastLog = `猎杀 ${mobShort} · 战绩 ${cha.score}`;
+  pushLog(`${mobShort}已死亡.`, 'log-atk');
+  battle.over = false; battle.result = null;
+  renderBattle();
+  battle.respawnTimer = setTimeout(respawnNext, 1000);
+}
+
 function winBattle() {
   if (!battle) return;
+  if (isChallengeDg(battle.dg)) { challengeOnKill(); return; }
   battle.over = true; clearInterval(battle.timer);
   const gapFactor = levelGapFactor(battle.mob.level, state.char.level);
   const exp = Math.round(battle.mob.exp * gapFactor);
@@ -12593,7 +13111,29 @@ function respawnNext() {
   clearRespawn();
   const now = Date.now();
   const isRag = battle.dg.id === 'ragnarok';
-  battle.mob = isRag ? genMonster(battle.dg, 'ELITE', null, 'NIGHTMARE') : genMonster(battle.dg, 'NORMAL', null, battle.mob && battle.mob.diff);
+  if (isChallengeDg(battle.dg)) {
+    const cc = CFG.challenge;
+    const progress = challengeProgress();
+    const pLv = Math.max(battle.dg.lvMin, Math.min(battle.dg.lvMax, state.char.level));
+    let kind, diff;
+    if (progress >= cc.bossFrom) {
+      // 后段：首领级高分目标 35%，其余噩梦精英
+      if (Math.random() < 0.35) { kind = 'BOSS'; diff = 'HELL'; }
+      else { kind = 'ELITE'; diff = 'NIGHTMARE'; }
+    } else if (progress >= cc.eliteFrom) {
+      // 中段：精英 55%，其余困难普通
+      if (Math.random() < 0.55) { kind = 'ELITE'; diff = 'HARD'; }
+      else { kind = 'NORMAL'; diff = 'HARD'; }
+    } else {
+      kind = 'NORMAL'; diff = 'NORM';
+    }
+    // 动态对标玩家等级：等级只按身份小幅上浮，强度档次由身份+难度决定，不在副本大区间内随机乱跳
+    const bias = kind === 'BOSS' ? randInt(4, 8) : kind === 'ELITE' ? randInt(2, 5) : randInt(-1, 2);
+    const fixedLv = Math.max(battle.dg.lvMin, Math.min(battle.dg.lvMax, pLv + bias));
+    battle.mob = genMonster(battle.dg, kind, fixedLv, diff, progress >= cc.bossFrom);
+  } else {
+    battle.mob = isRag ? genMonster(battle.dg, 'ELITE', null, 'NIGHTMARE') : genMonster(battle.dg, 'NORMAL', null, battle.mob && battle.mob.diff);
+  }
   battle.wave += 1;
   const b = calcBattle();
   const heal = Math.round(b.maxHp * 0.10);
@@ -12622,11 +13162,70 @@ function endBattle() {
   releaseFixedBgm();
   playNormalBgm();
 }
+
+/* ===== 魔潮猎场：评级 / 结算 / 奖励面板 ===== */
+function challengeLevelFactor() {
+  const lv = state.char.level || 1;
+  if (lv < 20) return 0.6;
+  if (lv < 40) return 0.8;
+  if (lv < 60) return 1.0;
+  return 1.15;
+}
+function challengeRank(cha) {
+  const cc = CFG.challenge;
+  for (const r of cc.ranks) {
+    if (cha.score >= r.score && cha.elite >= (r.elite || 0) && cha.boss >= (r.boss || 0)) return r;
+  }
+  return cc.ranks[cc.ranks.length - 1];
+}
+function settleChallenge(reason) {
+  if (!battle || !battle.cha) return;
+  const cc = CFG.challenge;
+  const cha = battle.cha;
+  clearBattleRuntime();
+  syncBattleToChar();
+  const rank = challengeRank(cha);
+  const rw = cc.reward[rank.key] || cc.reward.normal;
+  const lvFactor = challengeLevelFactor();
+  const gold = Math.round(randInt(rw.gold[0], rw.gold[1]) * lvFactor);
+  const rep = Math.round(randInt(rw.rep[0], rw.rep[1]) * lvFactor);
+  state.char.gold = (state.char.gold || 0) + gold;
+  state.char.rep = (state.char.rep || 0) + rep;
+  const rewards = [
+    { kind:'gold', name:'金币', img: L + '金币.png', amount: gold },
+    { kind:'rep',  name:'声望', amount: rep }
+  ];
+  if (rw.box && BLUEPRINTS[rw.box] && !bpDeleted(rw.box)) {
+    const boxItem = makeItem(rw.box);
+    if (addToBag(boxItem)) rewards.push({ kind:'item', name: boxItem.name, img: boxItem.img, count: boxItem.count > 1 ? boxItem.count : null });
+  }
+  const rankOrder = cc.ranks.map(r => r.key);
+  if (!state.challenge.bestRank || rankOrder.indexOf(rank.key) < rankOrder.indexOf(state.challenge.bestRank)) {
+    state.challenge.bestRank = rank.key;
+  }
+  save();
+  // 留在战斗界面内弹出结算覆盖层；点"离开"才由 endBattle 统一退出清理
+  battle.over = true;
+  battle.result = { challenge: true, rank, cha, rewards, reason };
+  renderBattle();
+}
+/* 猎场结算覆盖层奖励行（战斗内 .bs-result 面板复用） */
+function challengeRewardHtml(rewards) {
+  return rewards.map(rw => {
+    const icon = rw.kind === 'rep'
+      ? '<span class="cr-rep-coin"></span>'
+      : `<img src="${rw.img}" alt="" onerror="this.remove()">`;
+    const count = rw.amount ? `×${fmtNum(rw.amount)}` : (rw.count ? `×${rw.count}` : '');
+    return `<div class="cr-reward"><span class="cr-reward-ico">${icon}</span><span class="cr-reward-name">${escapeHtml(rw.name)}</span><span class="cr-reward-num">${count}</span></div>`;
+  }).join('');
+}
+
 function clearRevive() {
   if (battle && battle.reviveClock) { clearInterval(battle.reviveClock); battle.reviveClock = null; }
 }
 function loseBattle() {
   if (!battle) return;
+  if (isChallengeDg(battle.dg)) { settleChallenge('defeat'); return; }
   battle.over = true; clearInterval(battle.timer); clearRespawn();
   syncBattleToChar(); save();
   battle.result = { title: '战败', exp: 0, gold: 0, drops: [], chainNext: false, revive: true };
@@ -12670,6 +13269,7 @@ function autoRevive() {
 }
 function fleeBattle() {
   if (!battle) return;
+  if (isChallengeDg(battle.dg)) { settleChallenge('leave'); return; }
   clearBattleRuntime();
   syncBattleToChar();
   battle = null;
@@ -14567,13 +15167,15 @@ function gmMobPanel() {
     { label:'声望奖励',        r:'repRate',    mn:'repMin',     mx:'repMax' }
   ];
   const wbRewardRows = wbRewards.map(x => `
-        <div class="gm-drop-row">
-          <div class="dg-p-line"><span class="dg-p-label">${x.label}</span></div>
-          <div class="dg-p-line"><span class="dg-p-label">掉落概率</span>
-            <span class="gm-drop-rate" title="每击杀世界首领的掉落概率（0~100）"><input type="number" step="1" min="0" data-wb="${x.r}" value="${cfgNum(wb[x.r],0)}"><span class="dg-p-suffix">%</span></span>
-          </div>
-          <div class="dg-p-line"><span class="dg-p-label">掉落数量</span>
-            <span class="gm-drop-count" title="概率命中后实际掉落几件"><input type="number" min="1" data-wb="${x.mn}" value="${cfgNum(wb[x.mn],1)}"><span class="gm-drop-tilde">~</span><input type="number" min="1" data-wb="${x.mx}" value="${cfgNum(wb[x.mx],1)}"></span>
+        <div class="wb-reward-card">
+          <div class="wb-reward-name">${x.label}</div>
+          <div class="wb-reward-body">
+            <div class="dg-p-line"><span class="dg-p-label">掉落概率</span>
+              <span class="gm-drop-rate" title="每击杀世界首领的掉落概率（0~100）"><input type="number" step="1" min="0" data-wb="${x.r}" value="${cfgNum(wb[x.r],0)}"><span class="dg-p-suffix">%</span></span>
+            </div>
+            <div class="dg-p-line"><span class="dg-p-label">掉落数量</span>
+              <span class="gm-drop-count" title="概率命中后实际掉落几件"><input type="number" min="1" data-wb="${x.mn}" value="${cfgNum(wb[x.mn],1)}"><span class="gm-drop-tilde">~</span><input type="number" min="1" data-wb="${x.mx}" value="${cfgNum(wb[x.mx],1)}"></span>
+            </div>
           </div>
         </div>`).join('');
   const wbCard = `
