@@ -2663,6 +2663,12 @@ body.battle-open .bless-emblem{
 .mx-card-head{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--brand);letter-spacing:.5px;margin:0 0 10px;}
 .mx-card-head .diff-badge{margin-left:0;}
 .mx-card .gm-grid-3{gap:10px;}
+.rm-val{display:flex;align-items:center;min-height:38px;font-size:var(--fs-body);font-weight:700;color:var(--ink);letter-spacing:.3px;}
+.rm-ratio{margin-top:10px;font-size:var(--fs-sub);color:var(--ink-3);line-height:1.6;}
+.mx-card .gm-drop-body{margin-top:10px;}
+.rag-block{background:#fcfcfd;border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;}
+.rag-block + .rag-block{margin-top:10px;}
+.rag-block .gm-sec{margin:0 0 8px;}
 /* 副本弹窗：掉落项开关主导 + 参数折叠 */
 .dg-drop-group{margin-top:12px;}
 .dg-drop-group:first-child{margin-top:0;}
@@ -3667,7 +3673,7 @@ const BLUEPRINTS = {
     "type": "cloak",
     "img": "logos/神灵披风.png",
     "category": "披风",
-    "equipLevel": 80,
+    "equipLevel": 1,
     "price": 0,
     "glow": "god",
     "stats": {
@@ -5745,6 +5751,8 @@ function restoreDB() {
       // 名称与图标属代码固化的展示资源，以代码新蓝本为准，旧存档快照不得复活旧名/旧图
       BLUEPRINTS[k].name = code.name;
       BLUEPRINTS[k].img = code.img;
+      // 穿戴等级属代码基准配置，旧档历史快照不得回灌覆盖新基准
+      BLUEPRINTS[k].equipLevel = code.equipLevel;
       // 内置宠物的六维/附加属性属代码基准，旧档历史快照不得回灌覆盖新基准
       if (k === 'petLinyin') { BLUEPRINTS[k].stats = code.stats; BLUEPRINTS[k].bonus = code.bonus; }
       // 声望商店上架标记与售价属本次重定价基准：旧档历史价格不回灌
@@ -8737,7 +8745,7 @@ const QUEST_CHAIN = [
   { dungeon:'desert',   name:'沙漠之渊', target:50,  rep:8000,  gold:40000 },
   { dungeon:'illusion', name:'神之幻境', target:100, rep:20000, gold:80000 },
 ];
-const QUEST_CONF = { resourceTarget: 100, resRepReward: 10000, resGold: 50000, huntTarget: 30, huntReward: { bp:'mysteryBox', count:1 }, huntGold: 30000, truthTarget: 50, truthDungeon: 'border', truthReward: { bp:'amulet', count:50 }, truthGold: 80000 };
+const QUEST_CONF = { resourceTarget: 100, resRepReward: 10000, resGold: 1000000, huntTarget: 30, huntReward: { bp:'mysteryBox', count:1 }, huntGold: 2000000, truthTarget: 50, truthDungeon: 'border', truthReward: { bp:'amulet', count:50 }, truthGold: 500000 };
 function todayWeekday() { return new Date().getDay(); }           // 0 周日 / 1~5 周一至周五 / 6 周六
 function isWorkday() { const d = todayWeekday(); return d >= 1 && d <= 5; }
 /* 任务日界：每天 6 点重置（0:00~6:00 仍算前一天的委托） */
@@ -9096,7 +9104,9 @@ const RAGNAROK_DIFF = { HARD:'HARD', NIGHTMARE:'NIGHTMARE', HELL:'HELL' };
 function ragnarokState() {
   const st = (state.boss && state.boss.ragnarok) || {};
   const now = Date.now();
-  const interval = randInt(RAGNAROK.respawnMin, RAGNAROK.respawnMax);
+  // 重生间隔在击杀时一次性随机并持久化到 respawnIn；这里只读取固定值，
+  // 不能每次判定重新 roll，否则存活状态抖动会让首领直通按钮反复闪现/消失
+  const interval = st.respawnIn != null ? st.respawnIn : RAGNAROK.respawnMin;
   const alive = !st.defeatAt || (now - st.defeatAt) >= interval;
   return { alive, diff: st.diff, name: st.name, defeatAt: st.defeatAt, nextAt: (st.defeatAt || 0) + interval };
 }
@@ -9108,8 +9118,11 @@ function ragnarokRollDiff() {
   if ((r -= w.NIGHTMARE) < 0) return 'NIGHTMARE';
   return 'HELL';
 }
-/* 生成一名模拟玩家 BOSS：模板按难度系数缩放，套用玩家同源转化公式出面板 */
-function genRagnarokOpponent(diffKey) {
+/* 比例词条（暴伤/增伤/减伤/抗暴/暴伤减免）为百分比值，不随难度系数缩放；其余数值面板按系数缩放 */
+const RAGNAROK_RATIO_BO = new Set(['critDmg','dmgBoost','dmgReduce','critResist','critDmgReduce']);
+/* 建模纯函数：按难度档缩放地狱模板，套用玩家同源转化公式出面板；
+   出怪（genRagnarokOpponent）与 GM 建模明细弹窗都调用本函数，保证两边口径完全一致。 */
+function ragnarokModel(diffKey) {
   const diff = diffKey && RAGNAROK_DIFF[diffKey] ? diffKey : ragnarokRollDiff();
   const mul = RAGNAROK.mul[diff];
   const tpl = RAGNAROK.template;
@@ -9117,10 +9130,16 @@ function genRagnarokOpponent(diffKey) {
   const bo = {};
   for (const k in tpl.bo) {
     const v = tpl.bo[k];
-    // 暴击/减伤类词条为比例值，不随难度系数缩放；其余数值面板按系数缩放
-    bo[k] = (k === 'critDmg' || k === 'dmgBoost' || k === 'dmgReduce' || k === 'critResist' || k === 'critDmgReduce') ? v : Math.round(v * mul);
+    bo[k] = RAGNAROK_RATIO_BO.has(k) ? v : Math.round(v * mul);
   }
+  const base = baseBattle(RAGNAROK.level);
   const panel = deriveBattlePanel(RAGNAROK.level, S, bo, false);
+  return { diff, mul, base, S, bo, panel };
+}
+/* 生成一名模拟玩家 BOSS：复用 ragnarokModel 同源建模，仅在此叠加随机名与经验 */
+function genRagnarokOpponent(diffKey) {
+  const m = ragnarokModel(diffKey);
+  const { diff, mul, panel } = m;
   const name = RAGNAROK.names[randInt(0, RAGNAROK.names.length - 1)];
   const exp = Math.round(expMobBase(RAGNAROK.level) * 12 * mul);
   return {
@@ -12488,7 +12507,8 @@ function winBattle() {
     if (battle.dg.id === 'illusion') state.boss.illusionDefeat = Date.now();
     if (battle.dg.id === 'border') state.boss.borderDefeat = Date.now();
     if (battle.dg.id === 'ragnarok') {
-      state.boss.ragnarok = { defeatAt: Date.now(), diff: battle.mob.diff, name: battle.mob.name };
+      const respawnIn = randInt(RAGNAROK.respawnMin, RAGNAROK.respawnMax);
+      state.boss.ragnarok = { defeatAt: Date.now(), diff: battle.mob.diff, name: battle.mob.name, respawnIn };
       const fr = RAGNAROK.frag;
       const range = fr.byDiff[battle.mob.diff] || fr.byDiff.HELL;
       if (Math.random() * 100 < cfgNum(fr.rate, 50)) {
@@ -14637,6 +14657,13 @@ function gmMobPanel() {
       </div></div>
       <div class="gm-row-act"><button class="btn btn-ghost btn-sm" data-gm="open-diff">配置</button></div>
     </div>`;
+  const ragModelEntry = `<div class="gm-row dg-row">
+      <div class="gm-row-main"><div class="gm-row-info">
+        <div class="gm-row-name">困难 · 噩梦 · 地狱 <span class="dg-lv">3 档</span></div>
+        <div class="gm-row-sub">模拟玩家 BOSS 建模明细：裸级基准 / 六维合计 / 最终面板（只读）</div>
+      </div></div>
+      <div class="gm-row-act"><button class="btn btn-ghost btn-sm" data-gm="open-rag-model">查看</button></div>
+    </div>`;
 
   return `<div class="gm-note">怪物等级按副本区间生成：首领顶格、精英偏上、普通贴近玩家等级并钳制在区间内；身份（普通/精英/首领）决定称谓、体型与经验金币倍率，难度层级（简单~地狱）只叠加属性强度；经验 / 金币在副本倍率基础上按 ±浮动区间随机，全局倍率在「游戏配置」页统一调整。</div>
     <div class="gm-sec">世界首领</div>
@@ -14646,7 +14673,9 @@ function gmMobPanel() {
     <div class="gm-sec">怪物身份倍率</div>
     <div class="gm-list">${kindEntry}</div>
     <div class="gm-sec">难度层级倍率</div>
-    <div class="gm-list">${diffEntry}</div>`;
+    <div class="gm-list">${diffEntry}</div>
+    <div class="gm-sec">诸神黄昏 · 模拟玩家建模</div>
+    <div class="gm-list">${ragModelEntry}</div>`;
 }
 
 /* ---------- 宝箱系统（GM） ---------- */
@@ -14971,6 +15000,70 @@ function gmOpenDiffModal() {
   const mc = modalCard || document.querySelector('.modal-card');
   if (!mc) return;
   mc.querySelectorAll('[data-diff]').forEach(el => el.onchange = () => gmSaveDiff(el.dataset.diff));
+}
+
+/* 诸神黄昏模拟玩家建模明细（只读）：三档全部经 ragnarokModel 现场计算，与实战出怪同源 */
+const RAG_MODEL_ORDER = ['HARD','NIGHTMARE','HELL'];
+function rmField(label, val) {
+  return `<label class="gm-field"><span class="gm-field-label">${label}</span><span class="rm-val">${val}</span></label>`;
+}
+function rmPct(v) { return (Math.round((v || 0) * 1000) / 10) + '%'; }
+function gmRagModelModalHtml() {
+  const cards = RAG_MODEL_ORDER.map(dk => {
+    const m = ragnarokModel(dk);
+    const label = MOB_DIFF_MUL[RAGNAROK_DIFF[dk]].label;
+    const b = m.base, S = m.S, bo = m.bo, p = m.panel;
+    const baseFields = [
+      rmField('生命', fmtNum(b.hp)), rmField('物理攻击', fmtNum(b.patk)), rmField('物理防御', fmtNum(b.pdef))
+    ].join('');
+    const sixFields = STAT_META.map(([k, lb]) => rmField(lb, fmtNum(S[k]))).join('');
+    const panelFields = [
+      rmField('生命', fmtNum(p.maxHp)), rmField('物理攻击', fmtNum(p.patk)), rmField('物理防御', fmtNum(p.pdef)),
+      rmField('魔法防御', fmtNum(p.mdef)), rmField('魔法攻击', fmtNum(p.matk)), rmField('命中', fmtNum(p.hit)),
+      rmField('闪避', fmtNum(p.dodge)), rmField('暴击', fmtNum(p.critVal)), rmField('活力上限', fmtNum(p.maxVit)),
+      rmField('伤害吸收', fmtNum(p.absorb))
+    ].join('');
+    const ratioLine = `比例词条：暴伤 +${rmPct(bo.critDmg)} · 增伤 +${rmPct(bo.dmgBoost)} · 减伤 +${rmPct(bo.dmgReduce)} · 抗暴 ${rmPct(bo.critResist)} · 暴伤减免 ${rmPct(bo.critDmgReduce)}`;
+    return `<div class="gm-card mx-card gm-drop-box collapsed">
+      <button type="button" class="gm-drop-toggle" data-gm="toggle-rag-card">
+        <span class="gm-drop-toggle-left"><span class="diff-badge diff-${dk}">${label}</span><span class="dg-lv">系数 ×${m.mul.toFixed(2)}</span></span>
+        <span class="gm-drop-toggle-side"><span class="gm-drop-arrow">▾</span></span>
+      </button>
+      <div class="gm-drop-body">
+        <div class="rag-block">
+          <div class="gm-sec">${RAGNAROK.level} 级裸级基准</div>
+          <div class="gm-grid-3">${baseFields}</div>
+        </div>
+        <div class="rag-block">
+          <div class="gm-sec">六维合计（裸级成长 + 养成附加，模型为聚合估值）</div>
+          <div class="gm-grid-3">${sixFields}</div>
+        </div>
+        <div class="rag-block">
+          <div class="gm-sec">最终面板</div>
+          <div class="gm-grid-3">${panelFields}</div>
+        </div>
+        <div class="rm-ratio">${ratioLine}</div>
+      </div>
+    </div>`;
+  }).join('');
+  return `<div class="peek-topbar"></div>
+    <div class="peek-head gm-peek-head">
+      <span class="peek-badge dg-modal-badge">🏆</span>
+      <div class="peek-head-text"><div class="ph-name">诸神黄昏 · 模拟玩家建模</div><div class="ph-sub">困难 / 噩梦 / 地狱 三档同源建模明细（只读）</div></div>
+      <button class="peek-close" data-close aria-label="关闭">×</button>
+    </div>
+    <div class="modal-scroll"><div class="gm-form">
+      <div class="gm-note">三档共用同一套地狱满配模板，按难度系数缩放（困难 0.45 / 噩梦 0.70 / 地狱 1.00）；暴伤、增伤、减伤、抗暴、暴伤减免等比例词条不随系数缩放。六维 → 生命 / 攻防 / 命中 / 闪避 / 暴击 / 活力的转化与玩家同一套公式；本页数值与实战出怪同源，仅作预览。</div>
+      <div class="gm-list">${cards}</div>
+    </div></div>
+    <div class="modal-actions"><button class="btn btn-ghost" data-close>关闭</button></div>`;
+}
+function gmOpenRagModelModal() {
+  gmOpenModal(gmRagModelModalHtml());
+  const mc = modalCard || document.querySelector('.modal-card');
+  if (!mc) return;
+  mc.querySelectorAll('[data-gm="toggle-rag-card"]').forEach(b => b.onclick = () =>
+    b.closest('.gm-drop-box')?.classList.toggle('collapsed'));
 }
 
 function gmOpenDgModal(i) {
@@ -15576,6 +15669,7 @@ function gmAction(action, key, btn) {
   else if (action === 'open-box') gmOpenBoxModal(key);
   else if (action === 'open-kind') gmOpenKindModal();
   else if (action === 'open-diff') gmOpenDiffModal();
+  else if (action === 'open-rag-model') gmOpenRagModelModal();
   else if (action === 'new') gmOpenEditor(null);
   else if (action === 'edit') gmOpenEditor(key);
   else if (action === 'edit-wing') gmOpenWingEditor(key);
