@@ -1200,7 +1200,9 @@ img{display:block;}
 .wg-val{font-size:13px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;}
 .wg-max{font-size:10px;font-weight:700;color:var(--ink-3);}
 .wg-exp{margin-top:0;}
-.wg-exp-num{margin-top:5px;font-size:10.5px;font-weight:700;color:var(--ink-2);letter-spacing:.2px;}
+.wg-exp-num{font-size:10.5px;font-weight:700;color:var(--ink-2);letter-spacing:.2px;font-variant-numeric:tabular-nums;}
+.wg-exp-pct{font-size:10px;font-weight:800;line-height:15px;padding:0 7px;border-radius:6px;color:var(--gold);
+  background:rgba(201,161,84,.14);border:1px solid rgba(201,161,84,.28);font-variant-numeric:tabular-nums;}
 .wg-cost{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;color:var(--ink-2);
   padding:7px 10px;border-radius:9px;background:#f8f9fb;border:1px solid #eceef1;}
 .wg-status{display:flex;align-items:center;gap:10px;min-height:30px;padding:0 2px;}
@@ -1218,9 +1220,9 @@ img{display:block;}
 .wg-actions{display:flex;align-items:center;gap:12px;margin-top:auto;}
 /* 养成操作台内嵌子卡：与上方只读六维属性区分层 */
 .wg-pane{display:flex;flex-direction:column;gap:10px;margin-top:14px;padding:14px 13px 13px;min-height:272px;border-radius:14px;
-  background:linear-gradient(180deg,#fdf6f7 0%,var(--brand-soft) 100%);border:1px solid #eed3d7;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 1px 2px rgba(124,47,58,.06),
-    0 1px 2px rgba(124,47,58,.06), 0 5px 13px rgba(124,47,58,.10);}
+  background:linear-gradient(180deg,#ffffff 0%,#f7f8fa 100%);border:1px solid #eceef1;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9), inset 0 1px 2px rgba(30,35,45,.04),
+    0 1px 2px rgba(30,35,45,.06), 0 5px 13px rgba(30,35,45,.08);}
 .wg-btn{flex:1;height:40px;padding:0 10px;font-size:13px;font-weight:800;letter-spacing:.3px;}
 .wg-btn-rank{background:rgba(122,92,214,.08);border:1px solid rgba(122,92,214,.42);color:#7a5cd6;}
 .wg-btn-rank:active{background:rgba(122,92,214,.16);}
@@ -1229,7 +1231,10 @@ img{display:block;}
 .wg-tabs{display:flex;gap:8px;padding:3px;border-radius:12px;background:var(--card-2);border:1px solid var(--line);margin-bottom:14px;}
 .wg-tab{flex:1;height:34px;border-radius:9px;background:transparent;color:var(--ink-2);font-size:12.5px;font-weight:700;letter-spacing:.3px;border:1px solid transparent;transition:background .18s,color .18s,box-shadow .18s;}
 .wg-tab.active{background:linear-gradient(135deg,var(--brand),var(--brand-deep));color:#fff;border-color:rgba(124,47,58,.4);box-shadow:0 3px 10px rgba(124,47,58,.28);}
-.wg-level-row{display:flex;align-items:center;gap:14px;}
+.wg-level-block{display:flex;flex-direction:column;gap:8px;}
+.wg-level-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.wg-level-meta{display:flex;align-items:center;gap:7px;}
+.wg-mat-row{display:flex;align-items:center;gap:14px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(30,35,45,.08);}
 .wg-sock{position:relative;flex:none;width:56px;height:56px;border-radius:4px;display:flex;align-items:center;justify-content:center;overflow:hidden;
   background:radial-gradient(120% 120% at 30% 22%,#ffffff 0%,#f2f3f6 58%,#e6e9ee 100%);border:1px solid #e6e9ec;
   box-shadow:inset 0 1px 2px rgba(35,37,42,.08), inset 0 -1px 1px rgba(255,255,255,.8),
@@ -1237,7 +1242,7 @@ img{display:block;}
 .wg-sock img{width:42px;height:42px;object-fit:contain;position:relative;z-index:1;}
 .wg-sock.lack{filter:grayscale(.55);}
 .wg-sock-badge{position:absolute;right:-4px;bottom:-4px;min-width:18px;height:17px;padding:0 4px;border-radius:6px;background:rgba(40,36,42,.72);color:#fff;font-size:10px;font-weight:800;letter-spacing:.2px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.25);z-index:2;}
-.wg-level-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;}
+.wg-mat-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;}
 .wg-level-name{font-size:13px;font-weight:800;color:var(--ink);display:flex;align-items:baseline;gap:8px;}
 .wg-level-exp{font-size:10px;font-weight:700;color:var(--ink-3);}
 /* 翅膀合成面板 */
@@ -6762,19 +6767,25 @@ function wingDetailHtml() {
     <div class="gu-stats">${sixRows}</div>
     ${wingGrowTab === 'level' ? `
     <div class="wg-pane">
-      <div class="wg-status">
-        <span class="wg-pill pill-level">Lv.${wd.level}</span>
-        <span class="wg-status-hint">${lvMax ? '已满级' : `下级六维 +${WING_LEVEL_STAT}/维 → +${lvNextTotal}`}</span>
+      <div class="wg-level-block">
+        <div class="wg-level-top">
+          <span class="wg-pill pill-level">Lv.${wd.level}</span>
+          <span class="wg-level-meta">
+            <span class="wg-exp-num">${lvMax ? '已满级' : `经验 ${fmtNum(wd.exp || 0)} / ${fmtNum(lvNeed)}`}</span>
+            <span class="wg-exp-pct">${lvMax ? '100%' : expPct + '%'}</span>
+          </span>
+        </div>
+        <div class="gu-exp wg-exp"><div class="gu-exp-track"><div class="gu-exp-fill" style="width:${expPct}%"></div></div></div>
+        <div class="wg-status-hint">${lvMax ? '已满级' : `下级六维 +${WING_LEVEL_STAT}/维 → +${lvNextTotal}`}</div>
       </div>
-      <div class="wg-level-row">
+      <div class="wg-mat-row">
         <div class="wg-sock ${phoenixHave < 1 ? 'lack' : ''}">
           <img src="${phoenix.img}" alt="${phoenix.name}">
           <span class="wg-sock-badge">${phoenixHave}</span>
         </div>
-        <div class="wg-level-info">
-          <div class="wg-level-name">${phoenix.name}<span class="wg-level-exp">每个 +${phoenixExp} 经验</span></div>
-          <div class="gu-exp wg-exp"><div class="gu-exp-track"><div class="gu-exp-fill" style="width:${expPct}%"></div></div></div>
-          <div class="wg-exp-num">${lvMax ? '已满级' : `经验 ${fmtNum(wd.exp || 0)} / ${fmtNum(lvNeed)}`}</div>
+        <div class="wg-mat-info">
+          <div class="wg-level-name">${phoenix.name}</div>
+          <div class="wg-level-exp">每个 +${phoenixExp} 经验</div>
         </div>
       </div>
       <div class="wg-actions">
@@ -9474,9 +9485,9 @@ function fmtTopGold(n) {
  * ============================================================ */
 /* 天神任务三环链式：①雕俱星座 20 怪→3000 声望 ②沙漠之渊 50 怪→8000 声望 ③神之幻境 100 怪→20000 声望 */
 const QUEST_CHAIN = [
-  { dungeon:'zodiac',   name:'雕俱星座', target:20,  rep:3000,  gold:20000 },
-  { dungeon:'desert',   name:'沙漠之渊', target:50,  rep:8000,  gold:40000 },
-  { dungeon:'illusion', name:'神之幻境', target:100, rep:20000, gold:80000 },
+  { dungeon:'zodiac',   name:'雕俱星座', target:20,  rep:3000,  gold:2000000 },
+  { dungeon:'desert',   name:'沙漠之渊', target:50,  rep:8000,  gold:3000000 },
+  { dungeon:'illusion', name:'神之幻境', target:100, rep:20000, gold:5000000 },
 ];
 const QUEST_CONF = { resourceTarget: 100, resRepReward: 10000, resGold: 1000000, huntTarget: 30, huntReward: { bp:'mysteryBox', count:1 }, huntGold: 2000000, truthTarget: 50, truthDungeon: 'border', truthReward: { bp:'amulet', count:50 }, truthGold: 500000 };
 function todayWeekday() { return new Date().getDay(); }           // 0 周日 / 1~5 周一至周五 / 6 周六
@@ -9749,9 +9760,9 @@ const DUNGEONS = [
   { id:'pirate',   name:'海盗岛',     lvMin:80, lvMax:85, desc:'仅周六、周日开放；怪物体质浑厚，掉落 Lv6 宝石', weekendOnly:true, gemDrop:true, nativeElem:'water', hp:1.5, boss:'蓝发女王・弗勒尼', bgm:'pirate', pool:['海盗水手','海盗枪手','大副','海盗船长'],
     drop: pirateGemBase() },
   { id:'lostrealm', name:'迷失界域',   lvMin:80, lvMax:85, desc:'迷失裂隙中的富饶秘境，魔物囤聚大量金币，适合刷金', richGold:true, nativeElem:null, hp:5, boss:'伊丝莉', pool:['墟境游魂','迷途石像','裂隙掠夺者','界域守望者'], drop:{ goldMin:50000, goldMax:80000, goldMul:1, goldSpread:10 } },
-  { id:'illusion', name:'神之幻境',   lvMin:80, lvMax:85, desc:'超级难关；最终首领掉落史诗奥格顿套装', hard:true, epicDrop:true, nativeElem:null, hp:1.35, boss:'幻境女王・艾弗琳', pool:['幻境幻影','幻象武士','镜中暗影','幻境守门人'], drop:{ goldMin:7000, goldMax:11000, goldMul:1, goldSpread:10, enhStone:{ on:true, rate:10, min:1, max:1 }, equip:{ epic:{ armor:true, weapon:false, bossOnly:true, rate:10, min:1, max:1 } } } },
-  { id:'border', name:'丽水边境',   lvMin:80, lvMax:85, desc:'边境霜风凛冽，幻影首领盘踞；讨伐可得祝福宝石箱与声望', hard:true, nativeElem:null, hp:1.35, boss:'弗利泽迈格幻影', pool:['边境游骑','霜岩哨兵','荒渡幻影','界边守望者'], bossBox:{ bp:'gemBox', rate:20 }, drop:{ goldMin:7000, goldMax:11000, goldMul:1, goldSpread:10, enhStone:{ on:true, rate:10, min:1, max:1 } } },
-  { id:'ragnarok', name:'诸神黄昏', lvMin:80, lvMax:85, desc:'噩梦精英囤聚重金；按 80 级玩家成长生成的模拟对手在此现身，分困难 / 噩梦 / 地狱三档', hard:true, richGold:true, nativeElem:null, hp:1.35, boss:'黄昏对决者', pool:['黄昏游骑','碎星斗士','裂隙猎手','终焉守望者'], drop:{ goldMin:12000, goldMax:22000, goldMul:1, goldSpread:10 } },
+  { id:'illusion', name:'神之幻境',   lvMin:80, lvMax:85, desc:'超级难关；最终首领掉落史诗奥格顿套装', hard:true, epicDrop:true, nativeElem:null, hp:1.35, boss:'幻境女王・艾弗琳', pool:['幻境幻影','幻象武士','镜中暗影','幻境守门人'], drop:{ goldMin:10000, goldMax:30000, goldMul:1, goldSpread:10, enhStone:{ on:true, rate:10, min:1, max:1 }, equip:{ epic:{ armor:true, weapon:false, bossOnly:true, rate:10, min:1, max:1 } } } },
+  { id:'border', name:'丽水边境',   lvMin:80, lvMax:85, desc:'边境霜风凛冽，幻影首领盘踞；讨伐可得祝福宝石箱与声望', hard:true, nativeElem:null, hp:1.35, boss:'弗利泽迈格幻影', pool:['边境游骑','霜岩哨兵','荒渡幻影','界边守望者'], bossBox:{ bp:'gemBox', rate:20 }, drop:{ goldMin:10000, goldMax:30000, goldMul:1, goldSpread:10, enhStone:{ on:true, rate:10, min:1, max:1 } } },
+  { id:'ragnarok', name:'诸神黄昏', lvMin:80, lvMax:85, desc:'噩梦精英囤聚重金；按 80 级玩家成长生成的模拟对手在此现身，分困难 / 噩梦 / 地狱三档', hard:true, richGold:true, nativeElem:null, hp:1.35, boss:'黄昏对决者', pool:['黄昏游骑','碎星斗士','裂隙猎手','终焉守望者'], drop:{ goldMin:10000, goldMax:30000, goldMul:1, goldSpread:10 } },
   { id:'challenge', name:'魔潮猎场', lvMin:10, lvMax:85, desc:'限时围猎魔潮，按击杀战绩评定普通 / 优秀 / 完美 / 超神，时限到或倒地后统一结算奖励', challenge:true, nativeElem:null, hp:1, boss:'魔潮主宰', pool:['荒潮猎手','裂骨蛮兵','幽潮游魂','噬魔先锋'], drop:{ goldMin:0, goldMax:0, goldMul:1, goldSpread:10 } }
 ];
 
@@ -9828,6 +9839,10 @@ const REP_DROP = {
   NORMAL: { rate: 8,  min: 3, max: 8 },
   ELITE:  { rate: 20, min: 3, max: 8 },
   BOSS:   { rate: 50, min: 3, max: 8 }
+};
+/* 副本专属声望掉落区间覆盖：按副本 id 覆盖三档 min/max，概率 rate 仍沿用全局身份档；未配置的副本回落 REP_DROP */
+const REP_DROP_DG_OVERRIDE = {
+  border: { min: 100, max: 500 }
 };
 
 /* 副本首领首杀一次性金币（按副本等级段分档；每只首领仅首杀发放一次，firstGold 去重） */
@@ -13876,10 +13891,11 @@ function winBattle() {
   const goldGain = Math.round(baseGold * goldMul * dgDrop.goldMul * goldSpread * CFG.mobGoldMul * gapFactor * (isBlessed() ? 1.2 : 1) * boostAgg().goldMul);
   state.char.gold += goldGain;
 
-  // 击杀声望掉落：仅在边境/神之幻境/狄奥多雷斯/沙漠之渊按身份概率命中，单次 3~8 点（日常碎片）；世界首领 100% 必得 30000~50000（周更大额奖励）
+  // 击杀声望掉落：仅在边境/神之幻境/狄奥多雷斯/沙漠之渊按身份概率命中，区间取 REP_DROP，边境专属 100~500；世界首领 100% 必得 30000~50000（周更大额奖励）
   const repConf = REP_DROP[battle.mob.kind] || REP_DROP.NORMAL;
+  const dgRep = REP_DROP_DG_OVERRIDE[battle.dg.id];
   let repGain = 0;
-  if (REP_DROP_DG.includes(battle.dg.id) && Math.random() * 100 < cfgNum(repConf.rate, 0)) repGain = randInt(repConf.min, repConf.max);
+  if (REP_DROP_DG.includes(battle.dg.id) && Math.random() * 100 < cfgNum(repConf.rate, 0)) repGain = dgRep ? randInt(dgRep.min, dgRep.max) : randInt(repConf.min, repConf.max);
   if (battle.dg.id === 'world') {
     const wbRep = CFG.worldBoss;
     if (Math.random() * 100 < cfgNum(wbRep.repRate, 100)) repGain = randInt(cfgNum(wbRep.repMin, 30000), cfgNum(wbRep.repMax, 50000));
@@ -14345,7 +14361,10 @@ function dgGuideGroups(dg) {
   if (cfgNum(d.goldMax, 0) > 0) gainRows.push({ gold: true, name: '金币', note: cfgNum(d.goldMul, 1) > 1 ? `基础 ×${cfgNum(d.goldMul, 1)}` : '', scope: 'all', count: `${fmtNum(cfgNum(d.goldMin, 0))}~${fmtNum(cfgNum(d.goldMax, 0))}` });
   if (cfgNum(d.expMul, 1) > 1) gainRows.push({ exp: true, name: '经验', note: '修炼收益加成', scope: 'all', count: `×${cfgNum(d.expMul, 1)}` });
   if (REP_DROP_DG.includes(dg.id)) {
-    gainRows.push({ rep: true, name: '声望', note: `首领 ${REP_DROP.BOSS.rate}% · 精英 ${REP_DROP.ELITE.rate}% · 普通 ${REP_DROP.NORMAL.rate}%`, count: `${REP_DROP.NORMAL.min}~${REP_DROP.NORMAL.max} 点` });
+    const dgRep = REP_DROP_DG_OVERRIDE[dg.id];
+    const repMin = dgRep ? dgRep.min : REP_DROP.NORMAL.min;
+    const repMax = dgRep ? dgRep.max : REP_DROP.NORMAL.max;
+    gainRows.push({ rep: true, name: '声望', note: `首领 ${REP_DROP.BOSS.rate}% · 精英 ${REP_DROP.ELITE.rate}% · 普通 ${REP_DROP.NORMAL.rate}%`, count: `${repMin}~${repMax} 点` });
   }
   // 诸神黄昏专属：神圣披风碎片（按难度递增）
   if (dg.id === 'ragnarok') {
